@@ -29,3 +29,24 @@ for g in $W/rec/*/; do python3 tools/frames2clips.py $g $W/clips; done
 node tools/overlays_vertical.js script/ch00-03.json $W/layers-v
 python3 tools/assemble_vertical.py script/ch00-03.json $W/rec $W/clips $W/layers-v $W/voice $W/out
 ```
+
+## Role ads (vertical, under 60 s)
+
+| File | What it does |
+|---|---|
+| `script/ads-roles.json` | 7 role ads: hook → 3 proof-backed benefits → one call to action (door + campaign code) |
+| `tools/segments-ads.js` | Screen scenes for each ad (role take in Practice mode + call-to-action take) |
+| `tools/music.py` | Original background track generated in code (no licence needed) |
+| `tools/qr.py` | End-card QR + links (customer ad uses the app's own `#r=` referral format) |
+| `tools/overlays_ads.js`, `tools/assemble_ads.py` | Social-safe-zone layout, end card, music ducked under the voice, −14 LUFS |
+| `ads/strategy-*.png`, `ads/POSTING.md` | Who each video is for, roll-out, measurement, ready-to-paste Marathi messages |
+
+```bash
+python tools/voice.py script/ads-roles.json $W/models/syspin-f mr_female_vits_30hrs.pt $W/voice-ads 0.95
+SEGMENTS=tools/segments-ads.js DURATIONS=$W/voice-ads/durations.json node tools/record.js script/ads-roles.json $W/rec-ads
+for g in $W/rec-ads/*/; do python3 tools/frames2clips.py $g $W/clips-ads; done
+python tools/music.py $W/bed-raw.wav 60 && ffmpeg -i $W/bed-raw.wav -af "lowpass=f=7000,highpass=f=35,loudnorm=I=-20:TP=-2" $W/bed.wav
+python tools/qr.py script/ads-roles.json $W/layers-ads ["<your Invite workers link>"]
+node tools/overlays_ads.js script/ads-roles.json $W/layers-ads
+python3 tools/assemble_ads.py script/ads-roles.json $W/rec-ads $W/clips-ads $W/layers-ads $W/voice-ads $W/bed.wav $W/out-ads
+```

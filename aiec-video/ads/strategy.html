@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AIEC role videos — strategy</title>
+<style>
+@font-face{font-family:Mukta;src:url('../assets/fonts/Mukta-Bold.ttf');font-weight:700}
+@font-face{font-family:Mukta;src:url('../assets/fonts/Mukta-Regular.ttf');font-weight:400}
+:root{--ink:#1d1f27;--muted:#5d606d;--line:#e4e2da;--gold:#c9a227;--dark:#23262f}
+*{box-sizing:border-box}body{margin:0;background:#f3f2ee;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Mukta,sans-serif}
+section{width:1080px;padding:44px 48px 36px;background:#f3f2ee}
+.hero{background:var(--dark);color:#fff;border-radius:20px;padding:28px 30px;border-bottom:6px solid var(--gold)}
+.hero h1{margin:0 0 8px;font-size:36px}.hero p{margin:0;color:#dcd8cc;font-size:18px}
+h2{font-size:25px;margin:30px 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}
+.step{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:12px;padding:12px;font-size:15px}
+.step b{display:block;font-size:16px;margin-bottom:4px}
+.arrow{text-align:center;color:#8a6d0c;font-weight:700;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.mr{font-family:Mukta,sans-serif;font-size:17px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1eee3;color:#6d5508}
+.pill.ext{background:#e3f0ff;color:#1e4f91}.pill.rec{background:#e5f5ec;color:#1d7f47}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ul,ol{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+code{background:#f0efe9;border-radius:5px;padding:1px 6px;font-size:14px}
+.note{font-size:14px;color:var(--muted)}
+</style></head><body>
+
+<section id="p1">
+  <div class="hero">
+    <h1>Role videos: what they're really for</h1>
+    <p>Your app already contains a referral and recruiting engine. These videos are built to feed it: each one ends in a single action that the app can count.</p>
+  </div>
+
+  <h2>The engine you already have</h2>
+  <div class="flow">
+    <div class="step"><b>1 · Video</b>A 35–57 s Marathi role video, vertical, captions on.</div>
+    <div class="step"><b>2 · Shared with a link</b>Staff and happy customers send it with their own link from <span style="font-family:Mukta">अ‍ॅप शेअर करा</span>.</div>
+    <div class="step"><b>3 · Enquiry is credited</b>The enquiry arrives tagged to the sharer (or <code>Ref: v-grahak</code> for the video's own QR).</div>
+    <div class="step"><b>4 · Becomes a job</b>The app shows "from your link: n enquiries, m jobs".</div>
+    <div class="step"><b>5 · Thank-you</b>The app's referral thank-you rewards the sharer, so they share again.</div>
+  </div>
+  <p class="arrow">↻ Every employee and every finished customer becomes a channel. No ad budget needed to start.</p>
+
+  <h2>Who each video is for</h2>
+  <div class="card">
+    <table>
+      <tr><th>Video</th><th>Type</th><th>Fear or pain it removes</th><th>Proof shown in the app</th><th>One action</th></tr>
+      <tr><td class="mr">ग्राहक / बिल्डर</td><td><span class="pill ext">Customers</span></td><td>"Where is my lift? Who do I pay? Is it safe?"</td><td>Stage ticks and what's next; clear payment status, only company accounts; papers; "do not use until licensed"; <span style="font-family:Mukta">समस्या कळवा</span></td><td>Rough price in 4 questions (QR <code>#r=v-grahak</code>)</td></tr>
+      <tr><td class="mr">तंत्रज्ञ</td><td><span class="pill rec">Recruit + staff</span></td><td>"Will I be blamed? Is my work counted?"</td><td>Proof photos with time and place; weekly work counted and paid status; level ladder; SOS</td><td>Join → Technician</td></tr>
+      <tr><td class="mr">भागीदार कंपनी</td><td><span class="pill rec">Recruit B2B</span></td><td>"Where will steady work come from?"</td><td>Jobs go to licensed partners; daily plan; licence reminders; own team approvals</td><td>Join → Partner company</td></tr>
+      <tr><td class="mr">फील्ड कर्मचारी</td><td><span class="pill rec">Recruit + staff</span></td><td>"Who gets credit for the site I found?"</td><td>Safety prompt first; add site with photos; sites counted when Sales accepts; monthly score</td><td>Join → Field</td></tr>
+      <tr><td class="mr">विक्री</td><td><span class="pill rec">Recruit + staff</span></td><td>"I forget follow-ups and lose deals."</td><td><span style="font-family:Mukta">पुढचा कॉल</span> (most important first); leads by stage; never a lead without a next step</td><td>Join → Sales</td></tr>
+      <tr><td class="mr">QC निरीक्षक</td><td><span class="pill rec">Recruit</span></td><td>"Am I just a signature?"</td><td>Photo spot-checks; decide who fixes; inspections and paid work tracked; level</td><td>Join → QC inspector</td></tr>
+      <tr><td class="mr">पुरवठादार</td><td><span class="pill rec">Recruit B2B</span></td><td>"Orders on the phone get confused."</td><td>Purchase order in the app; accept it; address on the map; all orders and "your turn"</td><td>Join → Supplier</td></tr>
+    </table>
+    <p class="note">Admin, Finance and Head Quarter get no ad: they don't need persuading, they need the training chapters.</p>
+  </div>
+</section>
+
+<section id="p2">
+  <h2>Roll-out: who gets what, and when</h2>
+  <div class="grid2">
+    <div class="card"><b>Week 1 · Inside the company</b>
+      <ol><li>Send each staff member their role video, then their login code or file.</li>
+      <li>Ask them to try Practice mode first (every PIN is 1111).</li>
+      <li>Show everyone where <span style="font-family:Mukta">अ‍ॅप शेअर करा</span> is, and ask them to send the customer video with their own link.</li></ol></div>
+    <div class="card"><b>Week 2 · Recruiting</b>
+      <ol><li>Technician, field and QC videos: technician and ITI WhatsApp groups, local job groups.</li>
+      <li>Partner and supplier videos: send directly to the companies you want, one by one.</li>
+      <li>Use your real "Invite workers" link (it carries your office number) for the QR.</li></ol></div>
+    <div class="card"><b>Week 3 · Customers</b>
+      <ol><li>Customer video on WhatsApp Status, Instagram Reels and YouTube Shorts.</li>
+      <li>Builder and housing-society groups; print the app's own QR poster for sites.</li>
+      <li>Ask each finished customer to share it with their referral code.</li></ol></div>
+    <div class="card"><b>Every week · Measure</b>
+      <ol><li>Count enquiries with <code>Ref: v-…</code> codes: they came from the videos themselves.</li>
+      <li>Staff share counts show who brings work.</li>
+      <li>Use one code per channel when you post (e.g. <code>#r=v-grahak-ig</code>) to compare Reels and WhatsApp.</li></ol></div>
+  </div>
+
+  <h2>Things worth fixing before you spend money</h2>
+  <div class="card"><ul>
+    <li><b>Use a short, branded link.</b> The current address shows "github.io/UNLIT-GPT-HTML", which looks unofficial in an ad. GitHub Pages supports your own domain for free (you pay only for the domain).</li>
+    <li><b>Tag join links too.</b> Referral links carry a code, but join links don't, so you can't yet tell which video brought a technician. It's a small change in the app: keep the <code>r</code> code from a join link on the join request.</li>
+    <li><b>Add one real face.</b> A 5-second phone clip of a real technician or customer saying one line builds more trust than any AI voice. Send one and I can cut it into any of these videos.</li>
+    <li><b>Credit the voice.</b> Put the SYSPIN credit line (CC BY 4.0) in every description; see <code>CREDITS.md</code>.</li>
+    <li><b>Keep claims to what the app shows.</b> Every line in these videos is backed by a screen in the app. Add offers (prices, free visits) only after you confirm them.</li>
+  </ul></div>
+</section>
+</body></html>
