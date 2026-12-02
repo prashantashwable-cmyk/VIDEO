@@ -1,26 +1,31 @@
 # AIEC Elevator OS — Marathi explainer video
 
-Scripted pipeline that turns the live app (Practice mode) into a chaptered Marathi video.
+Scripted pipeline that turns the live app (Practice mode) into a chaptered Marathi video with a free AI voice.
+Main format: **vertical 9:16 (1080×1920)**. A 16:9 version can be built from the same recordings.
 
-| Folder | What it holds |
+| Folder / file | What it does |
 |---|---|
-| `script/` | Scene-by-scene Marathi narration, key phrase and screen action (`ch00-03.json`) |
-| `tools/record.js` | Drives the live app in Marathi and records each scene (Chrome screencast, tap ripples, gold highlights) |
+| `script/ch00-03.json` | Scene-by-scene Marathi narration, key phrase and screen action |
+| `tools/voice.py` | Free Marathi AI voice (SYSPIN VITS, CC BY 4.0): one WAV per scene, English words/digits spelled out in Marathi |
+| `tools/record.js` | Drives the live app in Marathi; records each scene with tap ripples, gold highlights and a focus log |
 | `tools/frames2clips.py` | Turns a recorded segment into one 30 fps MP4 per scene |
-| `tools/overlays.js` | Renders the PNG layers: background, key phrase, phone frame, captions, chapter cards |
-| `tools/assemble.py` | Combines clips + layers (+ voice when available) into the video and a Marathi `.srt` |
-| `assets/fonts/` | Mukta and Noto Sans Devanagari (SIL Open Font License, see the OFL files) |
-| `drafts/` | Rough cuts for review |
+| `tools/overlays_vertical.js` | Vertical layers: key phrase band, screen window, captions, chapter cards |
+| `tools/assemble_vertical.py` | Vertical video with voice, follow-camera (pans to each tap/highlight) and Marathi `.srt` |
+| `tools/overlays.js`, `tools/assemble.py` | Same for the 16:9 layout |
+| `assets/fonts/` | Mukta and Noto Sans Devanagari (SIL OFL) |
+| `drafts/` | Videos for review |
+| `CREDITS.md` | Licences and the credit line for the description |
 
-## Re-run
+## Re-run (vertical)
 
 ```bash
-W=/tmp/aiec-work   # any scratch folder
-node tools/record.js script/ch00-03.json $W/rec            # all segments (or list segment ids)
+W=/tmp/aiec-work
+# 1. voice (needs: python venv with torch, numpy, soundfile; SYSPIN model folder from Hugging Face)
+python tools/voice.py script/ch00-03.json $W/models/syspin-f mr_female_vits_30hrs.pt $W/voice
+# 2. screen recordings timed to the voice
+DURATIONS=$W/voice/durations.json node tools/record.js script/ch00-03.json $W/rec
 for g in $W/rec/*/; do python3 tools/frames2clips.py $g $W/clips; done
-node tools/overlays.js script/ch00-03.json $W/layers
-python3 tools/assemble.py script/ch00-03.json $W/clips $W/layers $W/out [voiceDir]
+# 3. layers and final video
+node tools/overlays_vertical.js script/ch00-03.json $W/layers-v
+python3 tools/assemble_vertical.py script/ch00-03.json $W/rec $W/clips $W/layers-v $W/voice $W/out
 ```
-
-Scene timings come from the narration length (12.5 characters per second). When the AI voice is
-ready, put one WAV per scene (`c1s2.wav`, …) in `voiceDir`; scenes then stretch to fit the voice.

@@ -12,7 +12,8 @@ const [scriptPath, outDir, ...only] = process.argv.slice(2);
 const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
 const scenes = Object.fromEntries(script.chapters.flatMap(c => c.scenes.map(s => [s.id, s])));
 const CPS = 12.5;                                    // estimated Marathi narration speed (chars/sec)
-const estDur = id => Math.max(3.5, scenes[id].narration.length / CPS + 0.9);
+const VOICE = process.env.DURATIONS ? JSON.parse(fs.readFileSync(process.env.DURATIONS, 'utf8')) : null; // seconds per scene
+const estDur = id => VOICE && VOICE[id] ? VOICE[id] + 0.5 : Math.max(3.5, scenes[id].narration.length / CPS + 0.9);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- in-page helpers (ripple, highlight, card lookup) ----------
@@ -86,6 +87,7 @@ async function main() {
     await sleep(300);
     fs.writeFileSync(path.join(dir, 'frames.json'), JSON.stringify(frames));
     fs.writeFileSync(path.join(dir, 'markers.json'), JSON.stringify(markers, null, 1));
+    fs.writeFileSync(path.join(dir, 'focus.json'), JSON.stringify(A.focus));
     console.log(`${seg.id}: ${frames.length} frames, ${markers.length} scenes, ${(markers.at(-1).end - markers[0].start).toFixed(1)}s`);
     await ctx.close();
   }
@@ -95,38 +97,40 @@ async function main() {
 // ---------- action helpers ----------
 function actions(page) {
   const A = {
-    page, sleep,
+    page, sleep, focus: [],
+    mark(r) { if (r && r.height > 0) A.focus.push({ t: Date.now() / 1000, top: r.top * 2, h: r.height * 2 }); }, // device px
     loc(t, exact = false) { return typeof t === 'string' ? page.getByText(t, { exact }).filter({ visible: true }).first() : t; },
     bt(text) { return page.locator('button').filter({ hasText: text }).first(); },
     btn(name) { return page.getByRole('button', { name, exact: typeof name === 'string' }).first(); },
     async tap(t, after = 900) {
       const l = A.loc(t); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {});
-      const b = await l.boundingBox({ timeout: 4000 });
+      const b = await l.boundingBox({ timeout: 4000 }); A.mark({ top: b.y, height: b.height });
       await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.x + b.width / 2, b.y + b.height / 2]);
       await sleep(320); await l.click({ timeout: 4000 }); await sleep(after);
       await page.evaluate(HELPERS);
     },
-    async ripple(t) { const b = await A.loc(t).boundingBox(); await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.x + b.width / 2, b.y + b.height / 2]); await sleep(700); },
+    async ripple(t) { const b = await A.loc(t).boundingBox(); A.mark({ top: b.y, height: b.height }); await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.x + b.width / 2, b.y + b.height / 2]); await sleep(700); },
     // highlight an element, or its surrounding card when card=true
     async hl(t, ms = 1600, { card = false, pad = 6 } = {}) {
       const l = A.loc(t); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {});
-      await l.evaluate((el, [card, pad]) => {
+      const r = await l.evaluate((el, [card, pad]) => {
         if (card) { const c = el.closest('button,a,[role=button],[data-a]'); if (c && c.offsetWidth >= 280) el = c; else { let e = el; while (e.parentElement && (e.offsetWidth < 330 || e.offsetHeight < 60)) e = e.parentElement; el = e; } }
-        window.__vh.track(el, pad);
+        window.__vh.track(el, pad); const q = el.getBoundingClientRect(); return { top: q.top, height: q.height };
       }, [card, pad]);
-      await sleep(ms);
+      A.mark(r); await sleep(ms);
     },
-    async hlSel(sel, ms = 1600, pad = 6) { await page.locator(sel).first().evaluate((el, pad) => window.__vh.track(el, pad), pad); await sleep(ms); },
-    async hlRect(r, ms = 1600, pad = 6) { await page.evaluate(([r, pad]) => window.__vh.box(r, pad), [r, pad]); await sleep(ms); },
+    async hlSel(sel, ms = 1600, pad = 6) { A.mark(await page.locator(sel).first().evaluate((el, pad) => { window.__vh.track(el, pad); const q = el.getBoundingClientRect(); return { top: q.top, height: q.height }; }, pad)); await sleep(ms); },
+    async hlRect(r, ms = 1600, pad = 6) { A.mark(r); await page.evaluate(([r, pad]) => window.__vh.box(r, pad), [r, pad]); await sleep(ms); },
     remain(d) { return d - (Date.now() / 1000 - A.t0); },
     async spread(items, d, fn, reserve = 0.4) { const each = Math.max(0.9, (A.remain(d) - reserve) / items.length); for (const it of items) await fn(it, each * 1000).catch(() => {}); },
     async clear() { await page.evaluate(() => window.__vh.clear()); },
     async scrollTo(t, block = 'center') {
       await A.loc(t).evaluate((el, block) => el.scrollIntoView({ behavior: 'smooth', block }), block); await A.settle();
+      A.mark(await A.loc(t).evaluate(el => { const q = el.getBoundingClientRect(); return { top: q.top, height: q.height }; }).catch(() => null));
     },
     async scrollBy(dy, ms = 1200) { await page.evaluate(dy => window.scrollBy({ top: dy, behavior: 'smooth' }), dy); await sleep(ms); },
     async settle() { let last = -1, same = 0; for (let i = 0; i < 40 && same < 3; i++) { await sleep(100); const y = await page.evaluate(() => window.scrollY); same = (y === last) ? same + 1 : 0; last = y; } },
-    async top() { await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })); await sleep(900); },
+    async top() { await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })); await sleep(900); A.mark({ top: 0, height: 120 }); },
     async pin() { for (let i = 0; i < 4; i++) await A.tap(A.btn('1'), 350); await A.btn('✓').click({ timeout: 1200 }).catch(() => {}); await sleep(1500); },
     async optional(name) { await A.btn(name).click({ timeout: 2000 }).catch(() => {}); await sleep(900); },
     // practice login without recording (setup)
@@ -152,7 +156,7 @@ function actions(page) {
 const SEGMENTS = [
   // Chapter 0 (trailer): short separate shots
   { id: 'c0a', scenes: [{ id: 'c0s1', run: async (A) => { await A.sleep(800); await A.hl('ALL INDIA ELEVATORS COMPANY', 0, { pad: 10 }); } }] },
-  { id: 'c0b', setup: [A => A.loginAs('Priya Kulkarni'), A => A.tap('लीड', 1200)],
+  { id: 'c0b', setup: [A => A.loginAs('Priya Kulkarni'), A => A.tap(A.page.locator('nav.nav button[data-v="projects"]'), 1200)],
     scenes: [{ id: 'c0s2', run: async (A, d) => { await A.sleep(700); for (let i = 0; i < 5; i++) await A.scrollBy(260, (d * 1000 - 1500) / 6); } }] },
   { id: 'c0c', setup: [A => A.page.getByText('सराव मोड').first().click(), A => A.sleep(1200)],
     scenes: [{ id: 'c0s3', run: async (A, d) => { await A.sleep(600); for (let i = 0; i < 4; i++) await A.scrollBy(200, (d * 1000 - 1200) / 5); } }] },
@@ -211,7 +215,7 @@ const SEGMENTS = [
     { id: 'c3s6', run: async (A) => { await A.clear(); await A.scrollTo('नकाशावर माझे काम', 'start'); await A.scrollBy(-80, 600); await A.hl('नकाशावर माझे काम', 0, { card: true }); } },
     { id: 'c3s7', run: async (A) => { await A.clear(); await A.scrollTo('बाहेर काम करता?'); await A.hl('बाहेर काम करता?', 0, { card: true }); } },
     { id: 'c3s8', run: async (A, d) => { await A.clear(); await A.hlSel('nav.nav', 2200, 2);
-        const items = await A.page.locator('nav.nav > *').all();
+        const items = await A.page.locator('nav.nav button').all();
         await A.spread(items, d, (l, ms) => A.hl(l, ms, { pad: 2 })); await A.clear(); } },
     { id: 'c3s9', run: async (A) => { await A.hlSel('#sosBtn', 0, 8); } },
     { id: 'c3s10', run: async (A) => { await A.clear(); await A.top(); } },
