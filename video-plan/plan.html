@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Video plan: How to use AIEC Elevator OS</title>
+<style>
+  :root { --ink:#1d1f27; --muted:#5d606d; --line:#e4e2da; --gold:#c9a227; --dark:#23262f; --soft:#faf7ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f2ee; color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  section { width:1200px; margin:0 auto; padding:38px 44px 30px; background:#f3f2ee; }
+  .hero { background:var(--dark); color:#fff; border-radius:18px; padding:28px 32px; display:flex; gap:24px; align-items:center; border-bottom:5px solid var(--gold); }
+  .hero h1 { margin:0 0 6px; font-size:34px; } .hero p { margin:0; color:#d9d6cc; font-size:17px; }
+  .logo { width:76px; height:76px; border-radius:16px; border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:38px; flex:none; }
+  h2 { font-size:24px; margin:30px 0 12px; } h2 small { font-size:15px; color:var(--muted); font-weight:500; margin-left:8px; }
+  .decisions { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:20px; }
+  .dec { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .dec b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:#8a6d0c; margin-bottom:4px; }
+  .dec span { font-size:15.5px; }
+  .journey { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+  .act { background:#fff; border:1px solid var(--line); border-top:5px solid var(--gold); border-radius:12px; padding:12px; font-size:14px; }
+  .act h4 { margin:0 0 6px; font-size:15.5px; } .act ul { margin:0; padding-left:16px; color:#3a3d48; } .act li { margin:2px 0; }
+  .who { margin-top:8px; font-size:12.5px; color:var(--muted); }
+  .note { background:var(--soft); border:1px solid #eadfb8; border-radius:12px; padding:12px 16px; margin-top:12px; font-size:15px; }
+  .ch { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:14px; display:grid; grid-template-columns:110px 1fr 300px; gap:20px; }
+  .time { font-variant-numeric:tabular-nums; } .time .n { display:inline-flex; width:40px; height:40px; border-radius:12px; background:var(--dark); color:var(--gold); font-weight:800; align-items:center; justify-content:center; font-size:18px; }
+  .time div { color:var(--muted); font-size:14px; margin-top:8px; } .time b { color:var(--ink); }
+  .ch h3 { margin:0 0 6px; font-size:20px; } .ch ul { margin:6px 0 0; padding-left:18px; } .ch li { margin:3px 0; color:#33363f; }
+  .roles { margin-top:8px; } .roles span { display:inline-block; font-size:12.5px; background:#f1eee3; border-radius:6px; padding:2px 8px; margin:0 4px 4px 0; }
+  .shots { display:flex; gap:8px; } .shots img { flex:1; min-width:0; border-radius:12px; border:1px solid var(--line); display:block; }
+  .shots img { height:330px; object-fit:cover; object-position:top; }
+  .shots.single img { flex:none; width:230px; margin-left:auto; }
+  .ch.wide { grid-template-columns:110px 1fr 470px; }
+  .sync { display:flex; align-items:center; justify-content:center; gap:10px; font-size:14px; text-align:center; height:100%; }
+  .phone { width:72px; height:120px; border:3px solid var(--dark); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:30px; background:#fff; }
+  .arrow { color:#8a6d0c; font-weight:700; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 22px; }
+  .box h3 { margin:0 0 8px; font-size:19px; } .box ol, .box ul { margin:0; padding-left:20px; } .box li { margin:5px 0; }
+  table { width:100%; border-collapse:collapse; font-size:15px; } td, th { text-align:left; padding:8px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  .me { color:#1d7f47; font-weight:700; } .you { color:#8a6d0c; font-weight:700; }
+  .foot { color:var(--muted); font-size:13px; margin-top:14px; }
+</style></head>
+<body>
+
+<section id="p1">
+  <div class="hero">
+    <div class="logo">🛗</div>
+    <div>
+      <h1>Video plan: How to use AIEC Elevator OS</h1>
+      <p>One long master video with chapters, plus short videos cut from it for each role. Every screen below is from the live app in Practice mode, captured 2 Dec 2026.</p>
+    </div>
+  </div>
+
+  <div class="decisions">
+    <div class="dec"><b>Format</b><span>Master video ≈ 38 min with YouTube chapters, plus 10 role videos (2–4 min) and a 60 s trailer</span></div>
+    <div class="dec"><b>Language</b><span>Marathi first (the app's default), then Hindi and English</span></div>
+    <div class="dec"><b>Look</b><span>Phone screen in the middle, AIEC black-and-gold background, tap circles, zoom-ins, big captions</span></div>
+    <div class="dec"><b>Data</b><span>Practice mode only: a fake demo company, so no real customer data appears on screen</span></div>
+    <div class="dec"><b>Cost</b><span>Free tools: scripted screen recording, your voice (or a free AI voice), code-rendered editing</span></div>
+  </div>
+
+  <h2>The big idea: follow one lift from enquiry to handover</h2>
+  <div class="journey">
+    <div class="act"><h4>1 · Lead</h4><ul><li>New site added</li><li>Customer enquiry</li><li>Sales calls back</li></ul><div class="who">Field worker · Customer · Sales</div></div>
+    <div class="act"><h4>2 · Deal</h4><ul><li>Lift needs written</li><li>Quotation approved</li><li>Deal won, agreement signed</li></ul><div class="who">Sales · Head Quarter · Customer</div></div>
+    <div class="act"><h4>3 · Site</h4><ul><li>First payment</li><li>Site inspection</li><li>Corrections, site approved</li></ul><div class="who">Finance · QC · Customer</div></div>
+    <div class="act"><h4>4 · Material</h4><ul><li>Purchase order</li><li>Dispatched</li><li>Arrived at site</li></ul><div class="who">Admin · Supplier · Technician</div></div>
+    <div class="act"><h4>5 · Install</h4><ul><li>Step-by-step with photos</li><li>Final inspection</li><li>Final payment</li></ul><div class="who">Technician · QC · Finance</div></div>
+    <div class="act"><h4>6 · Handover</h4><ul><li>Handover signatures</li><li>Service contract (AMC) active</li><li>Report a problem</li></ul><div class="who">Customer · Technician · Admin</div></div>
+  </div>
+  <div class="note">The app moves every lift through the same 24 stages. The practice company already has projects at different stages (for example P010 a new lead, P008 a quotation waiting for approval, P002 at handover), so every stage can be shown without doing the whole job live.</div>
+
+  <h2>Chapter storyboard <small>timings are targets for the master video</small></h2>
+
+  <div class="ch">
+    <div class="time"><span class="n">0</span><div><b>0:00</b> · 1 min</div></div>
+    <div><h3>Trailer: what this app does</h3>
+      <ul><li>One app for the whole lift business: enquiry, sales, site, material, installation, handover, service.</li>
+      <li>Everyone sees only their own work, one task at a time, in Marathi, Hindi or English.</li>
+      <li>Works in the phone's browser, even without internet.</li></ul></div>
+    <div class="shots single"><img src="img/a-home.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">1</span><div><b>1:00</b> · 3 min</div></div>
+    <div><h3>Start here: open the app and pick your door</h3>
+      <ul><li>Open the link, choose a language, and use 🔊 (read aloud) and ❓ (help).</li>
+      <li>The three doors: Customer or builder · Join us · Staff login.</li>
+      <li>Install the app or continue in the browser.</li></ul>
+      <div class="roles"><span>Everyone</span></div></div>
+    <div class="shots"><img src="img/d-customer-door.jpg"><img src="img/m-newcompany.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">2</span><div><b>4:00</b> · 2 min</div></div>
+    <div><h3>Try it safely: Practice mode</h3>
+      <ul><li>Tap Practice mode and pick any person. Every practice PIN is 1111.</li>
+      <li>The yellow “PRACTICE: nothing here is real” bar is always on top.</li>
+      <li>Privacy notice → “I agree. Start” → the first-day tour (“One task at a time”).</li></ul>
+      <div class="roles"><span>Everyone</span><span>Trainers</span></div></div>
+    <div class="shots"><img src="img/c-practice.jpg"><img src="img/b-howitworks.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">3</span><div><b>6:00</b> · 3 min</div></div>
+    <div><h3>The screen everyone shares</h3>
+      <ul><li>Today's plan, made automatically: late work first, then the nearest site.</li>
+      <li>The big ▶ Start My Next Task button, plus the 🔔 bell, the map and the bottom menu.</li>
+      <li>Sunlight mode for outdoors, 🆘 hold for emergencies, and work saved even offline.</li></ul>
+      <div class="roles"><span>All staff</span></div></div>
+    <div class="shots single"><img src="img/g-tech-home.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">4</span><div><b>9:00</b> · 3 min</div></div>
+    <div><h3>How phones stay in step</h3>
+      <ul><li>By default there is no server: phones update when files are shared (usually on WhatsApp).</li>
+      <li>A phone not heard from for 3 days is marked ⏰.</li>
+      <li>Optional company server: updates go by themselves, locked (encrypted) on the phone first.</li>
+      <li>Backups and “Restore the company from backup”.</li></ul>
+      <div class="roles"><span>Head Quarter</span><span>Admin</span><span>All staff</span></div></div>
+    <div class="sync"><div class="phone">📱</div><div class="arrow">file on<br>WhatsApp<br>⇄</div><div class="phone">📱</div></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">5</span><div><b>12:00</b> · 4 min</div></div>
+    <div><h3>Set up your company (Head Quarter)</h3>
+      <ul><li>“Set up a new company”: company details and rules.</li>
+      <li>Add people and give each a role; send their file or login code.</li>
+      <li>“Share the app” to bring in customers and partners.</li></ul>
+      <div class="roles"><span>Head Quarter</span><span>Admin</span></div></div>
+    <div class="shots single"><img src="img/e-hq-home.jpg"></div>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="ch wide">
+    <div class="time"><span class="n">6</span><div><b>16:00</b> · 6 min</div></div>
+    <div><h3>Journey 1: from lead to deal</h3>
+      <ul><li>Field worker: “Have you stopped in a safe place?”, then Add New Site with photos and location.</li>
+      <li>Customer: New enquiry, or Rough price in 4 questions.</li>
+      <li>Sales: Leads list by stage, Call next, set the next follow-up.</li>
+      <li>Head Quarter: check price and discount, then Approve or Reject the quotation. Deal won.</li></ul>
+      <div class="roles"><span>Field worker</span><span>Customer</span><span>Sales</span><span>Head Quarter</span></div></div>
+    <div class="shots"><img src="img/l-field-addsite.jpg"><img src="img/i-sales-leads.jpg"><img src="img/f-hq-approve.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">7</span><div><b>22:00</b> · 4 min</div></div>
+    <div><h3>Journey 2: agreement, payment and site check</h3>
+      <ul><li>Customer signs the agreement.</li>
+      <li>Finance: record the customer payment, then check it in the bank.</li>
+      <li>QC: inspect the site (each inspection shows its pay), order corrections, approve.</li></ul>
+      <div class="roles"><span>Customer</span><span>Finance</span><span>QC inspector</span></div></div>
+    <div class="shots single"><img src="img/k-qc-home.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">8</span><div><b>26:00</b> · 6 min</div></div>
+    <div><h3>Journey 3: material and installation</h3>
+      <ul><li>Supplier: accept the purchase order, dispatch, material arrives (customer keeps it safe).</li>
+      <li>Technician: daily safety check, then Steps: rails, machine, counterweight, doors… each with photos (time and place are saved).</li>
+      <li>Damage reports, and the QC final inspection.</li></ul>
+      <div class="roles"><span>Supplier</span><span>Technician</span><span>QC inspector</span></div></div>
+    <div class="shots single"><img src="img/h-tech-steps.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">9</span><div><b>32:00</b> · 3 min</div></div>
+    <div><h3>Journey 4: handover and service</h3>
+      <ul><li>Final payment, then handover signatures from technician and customer.</li>
+      <li>Customer's My lift: progress, Pay, Papers, Help, 🎫 Report a problem.</li>
+      <li>The “Do not use this lift” notice until the licence; QR sticker for “Person trapped” and “Report a problem”; service contract (AMC) renewals.</li></ul>
+      <div class="roles"><span>Customer</span><span>Technician</span><span>Admin</span></div></div>
+    <div class="shots single"><img src="img/j-customer-mylift.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">10</span><div><b>35:00</b> · 3 min</div></div>
+    <div><h3>Running the business (Head Quarter and Admin)</h3>
+      <ul><li>Since yesterday, Money and work at risk, Needs the office (red = late).</li>
+      <li>Approve technician pay, solve work problems, decide appeals, set a backup approver.</li>
+      <li>Slowest step in 30 days: where the business loses time.</li></ul>
+      <div class="roles"><span>Head Quarter</span><span>Admin</span></div></div>
+    <div class="shots single"><img src="img/e-hq-home.jpg"></div>
+  </div>
+
+  <div class="ch">
+    <div class="time"><span class="n">11</span><div><b>38:00</b> · 1 min</div></div>
+    <div><h3>Wrap-up: getting help</h3>
+      <ul><li>🔊 Listen and ❓ Help on every page; call the office from Me.</li>
+      <li>Safety: never use the phone while riding, someone trapped → call at once, SOS → always also call.</li>
+      <li>Where to find the short videos for your role.</li></ul>
+      <div class="roles"><span>Everyone</span></div></div>
+    <div class="shots single"><img src="img/b-howitworks.jpg"></div>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="grid2">
+    <div class="box">
+      <h3>Short videos cut from the master</h3>
+      <table>
+        <tr><th>Video</th><th>Length</th><th>Main screens</th></tr>
+        <tr><td>Trailer</td><td>60 s</td><td>Best moments of every chapter</td></tr>
+        <tr><td>Customer / builder</td><td>3 min</td><td>My lift, Pay, Papers, Help, Report a problem</td></tr>
+        <tr><td>Technician</td><td>4 min</td><td>Today, Material, Steps, Damage, Pay, training level</td></tr>
+        <tr><td>Field worker</td><td>3 min</td><td>Start shift, safety, Add New Site, My sites, score</td></tr>
+        <tr><td>Sales</td><td>4 min</td><td>Leads, Call next, follow-ups, quotations</td></tr>
+        <tr><td>Finance</td><td>2 min</td><td>Record payment, check bank</td></tr>
+        <tr><td>QC inspector</td><td>3 min</td><td>Inspections, photo spot-checks, jobs for me</td></tr>
+        <tr><td>Supplier</td><td>2 min</td><td>Accept order, dispatch</td></tr>
+        <tr><td>Partner company</td><td>2 min</td><td>Profile, licence, training, jobs</td></tr>
+        <tr><td>Admin</td><td>4 min</td><td>Control center, approvals, problems</td></tr>
+        <tr><td>Head Quarter</td><td>4 min</td><td>Setup, quotation approval, money at risk</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h3>How we make it</h3>
+      <table>
+        <tr><th>Step</th><th>Who</th></tr>
+        <tr><td>1. Lock the choices: language, voice, length</td><td class="you">You</td></tr>
+        <tr><td>2. Full script in simple words (≈ 5,000 words for 38 min), with what to say and what to tap in each scene</td><td class="me">Claude</td></tr>
+        <tr><td>3. Screen recordings: scripts drive Practice mode and record every scene in crisp phone resolution. They can be re-run for Hindi/English or after any app update.</td><td class="me">Claude</td></tr>
+        <tr><td>4. Voice: you read the script on your phone, chapter by chapter (or a free AI voice draft first)</td><td class="you">You</td></tr>
+        <tr><td>5. Editing: phone frame, tap circles, zooms, captions from the script, chapter cards, soft music → MP4</td><td class="me">Claude</td></tr>
+        <tr><td>6. Review the draft and send notes with timestamps</td><td class="you">You</td></tr>
+        <tr><td>7. Publish: YouTube with chapters and subtitles; short videos on WhatsApp; link in the app's ❓ Help</td><td class="you">You</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="box">
+      <h3>Tips for this app</h3>
+      <ul>
+        <li>Record only in Practice mode. The yellow bar shows viewers it's safe to try.</li>
+        <li>Show 🔊 Listen in every chapter: many field staff will learn by ear.</li>
+        <li>Say the safety lines exactly as the app writes them.</li>
+        <li>Make every chapter stand alone, so it can be cut into a short video without re-recording.</li>
+        <li>Big captions (phone viewers), and no more than one new idea per scene.</li>
+        <li>Explain “files on WhatsApp” early: it's the part new users find most confusing.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Choices I need from you</h3>
+      <ol>
+        <li>Which language first: Marathi (recommended), Hindi or English?</li>
+        <li>Voice: your own voice (most trusted) or an AI voice?</li>
+        <li>Master length: about 38 min as planned, or shorter (about 20 min) with more detail in the role videos?</li>
+        <li>Does your company use the optional server, or only files on WhatsApp? Chapter 4 changes with this.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="foot">Screens: live app, Practice mode, 2 Dec 2026. The company-setup steps in chapter 5 will be checked when it's recorded.</p>
+</section>
+</body></html>
