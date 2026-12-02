@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Free video skills for Claude (Dec 2026)</title>
+<style>
+  :root { --ink:#16182a; --muted:#5b5f75; --line:#e3e4ee; --accent:#4a3fd6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f4f9; color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  section { width:1200px; margin:0 auto; padding:40px 44px 30px; background:#f4f4f9; }
+  h1 { font-size:36px; margin:0 0 6px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 24px; font-size:17px; max-width:980px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:18px;
+          display:grid; grid-template-columns:400px 1fr; gap:22px; }
+  .num { display:inline-flex; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff;
+         align-items:center; justify-content:center; font-weight:700; font-size:15px; margin-right:8px; }
+  h2 { font-size:23px; margin:0 0 4px; display:flex; align-items:center; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+         padding:3px 9px; border-radius:99px; margin:0 6px 8px 0; }
+  .best { background:#ece9ff; color:#3b31b8; } .free { background:#e3f5ea; color:#1d7f47; } .note { background:#fff0db; color:#9a5600; }
+  p { margin:6px 0; color:#30334a; }
+  code { display:block; margin-top:10px; background:#15172a; color:#e9e8ff; border-radius:8px; padding:9px 12px;
+         font:13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; white-space:pre-wrap; word-break:break-all; }
+  .imgs { display:grid; gap:10px; align-content:start; }
+  .imgs.two { grid-template-columns:1fr 1fr; } .imgs.one { grid-template-columns:1fr; }
+  .imgs figure { margin:0; } .imgs img { width:100%; display:block; border-radius:10px; border:1px solid var(--line); }
+  figcaption { font-size:12.5px; color:var(--muted); margin-top:4px; }
+  .extras { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 24px; }
+  .extras h3 { margin:0 0 8px; font-size:19px; }
+  .extras li { margin:5px 0; }
+  .foot { color:var(--muted); font-size:13px; margin-top:14px; }
+</style></head>
+<body>
+<section id="part1">
+  <h1>Free video skills for Claude, December 2026</h1>
+  <p class="sub">The most recommended free skills from web roundups dated 10 Nov–2 Dec 2026, checked against each project's own GitHub page on 2 Dec. "Free" means the basic path needs no paid API key. Every picture is an example from the project's own README or website.</p>
+
+  <div class="card">
+    <div>
+      <h2><span class="num">1</span>HyperFrames</h2>
+      <div class="meta">by HeyGen · Apache 2.0 · ~94k GitHub stars</div>
+      <span class="tag best">Best all-round</span><span class="tag free">Free local renders</span>
+      <p>Makes whole videos from a prompt: story, animation, voice, music, captions, then renders an MP4. It can also edit your own footage and add captions.</p>
+      <p>No watermark. A few extras, such as “remake any video”, are on a paid Pro plan. In an October 2026 test of 16 skills it was the slowest (23.5 min for a 15 s promo).</p>
+      <code>npx skills add heygen-com/hyperframes</code>
+    </div>
+    <div class="imgs two">
+      <figure><img src="img/hf-studio.jpg"><figcaption>HyperFrames Studio editor</figcaption></figure>
+      <figure><img src="img/hf-explainer.jpg"><figcaption>Cartoon explainer film</figcaption></figure>
+      <figure><img src="img/hf-captions.jpg"><figcaption>Animated captions on your footage</figcaption></figure>
+      <figure><img src="img/hf-launch.jpg"><figcaption>Launch video from a website</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <h2><span class="num">2</span>Remotion Agent Skills</h2>
+      <div class="meta">by Remotion · ~8.5k stars</div>
+      <span class="tag best">Best first install for promos</span><span class="tag note">Free for teams of up to 3</span>
+      <p>Teaches Claude Remotion, the video framework built on React: scenes, animation, captions and rendering. A Nov 2026 test called it the best first install for promo videos (5.3 min).</p>
+      <p>Companies of 4 or more people need a paid Remotion license.</p>
+      <code>npx skills add remotion-dev/skills</code>
+    </div>
+    <div class="imgs one">
+      <figure><img src="img/rm-hero.jpg"><figcaption>Remotion with an AI chat: prompt, live preview and timeline</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <h2><span class="num">3</span>explainroo</h2>
+      <div class="meta">MIT · new in autumn 2026</div>
+      <span class="tag best">Fastest</span><span class="tag free">Free local voice</span>
+      <p>Explainer and product-demo videos with a free voice that runs on your computer and captions timed to it. Comes with several looks (paper, chalk, blueprint, editorial…).</p>
+      <p>Fastest of 16 skills in that October test: 2.0 min for a 15 s promo.</p>
+      <code>npx --yes explainroo docs</code>
+    </div>
+    <div class="imgs one">
+      <figure><img src="img/er-looks.jpg"><figcaption>Built-in visual styles</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <h2><span class="num">4</span>video-shotcraft</h2>
+      <div class="meta">Apache 2.0 · renders with Remotion</div>
+      <span class="tag free">Free</span><span class="tag note">Remotion license applies to companies of 4+</span>
+      <p>Product promo videos made from captures of your real web pages, with 124 ready-made camera and shot recipes (zooms, transitions, typography, UI reveals).</p>
+      <code>npx skills add Vincentwei1021/video-shotcraft</code>
+    </div>
+    <div class="imgs one">
+      <figure><img src="img/vs-cover.jpg"><figcaption>Example shots from product promos</figcaption></figure>
+      <figure><img src="img/vs-typo.jpg"><figcaption>Kinetic typography shot</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="part2">
+  <div class="card">
+    <div>
+      <h2><span class="num">5</span>ffmpeg-skill</h2>
+      <div class="meta">MIT · runs fully on your computer</div>
+      <span class="tag best">Best for editing your clips</span><span class="tag free">No account, no API key</span>
+      <p>Edits footage you already have: karaoke-style captions, reframing to vertical for Reels/Shorts, cutting silences, fixing loudness.</p>
+      <code>npx ffmpeg-skill setup</code>
+    </div>
+    <div class="imgs one">
+      <figure><img src="img/ff-captions.jpg"><figcaption>Before / after: karaoke captions</figcaption></figure>
+      <figure><img src="img/ff-reframe.jpg"><figcaption>Before / after: reframed to vertical</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <h2><span class="num">6</span>OpenMontage</h2>
+      <div class="meta">AGPL-3.0 · ~85k stars</div>
+      <span class="tag free">Free with stock footage</span><span class="tag note">AI clips need paid keys</span>
+      <p>A full production pipeline: research, script, storyboard, then assembly in Remotion or HyperFrames. The free path uses stock footage. AI clips from Veo or Kling bill separately.</p>
+      <code>git clone https://github.com/calesthio/OpenMontage.git</code>
+    </div>
+    <div class="imgs one">
+      <figure><img src="img/om-storyboard.jpg"><figcaption>Storyboard view</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <h2><span class="num">7</span>Agent Video Toolkit</h2>
+      <div class="meta">by Digital Samba · MIT · formerly “claude-code-video-toolkit”</div>
+      <span class="tag free">Free</span><span class="tag note">Optional GPU costs</span>
+      <p>Script → voiceover → music → visuals → MP4, rendered with Remotion. Open AI models can run on your own cloud GPU at cost (about $0.01 per voiceover, $0.23 per AI clip).</p>
+      <code>git clone https://github.com/digitalsamba/agent-video-toolkit.git</code>
+    </div>
+    <div class="imgs two">
+      <figure><img src="img/vt-made.jpg"><figcaption>A video it made about itself</figcaption></figure>
+      <figure><img src="img/vt-release.jpg"><figcaption>Product release video</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <h2><span class="num">8</span>Blender MCP</h2>
+      <div class="meta">GPL-3.0 · needs free Blender installed</div>
+      <span class="tag best">Best for 3D</span><span class="tag free">Free</span>
+      <p>Lets Claude drive Blender to build, animate and render 3D scenes and objects, with the live viewport beside the chat.</p>
+      <code>uvx mcp-for-blender setup</code>
+    </div>
+    <div class="imgs one">
+      <figure><img src="img/bl-codex.jpg"><figcaption>Prompt on the left, the scene it built in Blender on the right</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="extras">
+    <h3>Also worth knowing</h3>
+    <ul>
+      <li><b>GSAP skills</b> (MIT): smooth web animations; fastest in a November test of 12 skills (3.6 min). <span style="color:#5b5f75">npx skills add https://github.com/greensock/gsap-skills</span></li>
+      <li><b>Watch / claude-video</b> (MIT): makes no video, but lets Claude watch and understand one.</li>
+      <li><b>video-use</b> (MIT): turns raw takes into an edited video, but needs a paid ElevenLabs key.</li>
+      <li><b>LTX-2</b>: open-source text-to-video model (Jan 2026); free to run but needs a strong GPU.</li>
+    </ul>
+    <p style="margin-top:10px">These skills make motion graphics, explainers and edits. Photoreal AI footage still needs a paid model such as Veo or Kling.</p>
+  </div>
+  <p class="foot">Images © their projects, from each project's README or site. Star counts as reported 1–2 Dec 2026.</p>
+</section>
+</body></html>
