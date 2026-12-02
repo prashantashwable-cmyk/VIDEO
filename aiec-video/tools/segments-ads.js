@@ -4,7 +4,7 @@ const tidy = A => A.optional(/नको, धन्यवाद/);
 const nav = (A, v) => A.tap(A.page.locator(`nav.nav button[data-v="${v}"]`), 1300);
 const ok = p => p.catch(() => {});
 const joinCta = (sid, role) => ({ id: `${sid.slice(0, 2)}b`, scenes: [{ id: sid, run: async (A, d) => {
-  await A.sleep(400); await A.tap('आमच्यासोबत जोडा', 1300); await ok(A.hl(role, 0, { card: true })); } }] });
+  await A.sleep(400); await A.tap('आमच्यासोबत जोडा', 1300); await ok(A.hl(A.page.locator('button').filter({ hasText: role }).first(), 0, { pad: 6 })); } }] });
 
 module.exports = (APP, HELPERS) => [
   // a1 — customer / builder
