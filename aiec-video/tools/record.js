@@ -18,6 +18,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- in-page helpers (ripple, highlight, card lookup) ----------
 const HELPERS = () => {
+  // privacy: the Head Quarter's personal name (shown only on their own Me page) is displayed as "HEAD QUARTER"
+  // in recordings. The name is read from the running app, never stored in this code.
+  if (!window.__mask) {
+    const fix = () => { try {
+      const me = typeof App !== 'undefined' && App.me; if (!me || me.role !== 'owner' || !me.name || me.name === 'HEAD QUARTER') return;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) if (n.nodeValue.includes(me.name)) n.nodeValue = n.nodeValue.split(me.name).join('HEAD QUARTER');
+    } catch (e) {} };
+    window.__mask = new MutationObserver(fix); window.__mask.observe(document.body, { childList: true, subtree: true, characterData: true }); fix();
+  }
   if (window.__vh) return;
   const st = document.createElement('style');
   st.textContent = `

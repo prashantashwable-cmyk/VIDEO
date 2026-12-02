@@ -26,8 +26,10 @@ def srt_time(t):
     h, m = int(t // 3600), int(t % 3600 // 60); s = t % 60
     return f'{h:02d}:{m:02d}:{int(s):02d},{int(round((s - int(s)) * 1000)):03d}'
 
+NAV_TOP = 1740  # device px: taps at or below this are the bottom menu (tab change -> camera to top)
 def cam_y(ev):
     """top of the camera slice that frames a focus rect (device px of the recording)"""
+    if ev['top'] >= NAV_TOP: return 0.0
     if ev['h'] >= CROP_H * 0.85: y = ev['top'] - 40
     else: y = ev['top'] + ev['h'] / 2 - CROP_H * 0.45
     return max(0, min(REC_H - CROP_H, y))
@@ -86,16 +88,18 @@ for ch in script['chapters']:
         t0, t1 = 0.2, vd - 0.2; total = sum(c['weight'] for c in subs); t = t0; times = []
         for c in subs:
             d = (t1 - t0) * c['weight'] / total; times.append((t, t + d)); t += d
-        inputs = ['-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(layers, f'bg_{sid}.png'), '-i', clip,
-                  '-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(layers, 'frame.png')]
-        for c in subs: inputs += ['-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(layers, c['file'])]
+        # still images are decoded once and repeated in memory (loop filter) — much faster than -loop inputs
+        inputs = ['-i', os.path.join(layers, f'bg_{sid}.png'), '-i', clip, '-i', os.path.join(layers, 'frame.png')]
+        for c in subs: inputs += ['-i', os.path.join(layers, c['file'])]
         inputs += ['-i', wav]
         ai = 3 + len(subs)
-        f = [f"[1:v]tpad=stop_mode=clone:stop_duration=30,crop={REC_W}:{CROP_H}:0:'{expr}',scale={SC['w']}:{SC['h']}:flags=lanczos,setsar=1[ph]",
-             f"[0:v][ph]overlay={SC['x']}:{SC['y']}:shortest=0[v0]", '[v0][2:v]overlay=0:0[v1]']
+        still = lambda i: f'[{i}:v]loop=loop=-1:size=1:start=0,setpts=N/30/TB[p{i}]'
+        f = [still(0), still(2)] + [still(3 + k) for k in range(len(subs))]
+        f += [f"[1:v]tpad=stop_mode=clone:stop_duration=30,crop={REC_W}:{CROP_H}:0:'{expr}',scale={SC['w']}:{SC['h']}:flags=lanczos,setsar=1[ph]",
+             f"[p0][ph]overlay={SC['x']}:{SC['y']}:shortest=0[v0]", '[v0][p2]overlay=0:0[v1]']
         last = 'v1'
         for k, (a, b) in enumerate(times):
-            f.append(f"[{last}][{3 + k}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[s{k}]"); last = f's{k}'
+            f.append(f"[{last}][p{3 + k}]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[s{k}]"); last = f's{k}'
         f += [f'[{last}]format=yuv420p[vout]', f'[{ai}:a]apad,atrim=0:{D:.3f}[aout]']
         out = os.path.join(tmp, f'{sid}.mp4')
         if os.environ.get('REUSE') and os.path.exists(out) and os.path.getsize(out) > 0:

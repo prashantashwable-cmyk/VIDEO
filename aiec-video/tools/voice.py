@@ -12,6 +12,7 @@ os.makedirs(out_dir, exist_ok=True)
 SAY = {  # how the voice should pronounce non-Devanagari words
     'AIEC': 'ए आय ई सी', 'OS': 'ओ एस', 'QC': 'क्यू सी', 'PIN': 'पिन', 'WhatsApp': 'व्हॉट्सॲप',
     'EN': 'ई एन', 'SOS': 'एस ओ एस', 'GST': 'जी एस टी', 'AMC': 'ए एम सी', 'OTP': 'ओ टी पी', 'GPS': 'जी पी एस',
+    'QR': 'क्यू आर', 'UPI': 'यू पी आय', 'UTR': 'यू टी आर', 'CSV': 'सी एस व्ही', 'EMI': 'ई एम आय',
 }
 NUM = ['शून्य', 'एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ', 'दहा']
 

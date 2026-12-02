@@ -50,3 +50,22 @@ python tools/qr.py script/ads-roles.json $W/layers-ads ["<your Invite workers li
 node tools/overlays_ads.js script/ads-roles.json $W/layers-ads
 python3 tools/assemble_ads.py script/ads-roles.json $W/rec-ads $W/clips-ads $W/layers-ads $W/voice-ads $W/bed.wav $W/out-ads
 ```
+
+## Chapters 4–11 and the full training video
+
+| File | What it does |
+|---|---|
+| `script/ch04-11.json` | 69 scenes: files & server, company setup, the 4-part lift journey, running the business, wrap-up |
+| `tools/segments-ch04-11.js` | Recording scenes grouped by role login (the assembler restores script order) |
+| `tools/build_master.py` | Joins chapters 0–11 into `aiec-training-full.mp4` (+ `.srt`, description with chapter times) and one file per chapter for WhatsApp |
+
+The recorder shows the Head Quarter's personal name as "HEAD QUARTER" (read from the running app, never stored in code).
+
+```bash
+python tools/voice.py script/ch04-11.json $W/models/syspin-f mr_female_vits_30hrs.pt $W/voice-411
+SEGMENTS=tools/segments-ch04-11.js DURATIONS=$W/voice-411/durations.json node tools/record.js script/ch04-11.json $W/rec-411
+for g in $W/rec-411/*/; do python3 tools/frames2clips.py $g $W/clips-411; done
+node tools/overlays_vertical.js script/ch04-11.json $W/layers-v411
+python3 tools/assemble_vertical.py script/ch04-11.json $W/rec-411 $W/clips-411 $W/layers-v411 $W/voice-411 $W/out-411 aiec-ch04-11-vertical
+python3 tools/build_master.py $W/master script/ch00-03.json $W/out script/ch04-11.json $W/out-411
+```
