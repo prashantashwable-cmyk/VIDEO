@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AI video tools Claude can use</title>
+<style>
+  :root { --ink:#1b1d29; --muted:#5d6177; --line:#e4e5ee; --ok:#1f8a4c; --okbg:#e5f5ec; --wait:#a65c00; --waitbg:#fff1dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#f6f6fa; }
+  .wrap { width:1100px; margin:0 auto; padding:40px 44px 48px; }
+  h1 { font-size:34px; margin:0 0 6px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 28px; font-size:17px; }
+  h2 { font-size:21px; margin:34px 0 12px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 9px; border-radius:99px; vertical-align:middle; }
+  .ok { color:var(--ok); background:var(--okbg); } .wait { color:var(--wait); background:var(--waitbg); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin-bottom:16px; }
+  .card h3 { margin:0 0 6px; font-size:19px; display:flex; gap:10px; align-items:center; }
+  .card p { margin:4px 0; color:#33364a; }
+  .strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 6px; }
+  .strip img { width:100%; border-radius:8px; display:block; }
+  .cap { font-size:13px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:15px; margin-top:8px; }
+  th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:8px 10px; border-bottom:2px solid var(--line); }
+  td { padding:10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { font-weight:650; white-space:nowrap; }
+  td.price { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .pick { display:inline-block; background:#eef0ff; color:#3a3fb0; font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px; }
+  .tiles { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .tiles span { background:#f3f1ff; border:1px solid #e3defd; border-radius:8px; padding:5px 10px; font-size:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .rec { display:grid; grid-template-columns:230px 1fr; gap:6px 16px; font-size:16px; }
+  .rec b { color:var(--ink); }
+  code { background:#f0f0f5; padding:1px 6px; border-radius:5px; font-size:14px; }
+</style></head>
+<body><div class="wrap">
+  <h1>AI video tools Claude can use</h1>
+  <p class="sub">Checked live in this session on 2 Dec 2026. Each tool is marked <span class="badge ok">Ready now</span> or <span class="badge wait">One step away</span>.</p>
+
+  <h2>My picks</h2>
+  <div class="card rec">
+    <b>Most realistic, with sound</b><span>Google Veo 3.1</span>
+    <b>Best motion &amp; characters</b><span>Kling 3.0 (also copies motion from a reference clip)</span>
+    <b>Longer clips (up to 30 s)</b><span>Seedance 2.5 or Wan 3.0</span>
+    <b>Cheapest drafts</b><span>Veo 3.1 Lite, Grok Imagine 1.5 Lite, HeyGen Video 1 (480p)</span>
+    <b>Ads from your product photo</b><span>Canva AI video templates</span>
+    <b>Titles, explainers, motion graphics</b><span>Code-rendered video (free, exact text)</span>
+  </div>
+
+  <h2>1 · Code-rendered video <span class="badge ok">Ready now · free</span></h2>
+  <div class="card">
+    <p>Claude writes the animation as code, renders every frame in a headless browser, and encodes an MP4 with ffmpeg. Text is pixel-perfect and edits are cheap. It can't make photoreal footage.</p>
+    <div class="strip">
+      <img src="frame-0015.png"><img src="frame-0090.png"><img src="frame-0165.png">
+    </div>
+    <p class="cap">Real frames (0.5 s, 3 s, 5.5 s) from <b>golden-hour-fox.mp4</b>, made in this session: 6 s, 1280×720, 30 fps, rendered in 24 s.</p>
+  </div>
+
+  <h2>2 · Canva AI video <span class="badge ok">Ready now</span></h2>
+  <div class="card">
+    <p>Connected. Generates footage, voice, music and sound from a written storyboard. Engines: Seedance and H3 Max. 9:16 or 16:9, 5–30 s. Uses your Canva AI limit, so Claude asks before every render.</p>
+    <div class="tiles">
+      <span>Product ad</span><span>Brand film</span><span>Unboxing</span><span>Before / after</span><span>UGC try-on</span>
+      <span>Selfie testimonial</span><span>Product demo</span><span>Business promo from logo</span><span>Real-estate tour</span>
+      <span>Movie-trailer parody</span><span>Kinetic typography</span><span>Message from Santa</span><span>Moving Christmas card</span><span>+ 50 more</span>
+    </div>
+  </div>
+
+  <h2>3 · Top video models on Vercel AI Gateway <span class="badge wait">One step away</span></h2>
+  <div class="card">
+    <p>Connected, and the key works. Generation is blocked until a credit card is added in Vercel (AI Gateway settings) to use your free credit. Nothing was charged.</p>
+    <table>
+      <tr><th>Model</th><th>Good at</th><th>Price / second</th></tr>
+      <tr><td>Google Veo 3.1<span class="pick">Quality</span></td><td>Photoreal footage, built-in sound, up to 4K. Fast &amp; Lite tiers.</td><td class="price">$0.20–0.60 · Lite $0.03–0.08</td></tr>
+      <tr><td>Kling 3.0<span class="pick">Motion</span></td><td>Natural movement, consistent characters, image-to-video, motion control</td><td class="price">$0.17–0.39</td></tr>
+      <tr><td>Seedance 2.5 (ByteDance)</td><td>Up to 30 s clips with sound and video made together</td><td class="price">priced per token</td></tr>
+      <tr><td>Wan 3.0 (Alibaba)</td><td>All-in-one: text, image, first + last frame, 2–30 s</td><td class="price">$0.05–0.28</td></tr>
+      <tr><td>MiniMax H3 / H3 Max</td><td>General-purpose multimodal video</td><td class="price">$0.05–0.13</td></tr>
+      <tr><td>Grok Imagine Video 1.5</td><td>Fast; Lite tier is very cheap for drafts</td><td class="price">$0.02–0.25</td></tr>
+      <tr><td>HeyGen Video 1</td><td>5–15 s clips with lip-synced dialogue and ambience</td><td class="price">$0.02–0.095</td></tr>
+      <tr><td>Topaz Starlight / Proteus</td><td>Upscale, denoise and enhance existing video</td><td class="price">—</td></tr>
+    </table>
+    <p class="cap">Prices are from the gateway's model list today. Example: an 8 s Veo 3.1 clip with sound at 1080p costs about $3.20; a 4 s silent Veo 3.1 Lite draft at 720p costs about $0.12.</p>
+  </div>
+
+  <h2>4 · Other routes <span class="badge wait">One step away</span></h2>
+  <div class="grid2">
+    <div class="card"><h3>Figma Weave</h3><p>Runs models such as Veo and Kling on your Weave credits, with a price quote before each run. Needs your Figma account linked to Weave.</p></div>
+    <div class="card"><h3>HeyGen HyperFrames</h3><p>Editable HTML video projects. From Claude Code it works through a local skill: <code>npx skills add heygen-com/hyperframes</code>.</p></div>
+    <div class="card"><h3>OpenAI</h3><p>The connected key has expired, so its video and image models couldn't be checked. Renew the key to use them.</p></div>
+    <div class="card"><h3>Jitter</h3><p>Animates designs (UI, logos, social posts) and exports them through a download link. Not tested in this session.</p></div>
+  </div>
+</div></body></html>
