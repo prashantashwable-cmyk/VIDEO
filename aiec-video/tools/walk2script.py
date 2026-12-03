@@ -35,7 +35,13 @@ def speakable(t):
     t = re.sub(r'\s+([,.!?])', r'\1', re.sub(r'\s+', ' ', t)).strip(' ,;:-–—')
     t = re.sub(r'([.!?])(\s*[.!?])+', r'\1', t)                         # "झाले!." -> "झाले!"
     t = re.sub(r'[:;,]\s*([.!?])', r'\1', t)                              # "ड्रॉइंग: ." left by a removed code
-    return re.sub(r'^[.!?,\s]+', '', t)
+    t = re.sub(r'^[.!?,\s]+', '', t)
+    seen, out = set(), []   # a screen that shows its instruction twice (spoken line + heading) is read once
+    for sen in re.split(r'(?<=[.!?])\s+', t):
+        k = sen.strip(' .!?')
+        if k and k in seen: continue
+        seen.add(k); out.append(sen)
+    return ' '.join(out)
 
 def action_words(acts):
     out = []

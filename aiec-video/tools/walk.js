@@ -186,7 +186,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   let renewed = false; // a pre-filled expiry date was replaced (licence renewal)
   let lessons = ''; // training: the lessons just shown; a quiz answer is the option that best matches them
   const words = t => (t.match(/[\u0900-\u097F]{3,}/g) || []);
-  const PREFER = { hold_request: /होय, होल्डवर ठेवा/, complete_handover: /हस्तांतरण पूर्ण करा/ };
+  const PREFER = { hold_request: /होय, होल्डवर ठेवा/, complete_handover: /हस्तांतरण पूर्ण करा/, rate_crew: /उत्तम/, rate_work: /उत्तम/ };
   // a task done on a page (no wizard) whose own button must be there: without it the task is not ready yet (the
   // handover is completed only once the lift licence is recorded), so it is tried again in a later round
   const REQUIRE = { complete_handover: /हस्तांतरण पूर्ण करा/ };
