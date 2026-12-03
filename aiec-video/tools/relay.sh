@@ -28,7 +28,8 @@ print(json.dumps(out, ensure_ascii=False))
 PY
   PEOPLE=$(for r in $ORDER; do printf '%s|' "${WHO[$r]}"; done)   # A|B roles add both people
   rm -rf $R; mkdir -p $R/rec
-  PICK=1 SEEN=$W/seen-titles.json ROUNDS=${ROUNDS:-6} node $T/walk.js "${PEOPLE%|}" $R/rec/walk 6 1 | grep -E "^task|^--- round|nothing new" || true
+  # part-1 tasks whose screen title was not the app's task name: compare quotations, the statutory page, the profile
+  PICK=1 COVK=mkt_pick,record_licence,onb_profile SEEN=$W/seen-titles.json ROUNDS=${ROUNDS:-6} node $T/walk.js "${PEOPLE%|}" $R/rec/walk 6 1 | grep -E "^task|^--- round|nothing new" || true
 fi
 for r in $ORDER; do
   name=${WHO[$r]}

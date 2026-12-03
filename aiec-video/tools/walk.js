@@ -211,6 +211,17 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   // quickly, unlogged). Each task (type + project) is tried once per turn, so a task that can't be finished never blocks the rest.
   const PICK = !!process.env.PICK;
   const appTasks = () => page.evaluate(() => (App.tasks || []).map((n, i) => ({ i, k: n.k, pid: n.pid || '', label: t('tk_' + n.k) }))).catch(() => []);
+  // a task type is the app's own key (n.k): one screen title can carry another task's name (a "stuck work" follow-up is
+  // titled after the stuck task), and one type can have two titles. The SEEN titles are turned into keys with the app's task names.
+  const covK = new Set(), doneK = new Set();
+  if (PICK && process.env.SEEN && fs.existsSync(process.env.SEEN)) {
+    const lab = await page.evaluate(() => Object.fromEntries(Object.keys(L).filter(k => k.startsWith('tk_')).map(k => [k.slice(3), t(k)]))).catch(() => ({}));
+    for (const tt of JSON.parse(fs.readFileSync(process.env.SEEN, 'utf8'))) for (const [k, v] of Object.entries(lab)) if (v && tt.includes(v)) covK.add(k);
+    for (const k of (process.env.COVK || '').split(',').filter(Boolean)) covK.add(k);   // keys whose part-1 title was not the task's name
+    console.log('covered keys: ' + [...covK].join(' '));
+  }
+  // a training is one task key with several modules: its module (read after opening) decides, as before
+  const isNewK = x => x.k === 'training' || (!covK.has(x.k) && !doneK.has(x.k));
   async function runPerson(person) {
   let idle = 0, reps = 0, lastRep = ''; const extras = (process.env.EXTRA || '').split('|').filter(Boolean); const tried = new Set();
   for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 6; tries++) {
@@ -224,7 +235,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (PICK && !extra) {
       const list = (await appTasks()).filter(x => !tried.has(x.k + '|' + x.pid));
       if (process.env.DEBUG) console.log('tasks', JSON.stringify(list.map(x => x.k + ' ' + x.pid)));
-      pick = list.find(x => !covered(tkeyOf(x.label))) || list[0];
+      pick = list.find(isNewK) || list[0];
       if (!pick) break;
       tried.add(pick.k + '|' + pick.pid);
       opener = page.locator(`main button[data-a="openTask"][data-v="${pick.i}"]:visible`).first();
@@ -243,13 +254,13 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     const pid = (/AIEC-P\d+/.exec(title) || [])[0];
     const sg = pid ? await page.evaluate(id => { try { const P = S.projects[id]; return P && P.site && P.site.gps ? { latitude: P.site.gps.lat, longitude: P.site.gps.lng } : null; } catch (e) { return null; } }, pid).catch(() => null) : null;
     await ctx.setGeolocation(sg || GEO).catch(() => {});
-    const task = { title, who: person, k: pick ? pick.k : null, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && !covered(tkeyOf(title)); // a repeat is done quickly, never shown
+    const task = { title, who: person, k: pick ? pick.k : null, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && (pick && pick.k !== 'training' ? isNewK(pick) : !covered(tkeyOf(title))); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
       const sn = await stepNo(); const text = await instruction();
       if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
       // a shared page (the profile page opens for profile, training, licence): the wizard's "तुमचे काम: …" names the task
-      if (sn && !task.renamed && covered(tkeyOf(task.title))) { const mt = await mainText();
+      if (sn && !task.renamed && (!pick || pick.k === 'training') && covered(tkeyOf(task.title))) { const mt = await mainText();
         const ls = /धडा \d+ \/ \d+ · ([^.]+?)(?:\s💾|$)/.exec(mt);   // a lesson wizard is named by its lesson, whatever task opened it
         const m = ls ? [0, 'प्रशिक्षण: ' + ls[1].trim()] : /📋\s*तुमचे काम:\s*([^:.]+?)\s*:/.exec(mt);
         if (m && !covered(tkeyOf(m[1]))) { task.renamed = true; task.title = '← ' + m[1].trim(); task.steps = task.steps.filter(x => x.n); HOLD = REC; } }
@@ -321,9 +332,9 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (rowKey) seen.add(rowKey);
     const tkey = tkeyOf(task.title);
     if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
-    if (covered(tkey)) { console.log(`skip repeat: ${tkey}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3 && !PICK) break; continue; }   // the same task keeps coming back: nothing new left
+    if (pick && pick.k !== 'training' ? !isNewK(pick) : covered(tkey)) { console.log(`skip repeat: ${tkey}${pick ? ' [' + pick.k + ']' : ''}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3 && !PICK) break; continue; }   // the same task keeps coming back: nothing new left
     reps = 0; lastRep = '';
-    seen.add('T:' + tkey); log.tasks.push(task); ti++;
+    seen.add('T:' + tkey); if (pick) doneK.add(pick.k); log.tasks.push(task); ti++;
     console.log(`task ${log.tasks.length}: ${people.length > 1 ? person + ' · ' : ''}${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
     if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }
   }
