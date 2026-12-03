@@ -4,7 +4,7 @@
 // Each segment: fresh browser context in Marathi UI, optional demo login (not recorded), then scenes recorded via the
 // Chrome screencast with visible tap ripples and gold highlight rings.
 // Writes <outDir>/<segment>/frames/*.jpg, frames.json (timestamps) and markers.json (scene start/end).
-// Recording hygiene (see README): demo phone numbers are masked, and the app's developer test controls
+// Recording hygiene (see README): demo phone numbers and the owner's personal name are masked, and the app's developer test controls
 // ("SIMULATE …", "PROMPT 004", simulator panels) are hidden so they do not appear in marketing videos.
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -25,20 +25,24 @@ const GOLD = '#B8873D';
 const HELPERS = (GOLD) => {
   if (!window.__clean) {
     const PHONE = /(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/g;
-    const HIDE = /^(⚡\s*|⚠️\s*|🛠️\s*)?(SIMULATE|SIMULATOR)\b|^PROMPT \d+$|अनुकरण|सिम्युलेट/i;
-    const PANEL = /^(🛠️\s*)?सिम्युलेटर|^Toggle simulator|^Admin Logistics Controls/i;
+    const HIDE = /^(⚡\s*|⚠️\s*|🛠️\s*)?(SIMULATE|SIMULATOR)\b|^PROMPT \d+$|अनुकरण|सिम्युलेट|DEVELOPER OVERRIDE/i;
+    const PANEL = /^(🛠️\s*)?सिम्युलेटर|^Toggle simulator|^Admin Logistics Controls|^PUNE CONCRETE URBAN CANYON SIMULATOR/i;
+    // the owner's personal name appears in demo text as "Mr. First Last" or "Last Sir": shown as the role instead
+    const OWNER = /\b(Mr|Mrs|Ms)\.?\s+[A-Z][a-z]+(\s+[A-Z][a-z]+){1,2}\b|\b[A-Z][a-z]+\s+Sir\b/g;
     const fix = () => {
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
       while ((n = w.nextNode())) {
         if (PHONE.test(n.nodeValue)) { PHONE.lastIndex = 0; n.nodeValue = n.nodeValue.replace(PHONE, '+91 ••••• •••••'); }
         PHONE.lastIndex = 0;
+        if (OWNER.test(n.nodeValue)) { OWNER.lastIndex = 0; n.nodeValue = n.nodeValue.replace(OWNER, 'AIEC office'); }
+        OWNER.lastIndex = 0;
       }
       document.querySelectorAll('button, span, div, p').forEach(e => {
         if (e.dataset.__h) return;
         const t = (e.innerText || '').trim();
         if (t && t.length < 90 && HIDE.test(t) && e.children.length <= 3) {
           // hide the control (or the small panel that only holds it)
-          let tgt = e; const par = e.parentElement;
+          let tgt = e.closest('label') || e; const par = e.parentElement;
           if (par && /SIMULATOR SYSTEM PANEL/i.test(par.innerText || '') && par.offsetHeight < 400) tgt = par;
           tgt.style.setProperty('display', 'none', 'important'); e.dataset.__h = 1;
         }
@@ -112,13 +116,15 @@ const HELPERS = (GOLD) => {
 };
 
 async function main() {
-  const browser = await chromium.launch();
+  // FAKE_CAM=<file.y4m>: Chromium's fake camera shows this (labelled sample photo) for live-camera screens
+  const cam = process.env.FAKE_CAM;
+  const browser = await chromium.launch(cam ? { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-video-capture=' + cam] } : {});
   const segs = SEGMENTS.filter(s => only.length === 0 || only.includes(s.id));
   for (const seg of segs) {
     const dir = path.join(outDir, seg.id); fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(path.join(dir, 'frames'), { recursive: true });
     const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, locale: 'mr-IN',
-      geolocation: { latitude: 18.5204, longitude: 73.8567 }, permissions: ['geolocation'] });
+      geolocation: { latitude: 18.5204, longitude: 73.8567 }, permissions: cam ? ['geolocation', 'camera'] : ['geolocation'] });
     await ctx.addInitScript(lang => { localStorage.setItem('aiec_first_launch_flag', 'false'); localStorage.setItem('aiec_app_version', '1.0.1'); localStorage.setItem('aiec_app_lang', lang); }, seg.lang || 'mr');
     const page = await ctx.newPage();
     page.on('dialog', d => d.dismiss().catch(() => {}));

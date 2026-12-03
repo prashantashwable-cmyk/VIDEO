@@ -133,11 +133,11 @@ ISSUES = [
     ('a', 'Roles can see other people’s data',
      'Supplier screens list other suppliers, their purchase orders and payments, and admin-only decision buttons. The technician sees an admin approval desk. The customer sees other customers’ overdue deals and another customer’s chat.',
      'Show each role only its own records. The ads avoid these screens. The supplier and customer tutorials need this fixed first.'),
-    ('a', 'Developer test buttons are visible to users',
-     'Buttons such as “Simulate …”, simulator panels, “Prompt 004” labels, demo settings and “Aggregator Sandboxes” appear in the live app. The browser tab is titled “My Google AI Studio App”.',
-     'Hide them in the production build and set a proper page title. In the ads they were hidden during recording.'),
+    ('a', 'Developer test buttons are visible to users, including an anti-fraud bypass',
+     'Buttons such as “Simulate …”, simulator panels, “Prompt 004” labels, demo settings and “Aggregator Sandboxes” appear in the live app. The browser tab is titled “My Google AI Studio App”. Worst case: surveyors are paid per lead and the lead form takes only live-camera photos, but the “gallery blocked” message shows the surveyor a “Bypass anti-fraud rule (developer override)” checkbox, so old photos could be used for a fake lead.',
+     'Remove the anti-fraud override first (or let only the office allow it for one lead), then hide the rest in the production build and set a proper page title. In the videos they were hidden during recording.'),
     ('a', 'Demo data gaps and small display bugs',
-     'The demo customer’s tracker shows 0 stages, payments show ₹0 and the greeting says “Valued Customer”. One gallery photo in the technician demo is a broken link. On the safety checklist, untested items squeeze their text into a narrow column on a phone.',
+     'The demo customer’s tracker shows 0 stages, payments show ₹0 and the greeting says “Valued Customer”. One gallery photo in the technician demo is a broken link. On the safety checklist, untested items squeeze their text into a narrow column on a phone. The demo surveyor’s commission and contest dates are July 2026, so “this month” is stale; the home card says leaderboard rank #1 while the contest board shows #2; on the shaft-sketch step the tool row is cut off on a phone.',
      'Seed one complete sample project (all stages, payments, documents, photos) before the customer tutorial is filmed.'),
     ('a', 'Marathi is only partly translated',
      'Headings on many screens switch to Marathi, but supplier, delivery, automation and most form fields stay English, so Marathi videos keep showing English screens.',
@@ -152,8 +152,8 @@ ISSUES = [
      'The OTP is simulated. A supplier must pass a location check. Customers are approved automatically. That is why every ad asks viewers to try Demo mode.',
      'When real sign-up works, change the ad end cards to “register”.'),
     ('y', 'The owner’s name and photo appear in the public app',
-     'The customer home has an owner assurance card. That is good branding if intended. This repository is public, so the plan does not repeat the name.',
-     'Confirm you want it in the ads (it appears in the customer ad’s first scene).'),
+     'The customer home has an owner assurance card. That is good branding if intended. The name also appears in surveyor text (commission approval, contest rules, the blocked-payout notice, the staff list). This repository is public, so the plan does not repeat the name.',
+     'Confirm you want it in the ads (it appears in the customer ad’s first scene). In the tutorials it is shown as “AIEC office”.'),
     ('g', 'You can’t yet measure what the ads do',
      'The app keeps its launch counter only on each phone. Nothing tells you how many people opened the app from an ad, or which role they tried.',
      'Add web analytics and log one event per demo role picked. Use one short link per role in the posts.'),
@@ -187,12 +187,12 @@ cust_ctrl = scr('Control Unit', 'Partner Preferences', 'Language and theme.', ['
 inv_s = {s['screen']: s for s in inv['surveyor'][0]['screens']}
 surv = [
     dict(inv_s['Overview'], screen='Snapshot (home)'),
-    scr('Capture New Lead', 'Client & Contact Registry (5-step form)', 'Stand at the site and tap “+ नवीन लीड नोंदवा”. GPS records the place, so the lead is credited to you. Walk through all 5 steps; step 1 can scan the builder’s business card.',
-        ['SCAN BUSINESS CARD', 'Next step', 'Submit'], ['Owner / Builder Full Name', 'Company / Builder Enterprise Name', 'Primary Contact Phone']),
-    scr('Check In & Verify', 'Are you standing on-site?', 'Lock the site with satellite coordinates before you start, so nobody else can claim the builder.'),
+    scr('Capture New Lead', 'New lead, 5 steps', 'Stand at the site and tap “+ नवीन लीड नोंदवा”. 1 client and contact (business-card scan, designation, landmark, consent). 2 floors, usage, construction stage, shaft size, suggested capacity, finger sketch. 3 live GPS with accuracy. 4 three live-camera photos (gallery blocked, time and GPS stamp). 5 summary and this lead’s commission, then transmit or save a draft.',
+        ['SCAN BUSINESS CARD', 'CONFIGURE SHAFT SPECS', 'LOCK & GEOTAG LOCATION', 'Trigger Live GPS', 'LIVE SHUTTER', 'TRANSMIT & LOCK LEAD NODE', 'SAVE TO DRAFT'], ['Owner / Builder Full Name', 'Primary Contact Phone', 'Contact Role / Designation', 'NEAREST LANDMARK NOTE', 'Estimated Shaft Width / Depth (mm)']),
+    scr('Check In & Verify', 'Assigned follow-ups', 'Visits the office assigned, most urgent first. “चेक इन आणि सत्यापित करा” marks the visit done and moves today’s route progress. Below: “Are you standing on-site?” opens a new lead, so nobody else can claim the builder.'),
     scr('Grounded Location Search', 'AIEC Grounded Location Search', 'Search lift suppliers and Maharashtra lift rules from inside the app.', ['Search'], ['e.g., Best lift machinery suppliers in Pune']),
-    scr('My Route', 'माझा मार्ग', 'Today’s planned site visits in order, and how many are done.'),
-    scr('Leads History', 'लीड्स इतिहास', 'Every lead you captured and the stage it has reached.'),
+    scr('My Route', 'माझा मार्ग', 'Today’s stops in GPS order: follow-ups and exploration sites, planned and done, possible commission. Reorder with ▲▼, skip a stop (the route re-plans, “पुन्हा जोडा” undoes it), or check in, which opens the new-lead form.'),
+    scr('Leads History', 'लीड्स इतिहास', 'Conversion rate, total leads, won commission, pipeline waiting for checks. Filter by CRM stage; each lead shows floors, stage, commission status and a call button.'),
     scr('My Commission', 'कमिशन आणि प्रोत्साहन केंद्र', 'Each lead’s commission from approval to bank credit: this period, last period, under audit, paid. Search and filter the ledger.', ['SYNC LEDGER', 'All entries', 'Approved', 'Paid']),
     scr('Rewards & Performance', 'कामगिरी, क्रमवारी आणि बॅजेस', 'Zone leaderboard, your rank, merit badges and the current contest.'),
     inv_s['Follow-Ups 📅'], inv_s['History'], cust_ctrl,
@@ -210,7 +210,8 @@ ROLE_TUT = [
     ('Part 4 · Supplier / manufacturer', 'Sun Manufacturing (पुरवठादार)', sup,
      'Who watches: each supplier’s dispatch and accounts staff. Outcome: accept POs, update production, upload invoices, track payments. Needs issue 4 fixed first.'),
 ]
-MADE = {'technician': '../tutorials/videos/aiec-studio-tut-t3-technician-tutorial.mp4'}
+MADE = {'technician': '../tutorials/videos/aiec-studio-tut-t3-technician-tutorial.mp4',
+        'surveyor': '../tutorials/videos/aiec-studio-tut-t2-surveyor-tutorial.mp4'}
 tut = []
 total_screens = len(START)
 for (title, persona, screens, note), role in zip(ROLE_TUT, ['customer', 'surveyor', 'technician', 'supplier']):
