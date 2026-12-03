@@ -106,7 +106,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (isNum && /वाढवा|कमी करा|सवलत|ऐच्छिक/.test(ctxt)) continue;   // optional adjustments and discounts stay as the app proposes
       let num = '1000'; const rg = /(\d+(?:\.\d+)?)\s*%?\s*(?:ते|-|–)\s*(\d+(?:\.\d+)?)/.exec(ctxt), mn = /किमान\s*(\d+(?:\.\d+)?)/.exec(ctxt), mx = /(?:कमाल|जास्तीत जास्त)\s*(\d+(?:\.\d+)?)/.exec(ctxt);
       if (rg) num = String(Math.round((+rg[1] + +rg[2]) / 2)); else if (mn) num = String(Math.round(+mn[1] * 1.1)); else if (mx) num = String(Math.round(+mx[1] * 0.8));
-      const val = ty === 'tel' ? '9822000099' : ty === 'number' || (await el.getAttribute('inputmode')) === 'decimal' || (await el.getAttribute('inputmode')) === 'numeric' ? num : ty === 'date' ? new Date().toISOString().slice(0, 10) : ty === 'email' ? 'demo@example.com' : 'नमुना माहिती';
+      const val = ty === 'tel' || (await el.getAttribute('inputmode')) === 'tel' || /मोबाइल|फोन नंबर|WhatsApp नंबर/.test(ctxt) ? '9822000099' : ty === 'number' || (await el.getAttribute('inputmode')) === 'decimal' || (await el.getAttribute('inputmode')) === 'numeric' ? num : ty === 'date' ? new Date().toISOString().slice(0, 10) : ty === 'email' ? 'demo@example.com' : 'नमुना माहिती';
       await el.fill(val).catch(() => {}); did = true;
     }
     for (const el of await page.locator('main select:visible').all()) { const opts = await el.locator('option').count(); if (opts > 1) { await el.selectOption({ index: 1 }).catch(() => {}); did = true; } }
@@ -133,7 +133,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ }).filter({ hasNotText: BAD });
 
   const log = { who, tasks: [] };
-  const seen = new Set(); let idle = 0;
+  const seen = new Set(); let idle = 0; const extras = (process.env.EXTRA || '').split('|').filter(Boolean);
   const goHome = async () => { await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(async () => {
       await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 1500 }).catch(() => {}); await sleep(700);
       await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(() => {}); });
@@ -143,8 +143,11 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 6; tries++) {
     await goHome();
     const more = page.locator('main button:visible').filter({ hasText: /नियोजनात आणखी/ }); if (await vis(more)) await click(more, 800);
-    const rows = (await planRows()).map(norm).filter(r => !seen.has(r.replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50)));
+    // EXTRA="label|label": home-screen flows that are a role's real work but never appear as a task (field staff's "add a new site")
+    const extra = extras.shift();
+    const rows = extra ? [] : (await planRows()).map(norm).filter(r => !seen.has(r.replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50)));
     let opener;
+    if (extra) { opener = page.locator('main button:visible').filter({ hasText: extra }).first(); if (!(await vis(opener))) { console.log('no button: ' + extra); continue; } } else
     // match the task words only: in the page text the time and the icon touch ("09:00💰…"), so the time can't be part of the match
     if (rows.length) opener = page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).filter({ hasText: rows[0].replace(/^\d{2}:\d{2}\s*\S*\s*/, '').slice(0, 24) }).first();
     else { opener = page.getByRole('button', { name: /माझे पुढचे काम सुरू करा/ }).first(); if (!(await vis(opener))) break; }

@@ -12,14 +12,15 @@ declare -A MR=( [own]="मालक / हेड क्वार्टर" [adm]=
   [tec]="तंत्रज्ञ / बसवणारे" [fin]="वित्त / अकाउंट्स" [qc]="QC तपासणीस" [sup]="साहित्य पुरवठादार" [prt]="भागीदार कंपनी" [cus]="ग्राहक" )
 declare -A EN=( [own]="Owner / HQ" [adm]="Admin" [sal]="Sales" [fld]="Field staff" [tnw]="New technician"
   [tec]="Technician / installer" [fin]="Finance" [qc]="QC inspector" [sup]="Supplier" [prt]="Partner company" [cus]="Customer" )
-declare -A GEO=( [tec]="18.5089,73.9260" )   # the technician stands at his site (Sai Hospital, Hadapsar) for check-in
+declare -A GEO=( [tec]="18.5089,73.9260" )
+declare -A EXTRA=( [fld]="नवीन साइट जोडा" )   # real work that starts from a home-screen button, not from the task list   # the technician stands at his site (Sai Hospital, Hadapsar) for check-in
 ROLES=${*:-own adm sal fld tnw tec fin qc sup prt cus}
 role() {   # one role; any failing step stops this role only
   set -e; local r=$1
   R=$W/tasks/$r
   if [ -z "$SKIPWALK" ]; then   # SKIPWALK=1: keep the recording, rebuild narration, voice and video only
     rm -rf $R/rec; mkdir -p $R/rec
-    GEO=${GEO[$r]} node $T/walk.js "${WHO[$r]}" $R/rec/walk 8 1 | grep -E "^task|^skip" || true
+    GEO=${GEO[$r]} EXTRA=${EXTRA[$r]} node $T/walk.js "${WHO[$r]}" $R/rec/walk 8 1 | grep -E "^task|^skip" || true
   fi
   rm -rf $R/voice $R/clips $R/layers $R/out
   python3 $T/walk2script.py $R/rec/walk/walk.json "${MR[$r]}" $r $R/script.json "${EN[$r]}"
