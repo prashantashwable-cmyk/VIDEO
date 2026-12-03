@@ -1,5 +1,5 @@
 """Coverage audit: what in the app the videos actually teach.
-Usage: python3 coverage.py <inventory.json> <app.html> <outDir> <script.json|segments.js> ...
+Usage: python3 coverage.py <inventory.json> <app.html> <outDir> <script.json|segments.js|walk.json> ...
 Inventory = every role's bottom-menu tabs and "Me" page items (collected from the live app in Practice mode).
 Task types = every tk_* task title in the app's Marathi strings. An item counts as covered when its Marathi label
 appears in a video's narration, key phrase, or recorded actions. Writes coverage.json and coverage.md."""
@@ -15,6 +15,11 @@ for src in sources:
     txt = open(src, encoding='utf-8').read()
     if src.endswith('.json'):
         d = json.loads(txt)
+        if 'tasks' in d:   # a task-walker log: what was done in the app, step by step (titles, on-screen text, buttons pressed)
+            for t in d['tasks']:
+                corpus += ' ' + t.get('title', '')
+                for s in t['steps']: corpus += ' ' + s.get('text', '') + ' ' + ' '.join(a.split(':', 1)[-1] for a in s.get('actions', []))
+            continue
         for ch in d['chapters']:
             for s in ch['scenes']: corpus += ' ' + s.get('narration', '') + ' ' + s.get('key', '')
     else:

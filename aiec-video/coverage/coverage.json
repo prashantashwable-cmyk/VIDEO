@@ -17,7 +17,7 @@
     "kind": "nav",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "nav",
@@ -211,7 +211,7 @@
     "kind": "nav",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "nav",
@@ -411,7 +411,7 @@
     "kind": "nav",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "nav",
@@ -527,7 +527,7 @@
     "kind": "nav",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "nav",
@@ -655,7 +655,7 @@
     "kind": "me",
     "label": "माझा स्तर आणि",
     "raw": "🪜 माझा स्तर आणि रेटिंग",
-    "covered": true
+    "covered": false
    },
    {
     "kind": "me",
@@ -697,7 +697,7 @@
     "kind": "me",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "me",
@@ -765,7 +765,7 @@
     "kind": "nav",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "nav",
@@ -893,7 +893,7 @@
     "kind": "nav",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "nav",
@@ -911,7 +911,7 @@
     "kind": "me",
     "label": "माझा स्तर आणि",
     "raw": "🪜 माझा स्तर आणि रेटिंग",
-    "covered": true
+    "covered": false
    },
    {
     "kind": "me",
@@ -1021,7 +1021,7 @@
     "kind": "nav",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "nav",
@@ -1125,7 +1125,7 @@
     "kind": "nav",
     "label": "चॅट",
     "raw": "💬 चॅट",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "nav",
@@ -1325,7 +1325,7 @@
   "tk_licence_renew": {
    "en": "Renew the lift licence",
    "mr": "लिफ्ट परवान्याचे नूतनीकरण करा",
-   "covered": false
+   "covered": true
   },
   "tk_fill_team": {
    "en": "Put your team on this job",
@@ -1340,17 +1340,17 @@
   "tk_fix_lead": {
    "en": "Fix lead and send again",
    "mr": "लीड दुरुस्त करून पुन्हा पाठवा",
-   "covered": false
+   "covered": true
   },
   "tk_call_customer": {
    "en": "Call the customer",
    "mr": "ग्राहकाला कॉल करा",
-   "covered": false
+   "covered": true
   },
   "tk_follow_up": {
    "en": "Follow-up call due",
    "mr": "फॉलो-अप कॉल करायचा आहे",
-   "covered": true
+   "covered": false
   },
   "tk_write_needs": {
    "en": "Write lift needs",
@@ -1365,12 +1365,12 @@
   "tk_approve_quote": {
    "en": "Approve quotation",
    "mr": "कोटेशन मंजूर करा",
-   "covered": false
+   "covered": true
   },
   "tk_send_quote": {
    "en": "Send quotation to customer",
    "mr": "ग्राहकाला कोटेशन पाठवा",
-   "covered": false
+   "covered": true
   },
   "tk_get_decision": {
    "en": "Get customer decision",
@@ -1395,12 +1395,12 @@
   "tk_verify_payment": {
    "en": "Check payment in bank",
    "mr": "बँकेत पेमेंट तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_prepare_site": {
    "en": "Prepare lift shaft & power",
    "mr": "लिफ्ट शाफ्ट आणि वीज तयार करा",
-   "covered": false
+   "covered": true
   },
   "tk_request_qc": {
    "en": "Ask for site inspection",
@@ -1410,7 +1410,7 @@
   "tk_inspect_site": {
    "en": "Inspect the site",
    "mr": "साइटची तपासणी करा",
-   "covered": false
+   "covered": true
   },
   "tk_fix_site": {
    "en": "Fix site problems",
@@ -1420,7 +1420,7 @@
   "tk_release": {
    "en": "Release drawings & assign team",
    "mr": "ड्रॉइंग जारी करा आणि टीम निवडा",
-   "covered": false
+   "covered": true
   },
   "tk_dispatch": {
    "en": "Pack and send material",
@@ -1430,7 +1430,7 @@
   "tk_arrival": {
    "en": "Record material arrival",
    "mr": "साहित्य पोहोचल्याची नोंद करा",
-   "covered": false
+   "covered": true
   },
   "tk_material_handover": {
    "en": "Hand over material",
@@ -1450,7 +1450,7 @@
   "tk_install": {
    "en": "Do installation steps",
    "mr": "इन्स्टॉलेशनच्या पायऱ्या करा",
-   "covered": false
+   "covered": true
   },
   "tk_request_inspection": {
    "en": "Ask for final inspection",
@@ -1470,12 +1470,12 @@
   "tk_sign_handover": {
    "en": "Sign handover",
    "mr": "हस्तांतरणावर सही करा",
-   "covered": false
+   "covered": true
   },
   "tk_complete_handover": {
    "en": "Complete handover & start AMC",
    "mr": "हस्तांतरण पूर्ण करा आणि AMC सुरू करा",
-   "covered": false
+   "covered": true
   },
   "tk_resolve_blocker": {
    "en": "Solve a work problem",
@@ -1525,7 +1525,7 @@
   "tk_site_checkin": {
    "en": "Check in at the site",
    "mr": "साइटवर चेक-इन करा",
-   "covered": false
+   "covered": true
   },
   "tk_review_checkin": {
    "en": "Look at a check-in far from the site",
@@ -1775,7 +1775,7 @@
   "tk_approve_finish": {
    "en": "Confirm the cabin finish",
    "mr": "केबिन फिनिश निश्चित करा",
-   "covered": false
+   "covered": true
   },
   "tk_finish_change": {
    "en": "Customer wants a different cabin finish",
@@ -1820,7 +1820,7 @@
   "tk_sign_gad": {
    "en": "Sign the layout and civil promises",
    "mr": "लेआउट आणि सिव्हिल वचनांवर सही करा",
-   "covered": false
+   "covered": true
   },
   "tk_decide_damage": {
    "en": "Decide who pays for site damage",
@@ -1905,7 +1905,7 @@
   "tk_mkt_pick": {
    "en": "Compare the quotes and pick a company",
    "mr": "कोटेशनची तुलना करून कंपनी निवडा",
-   "covered": false
+   "covered": true
   },
   "tk_mkt_confirm": {
    "en": "Customer picked you: confirm the job",
@@ -2015,17 +2015,17 @@
   "tk_work_ticket": {
    "en": "Fix the problem",
    "mr": "समस्या दुरुस्त करा",
-   "covered": false
+   "covered": true
   },
   "tk_confirm_ticket": {
    "en": "Check the problem is fixed",
    "mr": "समस्या दुरुस्त झाली ते तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_escalated": {
    "en": "Work is stuck — help needed",
    "mr": "काम अडकले आहे — मदत हवी",
-   "covered": false
+   "covered": true
   },
   "tk_second_approval": {
    "en": "Second approval needed",
@@ -2040,7 +2040,7 @@
   "tk_pay_tech": {
    "en": "Pay technician",
    "mr": "तंत्रज्ञाला पैसे द्या",
-   "covered": false
+   "covered": true
   },
   "tk_pay_dispute": {
    "en": "Answer pay question",
@@ -2070,7 +2070,7 @@
   "tk_reassign_work": {
    "en": "Give this work to someone else",
    "mr": "हे काम दुसऱ्याला द्या",
-   "covered": false
+   "covered": true
   },
   "tk_rate_work": {
    "en": "Rate the work",
@@ -2090,7 +2090,7 @@
   "tk_strike_appeal": {
    "en": "Decide a strike appeal",
    "mr": "स्ट्राइक अपीलवर निर्णय",
-   "covered": false
+   "covered": true
   },
   "tk_review_meeting": {
    "en": "Meet the worker (3 strikes)",
