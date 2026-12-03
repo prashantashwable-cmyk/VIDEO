@@ -1,15 +1,20 @@
 // Scenes for training chapters 4–11 (script/ch04-11.json), used by record.js with SEGMENTS=this file.
 // Segments group scenes by role login; the assembler puts scenes back in script order.
 const ok = p => p.catch(() => {});
-const nav = (A, v) => A.tap(A.page.locator(`nav.nav button[data-v="${v}"]`), 1300);
+const back = A => A.tap(A.bt('←'), 1200);
+// go to a bottom-menu tab; sub-pages have no bottom menu, so step back first when it is hidden
+const nav = async (A, v) => { const l = A.page.locator(`nav.nav button[data-v="${v}"]`);
+  for (let i = 0; i < 2 && !(await l.isVisible().catch(() => false)); i++) await ok(back(A));
+  await A.tap(l, 1300); };
 const tidy = A => A.optional(/नको, धन्यवाद/);
 const start = A => A.tap(A.btn(/माझे पुढचे काम सुरू करा/), 1600);
-const back = A => A.tap(A.bt('←'), 1200);
 const appSection = async A => { // Me → 📱 ॲप (opens it if closed)
   if (!(await A.page.getByText('इतर फोनशी डेटा शेअर').filter({ visible: true }).count())) await ok(A.tap(A.page.locator('summary').filter({ hasText: '📱' }).first(), 900));
 };
 const plan = A => A.page.getByText(/नियोजन ·/).filter({ visible: true }).first();
 const hlAll = (A, d, items, opts = { card: true }) => A.spread(items, d, (t, ms) => A.hl(t, ms, opts));
+// tiles put the icon and label in separate spans with no space ("📱UPI"), so match the label span exactly
+const tile = (A, label) => A.page.locator('button:visible').filter({ hasText: new RegExp('^(?:\\p{Extended_Pictographic}|\\uFE0F|\\u200D|\\s)*' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$', 'u') }).first();
 const steps = (A, re) => A.page.locator('button').filter({ hasText: re });
 
 module.exports = (APP, HELPERS) => [
@@ -40,8 +45,9 @@ module.exports = (APP, HELPERS) => [
     { id: 'c5s4', run: async (A) => { await A.clear(); await ok(back(A)); await ok(A.scrollTo('लोक आणि भूमिका')); await A.tap('लोक आणि भूमिका', 1500); await A.scrollBy(260, 1200); await ok(A.hl('Priya Kulkarni', 0, { card: true })); } },
     { id: 'c5s5', run: async (A, d) => { await A.clear(); await A.top(); await hlAll(A, d, ['व्यक्ती जोडा', 'जोडणी विनंत्या'], { card: true }); } },
     { id: 'c5s6', run: async (A) => { await A.clear(); await ok(A.hl('जोडणी लिंक / QR', 0, { card: true })); } },
-    { id: 'c5s7', run: async (A) => { await A.clear(); await ok(A.scrollTo('Ramesh Jadhav')); await ok(A.tap('Ramesh Jadhav', 1500)); await A.top(); } },
-    { id: 'c5s8', run: async (A, d) => { await A.clear(); await A.tap(A.bt('📤'), 1500); await hlAll(A, d, ['ग्राहकांना आमंत्रित करा', 'WhatsApp वर पाठवा', 'पोस्टर छापा', 'तुमच्या लिंकवरून आतापर्यंत']); } },
+    { id: 'c5s7', run: async (A, d) => { await A.clear(); await ok(A.scrollTo('Ramesh Jadhav')); await ok(A.tap('Ramesh Jadhav', 1500));
+        await hlAll(A, d, ['भूमिका बदला', 'नवीन PIN द्या', 'हे लॉगिन बंद करा'], { card: true }); } },
+    { id: 'c5s8', run: async (A, d) => { await A.clear(); await ok(A.tap(A.bt('✖'), 900)); await nav(A, 'home'); await A.tap(A.page.locator('header.top button').filter({ hasText: '📤' }).first(), 1500); await hlAll(A, d, ['ग्राहकांना आमंत्रित करा', 'WhatsApp वर पाठवा', 'पोस्टर छापा', 'तुमच्या लिंकवरून आतापर्यंत']); } },
     { id: 'c5s9', run: async (A, d) => { await A.clear(); await nav(A, 'me'); await ok(A.tap(A.page.locator('summary').filter({ hasText: '⚙️' }).first(), 1000));
         await hlAll(A, d, ['🗣️ भाषा', 'स्क्रीनचा आकार', '🎨 रंग'], { card: true }); } },
   ] },
@@ -83,7 +89,8 @@ module.exports = (APP, HELPERS) => [
     { id: 'c6s4', run: async (A, d) => { await A.sleep(300); await A.tap('ग्राहक किंवा बिल्डर', 1300); await A.tap('नवीन चौकशी', 1400);
         await hlAll(A, d, ['तुमचे नाव', 'मोबाइल नंबर', 'साइटचा पत्ता', 'मजल्यांची संख्या', 'फायनान्स हवे आहे का'], { pad: 6 }); } },
     { id: 'c6s5', run: async (A) => { await A.clear(); await ok(back(A)); await A.tap('4 प्रश्नांत अंदाजे किंमत', 1300);
-        for (const t of ['अपार्टमेंट / सोसायटी', '🛗 5', '👥 6 लोक', 'स्टील (चकचकीत)']) await ok(A.tap(A.bt(t), 900));
+        await ok(A.page.locator('main input').first().fill('पुणे')); await A.sleep(400);
+        for (const t of ['अपार्टमेंट / सोसायटी', '5', '6 लोक', 'स्टील (चकचकीत)']) await ok(A.tap(tile(A, t), 900));
         await ok(A.tap(A.btn(/अंदाजे किंमत दाखवा/), 1500)); await ok(A.hl('GST सह अंदाजे किंमत', 0, { card: true })); } },
   ] },
 
@@ -93,7 +100,7 @@ module.exports = (APP, HELPERS) => [
     { id: 'c6s7', run: async (A, d) => { await A.clear(); await ok(A.scrollTo('साइट पत्ता')); await hlAll(A, d, ['साइट पत्ता', 'संपर्क नाव'], { card: true }); } },
     { id: 'c6s8', run: async (A) => { await A.clear(); await nav(A, 'callnext'); await ok(A.hl('पुढचा फोन', 0, { card: true })); } },
     { id: 'c7s3', run: async (A, d) => { await A.clear(); await nav(A, 'home'); await A.top(); await start(A);
-        await A.spread(['📱 UPI', '🏦 बँक ट्रान्सफर', '🧾 धनादेश (चेक)', '💵 रोख'].map(t => A.bt(t)), d, (l, ms) => A.hl(l, ms, { pad: 6 })); } },
+        await A.spread(['UPI', 'बँक ट्रान्सफर', 'धनादेश (चेक)', 'रोख'].map(t => tile(A, t)), d, (l, ms) => A.hl(l, ms, { pad: 6 })); } },
   ] },
 
   // ---------- customer ----------
@@ -101,10 +108,10 @@ module.exports = (APP, HELPERS) => [
     { id: 'c7s1', run: async (A) => { await nav(A, 'docs'); await ok(A.hl('करार', 0, { card: true })); } },
     { id: 'c7s2', run: async (A) => { await A.clear(); await nav(A, 'mypay'); await ok(A.hl('आत्ता काही भरायचे नाही', 0, { card: true })); } },
     { id: 'c9s1', run: async (A, d) => { await A.clear(); await nav(A, 'home'); await A.top(); await start(A); await ok(A.hl('तीन लोकांनी सही करावी', A.remain(d) * 400, { card: true }));
-        await A.clear(); await A.spread([A.bt('✍️ ग्राहक'), A.bt('तंत्रज्ञ Raju Pawar'), A.bt('QC तपासणीस')], d, (l, ms) => A.hl(l, ms, { pad: 4 })); } },
+        await A.clear(); await A.spread([A.page.locator('button').filter({ hasText: /^\W*ग्राहक/ }).first(), A.bt('Raju Pawar'), A.bt('Vijay Shinde')], d, (l, ms) => A.hl(l, ms, { pad: 4 })); } },
     { id: 'c9s2', run: async (A, d) => { await A.clear(); await ok(back(A)); await A.top(); await hlAll(A, d, ['ही लिफ्ट वापरू नका', 'सूचना छापा'], { card: true }); } },
     { id: 'c9s5', run: async (A, d) => { await A.clear(); await ok(A.scrollTo('समस्या कळवा')); await ok(A.hl('समस्या कळवा', 2500, { card: true })); await A.clear(); await nav(A, 'chat');
-        await A.spread(['❓ प्रश्न', '😟 तक्रार', '🤝 भेटीची वेळ', '📷 फोटो'].map(t => A.bt(t)), d, (l, ms) => A.hl(l, ms, { pad: 4 })); } },
+        await A.spread(['प्रश्न', 'तक्रार', 'भेटीची वेळ', 'फोटो'].map(t => A.bt(t)), d, (l, ms) => A.hl(l, ms, { pad: 4 })); } },
     { id: 'c9s7b', run: async (A, d) => { await A.clear(); await nav(A, 'home'); await ok(A.scrollTo('मला रस आहे')); await ok(A.tap(A.btn(/मला रस आहे/), 1500));
         await hlAll(A, d, ['AIEC कर्ज, व्याजदर', 'मी सहमत आहे'], { card: true }); } },
   ] },
@@ -120,7 +127,7 @@ module.exports = (APP, HELPERS) => [
   { id: 'qc', setup: [A => A.loginAs('Vijay Shinde'), tidy, A => A.top()], scenes: [
     { id: 'c8s10', run: async (A) => { await ok(A.hl('फोटोची अचानक तपासणी', 0, { card: true })); } },
     { id: 'c7s6', run: async (A, d) => { await A.clear(); await start(A); await hlAll(A, d, ['यासाठी तुम्हाला', 'तुमचे काम'], { card: true }); } },
-    { id: 'c7s7', run: async (A, d) => { await A.clear(); await A.spread([A.bt('🧭 मार्ग'), A.bt('मार्गदर्शन ऐका')], d, (l, ms) => A.hl(l, ms, { pad: 6 })); } },
+    { id: 'c7s7', run: async (A, d) => { await A.clear(); await A.spread([A.bt('मार्ग'), A.bt('मार्गदर्शन ऐका')], d, (l, ms) => A.hl(l, ms, { pad: 6 })); } },
     { id: 'c7s8', run: async (A) => { await A.clear(); await ok(back(A)); await A.top(); await ok(A.hl(plan(A), 0, { card: true })); } },
   ] },
 

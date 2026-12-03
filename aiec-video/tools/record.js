@@ -11,6 +11,10 @@ const APP = 'https://prashantashwable-cmyk.github.io/UNLIT-GPT-HTML/AIEC-Elevato
 const [scriptPath, outDir, ...only] = process.argv.slice(2);
 const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
 const scenes = Object.fromEntries(script.chapters.flatMap(c => c.scenes.map(s => [s.id, s])));
+// FULL=1: native 1080x1920 capture (viewport 1080x1920 at 1x, app zoomed 2.25x = a 480 px wide phone, larger text);
+// otherwise the original 430x932 phone viewport.
+const FULL = !!process.env.FULL;
+const VIEW = FULL ? { width: 1080, height: 1920, dsf: 1, zoom: 2.25, k: 1 } : { width: 430, height: 932, dsf: 2, zoom: null, k: 2 };
 const CPS = 12.5;                                    // estimated Marathi narration speed (chars/sec)
 const VOICE = process.env.DURATIONS ? JSON.parse(fs.readFileSync(process.env.DURATIONS, 'utf8')) : null; // seconds per scene
 const estDur = id => VOICE && VOICE[id] ? VOICE[id] + 0.5 : Math.max(3.5, scenes[id].narration.length / CPS + 0.9);
@@ -19,12 +23,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 // ---------- in-page helpers (ripple, highlight, card lookup) ----------
 const HELPERS = () => {
   // privacy: the Head Quarter's personal name (shown only on their own Me page) is displayed as "HEAD QUARTER"
-  // in recordings. The name is read from the running app, never stored in this code.
+  // in recordings (Me page shows realName, or the app's built-in owner name). Read from the running app, never stored here.
   if (!window.__mask) {
     const fix = () => { try {
-      const me = typeof App !== 'undefined' && App.me; if (!me || me.role !== 'owner' || !me.name || me.name === 'HEAD QUARTER') return;
+      const me = typeof App !== 'undefined' && App.me; if (!me || me.role !== 'owner') return;
+      const real = me.realName || (typeof APP_OWNER !== 'undefined' ? APP_OWNER : '');
+      if (!real || 'HEAD QUARTER'.includes(real) || real.length < 3) return;   // loop guard
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
-      while ((n = w.nextNode())) if (n.nodeValue.includes(me.name)) n.nodeValue = n.nodeValue.split(me.name).join('HEAD QUARTER');
+      while ((n = w.nextNode())) if (n.nodeValue.includes(real)) n.nodeValue = n.nodeValue.split(real).join('HEAD QUARTER');
     } catch (e) {} };
     window.__mask = new MutationObserver(fix); window.__mask.observe(document.body, { childList: true, subtree: true, characterData: true }); fix();
   }
@@ -58,13 +64,17 @@ async function main() {
   for (const seg of segs) {
     const dir = path.join(outDir, seg.id); fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(path.join(dir, 'frames'), { recursive: true });
-    const ctx = await browser.newContext({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2, locale: 'mr-IN' });
+    const ctx = await browser.newContext({ viewport: { width: VIEW.width, height: VIEW.height }, deviceScaleFactor: VIEW.dsf, locale: 'mr-IN' });
+    if (VIEW.zoom) await ctx.addInitScript(z => { const add = () => { if (document.getElementById('__z')) return; const st = document.createElement('style'); st.id = '__z';
+      st.textContent = `html{zoom:${z} !important}`; (document.head || document.documentElement).appendChild(st); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); }, VIEW.zoom);
     const page = await ctx.newPage();
     page.on('dialog', d => d.accept().catch(() => {}));
     page.setDefaultTimeout(5000);
     const A = actions(page);
     A.t0 = Date.now() / 1000;
     await page.goto(APP, { waitUntil: 'networkidle', timeout: 60000 });
+    await page.getByText('सराव मोड').first().waitFor({ timeout: 20000 }).catch(() => {}); // past the splash screen
     await sleep(1200);
     await page.evaluate(HELPERS);
     for (const step of seg.setup || []) await step(A);
@@ -80,7 +90,7 @@ async function main() {
       frames.push({ file, t: f.metadata.timestamp });
       cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
     });
-    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 860, maxHeight: 1864, everyNthFrame: 1 });
+    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: FULL ? 1080 : 860, maxHeight: FULL ? 1920 : 1864, everyNthFrame: 1 });
     await sleep(300);
     const markers = [];
     for (const sc of seg.scenes) {
@@ -108,7 +118,7 @@ async function main() {
 function actions(page) {
   const A = {
     page, sleep, focus: [],
-    mark(r) { if (r && r.height > 0) A.focus.push({ t: Date.now() / 1000, top: r.top * 2, h: r.height * 2 }); }, // device px
+    mark(r) { if (r && r.height > 0) A.focus.push({ t: Date.now() / 1000, top: r.top * VIEW.k, h: r.height * VIEW.k }); }, // frame px
     loc(t, exact = false) { return typeof t === 'string' ? page.getByText(t, { exact }).filter({ visible: true }).first() : t; },
     bt(text) { return page.locator('button').filter({ hasText: text }).first(); },
     btn(name) { return page.getByRole('button', { name, exact: typeof name === 'string' }).first(); },

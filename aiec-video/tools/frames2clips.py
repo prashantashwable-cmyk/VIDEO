@@ -8,6 +8,10 @@ os.makedirs(out_dir, exist_ok=True)
 frames = json.load(open(os.path.join(seg_dir, 'frames.json')))
 markers = json.load(open(os.path.join(seg_dir, 'markers.json')))
 fdir = os.path.join(seg_dir, 'frames')
+# keep the native frame size (1080x1920 in full-screen mode); old phone recordings (430x932) are scaled to 860x1864
+W, H = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
+                                          os.path.join(fdir, frames[0]['file'])]).decode().strip().split(','))
+SIZE = f'{W}:{H}' if W >= 1000 else '860:1864'
 
 def frame_at(t):
     """index of the frame visible at time t"""
@@ -30,7 +34,7 @@ for m in markers:
     open(lst, 'w').write('\n'.join(lines) + '\n')
     out = os.path.join(out_dir, f"{m['id']}.mp4")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
-                    '-vf', 'fps=30,scale=860:1864:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '18',
+                    '-vf', f'fps=30,scale={SIZE}:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '18',
                     '-preset', 'medium', '-t', f'{end - start:.3f}', out], check=True)
     os.remove(lst)
     print(f"{m['id']}: {end - start:.1f}s ({len(seq)} frames)")

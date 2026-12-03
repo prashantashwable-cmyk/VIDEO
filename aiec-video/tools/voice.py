@@ -12,14 +12,33 @@ os.makedirs(out_dir, exist_ok=True)
 SAY = {  # how the voice should pronounce non-Devanagari words
     'AIEC': 'ए आय ई सी', 'OS': 'ओ एस', 'QC': 'क्यू सी', 'PIN': 'पिन', 'WhatsApp': 'व्हॉट्सॲप',
     'EN': 'ई एन', 'SOS': 'एस ओ एस', 'GST': 'जी एस टी', 'AMC': 'ए एम सी', 'OTP': 'ओ टी पी', 'GPS': 'जी पी एस',
-    'QR': 'क्यू आर', 'UPI': 'यू पी आय', 'UTR': 'यू टी आर', 'CSV': 'सी एस व्ही', 'EMI': 'ई एम आय',
+    'mm': 'मिलिमीटर', 'IS': 'आय एस', 'QR': 'क्यू आर', 'UPI': 'यू पी आय', 'UTR': 'यू टी आर', 'CSV': 'सी एस व्ही', 'EMI': 'ई एम आय',
 }
 NUM = ['शून्य', 'एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ', 'दहा']
-
+W100 = ('शून्य एक दोन तीन चार पाच सहा सात आठ नऊ दहा अकरा बारा तेरा चौदा पंधरा सोळा सतरा अठरा एकोणीस वीस एकवीस बावीस तेवीस चोवीस '
+        'पंचवीस सव्वीस सत्तावीस अठ्ठावीस एकोणतीस तीस एकतीस बत्तीस तेहतीस चौतीस पस्तीस छत्तीस सदतीस अडतीस एकोणचाळीस चाळीस एक्केचाळीस '
+        'बेचाळीस त्रेचाळीस चव्वेचाळीस पंचेचाळीस सेहेचाळीस सत्तेचाळीस अठ्ठेचाळीस एकोणपन्नास पन्नास एक्कावन्न बावन्न त्रेपन्न चोपन्न पंचावन्न '
+        'छप्पन्न सत्तावन्न अठ्ठावन्न एकोणसाठ साठ एकसष्ट बासष्ट त्रेसष्ट चौसष्ट पासष्ट सहासष्ट सदुसष्ट अडुसष्ट एकोणसत्तर सत्तर एक्काहत्तर '
+        'बाहत्तर त्र्याहत्तर चौऱ्याहत्तर पंच्याहत्तर शहात्तर सत्याहत्तर अठ्ठ्याहत्तर एकोणऐंशी ऐंशी एक्याऐंशी ब्याऐंशी त्र्याऐंशी चौऱ्याऐंशी '
+        'पंच्याऐंशी शहाऐंशी सत्याऐंशी अठ्ठ्याऐंशी एकोणनव्वद नव्वद एक्याण्णव ब्याण्णव त्र्याण्णव चौऱ्याण्णव पंच्याण्णव शहाण्णव सत्याण्णव '
+        'अठ्ठ्याण्णव नव्व्याण्णव').split()
+def words(n):
+    """Marathi number words (Indian grouping: हजार, लाख)."""
+    if n < 100: return W100[n]
+    out = []
+    for unit, size in (('लाख', 100000), ('हजार', 1000)):
+        if n >= size: out.append(f'{words(n // size)} {unit}'); n %= size
+    if n >= 100: out.append('शंभर' if n == 100 else ('एकशे' if n < 200 else W100[n // 100] + 'शे')); n = 0 if n == 100 else n % 100
+    if n: out.append(W100[n])
+    return ' '.join(out)
+def number(m):
+    d = m.group(0)
+    if len(d) > 7 or (len(d) > 1 and d[0] == '0'): return ' '.join(NUM[int(ch)] for ch in d)   # phone numbers, codes: digit by digit
+    return words(int(d))
 def speakable(text):
     text = re.sub(r'[A-Za-z]+', lambda m: SAY.get(m.group(0), m.group(0)), text)
-    text = re.sub(r'\d+', lambda m: ' '.join(NUM[int(ch)] for ch in m.group(0)) if len(m.group(0)) > 2 or int(m.group(0)) > 10
-                  else NUM[int(m.group(0))], text)
+    text = re.sub(r'(?<=\d),(?=\d)', '', text).replace('%', ' टक्के').replace('₹', 'रुपये ')
+    text = re.sub(r'\d+', number, text)
     left = re.findall(r'[A-Za-z]+', text)
     if left: print('  warning: no pronunciation for', left)
     return text

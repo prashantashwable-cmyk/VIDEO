@@ -1,0 +1,2131 @@
+{
+ "roles": {
+  "owner": [
+   {
+    "kind": "nav",
+    "label": "मुख्य",
+    "raw": "🏠 मुख्य",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "प्रकल्प",
+    "raw": "📋 प्रकल्प",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "बिघाड मार्गदर्शक",
+    "raw": "🧯 बिघाड मार्गदर्शक",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "व्हॉट्सॲप संदेश",
+    "raw": "💬 व्हॉट्सॲप संदेश",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "लिफ्ट नोंदवही",
+    "raw": "🛗 लिफ्ट नोंदवही",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "साठा",
+    "raw": "📦 साठा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "आपल्याला येणे असलेले",
+    "raw": "⏳ आपल्याला येणे असलेले पैसे",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "काम मार्केटप्लेस",
+    "raw": "📣 काम मार्केटप्लेस",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "एस्कलेशन (वर पाठवलेले",
+    "raw": "⏫ एस्कलेशन (वर पाठवलेले काम)",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "कर्मचारी",
+    "raw": "🪪 कर्मचारी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "लोक आणि भूमिका",
+    "raw": "👥 लोक आणि भूमिका",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "व्यवसाय नियम",
+    "raw": "📏 व्यवसाय नियम",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "पूर्ण इतिहास (ऑडिट)",
+    "raw": "🧾 पूर्ण इतिहास (ऑडिट)",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "नाकारलेल्या नोंदी",
+    "raw": "⚠️ नाकारलेल्या नोंदी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कोणी काय पाहिले",
+    "raw": "🛡️ कोणी काय पाहिले",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "बँक स्टेटमेंट जुळवणी",
+    "raw": "🏦 बँक स्टेटमेंट जुळवणी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "काम कुठे थांबते",
+    "raw": "⏳ काम कुठे थांबते",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "लिफ्ट कागदपत्रे सर्व",
+    "raw": "📜 लिफ्ट कागदपत्रे: सर्व लिफ्ट",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "admin": [
+   {
+    "kind": "nav",
+    "label": "मुख्य",
+    "raw": "🏠 मुख्य",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "प्रकल्प",
+    "raw": "📋 प्रकल्प",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "बिघाड मार्गदर्शक",
+    "raw": "🧯 बिघाड मार्गदर्शक",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "व्हॉट्सॲप संदेश",
+    "raw": "💬 व्हॉट्सॲप संदेश",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "लिफ्ट नोंदवही",
+    "raw": "🛗 लिफ्ट नोंदवही",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "साठा",
+    "raw": "📦 साठा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "आपल्याला येणे असलेले",
+    "raw": "⏳ आपल्याला येणे असलेले पैसे",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "काम मार्केटप्लेस",
+    "raw": "📣 काम मार्केटप्लेस",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "एस्कलेशन (वर पाठवलेले",
+    "raw": "⏫ एस्कलेशन (वर पाठवलेले काम)",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "कर्मचारी",
+    "raw": "🪪 कर्मचारी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "लोक आणि भूमिका",
+    "raw": "👥 लोक आणि भूमिका",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "व्यवसाय नियम",
+    "raw": "📏 व्यवसाय नियम",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "पूर्ण इतिहास (ऑडिट)",
+    "raw": "🧾 पूर्ण इतिहास (ऑडिट)",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "नाकारलेल्या नोंदी",
+    "raw": "⚠️ नाकारलेल्या नोंदी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कोणी काय पाहिले",
+    "raw": "🛡️ कोणी काय पाहिले",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "बँक स्टेटमेंट जुळवणी",
+    "raw": "🏦 बँक स्टेटमेंट जुळवणी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "काम कुठे थांबते",
+    "raw": "⏳ काम कुठे थांबते",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "लिफ्ट कागदपत्रे सर्व",
+    "raw": "📜 लिफ्ट कागदपत्रे: सर्व लिफ्ट",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "sales": [
+   {
+    "kind": "nav",
+    "label": "आज",
+    "raw": "🏠 आज",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "लीड",
+    "raw": "📋 लीड",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "पुढचा कॉल",
+    "raw": "📞 पुढचा कॉल",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "व्हॉट्सॲप संदेश",
+    "raw": "💬 व्हॉट्सॲप संदेश",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "लिफ्ट नोंदवही",
+    "raw": "🛗 लिफ्ट नोंदवही",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "व्यवसाय नियम",
+    "raw": "📏 व्यवसाय नियम",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "field": [
+   {
+    "kind": "nav",
+    "label": "मुख्य",
+    "raw": "🏠 मुख्य",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "माझ्या साइट",
+    "raw": "📍 माझ्या साइट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "कमाई",
+    "raw": "💰 कमाई",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "tech": [
+   {
+    "kind": "nav",
+    "label": "आज",
+    "raw": "🏠 आज",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "साहित्य",
+    "raw": "📦 साहित्य",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "टप्पे",
+    "raw": "🪜 टप्पे",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "नुकसान",
+    "raw": "💥 नुकसान",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "पैसे",
+    "raw": "💰 पैसे",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझा स्तर आणि",
+    "raw": "🪜 माझा स्तर आणि रेटिंग",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "बिघाड मार्गदर्शक",
+    "raw": "🧯 बिघाड मार्गदर्शक",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझ्या व्हॅनचा साठा",
+    "raw": "📦 माझ्या व्हॅनचा साठा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "finance": [
+   {
+    "kind": "nav",
+    "label": "मुख्य",
+    "raw": "🏠 मुख्य",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "प्रकल्प",
+    "raw": "📋 प्रकल्प",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "व्हॉट्सॲप संदेश",
+    "raw": "💬 व्हॉट्सॲप संदेश",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "साठा",
+    "raw": "📦 साठा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "आपल्याला येणे असलेले",
+    "raw": "⏳ आपल्याला येणे असलेले पैसे",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "व्यवसाय नियम",
+    "raw": "📏 व्यवसाय नियम",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "बँक स्टेटमेंट जुळवणी",
+    "raw": "🏦 बँक स्टेटमेंट जुळवणी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "qc": [
+   {
+    "kind": "nav",
+    "label": "मुख्य",
+    "raw": "🏠 मुख्य",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "प्रकल्प",
+    "raw": "📋 प्रकल्प",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझ्यासाठी कामे",
+    "raw": "🧰 माझ्यासाठी कामे",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "माझा स्तर आणि",
+    "raw": "🪜 माझा स्तर आणि रेटिंग",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "बिघाड मार्गदर्शक",
+    "raw": "🧯 बिघाड मार्गदर्शक",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "कमाई",
+    "raw": "💰 कमाई",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "लिफ्ट कागदपत्रे सर्व",
+    "raw": "📜 लिफ्ट कागदपत्रे: सर्व लिफ्ट",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "supplier": [
+   {
+    "kind": "nav",
+    "label": "मुख्य",
+    "raw": "🏠 मुख्य",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "ऑर्डर",
+    "raw": "📦 ऑर्डर",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "पुरवठादार बिले",
+    "raw": "🧾 पुरवठादार बिले",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "partner": [
+   {
+    "kind": "nav",
+    "label": "मुख्य",
+    "raw": "🏠 मुख्य",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "प्रकल्प",
+    "raw": "📋 प्रकल्प",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "चॅट",
+    "raw": "💬 चॅट",
+    "covered": false
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "माझ्यासाठी कामे",
+    "raw": "🧰 माझ्यासाठी कामे",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "माझी कंपनी",
+    "raw": "🏢 माझी कंपनी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "माझी प्रोफाइल",
+    "raw": "🪪 माझी प्रोफाइल",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "प्रशिक्षण",
+    "raw": "🎓 प्रशिक्षण",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "कमाई",
+    "raw": "💰 कमाई",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "चांगल्या कामाची यादी",
+    "raw": "🏆 चांगल्या कामाची यादी",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ],
+  "customer": [
+   {
+    "kind": "nav",
+    "label": "माझी लिफ्ट",
+    "raw": "🏠 माझी लिफ्ट",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "पैसे",
+    "raw": "💳 पैसे",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "कागदपत्रे",
+    "raw": "📄 कागदपत्रे",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "मदत",
+    "raw": "💬 मदत",
+    "covered": true
+   },
+   {
+    "kind": "nav",
+    "label": "मी",
+    "raw": "👤 मी",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मदत विचारा",
+    "raw": "🙋 मदत विचारा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "सेटिंग भाषा स्क्रीन",
+    "raw": "⚙️ सेटिंग भाषा, स्क्रीन आकार, आवाज, घंटी ▾",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "अ ॅप शेअर",
+    "raw": "📣 अ‍ॅप शेअर करा",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "इतर फोनशी डेटा",
+    "raw": "📤 इतर फोनशी डेटा शेअर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "मी काय करू",
+    "raw": "🔐 मी काय करू शकतो?",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "कंपनी सर्व्हर",
+    "raw": "☁️ कंपनी सर्व्हर",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता सूचना",
+    "raw": "🔏 गोपनीयता सूचना",
+    "covered": true
+   },
+   {
+    "kind": "me",
+    "label": "छोटी माहिती पुन्हा",
+    "raw": "🎬 छोटी माहिती पुन्हा पाहा",
+    "covered": false
+   },
+   {
+    "kind": "me",
+    "label": "गोपनीयता आणि मर्यादा",
+    "raw": "ℹ️ गोपनीयता आणि मर्यादा",
+    "covered": false
+   }
+  ]
+ },
+ "tasks": {
+  "tk_approve_member": {
+   "en": "Approve a company\\'s technician",
+   "mr": "कंपनीच्या तंत्रज्ञाला मंजूर करा",
+   "covered": false
+  },
+  "tk_link_company": {
+   "en": "Link technician to a company",
+   "mr": "तंत्रज्ञाला कंपनीशी जोडा",
+   "covered": false
+  },
+  "tk_licence_renew": {
+   "en": "Renew the lift licence",
+   "mr": "लिफ्ट परवान्याचे नूतनीकरण करा",
+   "covered": false
+  },
+  "tk_fill_team": {
+   "en": "Put your team on this job",
+   "mr": "या कामावर तुमची टीम लावा",
+   "covered": false
+  },
+  "tk_review_lead": {
+   "en": "Check new lead",
+   "mr": "नवीन लीड तपासा",
+   "covered": true
+  },
+  "tk_fix_lead": {
+   "en": "Fix lead and send again",
+   "mr": "लीड दुरुस्त करून पुन्हा पाठवा",
+   "covered": false
+  },
+  "tk_call_customer": {
+   "en": "Call the customer",
+   "mr": "ग्राहकाला कॉल करा",
+   "covered": false
+  },
+  "tk_follow_up": {
+   "en": "Follow-up call due",
+   "mr": "फॉलो-अप कॉल करायचा आहे",
+   "covered": true
+  },
+  "tk_write_needs": {
+   "en": "Write lift needs",
+   "mr": "लिफ्टची गरज लिहा",
+   "covered": true
+  },
+  "tk_make_quote": {
+   "en": "Make quotation",
+   "mr": "कोटेशन बनवा",
+   "covered": false
+  },
+  "tk_approve_quote": {
+   "en": "Approve quotation",
+   "mr": "कोटेशन मंजूर करा",
+   "covered": false
+  },
+  "tk_send_quote": {
+   "en": "Send quotation to customer",
+   "mr": "ग्राहकाला कोटेशन पाठवा",
+   "covered": false
+  },
+  "tk_get_decision": {
+   "en": "Get customer decision",
+   "mr": "ग्राहकाचा निर्णय घ्या",
+   "covered": false
+  },
+  "tk_prepare_agreement": {
+   "en": "Prepare agreement",
+   "mr": "करार तयार करा",
+   "covered": false
+  },
+  "tk_sign_agreement": {
+   "en": "Sign agreement",
+   "mr": "करारावर सही करा",
+   "covered": false
+  },
+  "tk_record_payment": {
+   "en": "Record customer payment",
+   "mr": "ग्राहकाचे पेमेंट नोंदवा",
+   "covered": true
+  },
+  "tk_verify_payment": {
+   "en": "Check payment in bank",
+   "mr": "बँकेत पेमेंट तपासा",
+   "covered": false
+  },
+  "tk_prepare_site": {
+   "en": "Prepare lift shaft & power",
+   "mr": "लिफ्ट शाफ्ट आणि वीज तयार करा",
+   "covered": false
+  },
+  "tk_request_qc": {
+   "en": "Ask for site inspection",
+   "mr": "साइट तपासणीसाठी बोलवा",
+   "covered": false
+  },
+  "tk_inspect_site": {
+   "en": "Inspect the site",
+   "mr": "साइटची तपासणी करा",
+   "covered": false
+  },
+  "tk_fix_site": {
+   "en": "Fix site problems",
+   "mr": "साइटमधील त्रुटी दुरुस्त करा",
+   "covered": false
+  },
+  "tk_release": {
+   "en": "Release drawings & assign team",
+   "mr": "ड्रॉइंग जारी करा आणि टीम निवडा",
+   "covered": false
+  },
+  "tk_dispatch": {
+   "en": "Pack and send material",
+   "mr": "साहित्य पॅक करून पाठवा",
+   "covered": true
+  },
+  "tk_arrival": {
+   "en": "Record material arrival",
+   "mr": "साहित्य पोहोचल्याची नोंद करा",
+   "covered": false
+  },
+  "tk_material_handover": {
+   "en": "Hand over material",
+   "mr": "साहित्य सुपूर्द करा",
+   "covered": false
+  },
+  "tk_mhand_cust_sign": {
+   "en": "Sign for the material received",
+   "mr": "मिळालेल्या साहित्यावर सही करा",
+   "covered": false
+  },
+  "tk_mhand_cust_wait": {
+   "en": "Customer has not signed for the material",
+   "mr": "ग्राहकाने साहित्यावर सही केली नाही",
+   "covered": false
+  },
+  "tk_install": {
+   "en": "Do installation steps",
+   "mr": "इन्स्टॉलेशनच्या पायऱ्या करा",
+   "covered": false
+  },
+  "tk_request_inspection": {
+   "en": "Ask for final inspection",
+   "mr": "अंतिम तपासणीसाठी बोलवा",
+   "covered": false
+  },
+  "tk_final_inspect": {
+   "en": "Final inspection",
+   "mr": "अंतिम तपासणी करा",
+   "covered": true
+  },
+  "tk_fix_install": {
+   "en": "Fix installation problems",
+   "mr": "इन्स्टॉलेशनमधील त्रुटी दुरुस्त करा",
+   "covered": false
+  },
+  "tk_sign_handover": {
+   "en": "Sign handover",
+   "mr": "हस्तांतरणावर सही करा",
+   "covered": false
+  },
+  "tk_complete_handover": {
+   "en": "Complete handover & start AMC",
+   "mr": "हस्तांतरण पूर्ण करा आणि AMC सुरू करा",
+   "covered": false
+  },
+  "tk_resolve_blocker": {
+   "en": "Solve a work problem",
+   "mr": "कामातील अडथळा सोडवा",
+   "covered": true
+  },
+  "tk_resolve_incident": {
+   "en": "Check security problem",
+   "mr": "सुरक्षा समस्या तपासा",
+   "covered": false
+  },
+  "tk_answer": {
+   "en": "Answer a question",
+   "mr": "प्रश्नाचे उत्तर द्या",
+   "covered": false
+  },
+  "tk_wait_cabin_pay": {
+   "en": "Waiting for the cabin payment before fitting the cabin",
+   "mr": "केबिन बसवण्यापूर्वी केबिन पैशांची प्रतीक्षा",
+   "covered": false
+  },
+  "tk_refund_calc": {
+   "en": "Work out the refund",
+   "mr": "परतावा काढा",
+   "covered": false
+  },
+  "tk_refund_decide": {
+   "en": "Approve the refund",
+   "mr": "परतावा मंजूर करा",
+   "covered": false
+  },
+  "tk_refund_pay": {
+   "en": "Pay the refund",
+   "mr": "परतावा द्या",
+   "covered": false
+  },
+  "tk_approve_invoice": {
+   "en": "Check a supplier invoice",
+   "mr": "पुरवठादार बिल तपासा",
+   "covered": false
+  },
+  "tk_pay_invoice": {
+   "en": "Pay a supplier invoice",
+   "mr": "पुरवठादार बिल भरा",
+   "covered": false
+  },
+  "tk_site_checkin": {
+   "en": "Check in at the site",
+   "mr": "साइटवर चेक-इन करा",
+   "covered": false
+  },
+  "tk_review_checkin": {
+   "en": "Look at a check-in far from the site",
+   "mr": "साइटपासून दूरचे चेक-इन पाहा",
+   "covered": false
+  },
+  "tk_end_day": {
+   "en": "End my day at this site",
+   "mr": "या साइटवर माझा दिवस संपवा",
+   "covered": false
+  },
+  "tk_withdraw_quote": {
+   "en": "Nobody else can approve this price: withdraw it and make a new quotation",
+   "mr": "ही किंमत दुसरे कोणी मंजूर करू शकत नाही: मागे घेऊन नवीन कोटेशन करा",
+   "covered": false
+  },
+  "tk_pay_now": {
+   "en": "Pay the next amount",
+   "mr": "पुढील रक्कम भरा",
+   "covered": false
+  },
+  "tk_clock_gap": {
+   "en": "Check records with a wrong phone clock",
+   "mr": "चुकीच्या फोन घड्याळाच्या नोंदी तपासा",
+   "covered": false
+  },
+  "tk_day_close": {
+   "en": "Close the day",
+   "mr": "दिवस बंद करा",
+   "covered": false
+  },
+  "tk_sla_breach": {
+   "en": "A ticket passed its time limit",
+   "mr": "तिकिटाने वेळमर्यादा ओलांडली",
+   "covered": false
+  },
+  "tk_accept_po": {
+   "en": "Accept the purchase order",
+   "mr": "खरेदी आदेश स्वीकारा",
+   "covered": true
+  },
+  "tk_po_declined": {
+   "en": "Supplier declined — choose another supplier",
+   "mr": "पुरवठादाराने नाकारले — दुसरा पुरवठादार निवडा",
+   "covered": false
+  },
+  "tk_po_late": {
+   "en": "Supplier is late with dispatch",
+   "mr": "पुरवठादार पाठवण्यास उशीर करत आहे",
+   "covered": false
+  },
+  "tk_decide_claim": {
+   "en": "Decide a part claim",
+   "mr": "भागाच्या दाव्यावर निर्णय घ्या",
+   "covered": false
+  },
+  "tk_send_claim": {
+   "en": "Send the replacement part",
+   "mr": "बदली भाग पाठवा",
+   "covered": false
+  },
+  "tk_receive_claim": {
+   "en": "Receive the replacement part",
+   "mr": "बदली भाग घ्या",
+   "covered": false
+  },
+  "tk_requote": {
+   "en": "Quotation expired — make a new one",
+   "mr": "कोटेशन संपले — नवीन बनवा",
+   "covered": false
+  },
+  "tk_make_variation": {
+   "en": "Make a variation quote",
+   "mr": "बदल कोटेशन बनवा",
+   "covered": false
+  },
+  "tk_sign_variation": {
+   "en": "Sign the variation quote",
+   "mr": "बदल कोटेशनवर सही करा",
+   "covered": false
+  },
+  "tk_peer_check": {
+   "en": "Check a co-worker\\'s step",
+   "mr": "सहकाऱ्याची पायरी तपासा",
+   "covered": false
+  },
+  "tk_wait_peer": {
+   "en": "Waiting for a co-worker to check your step",
+   "mr": "सहकारी तुमची पायरी तपासेपर्यंत थांबा",
+   "covered": false
+  },
+  "tk_surprise_qc": {
+   "en": "Surprise inspection today",
+   "mr": "आज अचानक तपासणी",
+   "covered": false
+  },
+  "tk_record_permit": {
+   "en": "Record the erection permit",
+   "mr": "उभारणी परवानगी नोंदवा",
+   "covered": true
+  },
+  "tk_record_licence": {
+   "en": "Record Lift Inspector visit and licence",
+   "mr": "लिफ्ट निरीक्षक तपासणी आणि परवाना नोंदवा",
+   "covered": true
+  },
+  "tk_lift_licence_due": {
+   "en": "Lift licence ending — renew",
+   "mr": "लिफ्ट परवाना संपत आहे — नूतनीकरण करा",
+   "covered": true
+  },
+  "tk_hold_request": {
+   "en": "Decide: put this job on hold?",
+   "mr": "निर्णय: हे काम होल्डवर ठेवायचे?",
+   "covered": false
+  },
+  "tk_hold_end": {
+   "en": "Job on hold — end when work can restart",
+   "mr": "काम होल्डवर — काम सुरू होईल तेव्हा संपवा",
+   "covered": false
+  },
+  "tk_dispute_open": {
+   "en": "Settle the dispute with the customer",
+   "mr": "ग्राहकाशी वाद मिटवा",
+   "covered": false
+  },
+  "tk_access_alert": {
+   "en": "Unusual looking at data",
+   "mr": "डेटा असामान्यपणे पाहणे",
+   "covered": false
+  },
+  "tk_safety_check": {
+   "en": "Daily safety check",
+   "mr": "रोजची सुरक्षा तपासणी",
+   "covered": true
+  },
+  "tk_review_safety": {
+   "en": "Look at today\\'s safety photos",
+   "mr": "आजचे सुरक्षा फोटो पहा",
+   "covered": false
+  },
+  "tk_sos": {
+   "en": "SOS — check the person is safe",
+   "mr": "SOS — व्यक्ती सुरक्षित आहे का ते तपासा",
+   "covered": false
+  },
+  "tk_new_enquiry": {
+   "en": "Call a new enquiry",
+   "mr": "नवीन चौकशीला कॉल करा",
+   "covered": false
+  },
+  "tk_help_newbie": {
+   "en": "Help the new person get started",
+   "mr": "नव्या व्यक्तीला सुरुवात करायला मदत करा",
+   "covered": false
+  },
+  "tk_wait_permit": {
+   "en": "Wait: permission to erect not recorded yet",
+   "mr": "थांबा: परवानगी अजून नोंदलेली नाही",
+   "covered": false
+  },
+  "tk_qc_recheck": {
+   "en": "Re-check a passed lift (random check)",
+   "mr": "पास झालेली लिफ्ट पुन्हा तपासा (अचानक तपासणी)",
+   "covered": false
+  },
+  "tk_recheck_failed": {
+   "en": "Second QC did not agree: review",
+   "mr": "दुसऱ्या QC ने सहमती दिली नाही: पाहा",
+   "covered": false
+  },
+  "tk_serial_mismatch": {
+   "en": "Serial numbers do not match — check the parts",
+   "mr": "सिरियल क्रमांक जुळत नाहीत — भाग तपासा",
+   "covered": false
+  },
+  "tk_wait_serial": {
+   "en": "Wait: office is checking a serial mismatch",
+   "mr": "थांबा: ऑफिस सिरियल न जुळणे तपासत आहे",
+   "covered": false
+  },
+  "tk_legal_renew": {
+   "en": "Renew legal papers (BOCW / ESIC / safety)",
+   "mr": "कायदेशीर कागद नूतनीकरण (BOCW / ESIC / सुरक्षा)",
+   "covered": true
+  },
+  "tk_po_silent": {
+   "en": "Supplier has not answered the order — call or change supplier",
+   "mr": "पुरवठादाराने ऑर्डरला उत्तर दिले नाही — फोन करा किंवा पुरवठादार बदला",
+   "covered": true
+  },
+  "tk_inspection_rework": {
+   "en": "Government inspection failed — fix the points",
+   "mr": "सरकारी तपासणी नापास — मुद्दे दुरुस्त करा",
+   "covered": false
+  },
+  "tk_referral_reward": {
+   "en": "Give the referral thank-you",
+   "mr": "रेफरलचे आभार द्या",
+   "covered": false
+  },
+  "tk_soc_approvals": {
+   "en": "Collect committee approvals",
+   "mr": "समितीच्या मंजुऱ्या घ्या",
+   "covered": false
+  },
+  "tk_settle_reserve": {
+   "en": "Pay the final settlement (reserve balance)",
+   "mr": "अंतिम हिशोब द्या (राखीव शिल्लक)",
+   "covered": false
+  },
+  "tk_sign_contract": {
+   "en": "Read and accept the contractor agreement",
+   "mr": "कंत्राटदार करार वाचा आणि स्वीकारा",
+   "covered": false
+  },
+  "tk_rating_appeal": {
+   "en": "Decide a rating appeal",
+   "mr": "रेटिंग अपीलवर निर्णय घ्या",
+   "covered": false
+  },
+  "tk_decide_infeasible": {
+   "en": "Lift cannot be fitted as sold: decide",
+   "mr": "विकलेली लिफ्ट इथे बसू शकत नाही: ठरवा",
+   "covered": false
+  },
+  "tk_approve_drawing": {
+   "en": "Approve the new drawing",
+   "mr": "नवीन ड्रॉइंग मंजूर करा",
+   "covered": false
+  },
+  "tk_accept_ticket": {
+   "en": "Accept the breakdown",
+   "mr": "ब्रेकडाउन स्वीकारा",
+   "covered": false
+  },
+  "tk_ticket_not_accepted": {
+   "en": "Breakdown not accepted: give it to someone else",
+   "mr": "ब्रेकडाउन स्वीकारले नाही: दुसऱ्याला द्या",
+   "covered": false
+  },
+  "tk_warranty_call": {
+   "en": "Warranty ends soon: call the customer",
+   "mr": "वॉरंटी लवकर संपते: ग्राहकाला फोन करा",
+   "covered": false
+  },
+  "tk_approve_finish": {
+   "en": "Confirm the cabin finish",
+   "mr": "केबिन फिनिश निश्चित करा",
+   "covered": false
+  },
+  "tk_finish_change": {
+   "en": "Customer wants a different cabin finish",
+   "mr": "ग्राहकाला वेगळे केबिन फिनिश हवे",
+   "covered": false
+  },
+  "tk_decide_expense": {
+   "en": "Approve a site expense",
+   "mr": "साइट खर्च मंजूर करा",
+   "covered": false
+  },
+  "tk_stock_low": {
+   "en": "Stock below reorder level",
+   "mr": "साठा पुन्हा मागवण्याच्या पातळीखाली",
+   "covered": false
+  },
+  "tk_first_contact_late": {
+   "en": "New lead not called in time",
+   "mr": "नवीन लीडला वेळेत फोन नाही",
+   "covered": false
+  },
+  "tk_lead_idle": {
+   "en": "Enquiry has not moved: keep it or close it",
+   "mr": "चौकशी पुढे गेली नाही: ठेवा किंवा बंद करा",
+   "covered": false
+  },
+  "tk_daily_report": {
+   "en": "Daily report",
+   "mr": "रोजचा अहवाल",
+   "covered": false
+  },
+  "tk_pre_survey": {
+   "en": "Measure the shaft before the quotation",
+   "mr": "कोटेशनआधी शाफ्ट मोजा",
+   "covered": false
+  },
+  "tk_pick_option": {
+   "en": "Choose one of the three options",
+   "mr": "तीनपैकी एक पर्याय निवडा",
+   "covered": false
+  },
+  "tk_sign_gad": {
+   "en": "Sign the layout and civil promises",
+   "mr": "लेआउट आणि सिव्हिल वचनांवर सही करा",
+   "covered": false
+  },
+  "tk_decide_damage": {
+   "en": "Decide who pays for site damage",
+   "mr": "साइट नुकसान कोण भरणार ते ठरवा",
+   "covered": false
+  },
+  "tk_charge_due": {
+   "en": "Settle a site damage charge",
+   "mr": "साइट नुकसानाची रक्कम मिटवा",
+   "covered": false
+  },
+  "tk_pay_charge": {
+   "en": "Pay the site damage charge",
+   "mr": "साइट नुकसानाची रक्कम भरा",
+   "covered": false
+  },
+  "tk_set_insp_mode": {
+   "en": "No licence: keep the lift in inspection mode",
+   "mr": "परवाना नाही: लिफ्ट इन्स्पेक्शन मोडमध्ये ठेवा",
+   "covered": false
+  },
+  "tk_set_normal_mode": {
+   "en": "Licence received: switch to normal service",
+   "mr": "परवाना मिळाला: सामान्य सेवेत करा",
+   "covered": false
+  },
+  "tk_pin_alert": {
+   "en": "Several wrong PIN tries: check with the person",
+   "mr": "अनेक चुकीचे PIN प्रयत्न: व्यक्तीला विचारा",
+   "covered": false
+  },
+  "tk_dev_alert": {
+   "en": "One login used on two phones: check with the person",
+   "mr": "एक लॉगिन दोन फोनवर: व्यक्तीला विचारा",
+   "covered": false
+  },
+  "tk_dispatch_lot": {
+   "en": "Send the next material lot",
+   "mr": "पुढचा साहित्य लॉट पाठवा",
+   "covered": false
+  },
+  "tk_lot_arrival": {
+   "en": "Material lot reached the site: check and record",
+   "mr": "साहित्य लॉट साइटवर पोहोचला: तपासा आणि नोंदवा",
+   "covered": false
+  },
+  "tk_wait_lot": {
+   "en": "Waiting for the next material lot (payment or delivery)",
+   "mr": "पुढच्या साहित्य लॉटची वाट (पेमेंट किंवा डिलिव्हरी)",
+   "covered": false
+  },
+  "tk_report_accident": {
+   "en": "Report the accident to the Lift Inspector and police (24 hours)",
+   "mr": "अपघाताची माहिती लिफ्ट इन्स्पेक्टर आणि पोलिसांना द्या (24 तास)",
+   "covered": false
+  },
+  "tk_insurance_due": {
+   "en": "Lift insurance ending: renew it",
+   "mr": "लिफ्ट विमा संपत आहे: नूतनीकरण करा",
+   "covered": false
+  },
+  "tk_partner_handover": {
+   "en": "Company suspended: plan who finishes this job",
+   "mr": "कंपनी निलंबित: हे काम कोण पूर्ण करेल ते ठरवा",
+   "covered": false
+  },
+  "tk_capacity_check": {
+   "en": "Live job limit reached: record a capacity check",
+   "mr": "चालू काम मर्यादा पूर्ण: क्षमता तपासणी नोंदवा",
+   "covered": false
+  },
+  "tk_mkt_send_rfq": {
+   "en": "Ask 2-3 partner companies to quote",
+   "mr": "2-3 भागीदार कंपन्यांकडून कोटेशन मागवा",
+   "covered": false
+  },
+  "tk_mkt_quote": {
+   "en": "Send your quotation for this lift",
+   "mr": "या लिफ्टचे तुमचे कोटेशन पाठवा",
+   "covered": true
+  },
+  "tk_mkt_pick": {
+   "en": "Compare the quotes and pick a company",
+   "mr": "कोटेशनची तुलना करून कंपनी निवडा",
+   "covered": false
+  },
+  "tk_mkt_confirm": {
+   "en": "Customer picked you: confirm the job",
+   "mr": "ग्राहकाने तुम्हाला निवडले: कामाची पुष्टी करा",
+   "covered": false
+  },
+  "tk_mkt_record_pay": {
+   "en": "Record the customer\\'s payment",
+   "mr": "ग्राहकाचे पेमेंट नोंदवा",
+   "covered": true
+  },
+  "tk_mkt_verify_pay": {
+   "en": "Confirm a payment made to the company",
+   "mr": "कंपनीला केलेल्या पेमेंटची पुष्टी करा",
+   "covered": false
+  },
+  "tk_mkt_handover": {
+   "en": "All paid: record the handover",
+   "mr": "सर्व पेमेंट झाले: हस्तांतरण नोंदवा",
+   "covered": false
+  },
+  "tk_mkt_ready": {
+   "en": "Lift ready: ask for the AIEC inspection",
+   "mr": "लिफ्ट तयार: AIEC तपासणी मागा",
+   "covered": false
+  },
+  "tk_mkt_fix": {
+   "en": "Fix the inspection points, then ask again",
+   "mr": "तपासणीचे मुद्दे दुरुस्त करा, मग पुन्हा मागा",
+   "covered": false
+  },
+  "tk_mkt_inspect": {
+   "en": "Inspect a Marketplace lift before handover",
+   "mr": "हस्तांतरणापूर्वी मार्केटप्लेस लिफ्ट तपासा",
+   "covered": false
+  },
+  "tk_mkt_introduce": {
+   "en": "Share the customer\\'s contact with the company",
+   "mr": "ग्राहकाचा संपर्क कंपनीला द्या",
+   "covered": false
+  },
+  "tk_mkt_hold": {
+   "en": "The picked company cannot take jobs now: hold the pick",
+   "mr": "निवडलेली कंपनी आता काम घेऊ शकत नाही: निवड थांबवा",
+   "covered": false
+  },
+  "tk_mkt_followup": {
+   "en": "Marketplace job is quiet: call the customer and the companies",
+   "mr": "मार्केटप्लेस काम थांबले आहे: ग्राहक आणि कंपन्यांना फोन करा",
+   "covered": false
+  },
+  "tk_chat_obstacle": {
+   "en": "Work is stuck: help",
+   "mr": "काम अडले आहे: मदत करा",
+   "covered": false
+  },
+  "tk_chat_obstacle_late": {
+   "en": "Work stuck for over a day",
+   "mr": "एक दिवसापेक्षा जास्त काम अडले",
+   "covered": false
+  },
+  "tk_chat_followup": {
+   "en": "Follow-up due",
+   "mr": "पाठपुरावा करायचा",
+   "covered": false
+  },
+  "tk_chat_appt": {
+   "en": "Answer an appointment",
+   "mr": "भेटीला उत्तर द्या",
+   "covered": false
+  },
+  "tk_appt_today": {
+   "en": "Appointment today",
+   "mr": "आज भेट",
+   "covered": false
+  },
+  "tk_plan_today": {
+   "en": "Work planned for today",
+   "mr": "आजचे नियोजित काम",
+   "covered": false
+  },
+  "tk_backup_due": {
+   "en": "Save a backup of company data",
+   "mr": "कंपनी डेटाचा बॅकअप जतन करा",
+   "covered": false
+  },
+  "tk_approve_key": {
+   "en": "Approve a new phone",
+   "mr": "नवीन फोन मंजूर करा",
+   "covered": true
+  },
+  "tk_amc_visit": {
+   "en": "Do service visit",
+   "mr": "सर्व्हिस भेट करा",
+   "covered": true
+  },
+  "tk_amc_renew": {
+   "en": "Renew maintenance contract",
+   "mr": "देखभाल कराराचे नूतनीकरण करा",
+   "covered": false
+  },
+  "tk_assign_ticket": {
+   "en": "Choose who fixes the problem",
+   "mr": "समस्या कोण दुरुस्त करेल ते ठरवा",
+   "covered": true
+  },
+  "tk_work_ticket": {
+   "en": "Fix the problem",
+   "mr": "समस्या दुरुस्त करा",
+   "covered": false
+  },
+  "tk_confirm_ticket": {
+   "en": "Check the problem is fixed",
+   "mr": "समस्या दुरुस्त झाली ते तपासा",
+   "covered": false
+  },
+  "tk_escalated": {
+   "en": "Work is stuck — help needed",
+   "mr": "काम अडकले आहे — मदत हवी",
+   "covered": false
+  },
+  "tk_second_approval": {
+   "en": "Second approval needed",
+   "mr": "दुसरी मंजुरी हवी",
+   "covered": false
+  },
+  "tk_approve_pay": {
+   "en": "Approve technician pay",
+   "mr": "तंत्रज्ञाचे पैसे मंजूर करा",
+   "covered": true
+  },
+  "tk_pay_tech": {
+   "en": "Pay technician",
+   "mr": "तंत्रज्ञाला पैसे द्या",
+   "covered": false
+  },
+  "tk_pay_dispute": {
+   "en": "Answer pay question",
+   "mr": "पैशांच्या प्रश्नाचे उत्तर द्या",
+   "covered": false
+  },
+  "tk_training": {
+   "en": "Finish your training",
+   "mr": "तुमचे प्रशिक्षण पूर्ण करा",
+   "covered": false
+  },
+  "tk_onb_profile": {
+   "en": "Fill in your profile",
+   "mr": "तुमची प्रोफाइल भरा",
+   "covered": false
+  },
+  "tk_check_docs": {
+   "en": "Check new worker\\'s documents",
+   "mr": "नवीन कर्मचाऱ्याची कागदपत्रे तपासा",
+   "covered": false
+  },
+  "tk_onboarding": {
+   "en": "Finish onboarding",
+   "mr": "ऑनबोर्डिंग पूर्ण करा",
+   "covered": false
+  },
+  "tk_reassign_work": {
+   "en": "Give this work to someone else",
+   "mr": "हे काम दुसऱ्याला द्या",
+   "covered": false
+  },
+  "tk_rate_work": {
+   "en": "Rate the work",
+   "mr": "कामाला रेटिंग द्या",
+   "covered": false
+  },
+  "tk_rate_crew": {
+   "en": "Rate your crew",
+   "mr": "तुमच्या टीमला रेटिंग द्या",
+   "covered": false
+  },
+  "tk_promotion_ready": {
+   "en": "Promotion ready",
+   "mr": "बढती तयार",
+   "covered": false
+  },
+  "tk_strike_appeal": {
+   "en": "Decide a strike appeal",
+   "mr": "स्ट्राइक अपीलवर निर्णय",
+   "covered": false
+  },
+  "tk_review_meeting": {
+   "en": "Meet the worker (3 strikes)",
+   "mr": "कर्मचाऱ्याला भेटा (3 स्ट्राइक)",
+   "covered": false
+  },
+  "tk_suspend_review": {
+   "en": "Decide on suspension (4 strikes)",
+   "mr": "निलंबनावर निर्णय (4 स्ट्राइक)",
+   "covered": false
+  },
+  "tk_spot_check": {
+   "en": "Spot-check a photo",
+   "mr": "फोटोची अचानक तपासणी",
+   "covered": true
+  },
+  "tk_pick_applicant": {
+   "en": "Choose who gets the job",
+   "mr": "काम कोणाला द्यायचे ते ठरवा",
+   "covered": true
+  },
+  "tk_job_open": {
+   "en": "New job for you",
+   "mr": "तुमच्यासाठी नवीन काम",
+   "covered": false
+  },
+  "tk_post_nobody": {
+   "en": "Nobody applied for a job",
+   "mr": "कोणीही अर्ज केला नाही",
+   "covered": false
+  },
+  "tk_post_job": {
+   "en": "Find a team lead (post the job)",
+   "mr": "टीम प्रमुख शोधा (काम पोस्ट करा)",
+   "covered": false
+  }
+ }
+}

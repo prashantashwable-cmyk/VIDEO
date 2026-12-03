@@ -1,0 +1,73 @@
+"""Turn task-walker logs into narrated scripts (same format as the training scripts).
+Usage: python3 walk2script.py <walk.json> <role title (Marathi)> <role id> <out.json> [role in English]
+One video per role: each task becomes a chapter, each step a scene. Narration = the app's own on-screen instruction
+for that step + what was done on it (photo, location, option chosen, save). Latin names are spoken in Marathi where
+known, otherwise left to the screen; project codes are not read out."""
+import json, os, re, sys
+
+walk_path, role_title, role_id, out_path = sys.argv[1:5]
+role_en = sys.argv[5] if len(sys.argv) > 5 else ''
+walk = json.load(open(walk_path, encoding='utf-8'))
+
+NAMES = {'Mrs. Kale': 'मिसेस काळे', 'Ganesh Kale': 'गणेश काळे', 'Raju Pawar': 'राजू पवार', 'Vijay Shinde': 'विजय शिंदे',
+         'Mahesh Shinde': 'महेश शिंदे', 'Priya Kulkarni': 'प्रिया कुलकर्णी', 'Meena Joshi': 'मीना जोशी', 'Sunita Patil': 'सुनीता पाटील',
+         'Ramesh Jadhav': 'रमेश जाधव', 'Sachin More': 'सचिन मोरे', 'Sunil Gaikwad': 'सुनील गायकवाड', 'Kaveri Lift Supply': 'कावेरी लिफ्ट सप्लाय',
+         'Om Elevator Services': 'ओम एलिव्हेटर सर्व्हिसेस', 'Shree Lift Works': 'श्री लिफ्ट वर्क्स', 'HEAD QUARTER': 'हेड क्वार्टर'}
+KEEP = {'mm', 'IS', 'AIEC', 'QC', 'PIN', 'UPI', 'UTR', 'GST', 'AMC', 'SOS', 'QR', 'OTP', 'GPS', 'EMI', 'CSV', 'WhatsApp'}
+
+def speakable(t):
+    for en, mr in NAMES.items(): t = t.replace(en, mr)
+    t = re.sub(r'\bAIEC-P\d+\b', '', t)                                   # project codes stay on screen only
+    t = re.sub(r'\b(Mr|Mrs|Ms)\.\s*[A-Z][a-z]+\b', '', t)                 # other customer names: on screen only
+    t = re.sub(r'[A-Za-z][A-Za-z.]*', lambda m: m.group(0) if m.group(0) in KEEP else '', t)
+    t = re.sub(r'[^ऀ-ॿA-Za-z0-9₹%,.!?;:()\-–—/ ]', ' ', t)      # emojis and symbols out
+    t = re.sub(r'\s+([,.!?])', r'\1', re.sub(r'\s+', ' ', t)).strip(' ,;:-–—')
+    return t
+
+def action_words(acts):
+    out = []
+    for a in acts:
+        if a == 'photo': out.append('फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.')
+        elif a == 'gps': out.append('माझे ठिकाण घ्या दाबा.')
+        elif a == 'fill': out.append('माहिती भरा.')
+        elif a.startswith('choose:'):
+            c = speakable(a[7:])
+            if c and len(c) < 60: out.append(f'{c}, हे निवडा.')
+        elif a.startswith('open:'):
+            c = speakable(re.sub(r'^\W*\d+\.\s*', '', a[5:]))
+            out.append(f'{c}, ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' if c else 'आत्ताची पायरी उघडा.')
+        elif a == 'stagedone': out.append('ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.')
+        elif a == 'tickall': out.append('प्रत्येक वस्तूवर टिक करा.')
+        elif a == 'yesall': out.append('प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.')
+        elif a.startswith('finish:'):
+            c = speakable(a[7:]); out.append(f'शेवटी {c} दाबा.' if c else 'शेवटी जतन करा.')
+    return ' '.join(out)
+
+chapters, markers = [], []
+tasks = [t for t in walk['tasks'] if t['steps']]
+for ti, task in enumerate(tasks, 1):
+    title = speakable(task['title'].replace('←', '')) or f'काम {ti}'
+    scenes = []
+    for si, st in enumerate(task['steps'], 1):
+        text = speakable(st['text'])
+        if 'outcome' in st['actions']:
+            narr = text
+        else:
+            lead = f"पायरी {st['n'][0]}." if st.get('n') else ''
+            narr = ' '.join(x for x in [lead, text, action_words(st['actions'])] if x)
+            if st.get('n') and st['n'][0] < st['n'][1]: narr += ' मग पुढे दाबा.'
+        narr = re.sub(r'\s+', ' ', narr).strip()
+        if len(narr) < 6: narr = 'या पायरीवर स्क्रीन सांगेल ते करा.'
+        scenes.append({'id': f'{role_id}t{ti}s{si}', 'key': title[:48], 'narration': narr, 'k': st['key']})
+        if 't0' in st:  # recorded walk: each step runs until the next step starts (the tap on "next" stays in this step)
+            nxt = task['steps'][si]['t0'] if si < len(task['steps']) else st.get('t1', st['t0'] + 3) + 1.0
+            markers.append({'id': f'{role_id}t{ti}s{si}', 'start': st['t0'], 'end': nxt})
+    chapters.append({'id': f'{role_id}t{ti}', 'num': ti, 'title': title, 'title_en': role_en, 'scenes': scenes})
+json.dump({'title': f'{role_title} — माझी कामे, पायरी-पायरीने', 'language': 'mr', 'unit': ['काम', 'Task'],
+           'subtitle_en': 'Every task, step by step · Marathi', 'chapters': chapters},
+          open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+wdir = os.path.dirname(walk_path)
+if markers and os.path.exists(os.path.join(wdir, 'frames.json')):
+    json.dump(markers, open(os.path.join(wdir, 'markers.json'), 'w'), indent=1)
+    if not os.path.exists(os.path.join(wdir, 'focus.json')): json.dump([], open(os.path.join(wdir, 'focus.json'), 'w'))
+print(f'{out_path}: {len(chapters)} tasks, {sum(len(c["scenes"]) for c in chapters)} steps')

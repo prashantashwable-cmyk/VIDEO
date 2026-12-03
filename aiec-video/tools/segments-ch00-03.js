@@ -23,7 +23,7 @@ module.exports = (APP, HELPERS) => [
     { id: 'c1s5', run: async (A, d) => { await A.tap('ग्राहक किंवा बिल्डर', 1500);
         await A.spread(['नवीन चौकशी', '4 प्रश्नांत अंदाजे किंमत', 'माझ्याकडे ऑफिसचा लॉगिन कोड आहे'], d, (t, ms) => A.hl(t, ms, { card: true })); await A.clear(); } },
     { id: 'c1s6', run: async (A, d) => { await A.tap(A.bt('←'), 1100); await A.tap('आमच्यासोबत जोडा', 1500);
-        await A.hlRect(await A.page.evaluate(() => { const m = document.querySelector('main') || document.body; const q = m.getBoundingClientRect(); return { left: q.left + 8, top: 120, width: q.width - 16, height: 560 }; }), 0); } },
+        await A.hl(A.page.locator('button').filter({ hasText: 'तंत्रज्ञ / बसवणारे' }).first(), 0, { card: true }); } },
     { id: 'c1s7', run: async (A, d) => { await A.clear(); await A.tap(A.bt('←'), 1100); await A.tap('कर्मचारी लॉगिन', 1500);
         await A.spread(['माझ्याकडे ऑफिसचा लॉगिन कोड आहे', 'ऑफिसकडून आलेली माझी फाइल उघडा'], d, (t, ms) => A.hl(t, ms, { card: true })); await A.clear(); } },
     { id: 'c1s8', run: async (A, d) => { await A.tap(A.bt('←'), 1100);

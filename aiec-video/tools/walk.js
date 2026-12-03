@@ -1,0 +1,210 @@
+// Task walker: does a role's real tasks in Practice mode, step by step, and logs every step's on-screen instruction.
+// Usage: node walk.js <practiceName> <outDir> [maxTasks=8] [record=0] [durations.json]
+//  record=0: log only (walk.json).  record=1: full-screen 1080x1920 screencast too, holding each step for its narration.
+// Photos use Chrome's fake camera (Practice data only); GPS is set to Pune. Nothing real is sent from Practice mode.
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const APP = 'https://prashantashwable-cmyk.github.io/UNLIT-GPT-HTML/AIEC-Elevator-OS.html';
+const [who, outDir, maxArg, recArg, durPath] = process.argv.slice(2);
+const MAX = +(maxArg || 8), REC = recArg === '1';
+// GPS: Pune by default; GEO=lat,lng puts the phone at a practice site (e.g. Sai Hospital, Hadapsar for the technician's check-in)
+const GEO = process.env.GEO ? (([a, b]) => ({ latitude: +a, longitude: +b }))(process.env.GEO.split(',')) : { latitude: 18.5204, longitude: 73.8567 };
+const DUR = durPath && fs.existsSync(durPath) ? JSON.parse(fs.readFileSync(durPath, 'utf8')) : {};
+fs.mkdirSync(path.join(outDir, 'frames'), { recursive: true });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const norm = s => (s || '').replace(/\s+/g, ' ').trim();
+const keyOf = s => norm(s).replace(/[0-9०-९]+/g, '#').slice(0, 120);
+
+const UTIL = /मार्गदर्शन ऐका|पुन्हा|^🎤|^←|पुढे|फोटो घ्या|पुन्हा घ्या|आणखी घ्या|हा फोटो वापरा|^🔊|^❓|^🆘|^🚪|^📤|^म$|^EN$|^हि$|दाबा$|सर्व माहिती ऐका|^✕|^✖/;
+const BAD = /❌|⛔|करता येत नाही|गहाळ|खराब|अडचण|नाकार|नाही,|रद्द|थांबवा|बंद करा|हटवा|काढा|असुरक्षित|वाद नोंदवा|धोका|घटना|समस्या कळवा|होल्ड/;
+
+(async () => {
+  const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
+  const ctx = await browser.newContext({ viewport: REC ? { width: 1080, height: 1920 } : { width: 430, height: 932 }, locale: 'mr-IN',
+    permissions: ['camera', 'geolocation', 'microphone'], geolocation: GEO });
+  if (REC) await ctx.addInitScript(() => { const add = () => { if (document.getElementById('__z')) return; const st = document.createElement('style'); st.id = '__z';
+    st.textContent = 'html{zoom:2.25 !important}'; (document.head || document.documentElement).appendChild(st); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); });
+  const page = await ctx.newPage(); page.setDefaultTimeout(4000);
+  page.on('dialog', d => d.accept().catch(() => {}));
+  await page.goto(APP, { waitUntil: 'networkidle', timeout: 60000 });
+  await page.getByText('सराव मोड').first().waitFor({ timeout: 20000 }); await sleep(900);
+  await page.getByText('सराव मोड').first().click(); await sleep(900);
+  await page.getByText(who).first().click(); await sleep(700);
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: '1', exact: true }).click();
+  await sleep(1300);
+  for (const n of [/मला मान्य आहे/, /वगळा/, /समजले/, /नको, धन्यवाद/]) await page.getByRole('button', { name: n }).first().click({ timeout: 900 }).catch(() => {});
+  // privacy: show the owner's personal name as HEAD QUARTER (read from the app, never stored)
+  await page.evaluate(() => { const fix = () => { try { const me = App.me; if (!me || me.role !== 'owner') return;
+    const real = me.realName || (typeof APP_OWNER !== 'undefined' ? APP_OWNER : ''); if (!real || 'HEAD QUARTER'.includes(real) || real.length < 3) return;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.includes(real)) n.nodeValue = n.nodeValue.split(real).join('HEAD QUARTER'); } catch (e) {} };
+    new MutationObserver(fix).observe(document.body, { childList: true, subtree: true, characterData: true }); fix(); });
+
+  // recording
+  const frames = [], marks = [], focus = [];
+  let cdp = null;
+  if (REC) {
+    cdp = await ctx.newCDPSession(page);
+    cdp.on('Page.screencastFrame', async f => { const file = `f${String(frames.length).padStart(5, '0')}.jpg`;
+      fs.writeFileSync(path.join(outDir, 'frames', file), Buffer.from(f.data, 'base64')); frames.push({ file, t: f.metadata.timestamp });
+      cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
+    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: 1080, maxHeight: 1920 });
+  }
+  const mainText = () => page.evaluate(() => (document.querySelector('main') || document.body).innerText.replace(/\s+/g, ' ').trim()).catch(() => '');
+  const stepNo = async () => { const m = /पायरी (\d+) \/ (\d+)/.exec(await mainText()); return m ? [+m[1], +m[2]] : null; };
+  const vis = async loc => (await loc.count()) && (await loc.first().isVisible().catch(() => false));
+  const click = async (loc, wait = 900) => { try { await loc.first().scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
+      if (REC) { const b = await loc.first().boundingBox().catch(() => null); if (b) focus.push({ t: Date.now() / 1000, top: b.y, h: b.height }); // caption avoids it
+        await loc.first().evaluate(e => { e.style.transition = 'box-shadow .15s'; e.style.boxShadow = '0 0 0 4px #c9a227, 0 0 0 9px rgba(201,162,39,.35)';
+        setTimeout(() => { e.style.boxShadow = ''; }, 900); }).catch(() => {}); await sleep(450); }
+      await loc.first().click({ timeout: 3000 }); await sleep(wait); return true; } catch (e) { return false; } };
+  // narration time estimate (SYSPIN Marathi speaks ~11 characters a second); only Devanagari, digits and kept acronyms are spoken
+  const spoken = t => norm((t || '').replace(/[^\u0900-\u097F0-9A-Z,.!? ]/g, ' ')).length;
+  const say = t => spoken(t) / 11;
+  const ACT = { photo: 'फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.', gps: 'माझे ठिकाण घ्या दाबा.', fill: 'माहिती भरा.',
+    tickall: 'प्रत्येक वस्तूवर टिक करा.', yesall: 'प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.' };
+  const actSecs = acts => say(acts.map(a => (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : '')).join(' '));
+
+  // the instruction a viewer should hear for this step: the app's own words, without buttons/boilerplate
+  const instruction = async () => page.evaluate(() => {
+    const m = document.querySelector('main'); if (!m) return '';
+    const skip = /मार्गदर्शन ऐका|आपोआप जतन होते|^पायरी \d|^पुढे|^←/;
+    const out = []; const seen = new Set();
+    for (const el of m.querySelectorAll('h1,h2,h3,p,li,.q,.hint,.note,label,legend,.big,b,strong')) {
+      if (el.closest('button') || el.offsetParent === null) continue;
+      const t = el.innerText.replace(/\s+/g, ' ').trim();
+      if (!t || t.length < 4 || t.length > 220 || skip.test(t) || seen.has(t)) continue;
+      if ([...seen].some(s => s.includes(t))) continue;
+      seen.add(t); out.push(t); if (out.join(' ').length > 360) break;
+    }
+    return out.map(t => /[.!?।:]$/.test(t) ? t : t + '.').join(' ');
+  });
+
+  async function photo() { // take every photo a step asks for (one per camera button), with the fake camera
+    const cams = page.locator('main button[data-a=cam]:visible'); const n = await cams.count(); let took = false;
+    for (let i = 0; i < n && i < 8; i++) {
+      const btn = page.locator('main button[data-a=cam]:visible').nth(i);
+      const slot = await btn.evaluate(e => { const c = e.closest('div,section,li'); return c ? c.innerText : ''; }).catch(() => '');
+      const m = /📷\s*(\d+)\s*\/\s*(\d+)/.exec(slot); if (m && +m[1] >= +m[2]) continue;
+      await click(btn, 1600); await click(page.locator('[data-x=shot]'), 1400);
+      if (await click(page.locator('button').filter({ hasText: 'हा फोटो वापरा' }), 1000)) took = true;
+      else await click(page.locator('#ov button').filter({ hasText: '✖' }), 500);
+    }
+    return took;
+  }
+  async function fill() {
+    let did = false;
+    for (const el of await page.locator('main input:visible, main textarea:visible').all()) {
+      const ty = (await el.getAttribute('type')) || 'text'; if (['file', 'checkbox', 'radio', 'range', 'hidden'].includes(ty)) continue;
+      if (await el.inputValue().catch(() => 'x')) continue;
+      // a sensible number for measured values: inside the stated range ("मान्य 45% ते 50%"), just above a minimum, below a maximum
+      const ctxt = await el.evaluate(e => { let c = e.parentElement; for (let i = 0; i < 3 && c && c.innerText.length < 40; i++) c = c.parentElement; return c ? c.innerText : ''; }).catch(() => '');
+      let num = '1000'; const rg = /(\d+(?:\.\d+)?)\s*%?\s*(?:ते|-|–)\s*(\d+(?:\.\d+)?)/.exec(ctxt), mn = /किमान\s*(\d+(?:\.\d+)?)/.exec(ctxt), mx = /(?:कमाल|जास्तीत जास्त)\s*(\d+(?:\.\d+)?)/.exec(ctxt);
+      if (rg) num = String(Math.round((+rg[1] + +rg[2]) / 2)); else if (mn) num = String(Math.round(+mn[1] * 1.1)); else if (mx) num = String(Math.round(+mx[1] * 0.8));
+      const val = ty === 'tel' ? '9822000099' : ty === 'number' || (await el.getAttribute('inputmode')) === 'decimal' || (await el.getAttribute('inputmode')) === 'numeric' ? num : ty === 'date' ? new Date().toISOString().slice(0, 10) : ty === 'email' ? 'demo@example.com' : 'नमुना माहिती';
+      await el.fill(val).catch(() => {}); did = true;
+    }
+    for (const el of await page.locator('main select:visible').all()) { const opts = await el.locator('option').count(); if (opts > 1) { await el.selectOption({ index: 1 }).catch(() => {}); did = true; } }
+    for (const el of await page.locator('main input[type=checkbox]:visible').all()) { if (!(await el.isChecked().catch(() => true))) { await el.check().catch(() => {}); did = true; } }
+    return did;
+  }
+  let lessons = ''; // training: the lessons just shown; a quiz answer is the option that best matches them
+  const words = t => (t.match(/[\u0900-\u097F]{3,}/g) || []);
+  async function choose(avoid) { // pick the first sensible option on the step
+    const btns = await page.locator('main button:visible').all(); const cands = [];
+    for (const b of btns) { const t = norm(await b.innerText().catch(() => '')); if (!t || UTIL.test(t) || avoid.has(t)) continue;
+      const on = await b.evaluate(e => e.classList.contains('on') || e.getAttribute('aria-pressed') === 'true' || e.classList.contains('sel')).catch(() => false);
+      cands.push({ b, t, on, good: /✅|👍|हो\b|होय|मंजूर|मान्य|स्वीकार|पूर्ण|ठीक|बरोबर/.test(t), bad: BAD.test(t) }); }
+    if (cands.some(c => c.on)) return null;
+    if (lessons && cands.length >= 2 && cands.every(c => /^\W/.test(c.t))) { // quiz: most words shared with the lessons wins
+      const L = new Set(words(lessons)); const sc = c => words(c.t).filter(w => L.has(w)).length / Math.sqrt(words(c.t).length || 1);
+      const best = cands.filter(c => !UTIL.test(c.t)).sort((a, b) => sc(b) - sc(a))[0];
+      if (best && sc(best) > 0) { await click(best.b, 700); return best.t; } }
+    const goods = cands.filter(c => c.good && !c.bad).sort((a, b) => (/^✅/.test(b.t) - /^✅/.test(a.t)) || a.t.length - b.t.length);
+    const pick = goods[0] || cands.find(c => !c.bad);
+    if (!pick) return null; await click(pick.b, 700); return pick.t;
+  }
+  const nextBtn = () => page.locator('[data-a=wizNext]');
+  const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ });
+
+  const log = { who, tasks: [] };
+  const seen = new Set(); let idle = 0;
+  const goHome = async () => { await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(async () => {
+      await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 1500 }).catch(() => {}); await sleep(700);
+      await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(() => {}); });
+    await sleep(900); await page.evaluate(() => window.scrollTo(0, 0)); await sleep(300); };
+  // every task in today's plan (rows like "09:00 ✅ …"), then whatever "Start my next task" opens
+  const planRows = async () => page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).allInnerTexts().catch(() => []);
+  for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 2; tries++) {
+    await goHome();
+    const more = page.locator('main button:visible').filter({ hasText: /नियोजनात आणखी/ }); if (await vis(more)) await click(more, 800);
+    const rows = (await planRows()).map(norm).filter(r => !seen.has(r.replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50)));
+    let opener;
+    if (rows.length) opener = page.locator('main button:visible').filter({ hasText: rows[0].slice(0, 30) }).first();
+    else { opener = page.getByRole('button', { name: /माझे पुढचे काम सुरू करा/ }).first(); if (!(await vis(opener))) break; }
+    const rowKey = rows.length ? rows[0].replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50) : null;
+    const before = await mainText();
+    await click(opener, 1600);
+    const title = norm(await page.locator('header.top').innerText().catch(() => '')).replace(/[📤🔊❓🔔🚪]|\b\d+\b|^म | म /g, ' ').trim();
+    const task = { title, steps: [], result: 'open' }; lessons = '';
+    let lastSig = '', same = 0; const opened = new Set();
+    for (let si = 0; si < 14; si++) {
+      const sn = await stepNo(); const text = await instruction();
+      if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
+      if (!sn && /झाले!/.test(await mainText())) { // the app's own outcome screen: "done, what happened, what happens next"
+        task.steps.push({ n: null, text, key: keyOf(text), actions: ['outcome'], t0: Date.now() / 1000, hold: REC ? Math.max(3, say(text) + 0.8) : 0 });
+        if (REC) await sleep(task.steps.at(-1).hold * 1000); task.steps.at(-1).t1 = Date.now() / 1000; task.result = 'done'; break; }
+      if (!sn) { // a list of stages (installation): open the current stage (▶️); its own steps follow in this task
+        const cur = page.locator('main button:visible').filter({ hasText: /^\s*▶️\s*\d+\./ });
+        if (await vis(cur)) { const label = norm(await cur.first().innerText()); if (opened.has(label)) { task.result = 'stuck'; break; }
+          if (opened.size) { // one stage is shown in full; back on the list, that stage now has its tick and the next one is open
+            const st = { n: null, text: '', key: 'stagedone', actions: ['stagedone'], t0: Date.now() / 1000 };
+            if (REC) await sleep(Math.max(3, actSecs(st.actions) + 0.6) * 1000); st.t1 = Date.now() / 1000; task.steps.push(st); task.result = 'done'; break; }
+          opened.add(label);
+          const st = { n: null, text, key: keyOf(text), actions: ['open:' + label.replace(/^\W*/, '')], t0: Date.now() / 1000 };
+          if (REC) await sleep(Math.max(2.5, say(text) + 0.4) * 1000);
+          st.ta = Date.now() / 1000; await click(cur, 1500);
+          if (REC) await sleep(Math.max(0.8, actSecs(st.actions) + 0.5 - (Date.now() / 1000 - st.ta)) * 1000);
+          st.t1 = Date.now() / 1000; task.steps.push(st); continue; } }
+      const sig = (sn ? sn.join('/') : '') + text.slice(0, 80);
+      same = sig === lastSig ? same + 1 : 0; lastSig = sig;
+      if (same >= 2) { task.result = 'stuck'; break; }
+      const avoidSet = new Set(same === 1 && task.steps.length ? (task.steps.at(-1).actions.filter(a => a.startsWith('choose:')).map(a => a.slice(7))) : []);
+      const step = { n: sn, text, key: keyOf(text), actions: [], t0: Date.now() / 1000 };
+      if (!sn) step.buttons = (await page.locator('main button:visible').allInnerTexts().catch(() => [])).map(norm).slice(0, 30);
+      if (REC) { step.pre = Math.max(2.5, say(`पायरी ${sn ? sn[0] : ''}. ${text}`) + 0.4); await sleep(step.pre * 1000); step.ta = Date.now() / 1000; }
+      if (await photo()) step.actions.push('photo');
+      const loc = page.locator('main button').filter({ hasText: /माझे ठिकाण घ्या|ठिकाण घ्या|लोकेशन घ्या/ });
+      if (await vis(loc)) { await click(loc, 1500); step.actions.push('gps'); }
+      if (await fill()) step.actions.push('fill');
+      const boxes = page.locator('main button:visible').filter({ hasText: /^\s*⬜/ }); const nb = await boxes.count();
+      for (let i = 0; i < nb && i < 20; i++) { await click(page.locator('main button:visible').filter({ hasText: /^\s*⬜/ }).first(), 350); }
+      if (nb) step.actions.push('tickall');
+      // several yes/no checks on one step: answer each with the positive option
+      const yes = page.locator('main button:visible').filter({ hasText: /^\s*(✅ होय|✅ हो|👍 हो|✅ ठीक|✅ पास|✅ बरोबर)\s*$/ }); const ny = await yes.count();
+      if (ny > 1) { for (let i = 0; i < ny && i < 20; i++) await click(yes.nth(i), 300); step.actions.push('yesall'); }
+      const ch = await choose(avoidSet); if (ch) step.actions.push('choose:' + ch);
+      if (REC) { const post = actSecs(step.actions) + (sn && sn[0] < sn[1] ? say(' मग पुढे दाबा.') : 0) + 0.5;
+        const left = post - (Date.now() / 1000 - step.ta); await sleep(Math.max(0.8, left) * 1000); }
+      step.t1 = Date.now() / 1000; task.steps.push(step);
+      if (await vis(nextBtn())) { await click(nextBtn(), 1200); continue; }
+      const fin = finishBtn();
+      if (await vis(fin)) { const ft = norm(await fin.first().innerText()); await click(fin, 1600); step.actions.push('finish:' + ft); }
+      const after = await mainText();
+      if (!(await stepNo()) && after !== before) { task.result = 'done'; break; }
+      if (!(await stepNo())) { task.result = 'done-or-left'; break; }
+    }
+    if (rowKey) seen.add(rowKey);
+    const tkey = task.title.replace(/AIEC-P\d+|\b(Mr|Mrs|Ms)\.\s*\S+/g, ' ').replace(/[^\u0900-\u097FA-Za-z ]/g, ' ').replace(/माझी|माझे|माझ्यासाठी/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
+    if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
+    if (seen.has('T:' + tkey)) { console.log(`skip repeat: ${tkey}`); continue; }
+    seen.add('T:' + tkey); log.tasks.push(task); ti++;
+    console.log(`task ${ti}: ${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
+    if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }
+  }
+  if (REC) { await sleep(400); await cdp.send('Page.stopScreencast'); await sleep(300); fs.writeFileSync(path.join(outDir, 'frames.json'), JSON.stringify(frames)); fs.writeFileSync(path.join(outDir, 'focus.json'), JSON.stringify(focus)); }
+  fs.writeFileSync(path.join(outDir, 'walk.json'), JSON.stringify(log, null, 1));
+  await browser.close();
+})();
