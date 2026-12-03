@@ -43,6 +43,7 @@ def action_words(acts):
         elif a == 'photo': out.append('फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.')
         elif a == 'gps': out.append('माझे ठिकाण घ्या दाबा.')
         elif a == 'fill': out.append('माहिती भरा.')
+        elif a == 'renew': out.append('नवीन परवान्यावरची वैध तारीख निवडा, आणि जतन करा.')
         elif a.startswith('choose:'):
             c = speakable(a[7:])
             if c and len(c) < 60: out.append(f'{c}, हे निवडा.')

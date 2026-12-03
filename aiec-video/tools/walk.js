@@ -18,7 +18,7 @@ const norm = s => (s || '').replace(/\s+/g, ' ').trim();
 const tkeyOf = t => t.replace(/AIEC-P\d+|\b(Mr|Mrs|Ms)\.\s*\S+/g, ' ').replace(/[^\u0900-\u097FA-Za-z ]/g, ' ').replace(/माझी|माझे|माझ्यासाठी/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
 const keyOf = s => norm(s).replace(/[0-9०-९]+/g, '#').slice(0, 120);
 
-const UTIL = /मार्गदर्शन ऐका|पुन्हा|^AIEC-P\d+$|प्रकल्प उघडा|^🎤|^←|पुढे|फोटो घ्या|पुन्हा घ्या|आणखी घ्या|हा फोटो वापरा|^🔊|^❓|^🆘|^🚪|^📤|^म$|^EN$|^हि$|दाबा$|सर्व माहिती ऐका|^✕|^✖/;
+const UTIL = /मार्गदर्शन ऐका|पुन्हा|^AIEC-P\d+$|प्रकल्प उघडा|^🎤|^←|पुढे|फोटो घ्या|पुन्हा घ्या|आणखी घ्या|हा फोटो वापरा|^🔊|^❓|^🆘|^🚪|^📤|^म$|^EN$|^हि$|SOS\s*दाबा$|सर्व माहिती ऐका|^✕|^✖/;
 const BAD = /❌|⛔|करता येत नाही|गहाळ|खराब|अडचण|नाकार|नाही,|रद्द|थांबवा|बंद करा|हटवा|काढून टाका|असुरक्षित|वाद नोंदवा|धोका|घटना|समस्या कळवा|होल्ड/;
 
 (async () => {
@@ -65,13 +65,13 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const spoken = t => norm((t || '').replace(/[^\u0900-\u097F0-9A-Z,.!? ]/g, ' ')).length;
   const say = t => spoken(t) / 11;
   const ACT = { count: 'अधिक चिन्ह दाबून संख्या लिहा.', answers: 'प्रत्येक प्रश्नाचे उत्तर निवडा.', signpad: 'येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.', photo: 'फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.', gps: 'माझे ठिकाण घ्या दाबा.', fill: 'माहिती भरा.',
-    tickall: 'प्रत्येक वस्तूवर टिक करा.', yesall: 'प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.' };
+    tickall: 'प्रत्येक वस्तूवर टिक करा.', renew: 'नवीन परवान्यावरची वैध तारीख निवडा, आणि जतन करा.', yesall: 'प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.' };
   const actSecs = acts => say(acts.map(a => (a.startsWith('preset:') ? 'ॲपने आधीच ' + a.slice(7) + ' निवडले आहे. बरोबर असेल तर तसेच ठेवा.' : '') || (a === 'signdone' ? 'तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.' : '') || (a.startsWith('sign:') ? a.slice(5) + ' दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' : '') || (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : '')).join(' '));
 
   // the instruction a viewer should hear for this step: the app's own words, without buttons/boilerplate
   const instruction = async () => page.evaluate(() => {
     const m = document.querySelector('main'); if (!m) return '';
-    const skip = /मार्गदर्शन ऐका|आपोआप जतन होते|^पायरी \d|^पुढे|^←/;
+    const skip = /मार्गदर्शन ऐका|^\W*तुमचे काम या फोनवर आपोआप जतन होते\.?$|^पायरी \d|^पुढे|^←/;   // only the footer line: a lesson can say "आपोआप जतन होते" too
     const out = []; const seen = new Set();
     for (const el of m.querySelectorAll('h1,h2,h3,p,li,.q,.hint,.note,label,legend,.big,b,strong')) {
       if (el.closest('button') || el.offsetParent === null) continue;
@@ -109,14 +109,16 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   async function answerGroups() { // every unanswered question group on the step (tiles side by side): pick the sensible answer
     const picked = [];
     for (let k = 0; k < 10; k++) {
-      const found = await page.evaluate(badSrc => {
+      const found = await page.evaluate(([badSrc, first]) => {
         const BAD = new RegExp(badSrc); document.querySelectorAll('[data-walkpick]').forEach(e => e.removeAttribute('data-walkpick'));
         const btns = [...document.querySelectorAll('main button[aria-pressed]')].filter(b => b.offsetParent !== null);
         const groups = new Map(); for (const b of btns) { const p = b.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(b); }
+        // one question on the step (a quiz, a single choice) is choose()'s job: it knows the lessons and the good/bad options
+        if (first && [...groups.values()].filter(bs => bs.length >= 2 && !bs.some(b => b.getAttribute('aria-pressed') === 'true')).length < 2) return false;
         for (const bs of groups.values()) { if (bs.length < 2 || bs.some(b => b.getAttribute('aria-pressed') === 'true')) continue;
           const pick = bs.find(b => /✅|होय|हो\b|मंजूर|बरोबर|स्वीकार/.test(b.innerText) && !BAD.test(b.innerText)) || bs.find(b => !BAD.test(b.innerText));
           if (pick) { pick.setAttribute('data-walkpick', '1'); return (pick.innerText.split('\n').map(l => l.trim()).filter(l => /[\u0900-\u097FA-Za-z]/.test(l))[0]) || 'ok'; } }
-        return false; }, BAD.source).catch(() => false);
+        return false; }, [BAD.source, k === 0]).catch(() => false);
       if (!found || !(await click(page.locator('[data-walkpick="1"]'), 500))) break; picked.push(found);
     }
     // a counter (− 0 +) such as "how many floors": count up a few
@@ -131,6 +133,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       const ty = (await el.getAttribute('type')) || 'text'; if (['file', 'checkbox', 'radio', 'range', 'hidden'].includes(ty)) continue;
       const cur = await el.inputValue().catch(() => 'x');
       if (process.env.DEBUG && cur) console.log('skip filled', JSON.stringify([ty, await el.evaluate(e => (e.dataset.f || e.id || '')).catch(() => ''), cur]));
+      const renew = ty === 'date' && /expir|valid|मुदत/i.test(await el.evaluate(e => (e.id || '') + ' ' + (e.labels && e.labels[0] ? e.labels[0].innerText : '')).catch(() => '')) && cur && (new Date(cur) - Date.now()) < 90 * 864e5;
+      if (renew) { const d = new Date(); d.setFullYear(d.getFullYear() + 2); await el.fill(d.toISOString().slice(0, 10)).catch(() => {}); did = renewed = true; continue; }   // renewal: the new expiry date
       if (cur && !/^\s*\+?91\s*$/.test(cur)) continue;   // a bare "+91" prefix still needs the number
       // a sensible number for measured values: inside the stated range ("मान्य 45% ते 50%"), just above a minimum, below a maximum
       // the hint line right under the field ("किमान 1500 mm") comes first: the wider box can hold every field's hint
@@ -153,6 +157,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     for (const el of await page.locator('main input[type=checkbox]:visible').all()) { if (!(await el.isChecked().catch(() => true))) { await el.check().catch(() => {}); did = true; } }
     return did;
   }
+  let renewed = false; // a pre-filled expiry date was replaced (licence renewal)
   let lessons = ''; // training: the lessons just shown; a quiz answer is the option that best matches them
   const words = t => (t.match(/[\u0900-\u097F]{3,}/g) || []);
   async function choose(avoid) { // pick the first sensible option on the step
@@ -176,7 +181,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ }).filter({ hasNotText: BAD });
 
   const log = { who, tasks: [] };
-  const seen = new Set(); let idle = 0; const extras = (process.env.EXTRA || '').split('|').filter(Boolean);
+  const seen = new Set(); let idle = 0, reps = 0; const extras = (process.env.EXTRA || '').split('|').filter(Boolean);
   const goHome = async () => { await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(async () => {
       await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 1500 }).catch(() => {}); await sleep(700);
       await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(() => {}); });
@@ -189,27 +194,35 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     // EXTRA="label|label": home-screen flows that are a role's real work but never appear as a task (field staff's "add a new site")
     const extra = extras.shift();
     const rows = extra ? [] : (await planRows()).map(norm).filter(r => !seen.has(r.replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50)));
+    if (process.env.DEBUG) console.log('rows', JSON.stringify(await planRows()), '->', JSON.stringify(rows));
     let opener;
     if (extra) { opener = page.locator('main button:visible').filter({ hasText: extra }).first(); if (!(await vis(opener))) { console.log('no button: ' + extra); continue; } } else
     // match the task words only: in the page text the time and the icon touch ("09:00💰…"), so the time can't be part of the match
-    if (rows.length) opener = page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).filter({ hasText: rows[0].replace(/^\d{2}:\d{2}\s*\S*\s*/, '').slice(0, 24) }).first();
+    if (rows.length) opener = page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).filter({ hasText: rows[0].replace(/^\d{2}:\d{2}\s*\S*\s*/, '').replace(/\s*~\s*\d+\s*min.*$|\s*▶.*$/, '').trim().slice(0, 24) }).first();
     else { opener = page.getByRole('button', { name: /माझे पुढचे काम सुरू करा/ }).first(); if (!(await vis(opener))) break; }
     const rowKey = rows.length ? rows[0].replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50) : null;
     const before = await mainText();
     await click(opener, 1600);
     const title = norm(await page.locator('header.top').innerText().catch(() => '')).replace(/[📤🔊❓🔔🚪]|\b\d+\b|^म | म /g, ' ').trim();
     if (process.env.DEBUG) console.log('opened', JSON.stringify(rows[0] || 'next-task'), '->', title);
-    const task = { title, steps: [], result: 'open' }; lessons = ''; const HOLD = REC && !seen.has('T:' + tkeyOf(title)); // a repeat is done quickly, never shown
+    const task = { title, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && !seen.has('T:' + tkeyOf(title)); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
       const sn = await stepNo(); const text = await instruction();
       if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
+      // a shared page (the profile page opens for profile, training, licence): the wizard's "तुमचे काम: …" names the task
+      if (sn && !task.renamed && seen.has('T:' + tkeyOf(task.title))) { const mt = await mainText();
+        const ls = /धडा \d+ \/ \d+ · ([^.]+?)(?:\s💾|$)/.exec(mt);   // a lesson wizard is named by its lesson, whatever task opened it
+        const m = ls ? [0, 'प्रशिक्षण: ' + ls[1].trim()] : /📋\s*तुमचे काम:\s*([^:.]+?)\s*:/.exec(mt);
+        if (m && !seen.has('T:' + tkeyOf(m[1]))) { task.renamed = true; task.title = '← ' + m[1].trim(); task.steps = task.steps.filter(x => x.n); HOLD = REC; } }
       if (!sn && /झाले!/.test(await mainText())) { // the app's own outcome screen: "done, what happened, what happens next"
         const otext = await page.evaluate(() => (document.querySelector('main') || document.body).innerText).then(raw => { const out = [];
           for (const l of raw.split('\n').map(norm).filter(Boolean)) { if (/माझे पुढचे काम|प्रकल्प उघडा|^🏠|मुख्य$/.test(l)) break; out.push(/[.!?।:]$/.test(l) ? l : l + '.'); }
           return out.join(' '); }).catch(() => text);
         task.steps.push({ n: null, text: otext, key: keyOf(otext), actions: ['outcome'], t0: Date.now() / 1000, hold: REC ? Math.max(3, say(otext) + 0.8) : 0 });
         if (HOLD) await sleep(task.steps.at(-1).hold * 1000); task.steps.at(-1).t1 = Date.now() / 1000; task.result = 'done'; break; }
+      // a wizard that finished back on an overview page (profile: no "झाले!" screen) is done; the overview's next item is another task
+      if (!sn && task.steps.length && task.steps.at(-1).n && task.steps.at(-1).n[0] === task.steps.at(-1).n[1] && !opened.size && !(await vis(page.locator('main button:visible').filter({ hasText: /^\s*✍/ })))) { task.result = 'done'; break; }
       if (!sn) { // a list of signatures (handover): open the one still waiting for this person (✍️); its wizard follows
         const sg = page.locator('main button:visible').filter({ hasText: /^\s*✍️/ });
         if (!(await vis(sg)) && [...opened].some(k => k.startsWith('S:'))) { // back on the list after signing: every line now has its tick
@@ -244,7 +257,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (await signPad()) step.actions.push('signpad');
       const loc = page.locator('main button').filter({ hasText: /माझे ठिकाण घ्या|ठिकाण घ्या|लोकेशन घ्या/ });
       if (await vis(loc)) { await click(loc, 1500); step.actions.push('gps'); }
-      if (await fill()) step.actions.push('fill');
+      renewed = false; if (await fill()) step.actions.push(renewed ? 'renew' : 'fill');
       const boxes = page.locator('main button:visible').filter({ hasText: /^\s*⬜/ }); const nb = await boxes.count();
       for (let i = 0; i < nb && i < 20; i++) { await click(page.locator('main button:visible').filter({ hasText: /^\s*⬜/ }).first(), 350); }
       if (nb) step.actions.push('tickall');
@@ -259,6 +272,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (HOLD) { const post = actSecs(step.actions) + (sn && sn[0] < sn[1] ? say(' मग पुढे दाबा.') : 0) + 0.5;
         const left = post - (Date.now() / 1000 - step.ta); await sleep(Math.max(0.8, left) * 1000); }
       step.t1 = Date.now() / 1000; task.steps.push(step);
+      if (!sn && await stepNo()) continue;   // an overview button just opened a wizard: its step 1 is the next screen, not something to skip
       if (await vis(nextBtn())) { await click(nextBtn(), 1200); continue; }
       const fin = finishBtn();
       if (await vis(fin)) { const ft = norm(await fin.first().innerText()); await click(fin, 1600); step.actions.push('finish:' + ft); }
@@ -269,7 +283,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (rowKey) seen.add(rowKey);
     const tkey = tkeyOf(task.title);
     if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
-    if (seen.has('T:' + tkey)) { console.log(`skip repeat: ${tkey}`); continue; }
+    if (seen.has('T:' + tkey)) { console.log(`skip repeat: ${tkey}`); if (++reps >= 4) break; continue; }   // the same task keeps coming back: nothing new left
+    reps = 0;
     seen.add('T:' + tkey); log.tasks.push(task); ti++;
     console.log(`task ${ti}: ${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
     if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }
