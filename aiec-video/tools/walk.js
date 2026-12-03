@@ -60,7 +60,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (REC) { const b = await loc.first().boundingBox().catch(() => null); if (b) focus.push({ t: Date.now() / 1000, top: b.y, h: b.height }); // caption avoids it
         await loc.first().evaluate(e => { e.style.transition = 'box-shadow .15s'; e.style.boxShadow = '0 0 0 4px #c9a227, 0 0 0 9px rgba(201,162,39,.35)';
         setTimeout(() => { e.style.boxShadow = ''; }, 900); }).catch(() => {}); await sleep(450); }
-      await loc.first().click({ timeout: 3000 }); await sleep(wait); return true; } catch (e) { return false; } };
+      await loc.first().click({ timeout: 3000 }); await sleep(wait); return true; } catch (e) { if (process.env.DEBUG) console.log('click failed:', e.message.split('\n').slice(0, 14).join(' | ')); return false; } };
   // narration time estimate (SYSPIN Marathi speaks ~11 characters a second); only Devanagari, digits and kept acronyms are spoken
   const spoken = t => norm((t || '').replace(/[^\u0900-\u097F0-9A-Z,.!? ]/g, ' ')).length;
   const say = t => spoken(t) / 11;
@@ -128,7 +128,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (!pick) return null; await click(pick.b, 700); return pick.t;
   }
   const nextBtn = () => page.locator('[data-a=wizNext]');
-  const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ });
+  const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ }).filter({ hasNotText: BAD });
 
   const log = { who, tasks: [] };
   const seen = new Set(); let idle = 0;
@@ -138,17 +138,19 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     await sleep(900); await page.evaluate(() => window.scrollTo(0, 0)); await sleep(300); };
   // every task in today's plan (rows like "09:00 ✅ …"), then whatever "Start my next task" opens
   const planRows = async () => page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).allInnerTexts().catch(() => []);
-  for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 2; tries++) {
+  for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 6; tries++) {
     await goHome();
     const more = page.locator('main button:visible').filter({ hasText: /नियोजनात आणखी/ }); if (await vis(more)) await click(more, 800);
     const rows = (await planRows()).map(norm).filter(r => !seen.has(r.replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50)));
     let opener;
-    if (rows.length) opener = page.locator('main button:visible').filter({ hasText: rows[0].slice(0, 30) }).first();
+    // match the task words only: in the page text the time and the icon touch ("09:00💰…"), so the time can't be part of the match
+    if (rows.length) opener = page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).filter({ hasText: rows[0].replace(/^\d{2}:\d{2}\s*\S*\s*/, '').slice(0, 24) }).first();
     else { opener = page.getByRole('button', { name: /माझे पुढचे काम सुरू करा/ }).first(); if (!(await vis(opener))) break; }
     const rowKey = rows.length ? rows[0].replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50) : null;
     const before = await mainText();
     await click(opener, 1600);
     const title = norm(await page.locator('header.top').innerText().catch(() => '')).replace(/[📤🔊❓🔔🚪]|\b\d+\b|^म | म /g, ' ').trim();
+    if (process.env.DEBUG) console.log('opened', JSON.stringify(rows[0] || 'next-task'), '->', title);
     const task = { title, steps: [], result: 'open' }; lessons = ''; const HOLD = REC && !seen.has('T:' + tkeyOf(title)); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
@@ -174,7 +176,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (same >= 2) { task.result = 'stuck'; break; }
       const avoidSet = new Set(same === 1 && task.steps.length ? (task.steps.at(-1).actions.filter(a => a.startsWith('choose:')).map(a => a.slice(7))) : []);
       const step = { n: sn, text, key: keyOf(text), actions: [], t0: Date.now() / 1000 };
-      if (!sn) step.buttons = (await page.locator('main button:visible').allInnerTexts().catch(() => [])).map(norm).slice(0, 30);
+      step.buttons = (await page.locator('main button:visible').allInnerTexts().catch(() => [])).map(norm).slice(0, 30);
       if (HOLD) { step.pre = Math.max(2.5, say(`पायरी ${sn ? sn[0] : ''}. ${text}`) + 0.4); await sleep(step.pre * 1000); step.ta = Date.now() / 1000; }
       if (await photo()) step.actions.push('photo');
       const loc = page.locator('main button').filter({ hasText: /माझे ठिकाण घ्या|ठिकाण घ्या|लोकेशन घ्या/ });
