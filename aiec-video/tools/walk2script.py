@@ -22,6 +22,8 @@ def speakable(t):
     t = re.sub(r'(?<=\S)\s*→\s*(?=\S)', ' ते ', t)                      # "तळमजला → मजला 1" -> "तळमजला ते मजला 1"
     t = re.sub(r'(\d+)\s+(' + '|'.join(MONTHS) + r')\.?,?\s+(\d{4})', lambda m: f'{m.group(1)} {MONTHS[m.group(2)]} {m.group(3)}', t)
     for en, mr in NAMES.items(): t = t.replace(en, mr)
+    t = re.sub(r'\b[A-Z]{2,}(?:-[A-Z0-9]+){2,}\b', '', t)                 # document codes ("DWG-AIEC-P005-R1") too
+    t = re.sub(r'(\d)\s*मी\.(?=\s|$)', r'\1 मीटर', t)                        # "12531 मी." is metres, not "मी" (I)
     t = re.sub(r'\bAIEC-P\d+\b', '', t)                                   # project codes stay on screen only
     t = re.sub(r'\b(Mr|Mrs|Ms)\.\s*[A-Z][a-z]+\b', '', t)                 # other customer names: on screen only
     t = re.sub(r'[A-Za-z][A-Za-z.]*', lambda m: m.group(0) if m.group(0).rstrip('.') in KEEP else '', t)
@@ -29,6 +31,7 @@ def speakable(t):
     t = re.sub(r'\(\s*[/,.\-]*\s*\)', '', t)                               # "()" left where English was removed
     t = re.sub(r'\s+([,.!?])', r'\1', re.sub(r'\s+', ' ', t)).strip(' ,;:-–—')
     t = re.sub(r'([.!?])(\s*[.!?])+', r'\1', t)                         # "झाले!." -> "झाले!"
+    t = re.sub(r'[:;,]\s*([.!?])', r'\1', t)                              # "ड्रॉइंग: ." left by a removed code
     return re.sub(r'^[.!?,\s]+', '', t)
 
 def action_words(acts):

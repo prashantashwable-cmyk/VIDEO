@@ -12,7 +12,7 @@ declare -A MR=( [own]="मालक / हेड क्वार्टर" [adm]=
   [tec]="तंत्रज्ञ / बसवणारे" [fin]="वित्त / अकाउंट्स" [qc]="QC तपासणीस" [sup]="साहित्य पुरवठादार" [prt]="भागीदार कंपनी" [cus]="ग्राहक" )
 declare -A EN=( [own]="Owner / HQ" [adm]="Admin" [sal]="Sales" [fld]="Field staff" [tnw]="New technician"
   [tec]="Technician / installer" [fin]="Finance" [qc]="QC inspector" [sup]="Supplier" [prt]="Partner company" [cus]="Customer" )
-declare -A GEO=( [tec]="18.5089,73.9260" )
+declare -A GEO=( [tec]="18.5089,73.9260" [sup]="18.5975,73.7700" )   # Sai Hospital, Hadapsar · Mauli Heights, Wakad (practice sites)
 declare -A EXTRA=( [fld]="नवीन साइट जोडा" [cus]="समस्या कळवा" )   # real work that starts from a home-screen button, not from the task list   # the technician stands at his site (Sai Hospital, Hadapsar) for check-in
 ROLES=${*:-own adm sal fld tnw tec fin qc sup prt cus}
 role() {   # one role; any failing step stops this role only
