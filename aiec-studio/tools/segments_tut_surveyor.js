@@ -11,10 +11,11 @@ const S = { card: true, minW: 280, minH: 40 };      // smaller card (a row or a 
 const P = { pad: 6 };
 
 // run a mixed list: ['h', q, opts] highlight, ['t', q, after] tap, ['f', q, text] type, [fn] custom step
-const steps = (A, d, list) => A.spread(list, d, ([k, q, o]) => {
+// a tap clears the previous highlight first; typing rings the box being typed into
+const steps = (A, d, list) => A.spread(list, d, async ([k, q, o]) => {
   if (k === 'h') return A.hl(q, 1, o || {});
-  if (k === 't') return A.tap(q, o || 900);
-  if (k === 'f') return A.fill(q, o);
+  if (k === 't') { await A.clear(); return A.tap(q, o || 900); }
+  if (k === 'f') { await A.clear(); await A.hl(q, 1, { pad: 4 }); return A.fill(q, o); }
   return k(A);
 });
 
@@ -60,6 +61,7 @@ const sketch = async A => {
 
 // take one live-camera photo: tap the next "LIVE SHUTTER" (unless the camera is already open), then "Capture Photo"
 const shoot = async A => {
+  await A.clear();
   const open = await A.page.evaluate(() => [...document.querySelectorAll('button')].some(b => b.innerText.trim() === 'Capture Photo' && b.getBoundingClientRect().width > 0));
   if (!open) await A.tap({ rx: '^LIVE SHUTTER$' }, 1600);
   await A.tap({ rx: '^Capture Photo$' }, 1300);
@@ -109,7 +111,7 @@ module.exports = () => [
       await steps(A, d, [['t', { rx: '^GO TO PHOTO CHECKLIST$' }, 1300], ['h', 'ANTI-FRAUD PROTECTION:', S], ['t', { rx: '^UPLOAD FILE$' }, 1000],
         ['h', 'Gallery Image Selection Blocked', { card: true, minH: 300 }], ['t', { rx: '^SWITCH TO LIVE SHUTTER$' }, 1500], [shoot]]); } },
     { id: 't2n', run: async (A, d) => {
-      await steps(A, d, [['h', { rx: '^Stamp:' }, S], [shoot], [shoot], ['h', { rx: '^MEDIA:' }, S]]); } },
+      await steps(A, d, [['h', { rx: '^Stamp:' }, S], [shoot], [shoot], ['h', { rx: '/ 3 CAPTURED$' }, P]]); } },
     { id: 't2o', run: async (A, d) => {
       await steps(A, d, [['t', { rx: '^GO TO TRANSMISSION SUMMARY$' }, 1300], ['h', 'VERIFICATION BLUEPRINT SUMMARY', { card: true, minH: 300, block: 'start' }],
         ['h', 'GPS COORDINATES STAMP:', S], ['h', 'Watermarked Site Photographic Proofs', C]]); } },

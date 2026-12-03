@@ -88,16 +88,28 @@ const HELPERS = (GOLD) => {
     ripple(x, y) { const d = document.createElement('div'); d.className = '__rip'; d.style.left = x + 'px'; d.style.top = y + 'px';
       document.body.appendChild(d); setTimeout(() => d.remove(), 800); },
     el() { let d = document.querySelector('.__hl'); if (!d) { d = document.createElement('div'); d.className = '__hl'; document.body.appendChild(d); } return d; },
-    place(r, pad) { Object.assign(this.el().style, { left: (r.left - pad) + 'px', top: (r.top - pad) + 'px', width: (r.width + 2 * pad) + 'px', height: (r.height + 2 * pad) + 'px' }); },
-    track(t, pad = 5) { this.target = t; this.pad = pad; this.place(t.getBoundingClientRect(), pad);
-      if (!this.loop) { const f = () => { if (this.target && document.querySelector('.__hl')) this.place(this.target.getBoundingClientRect(), this.pad); requestAnimationFrame(f); }; this.loop = true; requestAnimationFrame(f); } },
+    place(r, pad) { Object.assign(this.el().style, { left: (r.left - pad) + 'px', top: (r.top - pad) + 'px', width: (r.width + 2 * pad) + 'px', height: (r.height + 2 * pad) + 'px', opacity: r.height < 10 ? 0 : 1 }); },
+    // the part of t that is really visible: cut by every scrolling or clipping parent (so a ring never covers a header)
+    vis(t) {
+      const r = t.getBoundingClientRect(); let L = r.left, T = r.top, R = r.right, B = r.bottom;
+      for (let x = t.parentElement; x && x !== document.body; x = x.parentElement) {
+        const s = getComputedStyle(x);
+        if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { const q = x.getBoundingClientRect(); L = Math.max(L, q.left); T = Math.max(T, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); }
+      }
+      return { left: L, top: T, width: Math.max(0, R - L), height: Math.max(0, B - T) };
+    },
+    track(t, pad = 5) { this.target = t; this.pad = pad; this.place(this.vis(t), pad);
+      if (!this.loop) { const f = () => { if (this.target && document.querySelector('.__hl')) this.place(this.vis(this.target), this.pad); requestAnimationFrame(f); }; this.loop = true; requestAnimationFrame(f); } },
     clear() { this.target = null; document.querySelectorAll('.__hl').forEach(e => e.remove()); },
     // find the smallest visible element whose text contains s (or matches regex source rx)
     find(s, rx, sel) {
       const test = t => rx ? new RegExp(s, 'i').test(t) : t.includes(s);
       const cands = [...document.querySelectorAll(sel || 'button,a,h1,h2,h3,h4,p,span,div,label,strong,input,select')]
         .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && test((e.innerText || e.placeholder || e.value || '').trim()); });
-      cands.sort((a, b) => (a.innerText || '').length - (b.innerText || '').length);
+      // shortest text first; on a tie between nested elements (a wrapper div and its button), prefer the control, else the inner one
+      const pri = e => /^(BUTTON|A|LABEL|INPUT|SELECT|TEXTAREA)$/.test(e.tagName) ? 0 : 1;
+      cands.sort((a, b) => ((a.innerText || '').length - (b.innerText || '').length) ||
+        ((a.contains(b) || b.contains(a)) ? (pri(a) - pri(b) || (a.contains(b) ? 1 : -1)) : 0));
       return cands[0] || null;
     },
     // nearest ancestor that looks like a card (border, shadow or background) and is big enough, never taller than 72% of the screen
@@ -189,16 +201,22 @@ function actions(page) {
       if (!r) throw new Error('not found: ' + JSON.stringify(q));
       if (block === 'none') return page.evaluate(() => { const r = window.__tgt.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; });
       // place the target between the app header and the caption band (captions sit at ~64-78% of the height)
+      // a target inside a scrolling panel (e.g. the lead-form dialog) is placed inside that panel's visible part, below its own header
       const zone = () => page.evaluate((block) => {
         const hdr = Math.max(0, ...[...document.querySelectorAll('header, nav, div')].filter(x => { const s = getComputedStyle(x); if (s.position !== 'fixed' && s.position !== 'sticky') return false;
-          const q = x.getBoundingClientRect(); return q.top <= 2 && q.height < 130 && q.width > innerWidth * 0.8; }).map(x => x.getBoundingClientRect().bottom));
-        const top = hdr + 10, bot = innerHeight * 0.62, r0 = window.__tgt.getBoundingClientRect();
+          const q = x.getBoundingClientRect(); return q.top <= 2 && q.bottom > 0 && q.bottom < innerHeight * 0.45 && q.width > innerWidth * 0.8; }).map(x => x.getBoundingClientRect().bottom));
+        let sc = window.__tgt.parentElement;
+        for (; sc && sc !== document.body && sc !== document.documentElement; sc = sc.parentElement) {
+          const s = getComputedStyle(sc); if (/(auto|scroll)/.test(s.overflowY) && sc.scrollHeight > sc.clientHeight + 4) break; }
+        window.__sc = (sc && sc !== document.body && sc !== document.documentElement) ? sc : null;
+        const cr = window.__sc ? window.__sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+        const top = Math.max(hdr, cr.top) + 10, bot = Math.min(innerHeight * 0.62, cr.bottom - 10), r0 = window.__tgt.getBoundingClientRect();
         if (block !== 'start' && r0.height <= bot - top) return (r0.top < top || r0.bottom > bot) ? (r0.top + r0.height / 2) - (top + bot) / 2 : 0;
         return Math.abs(r0.top - top) > 4 ? r0.top - top : 0;
       }, block);
       let delta = await zone();
-      if (Math.abs(delta) > 2) { await page.evaluate(dy => window.scrollBy({ top: dy, behavior: 'smooth' }), delta); await A.settle(); }
-      delta = await zone();   // still off: the target scrolls inside a panel (e.g. a form sheet)
+      if (Math.abs(delta) > 2) { await page.evaluate(dy => (window.__sc || window).scrollBy({ top: dy, behavior: 'smooth' }), delta); await A.settle(); }
+      delta = await zone();   // still off: e.g. a nested panel
       if (Math.abs(delta) > 24) { await page.evaluate(() => window.__tgt.scrollIntoView({ behavior: 'smooth', block: 'center' })); await A.settle(); await A.sleep(250); }
       return page.evaluate(() => { const r = window.__tgt.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; });
     },
@@ -216,7 +234,7 @@ function actions(page) {
       await sleep(ms);
     },
     async spread(items, d, fn, reserve = 0.3) { const each = Math.max(1.0, (A.remain(d) - reserve) / items.length); for (const it of items) { const t = Date.now(); await fn(it, 1).catch(e => console.log('  spread miss', JSON.stringify(it), e.message.split('\n')[0])); const used = Date.now() - t; if (each * 1000 - used > 0) await sleep(each * 1000 - used); } },
-    async settle() { let last = -1, same = 0; for (let i = 0; i < 40 && same < 3; i++) { await sleep(90); const y = await page.evaluate(() => window.scrollY); same = (y === last) ? same + 1 : 0; last = y; } },
+    async settle() { let last = -1, same = 0; for (let i = 0; i < 40 && same < 3; i++) { await sleep(90); const y = await page.evaluate(() => `${window.scrollY}:${window.__sc ? window.__sc.scrollTop : 0}`); same = (y === last) ? same + 1 : 0; last = y; } },
     async top() { await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })); await A.settle(); },
     async scrollBy(dy, ms = 1100) { await page.evaluate(dy => window.scrollBy({ top: dy, behavior: 'smooth' }), dy); await sleep(ms); },
     // open a screen from the "More" sheet (bottom menu, last button) by its English label
@@ -247,6 +265,7 @@ function actions(page) {
       const b = await A.locate(q, opts);
       await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.left + b.width / 2, b.top + b.height / 2]);
       await page.evaluate(() => { window.__tgt.focus(); });
+      await page.keyboard.press('Control+A');           // replace any default value (e.g. a prefilled 1500)
       await page.keyboard.type(text, { delay: opts.delay || 55 });
       await sleep(300);
       await page.evaluate(() => document.activeElement && document.activeElement.blur());
