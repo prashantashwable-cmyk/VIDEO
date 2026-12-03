@@ -21,6 +21,7 @@ def speakable(t):
     t = t.replace('(mm)', '')                                             # "मिलिमीटर (mm)": say the unit once
     t = re.sub(r'(?<![ऀ-ॿ])मी\s*→\s*', 'मी टॅबमध्ये ', t)                  # "मी → प्रशिक्षण" is a menu path (the Me tab), not a range
     t = re.sub(r'🔊\s*दाबा', 'स्पीकर बटण दाबा', t)                       # the icon is the instruction
+    t = re.sub(r'🎤\s*(ने|दाबा)', lambda m: 'माइकने' if m.group(1) == 'ने' else 'माइक बटण दाबा', t)
     t = re.sub(r'(?<=\S)\s*→\s*(?=\S)', ' ते ', t)                      # "तळमजला → मजला 1" -> "तळमजला ते मजला 1"
     t = re.sub(r'(\d+)\s+(' + '|'.join(MONTHS) + r')\.?,?\s+(\d{4})', lambda m: f'{m.group(1)} {MONTHS[m.group(2)]} {m.group(3)}', t)
     for en, mr in NAMES.items(): t = t.replace(en, mr)
