@@ -2,13 +2,14 @@
 end card with QR, original music ducked under the voice, loudness set for social apps (-14 LUFS).
 Usage: python3 assemble_fs.py <ads.json> <clipsDir> <layersDir> <voiceDir> <music.wav> <outDir> [adId ...]
 Also used for the tutorials (same script format); writes .srt and a YouTube .chapters.txt next to each video."""
-import json, os, subprocess, sys
+import json, os, shutil, subprocess, sys, tempfile
 
 ads_path, clips, layers, voice_dir, music, out_dir = sys.argv[1:7]
+out_dir = os.path.abspath(out_dir); os.makedirs(out_dir, exist_ok=True)
 only = sys.argv[7:]
 ads = json.load(open(ads_path, encoding='utf-8'))
 lay = json.load(open(os.path.join(layers, 'layers.json'), encoding='utf-8'))
-tmp = os.path.join(out_dir, 'parts'); os.makedirs(tmp, exist_ok=True)
+tmp = tempfile.mkdtemp(prefix='aiec-parts-')  # per-scene parts; removed at the end
 VENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '30']
 AENC = ['-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2']
 END = 3.5
@@ -61,3 +62,4 @@ for ad in ads['chapters']:
     with open(os.path.join(out_dir, f'{name}.chapters.txt'), 'w', encoding='utf-8') as fh:
         for t, key in keep: fh.write(f'{int(t // 60)}:{int(t % 60):02d} {key}\n')
     print(f"{name}.mp4: {clock:.1f}s", flush=True)
+shutil.rmtree(tmp, ignore_errors=True)
