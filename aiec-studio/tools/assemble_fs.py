@@ -52,7 +52,9 @@ for ad in ads['chapters']:
     name = f"{os.environ.get('PREFIX', 'aiec-studio-ad')}-{ad['id']}-{ad['code']}"   # PREFIX=aiec-studio-tut for tutorials
     fc = (f"[1:a]atrim=0:{clock:.3f},asetpts=PTS-STARTPTS,volume='if(gt(t,{clock - END:.3f}),1.7,0.5)':eval=frame,afade=t=out:st={clock - 1.6:.3f}:d=1.6[m];"
           f"[0:a]asplit=2[v][sc];[m][sc]sidechaincompress=threshold=0.015:ratio=12:attack=15:release=400[md];"
-          f"[v][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.84:level=disabled[a]")
+          f"[v][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aresample=192000,alimiter=limit=0.70:level=disabled,aresample=48000,alimiter=limit=0.75:level=disabled[a]")
+    # peaks: band-limit to 48 kHz, limit at 192 kHz (catches peaks between samples), guard the 48 kHz samples again;
+    # with the room left for the AAC encoder this ends near -2.5 dBTP (social apps and YouTube ask for -1 or lower)
     run(['-i', raw, '-i', music, '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, '-movflags', '+faststart',
          os.path.join(out_dir, f'{name}.mp4')])
     with open(os.path.join(out_dir, f'{name}.srt'), 'w', encoding='utf-8') as fh:
