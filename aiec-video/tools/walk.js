@@ -206,30 +206,44 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     await sleep(900); await page.evaluate(() => window.scrollTo(0, 0)); await sleep(300); };
   // every task in today's plan (rows like "09:00 ✅ …"), then whatever "Start my next task" opens
   const planRows = async () => page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).allInnerTexts().catch(() => []);
+  // PICK=1: the task is chosen from the app's own task list for this person (App.tasks, the same list as the home screen's
+  // task cards): a task type without a video first, then work that must still be done so the project moves on (done
+  // quickly, unlogged). Each task (type + project) is tried once per turn, so a task that can't be finished never blocks the rest.
+  const PICK = !!process.env.PICK;
+  const appTasks = () => page.evaluate(() => (App.tasks || []).map((n, i) => ({ i, k: n.k, pid: n.pid || '', label: t('tk_' + n.k) }))).catch(() => []);
   async function runPerson(person) {
-  let idle = 0, reps = 0, lastRep = ''; const extras = (process.env.EXTRA || '').split('|').filter(Boolean);
+  let idle = 0, reps = 0, lastRep = ''; const extras = (process.env.EXTRA || '').split('|').filter(Boolean); const tried = new Set();
   for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 6; tries++) {
     await goHome();
     const more = page.locator('main button:visible').filter({ hasText: /नियोजनात आणखी/ }); if (await vis(more)) await click(more, 800);
     // EXTRA="label|label": home-screen flows that are a role's real work but never appear as a task (field staff's "add a new site")
     const extra = extras.shift();
-    const rows = extra ? [] : (await planRows()).map(norm).filter(r => !seen.has(r.replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50)));
+    const rows = extra || PICK ? [] : (await planRows()).map(norm).filter(r => !seen.has(r.replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50)));
     if (process.env.DEBUG) console.log('rows', JSON.stringify(await planRows()), '->', JSON.stringify(rows));
-    let opener;
+    let opener, pick = null;
+    if (PICK && !extra) {
+      const list = (await appTasks()).filter(x => !tried.has(x.k + '|' + x.pid));
+      if (process.env.DEBUG) console.log('tasks', JSON.stringify(list.map(x => x.k + ' ' + x.pid)));
+      pick = list.find(x => !covered(tkeyOf(x.label))) || list[0];
+      if (!pick) break;
+      tried.add(pick.k + '|' + pick.pid);
+      opener = page.locator(`main button[data-a="openTask"][data-v="${pick.i}"]:visible`).first();
+      if (!(await vis(opener))) opener = null;   // not drawn as a card on this home screen: open it the way the card would
+    } else
     if (extra) { opener = page.locator('main button:visible').filter({ hasText: extra }).first(); if (!(await vis(opener))) { console.log('no button: ' + extra); continue; } } else
     // match the task words only: in the page text the time and the icon touch ("09:00💰…"), so the time can't be part of the match
     if (rows.length) opener = page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).filter({ hasText: rows[0].replace(/^\d{2}:\d{2}\s*\S*\s*/, '').replace(/\s*~\s*\d+\s*min.*$|\s*▶.*$/, '').trim().slice(0, 24) }).first();
     else { opener = page.getByRole('button', { name: /माझे पुढचे काम सुरू करा/ }).first(); if (!(await vis(opener))) break; }
     const rowKey = rows.length ? rows[0].replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50) : null;
     const before = await mainText();
-    await click(opener, 1600);
+    if (opener) await click(opener, 1600); else { await page.evaluate(i => ACT.openTask(String(i)), pick.i).catch(() => {}); await sleep(1600); }
     const title = norm(await page.locator('header.top').innerText().catch(() => '')).replace(/[📤🔊❓🔔🚪]|\b\d+\b|^म | म /g, ' ').trim();
     if (process.env.DEBUG) console.log('opened', JSON.stringify(rows[0] || 'next-task'), '->', title);
     // GPS steps happen at the project's own site (check-in, arrival); a new site (no project yet) stays where the phone is
     const pid = (/AIEC-P\d+/.exec(title) || [])[0];
     const sg = pid ? await page.evaluate(id => { try { const P = S.projects[id]; return P && P.site && P.site.gps ? { latitude: P.site.gps.lat, longitude: P.site.gps.lng } : null; } catch (e) { return null; } }, pid).catch(() => null) : null;
     await ctx.setGeolocation(sg || GEO).catch(() => {});
-    const task = { title, who: person, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && !covered(tkeyOf(title)); // a repeat is done quickly, never shown
+    const task = { title, who: person, k: pick ? pick.k : null, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && !covered(tkeyOf(title)); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
       const sn = await stepNo(); const text = await instruction();
@@ -307,14 +321,14 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (rowKey) seen.add(rowKey);
     const tkey = tkeyOf(task.title);
     if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
-    if (covered(tkey)) { console.log(`skip repeat: ${tkey}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3) break; continue; }   // the same task keeps coming back: nothing new left
+    if (covered(tkey)) { console.log(`skip repeat: ${tkey}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3 && !PICK) break; continue; }   // the same task keeps coming back: nothing new left
     reps = 0; lastRep = '';
     seen.add('T:' + tkey); log.tasks.push(task); ti++;
     console.log(`task ${log.tasks.length}: ${people.length > 1 ? person + ' · ' : ''}${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
     if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }
   }
   }
-  const ROUNDS = +(process.env.ROUNDS || 1);
+  const ROUNDS = +(process.env.ROUNDS || 1); let dry = 0;
   for (let r = 0; r < ROUNDS; r++) {
     const n0 = log.tasks.length;
     for (let k = 0; k < people.length; k++) {
@@ -322,7 +336,9 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (people.length > 1) console.log(`--- round ${r + 1}: ${people[k]}`);
       await runPerson(people[k]);
     }
-    if (people.length > 1 && log.tasks.length === n0) { console.log('nothing new in a whole round: done'); break; }
+    // a round with nothing new may still have moved projects on (PICK does the pending work): stop after two such rounds
+    if (people.length > 1 && log.tasks.length === n0 && (!PICK || ++dry >= 2)) { console.log('nothing new in a whole round: done'); break; }
+    if (log.tasks.length > n0) dry = 0;
   }
   if (REC) { await sleep(400); await cdp.send('Page.stopScreencast'); await sleep(300); fs.writeFileSync(path.join(outDir, 'frames.json'), JSON.stringify(frames)); fs.writeFileSync(path.join(outDir, 'focus.json'), JSON.stringify(focus)); }
   fs.writeFileSync(path.join(outDir, 'walk.json'), JSON.stringify(log, null, 1));

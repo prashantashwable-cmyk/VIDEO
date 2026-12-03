@@ -69,7 +69,7 @@ def action_words(acts):
 chapters, markers = [], []
 tasks = [t for t in walk['tasks'] if t['steps']]
 if os.environ.get('WHO'):   # a relay recording holds several people's tasks: keep this person's only
-    tasks = [t for t in tasks if t.get('who') == os.environ['WHO']]
+    tasks = [t for t in tasks if t.get('who') in os.environ['WHO'].split('|')]   # WHO="A|B": one role, two people
 for ti, task in enumerate(tasks, 1):
     title = speakable(task['title'].replace('←', '')) or f'काम {ti}'
     scenes = []

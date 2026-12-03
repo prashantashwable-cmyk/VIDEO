@@ -4,13 +4,16 @@
 # installation -> inspection -> handover. Task types that already have a video (tasks.sh) are still done, because the
 # project must move on, but quickly and unlogged; only new task types are held, narrated and shown.
 # Then each person's new tasks are cut from the one recording into their own "part 2" video.
-# Usage: tools/relay.sh <workDir>                 ROUNDS=3 by default
+# Usage: tools/relay.sh <workDir>                 ROUNDS=6 by default (stops after two rounds with nothing new)
 #        SKIPWALK=1 tools/relay.sh <workDir>      rebuild the videos from the existing relay recording
 W=$1; shift
 T=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-$W/tts-venv/bin/python}
 eval "$(sed -n '/^declare -A WHO/,/^declare -A GEO/p' $T/tasks.sh | grep -v '^declare -A GEO')"   # same people and titles as tasks.sh
 ORDER="fld sal own adm cus fin qc sup tec prt tnw"   # the order work flows through a project
+# the lead installer on most practice jobs (handover signature, material arrival and handover) and the partner company
+# whose team installs: their later-stage tasks belong to the technician's and the partner's part-2 videos
+WHO[tec]="${WHO[tec]}|Raju Pawar"; WHO[prt]="${WHO[prt]}|Shree Lift Works"
 R=$W/relay
 if [ -z "$SKIPWALK" ]; then
   python3 - "$W" > $W/seen-titles.json <<'PY'
@@ -23,13 +26,13 @@ for f in glob.glob(sys.argv[1] + '/tasks/*/rec/walk/walk.json'):
         out.append('प्रशिक्षण: ' + m.group(1).strip() if m and t['title'].strip('← ') == 'प्रशिक्षण' else t['title'])   # a training is named by its module
 print(json.dumps(out, ensure_ascii=False))
 PY
-  PEOPLE=$(for r in $ORDER; do printf '%s|' "${WHO[$r]}"; done)
+  PEOPLE=$(for r in $ORDER; do printf '%s|' "${WHO[$r]}"; done)   # A|B roles add both people
   rm -rf $R; mkdir -p $R/rec
-  SEEN=$W/seen-titles.json ROUNDS=${ROUNDS:-3} node $T/walk.js "${PEOPLE%|}" $R/rec/walk 6 1 | grep -E "^task|^--- round|nothing new" || true
+  PICK=1 SEEN=$W/seen-titles.json ROUNDS=${ROUNDS:-6} node $T/walk.js "${PEOPLE%|}" $R/rec/walk 6 1 | grep -E "^task|^--- round|nothing new" || true
 fi
 for r in $ORDER; do
   name=${WHO[$r]}
-  n=$(python3 -c "import json,sys; print(sum(1 for t in json.load(open(sys.argv[1]))['tasks'] if t.get('who') == sys.argv[2] and t['steps']))" $R/rec/walk/walk.json "$name")
+  n=$(python3 -c "import json,sys; print(sum(1 for t in json.load(open(sys.argv[1]))['tasks'] if t.get('who') in sys.argv[2].split('|') and t['steps']))" $R/rec/walk/walk.json "$name")
   [ "$n" = "0" ] && continue
   echo "=== $r: $name ($n new tasks)"
   ( set -e; D=$R/$r; rm -rf $D; mkdir -p $D/rec/walk
