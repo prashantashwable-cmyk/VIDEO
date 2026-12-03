@@ -96,9 +96,13 @@ const HELPERS = (GOLD) => {
         const s = getComputedStyle(x);
         if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { const q = x.getBoundingClientRect(); L = Math.max(L, q.left); T = Math.max(T, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); }
       }
+      for (const h of this.hdrs || []) { const q = h.getBoundingClientRect(); if (q.top <= 2) T = Math.max(T, q.bottom); }   // app header stays on top
       return { left: L, top: T, width: Math.max(0, R - L), height: Math.max(0, B - T) };
     },
-    track(t, pad = 5) { this.target = t; this.pad = pad; this.place(this.vis(t), pad);
+    track(t, pad = 5) { this.target = t; this.pad = pad;
+      this.hdrs = [...document.querySelectorAll('header, nav, div')].filter(x => { const s = getComputedStyle(x); if (s.position !== 'fixed' && s.position !== 'sticky') return false;
+        const q = x.getBoundingClientRect(); return q.top <= 2 && q.bottom > 0 && q.bottom < innerHeight * 0.45 && q.width > innerWidth * 0.8 && !x.contains(t); });
+      this.place(this.vis(t), pad);
       if (!this.loop) { const f = () => { if (this.target && document.querySelector('.__hl')) this.place(this.vis(this.target), this.pad); requestAnimationFrame(f); }; this.loop = true; requestAnimationFrame(f); } },
     clear() { this.target = null; document.querySelectorAll('.__hl').forEach(e => e.remove()); },
     // find the smallest visible element whose text contains s (or matches regex source rx)

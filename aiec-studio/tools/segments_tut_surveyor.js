@@ -9,6 +9,8 @@ const ok = p => p.catch(e => console.log('  miss:', e.message.split('\n')[0]));
 const C = { card: true };
 const S = { card: true, minW: 280, minH: 40 };      // smaller card (a row or a box inside a card)
 const P = { pad: 6 };
+const K = { card: true, minW: 140, minH: 60 };      // one tile of a two-column grid
+const R = { card: true, minW: 200, minH: 40 };      // one row inside a card
 
 // run a mixed list: ['h', q, opts] highlight, ['t', q, after] tap, ['f', q, text] type, [fn] custom step
 // a tap clears the previous highlight first; typing rings the box being typed into
@@ -80,7 +82,7 @@ module.exports = () => [
     { id: 't2b', run: async (A, d) => { await A.sleep(400);
       await steps(A, d, [['h', 'नमस्कार, Amit Sharma', C], ['h', { rx: '^आजचा मार्ग प्रगती' }, S], ['h', { rx: '^कमिशन लक्ष्य प्रगती' }, S]]); } },
     { id: 't2c', run: async (A, d) => {
-      await steps(A, d, [['h', 'आज नोंदवलेले लीड्स', C], ['h', 'आजचे थकीत फॉलो-अप्स', C], ['h', 'मिळवलेले कमिशन', C], ['h', 'लीडरबोर्ड रँक', C]]); } },
+      await steps(A, d, [['h', 'आज नोंदवलेले लीड्स', K], ['h', 'आजचे थकीत फॉलो-अप्स', K], ['h', 'मिळवलेले कमिशन', K], ['h', 'लीडरबोर्ड रँक', K]]); } },
     { id: 't2d', run: async (A, d) => {
       await steps(A, d, [['h', { rx: '^सोपवलेले फॉलो-अप्स' }, S], ['h', 'Physical shaft measurements', C], ['t', { rx: '^चेक इन आणि सत्यापित करा$' }, 1500],
         ['h', { rx: '^आजचा मार्ग प्रगती' }, S]]); } },
@@ -88,7 +90,7 @@ module.exports = () => [
       await steps(A, d, [['t', { rx: '^माझा मार्ग' }, 1300], ['h', 'सर्वेक्षक दैनिक मार्ग नियोजन', C], ['h', 'नियोजित थांबे', S], ['h', 'संभाव्य कमिशन', S],
         ['h', "Today's Sequence Path", C]]); } },
     { id: 't2f', run: async (A, d) => {
-      await steps(A, d, [['h', 'Plot 45, Deshmukh Arcade', C], ['t', { rx: '^वगळा$' }, 1200], ['h', { rx: '^पुन्हा जोडा$' }, P], ['t', { rx: '^पुन्हा जोडा$' }, 1000],
+      await steps(A, d, [['h', 'Plot 45, Deshmukh Arcade', C], ['t', { sel: 'button', text: 'वगळा', nth: 1 }, 1200], ['h', { rx: '^पुन्हा जोडा$' }, P], ['t', { rx: '^पुन्हा जोडा$' }, 1000],
         ['h', { rx: '^चेक इन आणि नोंदणी करा$' }, P]]); } },
     { id: 't2g', run: async (A, d) => {
       await steps(A, d, [['t', { rx: '^स्नॅपशॉट' }, 1200], ['h', 'Are you standing on-site?', C], ['t', { rx: '^\\+ नवीन लीड नोंदवा' }, 1500]]); } },
@@ -116,7 +118,7 @@ module.exports = () => [
       await steps(A, d, [['t', { rx: '^GO TO TRANSMISSION SUMMARY$' }, 1300], ['h', 'VERIFICATION BLUEPRINT SUMMARY', { card: true, minH: 300, block: 'start' }],
         ['h', 'GPS COORDINATES STAMP:', S], ['h', 'Watermarked Site Photographic Proofs', C]]); } },
     { id: 't2p', run: async (A, d) => {
-      await steps(A, d, [['h', 'Incentive Allocation Preview', C], ['h', 'BASE NODE CAPTURE', S], ['h', 'SPEED-SURVEYOR BONUS', S], ['h', 'WEEKLY TARGET BONUS', S],
+      await steps(A, d, [['h', 'Incentive Allocation Preview', C], ['h', 'BASE NODE CAPTURE', R], ['h', 'SPEED-SURVEYOR BONUS', R], ['h', 'WEEKLY TARGET BONUS', R],
         ['h', { rx: '^TRANSMIT & LOCK LEAD NODE$' }, P], ['h', { rx: '^SAVE TO DRAFT$' }, P]]); } },
   ] },
 
@@ -127,14 +129,14 @@ module.exports = () => [
     { id: 't2r', run: async (A, d) => {
       await steps(A, d, [['h', 'Suresh Patil', C], ['h', 'Vikas Mehta', C], ['h', { rx: '^CALL$' }, P]]); } },
     { id: 't2s', run: async (A, d) => {
-      await steps(A, d, [['t', { rx: '^माझे कमिशन' }, 1300], ['h', { rx: '^चालू कालावधी' }, C], ['h', 'AUDITING', S], ['h', 'NPCI CLEAN', S]]); } },
+      await steps(A, d, [['t', { rx: '^माझे कमिशन' }, 1300], ['h', { rx: '^चालू कालावधी' }, K], ['h', 'AUDITING', K], ['h', 'NPCI CLEAN', K]]); } },
     { id: 't2t', run: async (A, d) => {
       await steps(A, d, [['h', 'बोनस आणि कमिशन इव्हेंट लेजर', C], ['h', { rx: '^CAPTURE BOUNTY$' }, C], ['h', { rx: '^DEAL CLOSER$' }, C], ['h', { rx: '^MILESTONE REWARD$' }, C],
         ['h', { rx: '^तक्रार नोंदवा$' }, P]]); } },
     { id: 't2u', run: async (A, d) => {
       await steps(A, d, [['t', { rx: '^कामगिरी आणि पुरस्कार' }, 1300], ['h', 'सरासरी भू-पडताळणी अचूकता', C], ['h', 'नोंदवलेले लीड्स (मासिक)', C], ['h', 'PHYSICAL INSPECTION YIELD', C]]); } },
     { id: 't2v', run: async (A, d) => {
-      await steps(A, d, [['h', { rx: 'सक्रिय स्पर्धा: मान्सून' }, C], ['h', 'ZONE LEADERBOARD STANDINGS', C], ['h', 'Amit Sharma (You)', S], ['h', 'VERIFIED MERIT BADGES', C]]); } },
+      await steps(A, d, [['h', { rx: 'सक्रिय स्पर्धा: मान्सून' }, C], ['h', 'ZONE LEADERBOARD STANDINGS', C], ['h', 'Amit Sharma (You)', R], ['h', 'VERIFIED MERIT BADGES', C]]); } },
     { id: 't2w', run: async (A, d) => {
       await steps(A, d, [['t', { rx: '^फॉलो-अप नियोजक' }, 1500], ['h', { rx: 'फॉलो-अप कार्ये थकीत आहेत' }, S], ['h', 'प्रणाली नियम ट्रिगर', C],
         ['h', { rx: '^पूर्ण करा$' }, P], ['h', { rx: '^वेळ बदला$' }, P], ['h', { rx: '^पुनर्नियुक्त करा$' }, P], ['t', 'आठवडा व्ह्यू', 1000], ['t', 'अजेंडा व्ह्यू', 900]]); } },
@@ -143,6 +145,6 @@ module.exports = () => [
     { id: 't2y', run: async (A, d) => {
       await steps(A, d, [['t', { rx: '^नियंत्रण युनिट$' }, 1400], ['h', { sel: 'button', text: '🇮🇳 मराठी' }, S], ['t', { sel: 'button', text: 'Dark' }, 900], ['t', { sel: 'button', text: 'Alabaster' }, 900]]); } },
     { id: 't2z', run: async (A, d) => {
-      await steps(A, d, [['t', { rx: '^मुख्य डॅशबोर्ड$' }, 1500], ['h', 'नमस्कार, Amit Sharma', C], ['h', 'मिळवलेले कमिशन', C]]); } },
+      await steps(A, d, [['t', { rx: '^मुख्य डॅशबोर्ड$' }, 1500], ['h', 'नमस्कार, Amit Sharma', C], ['h', 'मिळवलेले कमिशन', K]]); } },
   ] },
 ];
