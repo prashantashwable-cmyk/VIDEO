@@ -43,6 +43,9 @@ def action_words(acts):
         elif a.startswith('open:'):
             c = speakable(re.sub(r'^\W*\d+\.\s*', '', a[5:]))
             out.append(f'{c}, ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' if c else 'आत्ताची पायरी उघडा.')
+        elif a.startswith('preset:'):
+            c = speakable(a[7:])
+            if c and len(c) < 70: out.append(f'ॲपने आधीच {c} निवडले आहे. बरोबर असेल तर तसेच ठेवा.')
         elif a == 'signdone': out.append('तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.')
         elif a.startswith('sign:'):
             c = speakable(a[5:]); out.append(f'{c} दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' if c else 'तुमच्या सहीचे बटण दाबा.')

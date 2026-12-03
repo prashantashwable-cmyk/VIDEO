@@ -66,7 +66,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const say = t => spoken(t) / 11;
   const ACT = { signpad: 'येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.', photo: 'फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.', gps: 'माझे ठिकाण घ्या दाबा.', fill: 'माहिती भरा.',
     tickall: 'प्रत्येक वस्तूवर टिक करा.', yesall: 'प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.' };
-  const actSecs = acts => say(acts.map(a => (a === 'signdone' ? 'तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.' : '') || (a.startsWith('sign:') ? a.slice(5) + ' दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' : '') || (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : '')).join(' '));
+  const actSecs = acts => say(acts.map(a => (a.startsWith('preset:') ? 'ॲपने आधीच ' + a.slice(7) + ' निवडले आहे. बरोबर असेल तर तसेच ठेवा.' : '') || (a === 'signdone' ? 'तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.' : '') || (a.startsWith('sign:') ? a.slice(5) + ' दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' : '') || (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : '')).join(' '));
 
   // the instruction a viewer should hear for this step: the app's own words, without buttons/boilerplate
   const instruction = async () => page.evaluate(() => {
@@ -89,9 +89,11 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       const btn = page.locator('main button[data-a=cam]:visible').nth(i);
       const slot = await btn.evaluate(e => { const c = e.closest('div,section,li'); return c ? c.innerText : ''; }).catch(() => '');
       const m = /📷\s*(\d+)\s*\/\s*(\d+)/.exec(slot); if (m && +m[1] >= +m[2]) continue;
-      await click(btn, 1600); await click(page.locator('[data-x=shot]'), 1400);
-      if (await click(page.locator('button').filter({ hasText: 'हा फोटो वापरा' }), 1000)) took = true;
-      else await click(page.locator('#ov button').filter({ hasText: '✖' }), 500);
+      const need = m ? Math.min(4, +m[2] - +m[1]) : 1;
+      for (let k = 0; k < need; k++) {
+        await click(page.locator('main button[data-a=cam]:visible').nth(i), 1600); await click(page.locator('[data-x=shot]'), 1400);
+        if (await click(page.locator('button').filter({ hasText: 'हा फोटो वापरा' }), 1000)) took = true;
+        else { await click(page.locator('#ov button').filter({ hasText: '✖' }), 500); break; } }
     }
     return took;
   }
@@ -128,15 +130,18 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     const btns = await page.locator('main button:visible').all(); const cands = [];
     for (const b of btns) { const t = norm(await b.innerText().catch(() => '')); if (!t || UTIL.test(t) || avoid.has(t)) continue;
       const on = await b.evaluate(e => e.classList.contains('on') || e.getAttribute('aria-pressed') === 'true' || e.classList.contains('sel')).catch(() => false);
-      cands.push({ b, t, on, good: /✅|👍|हो\b|होय|मंजूर|मान्य|स्वीकार|पूर्ण|ठीक|बरोबर/.test(t), bad: BAD.test(t) }); }
-    if (cands.some(c => c.on)) return null;
+      // the option's own name (first line with words), without its explanation line underneath
+      const label = norm(((await b.innerText().catch(() => '')).split('\n').map(norm).filter(l => /[\u0900-\u097FA-Za-z]/.test(l))[0]) || t);
+      if (avoid.has(label)) continue;
+      cands.push({ b, t, label, on, good: /✅|👍|हो\b|होय|मंजूर|मान्य|स्वीकार|पूर्ण|ठीक|बरोबर/.test(t), bad: BAD.test(t) }); }
+    const pre = cands.find(c => c.on); if (pre) return 'preset:' + pre.label;
     if (lessons && cands.length >= 2 && cands.every(c => /^\W/.test(c.t))) { // quiz: most words shared with the lessons wins
       const L = new Set(words(lessons)); const sc = c => words(c.t).filter(w => L.has(w)).length / Math.sqrt(words(c.t).length || 1);
       const best = cands.filter(c => !UTIL.test(c.t)).sort((a, b) => sc(b) - sc(a))[0];
-      if (best && sc(best) > 0) { await click(best.b, 700); return best.t; } }
+      if (best && sc(best) > 0) { await click(best.b, 700); return best.label; } }
     const goods = cands.filter(c => c.good && !c.bad).sort((a, b) => (/^✅/.test(b.t) - /^✅/.test(a.t)) || a.t.length - b.t.length);
     const pick = goods[0] || cands.find(c => !c.bad);
-    if (!pick) return null; await click(pick.b, 700); return pick.t;
+    if (!pick) return null; await click(pick.b, 700); return pick.label;
   }
   const nextBtn = () => page.locator('[data-a=wizNext]');
   const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ }).filter({ hasNotText: BAD });
@@ -217,7 +222,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       // several yes/no checks on one step: answer each with the positive option
       const yes = page.locator('main button:visible').filter({ hasText: /^\s*(✅ होय|✅ हो|👍 हो|✅ ठीक|✅ पास|✅ बरोबर)\s*$/ }); const ny = await yes.count();
       if (ny > 1) { for (let i = 0; i < ny && i < 20; i++) await click(yes.nth(i), 300); step.actions.push('yesall'); }
-      const ch = await choose(avoidSet); if (ch) step.actions.push('choose:' + ch);
+      const ch = await choose(avoidSet); // a pre-selected answer right after "answer every check" is that answer, not the app's choice
+      if (ch && !(ch.startsWith('preset:') && step.actions.some(a => a === 'yesall' || a === 'tickall'))) step.actions.push(ch.startsWith('preset:') ? ch : 'choose:' + ch);
       if (HOLD) { const post = actSecs(step.actions) + (sn && sn[0] < sn[1] ? say(' मग पुढे दाबा.') : 0) + 0.5;
         const left = post - (Date.now() / 1000 - step.ta); await sleep(Math.max(0.8, left) * 1000); }
       step.t1 = Date.now() / 1000; task.steps.push(step);
