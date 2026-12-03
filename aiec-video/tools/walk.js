@@ -405,6 +405,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (!(PICK && task.result === 'stuck') || (stuckK[pick.k] = (stuckK[pick.k] || 0) + 1) >= 2) { seen.add('T:' + tkey); if (pick) doneK.add(pick.k); }
     log.tasks.push(task); if (task.result !== 'stuck') ti++;
     fs.writeFileSync(path.join(outDir, 'walk.json'), JSON.stringify(log, null, 1));   // kept after every task: a long relay can be read while it runs
+    if (REC) { fs.writeFileSync(path.join(outDir, 'frames.json'), JSON.stringify(frames)); fs.writeFileSync(path.join(outDir, 'focus.json'), JSON.stringify(focus)); }   // and cut into videos if it is stopped
     console.log(`task ${log.tasks.length}: ${people.length > 1 ? person + ' · ' : ''}${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
     if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }
   }
