@@ -15,7 +15,8 @@ const DUR = durPath && fs.existsSync(durPath) ? JSON.parse(fs.readFileSync(durPa
 fs.mkdirSync(path.join(outDir, 'frames'), { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => (s || '').replace(/\s+/g, ' ').trim();
-const tkeyOf = t => t.replace(/AIEC-P\d+|\b(Mr|Mrs|Ms)\.\s*\S+/g, ' ').replace(/[^\u0900-\u097FA-Za-z ]/g, ' ').replace(/माझी|माझे|माझ्यासाठी/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
+// an installation stage opened straight from the plan ("12 पैकी टप्पा 6") is the same task type as "इन्स्टॉलेशनच्या पायऱ्या करा"
+const tkeyOf = t => (/पैकी टप्पा/.test(t) ? 'इन्स्टॉलेशनच्या पायऱ्या करा' : t).replace(/AIEC-P\d+|\b(Mr|Mrs|Ms)\.\s*\S+/g, ' ').replace(/[^\u0900-\u097FA-Za-z ]/g, ' ').replace(/माझी|माझे|माझ्यासाठी/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
 const keyOf = s => norm(s).replace(/[0-9०-९]+/g, '#').slice(0, 120);
 
 const UTIL = /मार्गदर्शन ऐका|पुन्हा|^AIEC-P\d+$|प्रकल्प उघडा|^🎤|^←|पुढे|फोटो घ्या|पुन्हा घ्या|आणखी घ्या|हा फोटो वापरा|^🔊|^❓|^🆘|^🚪|^📤|^म$|^EN$|^हि$|SOS\s*दाबा$|सर्व माहिती ऐका|^✕|^✖/;
@@ -195,6 +196,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
 
   const log = { who, tasks: [] };
   const seen = new Set();
+  // a task type is covered when its key, or a covered key of 6+ letters inside it, was seen ("प्रोफाइल" covers "तुमची प्रोफाइल भरा")
+  const covered = k => seen.has('T:' + k) || [...seen].some(x => x.startsWith('T:') && x.length >= 8 && k.includes(x.slice(2)));
   // SEEN=titles.json: task types that already have a video are still done (the project must move on), quickly and unlogged
   if (process.env.SEEN && fs.existsSync(process.env.SEEN)) for (const t of JSON.parse(fs.readFileSync(process.env.SEEN, 'utf8'))) seen.add('T:' + tkeyOf(t));
   const goHome = async () => { await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(async () => {
@@ -226,16 +229,16 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     const pid = (/AIEC-P\d+/.exec(title) || [])[0];
     const sg = pid ? await page.evaluate(id => { try { const P = S.projects[id]; return P && P.site && P.site.gps ? { latitude: P.site.gps.lat, longitude: P.site.gps.lng } : null; } catch (e) { return null; } }, pid).catch(() => null) : null;
     await ctx.setGeolocation(sg || GEO).catch(() => {});
-    const task = { title, who: person, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && !seen.has('T:' + tkeyOf(title)); // a repeat is done quickly, never shown
+    const task = { title, who: person, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && !covered(tkeyOf(title)); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
       const sn = await stepNo(); const text = await instruction();
       if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
       // a shared page (the profile page opens for profile, training, licence): the wizard's "तुमचे काम: …" names the task
-      if (sn && !task.renamed && seen.has('T:' + tkeyOf(task.title))) { const mt = await mainText();
+      if (sn && !task.renamed && covered(tkeyOf(task.title))) { const mt = await mainText();
         const ls = /धडा \d+ \/ \d+ · ([^.]+?)(?:\s💾|$)/.exec(mt);   // a lesson wizard is named by its lesson, whatever task opened it
         const m = ls ? [0, 'प्रशिक्षण: ' + ls[1].trim()] : /📋\s*तुमचे काम:\s*([^:.]+?)\s*:/.exec(mt);
-        if (m && !seen.has('T:' + tkeyOf(m[1]))) { task.renamed = true; task.title = '← ' + m[1].trim(); task.steps = task.steps.filter(x => x.n); HOLD = REC; } }
+        if (m && !covered(tkeyOf(m[1]))) { task.renamed = true; task.title = '← ' + m[1].trim(); task.steps = task.steps.filter(x => x.n); HOLD = REC; } }
       if (!sn && /झाले!/.test(await mainText())) { // the app's own outcome screen: "done, what happened, what happens next"
         const otext = await page.evaluate(() => (document.querySelector('main') || document.body).innerText).then(raw => { const out = [];
           for (const l of raw.split('\n').map(norm).filter(Boolean)) { if (/माझे पुढचे काम|प्रकल्प उघडा|^🏠|मुख्य$/.test(l)) break; out.push(/[.!?।:]$/.test(l) ? l : l + '.'); }
@@ -304,7 +307,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (rowKey) seen.add(rowKey);
     const tkey = tkeyOf(task.title);
     if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
-    if (seen.has('T:' + tkey)) { console.log(`skip repeat: ${tkey}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3) break; continue; }   // the same task keeps coming back: nothing new left
+    if (covered(tkey)) { console.log(`skip repeat: ${tkey}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3) break; continue; }   // the same task keeps coming back: nothing new left
     reps = 0; lastRep = '';
     seen.add('T:' + tkey); log.tasks.push(task); ti++;
     console.log(`task ${log.tasks.length}: ${people.length > 1 ? person + ' · ' : ''}${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
