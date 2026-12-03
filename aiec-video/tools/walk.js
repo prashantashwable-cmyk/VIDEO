@@ -80,7 +80,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const say = t => spoken(t) / 11;
   const ACT = { count: 'अधिक चिन्ह दाबून संख्या लिहा.', answers: 'प्रत्येक प्रश्नाचे उत्तर निवडा.', signpad: 'येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.', photo: 'फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.', gps: 'माझे ठिकाण घ्या दाबा.', fill: 'माहिती भरा.',
     tickall: 'प्रत्येक वस्तूवर टिक करा.', renew: 'नवीन परवान्यावरची वैध तारीख निवडा, आणि जतन करा.', yesall: 'प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.' };
-  const actSecs = acts => say(acts.map(a => (a.startsWith('preset:') ? 'ॲपने आधीच ' + a.slice(7) + ' निवडले आहे. बरोबर असेल तर तसेच ठेवा.' : '') || (a === 'signdone' ? 'तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.' : '') || (a.startsWith('sign:') ? a.slice(5) + ' दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' : '') || (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : '')).join(' '));
+  const actSecs = acts => say(acts.map(a => (a.startsWith('preset:') ? 'ॲपने आधीच ' + a.slice(7) + ' निवडले आहे. बरोबर असेल तर तसेच ठेवा.' : '') || (a === 'signdone' ? 'तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.' : '') || (a.startsWith('sign:') ? a.slice(5) + ' दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' : '') || (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : a.startsWith('confirm:') ? 'ॲप पुन्हा विचारते. ' + a.slice(8) + ' दाबा.' : '')).join(' '));
 
   // the instruction a viewer should hear for this step: the app's own words, without buttons/boilerplate
   const instruction = async () => page.evaluate(() => {
@@ -231,6 +231,15 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     const pick = goods[0] || cands.find(c => !c.bad);
     if (!pick) return null; await click(pick.b, 700); return pick.label;
   }
+  // a confirmation sheet opened by the choice ("Pick this company?" Stay / Pick): its main button confirms. A sheet with a
+  // note box gets the note first. A main button that reports a problem is never pressed.
+  let lastConfirm = '';
+  async function confirmSheet() {
+    await sleep(400); const btn = page.locator('#ov .sheet button.btn-p:visible').first();
+    if (!(await vis(btn))) return false; const lb = norm(await btn.innerText().catch(() => '')); if (!lb || BAD.test(lb)) return false;
+    for (const el of await page.locator('#ov .sheet textarea:visible, #ov .sheet input[type=text]:visible').all()) if (!(await el.inputValue().catch(() => 'x'))) await el.fill('नमुना माहिती').catch(() => {});
+    lastConfirm = lb.replace(/^[^\u0900-\u097FA-Za-z0-9]+/, ''); return click(btn, 1500);
+  }
   const nextBtn = () => page.locator('[data-a=wizNext]');
   const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ }).filter({ hasNotText: BAD });
 
@@ -240,7 +249,10 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const covered = k => seen.has('T:' + k) || [...seen].some(x => x.startsWith('T:') && x.length >= 8 && x !== 'T:प्रशिक्षण' && k.includes(x.slice(2)));   // every training module is its own task
   // SEEN=titles.json: task types that already have a video are still done (the project must move on), quickly and unlogged
   if (process.env.SEEN && fs.existsSync(process.env.SEEN)) for (const t of JSON.parse(fs.readFileSync(process.env.SEEN, 'utf8'))) seen.add('T:' + tkeyOf(t));
-  const goHome = async () => { await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(async () => {
+  const goHome = async () => {
+    if (await page.locator('#ov .sheet:visible').count().catch(() => 0)) {   // a sheet left open covers the whole screen
+      await page.keyboard.press('Escape').catch(() => {}); await page.locator('[data-a=closeSheet]:visible').first().click({ timeout: 800 }).catch(() => {}); await sleep(400); }
+    await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(async () => {
       await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 1500 }).catch(() => {}); await sleep(700);
       await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(() => {}); });
     await sleep(900); await page.evaluate(() => window.scrollTo(0, 0)); await sleep(300); };
@@ -263,7 +275,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   // a training is one task key with several modules: its module (read after opening) decides, as before
   const isNewK = x => x.k === 'training' || (!covK.has(x.k) && !doneK.has(x.k));
   async function runPerson(person) {
-  let idle = 0, reps = 0, lastRep = ''; const extras = (process.env.EXTRA || '').split('|').filter(Boolean); const tried = new Set();
+  let idle = 0, reps = 0, lastRep = ''; const extras = (process.env.EXTRA || '').split('|').filter(Boolean); const tried = new Set(), cnt = new Map();
   for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 6; tries++) {
     await goHome();
     const more = page.locator('main button:visible').filter({ hasText: /नियोजनात आणखी/ }); if (await vis(more)) await click(more, 800);
@@ -277,7 +289,6 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (process.env.DEBUG) console.log('tasks', JSON.stringify(list.map(x => x.k + ' ' + x.pid)));
       pick = list.find(isNewK) || list[0];
       if (!pick) break;
-      tried.add(pick.k + '|' + pick.pid);
       opener = page.locator(`main button[data-a="openTask"][data-v="${pick.i}"]:visible`).first();
       if (!(await vis(opener))) opener = null;   // not drawn as a card on this home screen: open it the way the card would
     } else
@@ -286,7 +297,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (rows.length) opener = page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).filter({ hasText: rows[0].replace(/^\d{2}:\d{2}\s*\S*\s*/, '').replace(/\s*~\s*\d+\s*min.*$|\s*▶.*$/, '').trim().slice(0, 24) }).first();
     else { opener = page.getByRole('button', { name: /माझे पुढचे काम सुरू करा/ }).first(); if (!(await vis(opener))) break; }
     const rowKey = rows.length ? rows[0].replace(/^\d{2}:\d{2}\s*/, '').slice(0, 50) : null;
-    const before = await mainText();
+    const before = await mainText(), ev0 = await page.evaluate(() => EVENTS.length).catch(() => -1);
     if (opener) await click(opener, 1600); else { await page.evaluate(i => ACT.openTask(String(i)), pick.i).catch(() => {}); await sleep(1600); }
     const title = norm(await page.locator('header.top').innerText().catch(() => '')).replace(/[📤🔊❓🔔🚪]|\b\d+\b|^म | म /g, ' ').trim();
     if (process.env.DEBUG) console.log('opened', JSON.stringify(rows[0] || 'next-task'), '->', title);
@@ -365,6 +376,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (pg.includes('#count')) step.actions.push('count');
       const ch = ng >= 1 ? null : await choose(avoidSet); // a pre-selected answer right after "answer every check" is that answer, not the app's choice
       if (ch && !(ch.startsWith('preset:') && step.actions.some(a => a === 'yesall' || a === 'tickall'))) step.actions.push(ch.startsWith('preset:') ? ch : 'choose:' + ch);
+      if (await confirmSheet()) step.actions.push('confirm:' + lastConfirm);   // "Pick this company?" — the app asks once more
       if (HOLD) { const post = actSecs(step.actions) + (sn && sn[0] < sn[1] ? say(' मग पुढे दाबा.') : 0) + 0.5;
         const left = post - (Date.now() / 1000 - step.ta); await sleep(Math.max(0.8, left) * 1000); }
       step.t1 = Date.now() / 1000; task.steps.push(step);
@@ -377,6 +389,12 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (!(await stepNo())) { task.result = 'done-or-left'; break; }
     }
     if (rowKey) seen.add(rowKey);
+    // PICK: did the app record anything? Nothing recorded means the task was not really done (only a page or document
+    // was opened). Something recorded: the same task may come back for the next part (site preparation items,
+    // installation stages, the next training module), so it may be done again this turn, up to 12 times.
+    if (pick) { const ev1 = await page.evaluate(() => EVENTS.length).catch(() => -1), key = pick.k + '|' + pick.pid;
+      const progressed = ev0 >= 0 && ev1 > ev0; if (!progressed && task.result !== 'stuck') task.result = 'stuck';
+      const c = (cnt.get(key) || 0) + 1; cnt.set(key, c); if (!progressed || c >= 12) tried.add(key); }
     const tkey = tkeyOf(task.title);
     const hkey = tkeyOf(title);   // the screen's own header: a project page or the home screen is not a task, whatever opened it
     if (!tkey || (!hkey && !(pick && pick.k === 'answer')) || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(hkey)) { console.log('skip non-task: ' + title.slice(0, 40)); if (++idle >= 3 && !PICK) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }

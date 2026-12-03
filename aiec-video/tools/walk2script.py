@@ -68,6 +68,8 @@ def action_words(acts):
         elif a == 'stagedone': out.append('ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.')
         elif a == 'tickall': out.append('प्रत्येक वस्तूवर टिक करा.')
         elif a == 'yesall': out.append('प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.')
+        elif a.startswith('confirm:'):
+            c = speakable(a[8:]); out.append(f'ॲप पुन्हा विचारते. {c} दाबा.' if c else 'ॲप पुन्हा विचारते; होय दाबा.')
         elif a.startswith('finish:'):
             c = speakable(a[7:]); out.append(f'शेवटी {c} दाबा.' if c else 'शेवटी जतन करा.')
     return ' '.join(out)
