@@ -142,7 +142,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     return picked;
   }
   async function fill() {
-    let did = false;
+    let did = false, nSer = 0;
     if (process.env.DEBUG) console.log('inputs', JSON.stringify(await page.locator('main input, main textarea').evaluateAll(es => es.map(e => [e.tagName, e.type, e.dataset.f || e.id, e.offsetParent !== null, e.disabled, e.readOnly]))));
     for (const el of await page.locator('main input:visible, main textarea:visible').all()) {
       const ty = (await el.getAttribute('type')) || 'text'; if (['file', 'checkbox', 'radio', 'range', 'hidden'].includes(ty)) continue;
@@ -151,6 +151,17 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       const renew = ty === 'date' && /expir|valid|मुदत/i.test(await el.evaluate(e => (e.id || '') + ' ' + (e.labels && e.labels[0] ? e.labels[0].innerText : '')).catch(() => '')) && cur && (new Date(cur) - Date.now()) < 90 * 864e5;
       if (renew) { const d = new Date(); d.setFullYear(d.getFullYear() + 2); await el.fill(d.toISOString().slice(0, 10)).catch(() => {}); did = renewed = true; continue; }   // renewal: the new expiry date
       if (cur && !/^\s*\+?91\s*$/.test(cur)) continue;   // a bare "+91" prefix still needs the number
+      // values the app checks against each other: the supplier's dispatch (serials, challan, seal) and what the technician
+      // reads off the parts at the site. The technician types exactly what was sent, so nothing is reported as mismatched.
+      const dk = (await el.getAttribute('data-k').catch(() => null)) || '';
+      const known = /^(sn\.|serialMap\.)|^(challan|seal|sealSeen|vehicle)$/.test(dk) ? await page.evaluate(([dk, i]) => { try {
+        const m = ((document.querySelector('header.top') || {}).innerText || '').match(/AIEC-P\d+/), P = m && S.projects[m[0]], id3 = m ? m[0].slice(-3) : '000';
+        if (dk.startsWith('sn.')) return P && P.dispatch && P.dispatch.serialMap ? P.dispatch.serialMap[dk.slice(3)] || null : null;
+        if (dk.startsWith('serialMap.')) return dk.slice(10).slice(2, 5).toUpperCase() + '-' + id3 + '-' + (100 + i);   // m_machine -> MAC-005-100
+        if (dk === 'challan') return 'DC/' + id3 + '/26'; if (dk === 'seal') return 'SEAL-' + id3; if (dk === 'vehicle') return 'MH12 AB 1234';
+        if (dk === 'sealSeen') return P && P.dispatch ? P.dispatch.seal || null : null;
+        return null; } catch (e) { return null; } }, [dk, nSer++]).catch(() => null) : null;
+      if (known) { if (process.env.DEBUG) console.log('fill known', JSON.stringify([dk, known])); await el.fill(known).catch(() => {}); did = true; continue; }
       // a sensible number for measured values: inside the stated range ("मान्य 45% ते 50%"), just above a minimum, below a maximum
       // the hint line right under the field ("किमान 1500 mm") comes first: the wider box can hold every field's hint
       const ctxt = await el.evaluate(e => { let n = e; for (let i = 0; i < 3 && n; i++, n = n.parentElement) { const sib = n.nextElementSibling; if (!sib) continue; if (sib.matches('input,textarea,select,.field') || sib.querySelector('input,textarea,select')) break; if (sib.innerText && sib.innerText.length < 80 && /\d/.test(sib.innerText)) return sib.innerText; }
@@ -261,7 +272,9 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     const sg = pid ? await page.evaluate(id => { try { const P = S.projects[id]; return P && P.site && P.site.gps ? { latitude: P.site.gps.lat, longitude: P.site.gps.lng } : null; } catch (e) { return null; } }, pid).catch(() => null) : null;
     await ctx.setGeolocation(sg || GEO).catch(() => {});
     curK = pick ? pick.k : null;
-    const task = { title, who: person, k: curK, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && (pick && pick.k !== 'training' ? isNewK(pick) : !covered(tkeyOf(title))); // a repeat is done quickly, never shown
+    // PICK: the task is named by the app's own task name (a screen header can be a person's or project's name); a
+    // training keeps its header, as its module names it
+    const task = { title: pick && pick.k !== 'training' && pick.label && pick.label !== 'tk_' + pick.k ? '← ' + pick.label + (pick.pid ? ' · ' + pick.pid : '') : title, who: person, k: curK, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && (pick && pick.k !== 'training' ? isNewK(pick) : !covered(tkeyOf(title))); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
       const sn = await stepNo(); const text = await instruction();
@@ -338,7 +351,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     }
     if (rowKey) seen.add(rowKey);
     const tkey = tkeyOf(task.title);
-    if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
+    const hkey = tkeyOf(title);   // the screen's own header: a project page or the home screen is not a task, whatever opened it
+    if (!tkey || !hkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(hkey)) { console.log('skip non-task: ' + title.slice(0, 40)); if (++idle >= 3 && !PICK) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
     if (pick && pick.k !== 'training' ? !isNewK(pick) : covered(tkey)) { console.log(`skip repeat: ${tkey}${pick ? ' [' + pick.k + ']' : ''}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3 && !PICK) break; continue; }   // the same task keeps coming back: nothing new left
     reps = 0; lastRep = '';
     // a task that got stuck is logged (it is left out of the videos) but its type stays open: another project's copy may
