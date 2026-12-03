@@ -26,7 +26,7 @@ const HELPERS = (GOLD) => {
   if (!window.__clean) {
     const PHONE = /(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/g;
     const HIDE = /^(⚡\s*|⚠️\s*|🛠️\s*)?(SIMULATE|SIMULATOR)\b|^PROMPT \d+$|अनुकरण|सिम्युलेट/i;
-    const PANEL = /^(🛠️\s*)?सिम्युलेटर|^Toggle simulator/i;
+    const PANEL = /^(🛠️\s*)?सिम्युलेटर|^Toggle simulator|^Admin Logistics Controls/i;
     const fix = () => {
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
       while ((n = w.nextNode())) {
@@ -60,7 +60,14 @@ const HELPERS = (GOLD) => {
         tgt.style.setProperty('display', 'none', 'important'); tgt.dataset.__h = 1; e.dataset.__h = 1;
       });
     };
-    window.__clean = new MutationObserver(() => { clearTimeout(window.__ct); window.__ct = setTimeout(fix, 30); });
+    // broken images (e.g. a stock photo that no longer exists) are hidden with their small card, not shown as black boxes
+    const fixImg = () => document.querySelectorAll('img').forEach(i => {
+      if (i.dataset.__h || !i.complete || i.naturalWidth > 0 || !/^http/.test(i.src)) return;
+      let t = i; for (let x = i.parentElement; x && x !== document.body; x = x.parentElement) { if (x.offsetHeight > 320) break; t = x; }
+      t.style.setProperty('display', 'none', 'important'); i.dataset.__h = 1;
+    });
+    document.addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG') setTimeout(fixImg, 30); }, true);
+    window.__clean = new MutationObserver(() => { clearTimeout(window.__ct); window.__ct = setTimeout(() => { fix(); fixImg(); }, 30); });
     window.__clean.observe(document.body, { childList: true, subtree: true, characterData: true }); fix();
   }
   if (window.__vh) return;
@@ -217,7 +224,8 @@ function actions(page) {
       if (show) { await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [more.x, more.y]); await sleep(300); }
       await page.evaluate(() => window.__tgt.click()); await sleep(show ? 700 : 450);
       const tile = await page.evaluate(label => {
-        const bs = [...document.querySelectorAll('button')].filter(b => { const r = b.getBoundingClientRect(); return r.width > 70 && r.width < 140 && r.height > 45 && (b.innerText || '').replace(/\s+/g, ' ').includes(label); });
+        const labels = Array.isArray(label) ? label : [label];
+        const bs = [...document.querySelectorAll('button')].filter(b => { const r = b.getBoundingClientRect(); const t = (b.innerText || '').replace(/\s+/g, ' '); return r.width > 70 && r.width < 140 && r.height > 45 && labels.some(l => t.includes(l)); });
         const b = bs[bs.length - 1]; if (!b) return null; b.scrollIntoView({ block: 'center' }); window.__tgt = b; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
       }, label);
       if (!tile) throw new Error('no screen tile ' + label);
@@ -227,6 +235,22 @@ function actions(page) {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await sleep(Math.max(200, after - 250));
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await page.evaluate(HELPERS, GOLD);
+    },
+    // type into a text box like a person (q locates the input; Playwright typing works with React inputs)
+    async fill(q, text, opts = {}) {
+      const b = await A.locate(q, opts);
+      await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.left + b.width / 2, b.top + b.height / 2]);
+      await page.evaluate(() => { window.__tgt.focus(); });
+      await page.keyboard.type(text, { delay: opts.delay || 55 });
+      await sleep(300);
+      await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    },
+    // hide buttons a role should not see (e.g. admin decisions on a technician screen); stays hidden on re-render
+    async hide(rx) {
+      await page.evaluate(src => { const r = new RegExp(src, 'i');
+        const run = () => document.querySelectorAll('button').forEach(b => { if (r.test((b.innerText || '').trim())) b.style.setProperty('display', 'none', 'important'); });
+        run(); (window.__hideObs = window.__hideObs || []).push(new MutationObserver(run)); window.__hideObs[window.__hideObs.length - 1].observe(document.body, { childList: true, subtree: true });
+      }, rx);
     },
     // demo login (setup, not recorded)
     async login(persona) {

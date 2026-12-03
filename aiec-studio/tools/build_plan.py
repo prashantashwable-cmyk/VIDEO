@@ -136,8 +136,8 @@ ISSUES = [
     ('a', 'Developer test buttons are visible to users',
      'Buttons such as “Simulate …”, simulator panels, “Prompt 004” labels, demo settings and “Aggregator Sandboxes” appear in the live app. The browser tab is titled “My Google AI Studio App”.',
      'Hide them in the production build and set a proper page title. In the ads they were hidden during recording.'),
-    ('a', 'Demo customer has almost no data',
-     'The demo customer’s tracker shows 0 stages, payments show ₹0 and the greeting says “Valued Customer”. One gallery photo in the technician demo is a broken image.',
+    ('a', 'Demo data gaps and small display bugs',
+     'The demo customer’s tracker shows 0 stages, payments show ₹0 and the greeting says “Valued Customer”. One gallery photo in the technician demo is a broken link. On the safety checklist, untested items squeeze their text into a narrow column on a phone.',
      'Seed one complete sample project (all stages, payments, documents, photos) before the customer tutorial is filmed.'),
     ('a', 'Marathi is only partly translated',
      'Headings on many screens switch to Marathi, but supplier, delivery, automation and most form fields stay English, so Marathi videos keep showing English screens.',
@@ -210,13 +210,16 @@ ROLE_TUT = [
     ('Part 4 · Supplier / manufacturer', 'Sun Manufacturing (पुरवठादार)', sup,
      'Who watches: each supplier’s dispatch and accounts staff. Outcome: accept POs, update production, upload invoices, track payments. Needs issue 4 fixed first.'),
 ]
+MADE = {'technician': '../tutorials/videos/aiec-studio-tut-t3-technician-tutorial.mp4'}
 tut = []
 total_screens = len(START)
 for (title, persona, screens, note), role in zip(ROLE_TUT, ['customer', 'surveyor', 'technician', 'supplier']):
     CUR_ROLE[0] = role
     m = round(len(screens) * SEC_PER_SCREEN / 60 + 1)
     total_screens += len(screens)
-    tut.append(f'<div class="card" style="margin-top:14px"><h3>{e(title)} · {len(screens)} screens · ≈ {m} min</h3>'
+    made = MADE.get(role)
+    made_html = f' <a class="pill em" href="{made}">Made: watch the video</a>' if made and os.path.exists(P('tutorials', 'videos', os.path.basename(made))) else ''
+    tut.append(f'<div class="card" style="margin-top:14px"><h3>{e(title)} · {len(screens)} screens · ≈ {m} min{made_html}</h3>'
                f'<p><span class="pill em">Demo persona: {e(persona)}</span> {e(note)}</p>'
                f'{table(row(i, s) for i, s in enumerate(screens, 1))}</div>')
 adm_total = sum(len(ep['screens']) for ep in inv['admin'])

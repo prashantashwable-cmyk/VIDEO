@@ -5,9 +5,10 @@ It is a different app from the one in `../aiec-video/`, and `plan/plan.html`, is
 
 | What | Where |
 |---|---|
-| Full video plan: issues to fix first, video system, the five ads, every screen of every role, decisions | `plan/plan.html` (open in a browser) or `plan/renders/plan-01…10.png` |
+| Full video plan: issues to fix first, video system, the five ads, every screen of every role, decisions | `plan/plan.html` (open in a browser) or `plan/renders/*.png` |
 | Five vertical Marathi role ads, app full-screen, 1080×1920 | `ads/videos/*.mp4` + `.srt` |
 | How and where to post them | `ads/POSTING.md` |
+| Tutorial part 3: installation technician, all 13 screens, 5:48, Marathi, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
 | Ad scripts (Marathi narration, key phrases, call to action) | `script/ads.json` |
 | Screen inventory per role (185 screens) | `plan/inventory.json` |
 | Recording and editing tools | `tools/` |
