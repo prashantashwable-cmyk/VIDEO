@@ -13,17 +13,17 @@ app's own on-screen Marathi instructions)
 | Who | Everyone first | Their training chapters | Their task video |
 |---|---|---|---|
 | **Everyone** (send on day 1) | 0 ट्रेलर · 1 सुरुवात · 2 सराव मोड · 3 मुख्य स्क्रीन | — | — |
-| मालक / हेड क्वार्टर (owner) | 0–3 | 4 फोन जुळणी · 5 कंपनी सुरू करा · 6–9 (whole lift journey) · 10 व्यवसाय चालवणे · 11 | `aiec-tasks-own` |
-| प्रशासक (admin) | 0–3 | 4 · 6–9 · 10 (प्रशासक: रोजचे निर्णय) · 11 | `aiec-tasks-adm` |
-| विक्री (sales) | 0–3 | 6 लीड ते सौदा · 7 करार आणि पेमेंट · 11 | `aiec-tasks-sal` |
+| मालक / हेड क्वार्टर (owner) | 0–3 | 4 फोन जुळणी · 5 कंपनी सुरू करा · 6–9 (whole lift journey) · 10 व्यवसाय चालवणे · 11 | `aiec-tasks-own` (approve a quote, unblock stuck work, strike appeal) |
+| प्रशासक (admin) | 0–3 | 4 · 6–9 · 10 (प्रशासक: रोजचे निर्णय) · 11 | `aiec-tasks-adm` (approve technician pay, unblock stuck work, permit/inspection/licence) |
+| विक्री (sales) | 0–3 | 6 लीड ते सौदा · 7 करार आणि पेमेंट · 11 | `aiec-tasks-sal` (payment, cabin finish, new lead, quote comparison) |
 | फील्ड कर्मचारी (field staff) | 0–3 | 6 (आधी सुरक्षा, 8 पायऱ्यांत नवीन साइट) · 11 | `aiec-tasks-fld` |
 | नवीन तंत्रज्ञ (new technician) | 0–3 | 8 साहित्य आणि बसवणी · 11 प्रशिक्षण | `aiec-tasks-tnw` (safety training + quiz) |
 | तंत्रज्ञ / बसवणारे (technician) | 0–3 | 8 · 9 तीन सह्या · 11 | `aiec-tasks-tec` (check-in, safety, installation stage) |
-| वित्त / अकाउंट्स (finance) | 0–3 | 7 पेमेंट, बँक जुळवणी · 10 येणे असलेले पैसे · 11 | `aiec-tasks-fin` |
-| QC तपासणीस (QC inspector) | 0–3 | 7 साइट तपासणी · 8 अंतिम तपासणी · 9 · 11 | `aiec-tasks-qc` |
-| साहित्य पुरवठादार (supplier) | 0–1 · 3 | 8 खरेदी आदेश, साहित्य साइटवर · 11 | `aiec-tasks-sup` |
-| भागीदार कंपनी (partner company) | 0–3 | 4 · 8 काम मार्केटप्लेस · 11 | `aiec-tasks-prt` |
-| ग्राहक / बिल्डर (customer) | 0–1 | 6 थेट चौकशी, 4 प्रश्नांत अंदाजे किंमत · 7 करार, पेमेंट · 9 हस्तांतरण, सेवा, QR स्टिकर | `aiec-tasks-cus` |
+| वित्त / अकाउंट्स (finance) | 0–3 | 7 पेमेंट, बँक जुळवणी · 10 येणे असलेले पैसे · 11 | `aiec-tasks-fin` (record payment, confirm it in the bank) |
+| QC तपासणीस (QC inspector) | 0–3 | 7 साइट तपासणी · 8 अंतिम तपासणी · 9 · 11 | `aiec-tasks-qc` (site check, who fixes a problem, photo spot-check) |
+| साहित्य पुरवठादार (supplier) | 0–1 · 3 | 8 खरेदी आदेश, साहित्य साइटवर · 11 | `aiec-tasks-sup` (accept order, pack and dispatch, arrival at site) |
+| भागीदार कंपनी (partner company) | 0–3 | 4 · 8 काम मार्केटप्लेस · 11 | `aiec-tasks-prt` (profile, app training, licence renewal) |
+| ग्राहक / बिल्डर (customer) | 0–1 | 6 थेट चौकशी, 4 प्रश्नांत अंदाजे किंमत · 7 करार, पेमेंट · 9 हस्तांतरण, सेवा, QR स्टिकर | `aiec-tasks-cus` (report a problem, sign the handover) |
 
 ## Order that works
 
