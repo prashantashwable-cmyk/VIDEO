@@ -2,6 +2,7 @@
 # Step-by-step task videos, one per role: the walker does the role's real tasks in Practice mode (full screen, recorded),
 # the app's own on-screen instructions become the Marathi narration, then voice -> clips -> captions -> video.
 # Usage: tools/tasks.sh <workDir> [role ...]      (roles: see ROLES below; default all)
+#        SKIPWALK=1 tools/tasks.sh <workDir> sal    re-make narration/voice/video from the existing recording
 W=$1; shift
 T=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-$W/tts-venv/bin/python}
@@ -15,8 +16,12 @@ declare -A GEO=( [tec]="18.5089,73.9260" )   # the technician stands at his site
 ROLES=${*:-own adm sal fld tnw tec fin qc sup prt cus}
 role() {   # one role; any failing step stops this role only
   set -e; local r=$1
-  R=$W/tasks/$r; rm -rf $R/rec $R/voice $R/clips $R/layers $R/out; mkdir -p $R/rec
-  GEO=${GEO[$r]} node $T/walk.js "${WHO[$r]}" $R/rec/walk 8 1 | grep -E "^task|^skip" || true
+  R=$W/tasks/$r
+  if [ -z "$SKIPWALK" ]; then   # SKIPWALK=1: keep the recording, rebuild narration, voice and video only
+    rm -rf $R/rec; mkdir -p $R/rec
+    GEO=${GEO[$r]} node $T/walk.js "${WHO[$r]}" $R/rec/walk 8 1 | grep -E "^task|^skip" || true
+  fi
+  rm -rf $R/voice $R/clips $R/layers $R/out
   python3 $T/walk2script.py $R/rec/walk/walk.json "${MR[$r]}" $r $R/script.json "${EN[$r]}"
   $PY $T/voice.py $R/script.json $W/models/syspin-f mr_female_vits_30hrs.pt $R/voice > $R/voice.log 2>&1
   python3 $T/frames2clips.py $R/rec/walk $R/clips > /dev/null
