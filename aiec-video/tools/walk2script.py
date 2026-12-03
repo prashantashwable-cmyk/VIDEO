@@ -15,14 +15,18 @@ NAMES = {'Mrs. Kale': 'मिसेस काळे', 'Ganesh Kale': 'गणे�
          'Om Elevator Services': 'ओम एलिव्हेटर सर्व्हिसेस', 'Shree Lift Works': 'श्री लिफ्ट वर्क्स', 'HEAD QUARTER': 'हेड क्वार्टर'}
 KEEP = {'mm', 'IS', 'AIEC', 'QC', 'PIN', 'UPI', 'UTR', 'GST', 'AMC', 'SOS', 'QR', 'OTP', 'GPS', 'EMI', 'CSV', 'WhatsApp'}
 
+MONTHS = {'जाने': 'जानेवारी', 'फेब्रु': 'फेब्रुवारी', 'एप्रि': 'एप्रिल', 'ऑग': 'ऑगस्ट', 'सप्टें': 'सप्टेंबर', 'ऑक्टो': 'ऑक्टोबर',
+          'नोव्हें': 'नोव्हेंबर', 'डिसें': 'डिसेंबर'}   # the app writes dates short ("4 डिसें, 2026"); the voice reads them in full
 def speakable(t):
+    t = re.sub(r'(\d+)\s+(' + '|'.join(MONTHS) + r')\.?,?\s+(\d{4})', lambda m: f'{m.group(1)} {MONTHS[m.group(2)]} {m.group(3)}', t)
     for en, mr in NAMES.items(): t = t.replace(en, mr)
     t = re.sub(r'\bAIEC-P\d+\b', '', t)                                   # project codes stay on screen only
     t = re.sub(r'\b(Mr|Mrs|Ms)\.\s*[A-Z][a-z]+\b', '', t)                 # other customer names: on screen only
     t = re.sub(r'[A-Za-z][A-Za-z.]*', lambda m: m.group(0) if m.group(0) in KEEP else '', t)
     t = re.sub(r'[^ऀ-ॿA-Za-z0-9₹%,.!?;:()\-–—/ ]', ' ', t)      # emojis and symbols out
     t = re.sub(r'\s+([,.!?])', r'\1', re.sub(r'\s+', ' ', t)).strip(' ,;:-–—')
-    return t
+    t = re.sub(r'([.!?])(\s*[.!?])+', r'\1', t)                         # "झाले!." -> "झाले!"
+    return re.sub(r'^[.!?,\s]+', '', t)
 
 def action_words(acts):
     out = []

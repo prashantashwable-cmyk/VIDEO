@@ -18,8 +18,8 @@ const norm = s => (s || '').replace(/\s+/g, ' ').trim();
 const tkeyOf = t => t.replace(/AIEC-P\d+|\b(Mr|Mrs|Ms)\.\s*\S+/g, ' ').replace(/[^\u0900-\u097FA-Za-z ]/g, ' ').replace(/माझी|माझे|माझ्यासाठी/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
 const keyOf = s => norm(s).replace(/[0-9०-९]+/g, '#').slice(0, 120);
 
-const UTIL = /मार्गदर्शन ऐका|पुन्हा|^🎤|^←|पुढे|फोटो घ्या|पुन्हा घ्या|आणखी घ्या|हा फोटो वापरा|^🔊|^❓|^🆘|^🚪|^📤|^म$|^EN$|^हि$|दाबा$|सर्व माहिती ऐका|^✕|^✖/;
-const BAD = /❌|⛔|करता येत नाही|गहाळ|खराब|अडचण|नाकार|नाही,|रद्द|थांबवा|बंद करा|हटवा|काढा|असुरक्षित|वाद नोंदवा|धोका|घटना|समस्या कळवा|होल्ड/;
+const UTIL = /मार्गदर्शन ऐका|पुन्हा|^AIEC-P\d+$|प्रकल्प उघडा|^🎤|^←|पुढे|फोटो घ्या|पुन्हा घ्या|आणखी घ्या|हा फोटो वापरा|^🔊|^❓|^🆘|^🚪|^📤|^म$|^EN$|^हि$|दाबा$|सर्व माहिती ऐका|^✕|^✖/;
+const BAD = /❌|⛔|करता येत नाही|गहाळ|खराब|अडचण|नाकार|नाही,|रद्द|थांबवा|बंद करा|हटवा|काढून टाका|असुरक्षित|वाद नोंदवा|धोका|घटना|समस्या कळवा|होल्ड/;
 
 (async () => {
   const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
@@ -157,7 +157,10 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       const sn = await stepNo(); const text = await instruction();
       if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
       if (!sn && /झाले!/.test(await mainText())) { // the app's own outcome screen: "done, what happened, what happens next"
-        task.steps.push({ n: null, text, key: keyOf(text), actions: ['outcome'], t0: Date.now() / 1000, hold: REC ? Math.max(3, say(text) + 0.8) : 0 });
+        const otext = await page.evaluate(() => (document.querySelector('main') || document.body).innerText).then(raw => { const out = [];
+          for (const l of raw.split('\n').map(norm).filter(Boolean)) { if (/माझे पुढचे काम|प्रकल्प उघडा|^🏠|मुख्य$/.test(l)) break; out.push(/[.!?।:]$/.test(l) ? l : l + '.'); }
+          return out.join(' '); }).catch(() => text);
+        task.steps.push({ n: null, text: otext, key: keyOf(otext), actions: ['outcome'], t0: Date.now() / 1000, hold: REC ? Math.max(3, say(otext) + 0.8) : 0 });
         if (HOLD) await sleep(task.steps.at(-1).hold * 1000); task.steps.at(-1).t1 = Date.now() / 1000; task.result = 'done'; break; }
       if (!sn) { // a list of stages (installation): open the current stage (▶️); its own steps follow in this task
         const cur = page.locator('main button:visible').filter({ hasText: /^\s*▶️\s*\d+\./ });
