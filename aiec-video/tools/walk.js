@@ -187,6 +187,24 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   let lessons = ''; // training: the lessons just shown; a quiz answer is the option that best matches them
   const words = t => (t.match(/[\u0900-\u097F]{3,}/g) || []);
   const PREFER = { hold_request: /होय, होल्डवर ठेवा/ };
+  // "answer the customer's question" opens the project chat (no wizard): tap Reply under the open question, write a
+  // short answer, send. The practice question is in English, so the narration describes it instead of reading it.
+  async function answerChat(task, HOLD) {
+    const rb = page.locator('main button[data-a="chatReply"]:not([data-v=""]):visible').last();
+    if (!(await vis(rb))) { task.result = 'stuck'; return; }
+    const q = norm(await rb.evaluate(b => { const bub = b.closest('.bubble'); const d = bub && [...bub.children].find(c => c.tagName === 'DIV' && !c.classList.contains('small')); return d ? d.innerText : ''; }).catch(() => ''));
+    const steps = [
+      { text: (/[\u0900-\u097F]{3}/.test(q) ? `ग्राहकाचा प्रश्न: ${q}.` : 'ग्राहकाने चॅटमध्ये प्रश्न विचारला आहे.') + ' प्रश्नाखालचे उत्तर द्या बटण दाबा.', actions: [], go: async () => click(rb, 900) },
+      { text: 'उत्तर सोप्या शब्दांत लिहा. ते ग्राहकाच्या ॲपमध्ये दिसेल आणि हे काम तुमच्या यादीतून जाईल.', actions: ['finish:📤 पाठवा'], go: async () => {
+          await page.locator('main textarea[data-f="ctext"]').fill('नमस्कार! लिफ्ट तयार आहे. हस्तांतरणावर तुमची सही झाली की लिफ्ट वापरासाठी सुरू होईल. काही शंका असल्यास इथेच विचारा.').catch(() => {});
+          await sleep(REC ? 1200 : 300); return click(page.locator('main button[data-a="chatSend"]'), 1500); } } ];
+    for (const st of steps) { const step = { n: null, text: st.text, key: keyOf(st.text), actions: st.actions, t0: Date.now() / 1000 };
+      if (HOLD) { await sleep(Math.max(2.5, say(st.text) + 0.4) * 1000); step.ta = Date.now() / 1000; }
+      const ok = await st.go();
+      if (HOLD) await sleep(Math.max(0.8, actSecs(st.actions) + 0.5 - (Date.now() / 1000 - step.ta)) * 1000);
+      step.t1 = Date.now() / 1000; task.steps.push(step); if (!ok) { task.result = 'stuck'; return; } }
+    task.result = 'done';
+  }
   let curK = null;   // the app's key of the task being done (PICK)
   async function choose(avoid) { // pick the first sensible option on the step
     const btns = await page.locator('main button:visible').all(); const cands = [];
@@ -276,7 +294,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     // training keeps its header, as its module names it
     const task = { title: pick && pick.k !== 'training' && pick.label && pick.label !== 'tk_' + pick.k ? '← ' + pick.label + (pick.pid ? ' · ' + pick.pid : '') : title, who: person, k: curK, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && (pick && pick.k !== 'training' ? isNewK(pick) : !covered(tkeyOf(title))); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
-    for (let si = 0; si < 14; si++) {
+    if (pick && pick.k === 'answer') await answerChat(task, HOLD);
+    for (let si = 0; si < 14 && !(pick && pick.k === 'answer'); si++) {
       const sn = await stepNo(); const text = await instruction();
       if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
       // a shared page (the profile page opens for profile, training, licence): the wizard's "तुमचे काम: …" names the task
@@ -352,7 +371,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (rowKey) seen.add(rowKey);
     const tkey = tkeyOf(task.title);
     const hkey = tkeyOf(title);   // the screen's own header: a project page or the home screen is not a task, whatever opened it
-    if (!tkey || !hkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(hkey)) { console.log('skip non-task: ' + title.slice(0, 40)); if (++idle >= 3 && !PICK) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
+    if (!tkey || (!hkey && !(pick && pick.k === 'answer')) || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(hkey)) { console.log('skip non-task: ' + title.slice(0, 40)); if (++idle >= 3 && !PICK) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
     if (pick && pick.k !== 'training' ? !isNewK(pick) : covered(tkey)) { console.log(`skip repeat: ${tkey}${pick ? ' [' + pick.k + ']' : ''}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3 && !PICK) break; continue; }   // the same task keeps coming back: nothing new left
     reps = 0; lastRep = '';
     // a task that got stuck is logged (it is left out of the videos) but its type stays open: another project's copy may
