@@ -219,7 +219,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const appTasks = () => page.evaluate(() => (App.tasks || []).map((n, i) => ({ i, k: n.k, pid: n.pid || '', label: t('tk_' + n.k) }))).catch(() => []);
   // a task type is the app's own key (n.k): one screen title can carry another task's name (a "stuck work" follow-up is
   // titled after the stuck task), and one type can have two titles. The SEEN titles are turned into keys with the app's task names.
-  const covK = new Set(), doneK = new Set();
+  const covK = new Set(), doneK = new Set(), stuckK = {};
   if (PICK && process.env.SEEN && fs.existsSync(process.env.SEEN)) {
     const lab = await page.evaluate(() => Object.fromEntries(Object.keys(L).filter(k => k.startsWith('tk_')).map(k => [k.slice(3), t(k)]))).catch(() => ({}));
     for (const tt of JSON.parse(fs.readFileSync(process.env.SEEN, 'utf8'))) for (const [k, v] of Object.entries(lab)) if (v && tt.includes(v)) covK.add(k);
@@ -341,7 +341,10 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
     if (pick && pick.k !== 'training' ? !isNewK(pick) : covered(tkey)) { console.log(`skip repeat: ${tkey}${pick ? ' [' + pick.k + ']' : ''}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3 && !PICK) break; continue; }   // the same task keeps coming back: nothing new left
     reps = 0; lastRep = '';
-    seen.add('T:' + tkey); if (pick) doneK.add(pick.k); log.tasks.push(task); ti++;
+    // a task that got stuck is logged (it is left out of the videos) but its type stays open: another project's copy may
+    // finish; after two stuck tries the type is given up
+    if (!(PICK && task.result === 'stuck') || (stuckK[pick.k] = (stuckK[pick.k] || 0) + 1) >= 2) { seen.add('T:' + tkey); if (pick) doneK.add(pick.k); }
+    log.tasks.push(task); if (task.result !== 'stuck') ti++;
     fs.writeFileSync(path.join(outDir, 'walk.json'), JSON.stringify(log, null, 1));   // kept after every task: a long relay can be read while it runs
     console.log(`task ${log.tasks.length}: ${people.length > 1 ? person + ' · ' : ''}${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
     if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }

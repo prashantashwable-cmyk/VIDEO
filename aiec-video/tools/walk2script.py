@@ -67,9 +67,11 @@ def action_words(acts):
     return ' '.join(out)
 
 chapters, markers = [], []
-tasks = [t for t in walk['tasks'] if t['steps']]
+tasks = [t for t in walk['tasks'] if t['steps'] and t.get('result') != 'stuck']   # a task that never finished teaches nothing
 if os.environ.get('WHO'):   # a relay recording holds several people's tasks: keep this person's only
     tasks = [t for t in tasks if t.get('who') in os.environ['WHO'].split('|')]   # WHO="A|B": one role, two people
+if os.environ.get('TASKS'):   # TASKS="5:10": one part of a role's tasks (a long list is cut into WhatsApp-sized videos)
+    a, b = (os.environ['TASKS'].split(':') + [''])[:2]; tasks = tasks[int(a or 0):int(b) if b else None]
 for ti, task in enumerate(tasks, 1):
     title = speakable(task['title'].replace('←', '')) or f'काम {ti}'
     scenes = []
