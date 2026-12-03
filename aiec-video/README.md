@@ -100,6 +100,27 @@ narration takes. Each task type appears once (the same task on another project i
 Special cases handled: technician check-in at the site's GPS, installation stages (opens the current ▶️ stage, does
 it, returns to the list), the new technician's safety training quiz (answers from the lessons just shown), measured
 values typed inside the stated range ("मान्य 45% ते 50%" → 48), and options that report a problem are never chosen.
+Also: each measurement uses the minimum printed under its own box (QC: overhead height ≥ 3800 mm, so the site is
+plainly approved, not "approved with a change quote"); real-looking door and floor heights; the supplier stands at the
+practice site when logging arrival; handover signatures are drawn on the pad; a lesson wizard opened from a shared
+page is named after its lesson; a licence renewal gets a new expiry date; every question group on a step is answered.
+
+| Role | Video | Tasks shown | Length |
+|---|---|---|---|
+| Owner (HEAD QUARTER) | `aiec-tasks-own` | approve a quotation · unblock stuck work · decide a strike appeal | 2.4 min |
+| Admin | `aiec-tasks-adm` | approve technician pay · unblock stuck work · permit, inspection and licence | 2.4 min |
+| Sales | `aiec-tasks-sal` | record a payment · confirm the cabin finish · check a new lead · compare quotations | 2.8 min |
+| Field staff | `aiec-tasks-fld` | add a new site (8 steps) · fix and resend a returned lead | 4.2 min |
+| New technician | `aiec-tasks-tnw` | safety training, 3 lessons and quiz (3/3) | 1.8 min |
+| Technician | `aiec-tasks-tec` | check in at the site · daily safety check · an installation stage | 3.4 min |
+| Finance | `aiec-tasks-fin` | record a customer payment · confirm it in the bank | 1.9 min |
+| QC inspector | `aiec-tasks-qc` | site check · who fixes a problem and by when · photo spot-check | 4.2 min |
+| Supplier | `aiec-tasks-sup` | accept the order · pack and dispatch (seal, photos) · arrival at site | 3.9 min |
+| Partner company | `aiec-tasks-prt` | profile · "how to use this app" training (3/3) · licence renewal | 3.1 min |
+| Customer | `aiec-tasks-cus` | report a problem with a photo · sign the handover | 1.8 min |
+
+Every file is under 12 MB (WhatsApp limit 16 MB). `SKIPWALK=1 tools/tasks.sh $W <role>` rebuilds a video from its
+existing recording after a narration fix, without recording again.
 
 ```bash
 tools/tasks.sh $W            # all roles; or e.g.  tools/tasks.sh $W tec qc
