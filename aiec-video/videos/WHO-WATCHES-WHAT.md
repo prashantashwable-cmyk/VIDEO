@@ -1,0 +1,39 @@
+# कोणी कोणते व्हिडिओ पाहावे — Who watches what
+
+Send each person **only their videos**. A technician who gets 26 minutes about finance and company setup stops
+watching after two minutes; one who gets "your 4 chapters + your task video" finishes them and starts work in the app.
+
+Every file is under 16 MB, so it goes on WhatsApp as a normal video (it plays in the chat, no download step).
+Captions are burned into the picture; the `.srt` next to each file is for YouTube / your server.
+
+**Training chapters** — `videos/training-fullscreen/aiec-chNN.mp4` (app explained, full screen)
+**Task videos** — `videos/tasks/aiec-tasks-<role>.mp4` (the role's real tasks done step by step, narrated with the
+app's own on-screen Marathi instructions)
+
+| Who | Everyone first | Their training chapters | Their task video |
+|---|---|---|---|
+| **Everyone** (send on day 1) | 0 ट्रेलर · 1 सुरुवात · 2 सराव मोड · 3 मुख्य स्क्रीन | — | — |
+| मालक / हेड क्वार्टर (owner) | 0–3 | 4 फोन जुळणी · 5 कंपनी सुरू करा · 6–9 (whole lift journey) · 10 व्यवसाय चालवणे · 11 | `aiec-tasks-own` |
+| प्रशासक (admin) | 0–3 | 4 · 6–9 · 10 (प्रशासक: रोजचे निर्णय) · 11 | `aiec-tasks-adm` |
+| विक्री (sales) | 0–3 | 6 लीड ते सौदा · 7 करार आणि पेमेंट · 11 | `aiec-tasks-sal` |
+| फील्ड कर्मचारी (field staff) | 0–3 | 6 (आधी सुरक्षा, 8 पायऱ्यांत नवीन साइट) · 11 | `aiec-tasks-fld` |
+| नवीन तंत्रज्ञ (new technician) | 0–3 | 8 साहित्य आणि बसवणी · 11 प्रशिक्षण | `aiec-tasks-tnw` (safety training + quiz) |
+| तंत्रज्ञ / बसवणारे (technician) | 0–3 | 8 · 9 तीन सह्या · 11 | `aiec-tasks-tec` (check-in, safety, installation stage) |
+| वित्त / अकाउंट्स (finance) | 0–3 | 7 पेमेंट, बँक जुळवणी · 10 येणे असलेले पैसे · 11 | `aiec-tasks-fin` |
+| QC तपासणीस (QC inspector) | 0–3 | 7 साइट तपासणी · 8 अंतिम तपासणी · 9 · 11 | `aiec-tasks-qc` |
+| साहित्य पुरवठादार (supplier) | 0–1 · 3 | 8 खरेदी आदेश, साहित्य साइटवर · 11 | `aiec-tasks-sup` |
+| भागीदार कंपनी (partner company) | 0–3 | 4 · 8 काम मार्केटप्लेस · 11 | `aiec-tasks-prt` |
+| ग्राहक / बिल्डर (customer) | 0–1 | 6 थेट चौकशी, 4 प्रश्नांत अंदाजे किंमत · 7 करार, पेमेंट · 9 हस्तांतरण, सेवा, QR स्टिकर | `aiec-tasks-cus` |
+
+## Order that works
+
+1. Day 1: chapters 0–3 to everyone, with one line: "सराव मोडमध्ये प्रत्येक PIN 1111 आहे — काहीही बिघडत नाही, बिनधास्त दाबा."
+2. Day 2: their chapters. Day 3: their task video, then ask them to do one task in Practice mode and send a screenshot
+   of the app's "झाले!" screen. That screenshot is your proof they can work in the app.
+3. When someone is stuck later, send the one chapter that covers it, not the whole set (chapter times are in
+   `training-fullscreen/aiec-training-full-description.txt`).
+
+## Server / YouTube
+
+Upload the chapters in order as one playlist, or join them into one file (`tools/build_master.py`); the description
+file already has YouTube chapter times. Keep the credit line for the voice (SYSPIN, IISc Bangalore, CC BY 4.0).

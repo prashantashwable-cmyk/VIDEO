@@ -69,3 +69,46 @@ node tools/overlays_vertical.js script/ch04-11.json $W/layers-v411
 python3 tools/assemble_vertical.py script/ch04-11.json $W/rec-411 $W/clips-411 $W/layers-v411 $W/voice-411 $W/out-411 aiec-ch04-11-vertical
 python3 tools/build_master.py $W/master script/ch00-03.json $W/out script/ch04-11.json $W/out-411
 ```
+
+## Full-screen version (app fills the whole 1080×1920 frame) — `videos/training-fullscreen/`
+
+`FULL=1` records the app at native phone-video size (viewport 1080×1920, page zoom 2.25), so every pixel is real app,
+nothing is upscaled. One caption panel sits above the app's bottom menu, or under its header when the highlighted
+item is down there. A scene whose screen action runs much longer than its narration is played faster (max 2×).
+
+```bash
+FULL=1 DURATIONS=$W/voice/durations.json node tools/record.js script/ch00-03.json $W/recF-03
+FULL=1 SEGMENTS=tools/segments-ch04-11.js DURATIONS=$W/voice-411/durations.json node tools/record.js script/ch04-11.json $W/recF-411
+for g in $W/recF-03/*/; do python3 tools/frames2clips.py $g $W/clipsF-03; done      # same for recF-411 -> clipsF-411
+node tools/overlays_full.js script/ch00-03.json $W/layersF-03                         # same for ch04-11
+python3 tools/assemble_full.py script/ch00-03.json $W/recF-03 $W/clipsF-03 $W/layersF-03 $W/voice $W/outF-03 aiec-ch00-03-full
+python3 tools/assemble_full.py script/ch04-11.json $W/recF-411 $W/clipsF-411 $W/layersF-411 $W/voice-411 $W/outF-411 aiec-ch04-11-full
+python3 tools/build_master.py $W/masterF script/ch00-03.json $W/outF-03 script/ch04-11.json $W/outF-411
+```
+
+Every chapter file is under 16 MB, so it goes as a normal WhatsApp video (no "document" download needed).
+
+## Step-by-step task videos — one per role (`videos/tasks/`)
+
+The training video explains the app; these show **doing the work**. `tools/walk.js` logs in as a role in Practice mode
+and does that role's real tasks from "Start my next task" and today's plan: every wizard step, photo (Chrome's fake
+camera), location, form, checklist, yes/no checks, choice and save, until the app's own "Done — what happens next"
+screen. The narration is the app's **own on-screen Marathi instruction** for each step plus what was done on it, so
+the video and the app always say the same thing. A gold ring shows each tap; every step is held for as long as its
+narration takes. Each task type appears once (the same task on another project is skipped).
+
+Special cases handled: technician check-in at the site's GPS, installation stages (opens the current ▶️ stage, does
+it, returns to the list), the new technician's safety training quiz (answers from the lessons just shown), measured
+values typed inside the stated range ("मान्य 45% ते 50%" → 48), and options that report a problem are never chosen.
+
+```bash
+tools/tasks.sh $W            # all roles; or e.g.  tools/tasks.sh $W tec qc
+```
+
+Per role: `walk.js` (record) → `walk2script.py` (script + scene markers) → `voice.py` → `frames2clips.py` →
+`overlays_full.js` → `assemble_full.py`. Output: `$W/tasks/<role>/out/aiec-tasks-<role>.mp4` + `.srt`.
+
+## Coverage audit — `coverage/coverage.md`
+
+`tools/coverage.py` lists every role's menu tabs and "Me" items (collected from the live app) and every task type in
+the app, and checks which ones the videos teach (narration, key phrases, recorded actions).

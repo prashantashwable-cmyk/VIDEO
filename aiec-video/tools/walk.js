@@ -15,6 +15,7 @@ const DUR = durPath && fs.existsSync(durPath) ? JSON.parse(fs.readFileSync(durPa
 fs.mkdirSync(path.join(outDir, 'frames'), { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => (s || '').replace(/\s+/g, ' ').trim();
+const tkeyOf = t => t.replace(/AIEC-P\d+|\b(Mr|Mrs|Ms)\.\s*\S+/g, ' ').replace(/[^\u0900-\u097FA-Za-z ]/g, ' ').replace(/माझी|माझे|माझ्यासाठी/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
 const keyOf = s => norm(s).replace(/[0-9०-९]+/g, '#').slice(0, 120);
 
 const UTIL = /मार्गदर्शन ऐका|पुन्हा|^🎤|^←|पुढे|फोटो घ्या|पुन्हा घ्या|आणखी घ्या|हा फोटो वापरा|^🔊|^❓|^🆘|^🚪|^📤|^म$|^EN$|^हि$|दाबा$|सर्व माहिती ऐका|^✕|^✖/;
@@ -148,25 +149,25 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     const before = await mainText();
     await click(opener, 1600);
     const title = norm(await page.locator('header.top').innerText().catch(() => '')).replace(/[📤🔊❓🔔🚪]|\b\d+\b|^म | म /g, ' ').trim();
-    const task = { title, steps: [], result: 'open' }; lessons = '';
+    const task = { title, steps: [], result: 'open' }; lessons = ''; const HOLD = REC && !seen.has('T:' + tkeyOf(title)); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
       const sn = await stepNo(); const text = await instruction();
       if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
       if (!sn && /झाले!/.test(await mainText())) { // the app's own outcome screen: "done, what happened, what happens next"
         task.steps.push({ n: null, text, key: keyOf(text), actions: ['outcome'], t0: Date.now() / 1000, hold: REC ? Math.max(3, say(text) + 0.8) : 0 });
-        if (REC) await sleep(task.steps.at(-1).hold * 1000); task.steps.at(-1).t1 = Date.now() / 1000; task.result = 'done'; break; }
+        if (HOLD) await sleep(task.steps.at(-1).hold * 1000); task.steps.at(-1).t1 = Date.now() / 1000; task.result = 'done'; break; }
       if (!sn) { // a list of stages (installation): open the current stage (▶️); its own steps follow in this task
         const cur = page.locator('main button:visible').filter({ hasText: /^\s*▶️\s*\d+\./ });
         if (await vis(cur)) { const label = norm(await cur.first().innerText()); if (opened.has(label)) { task.result = 'stuck'; break; }
           if (opened.size) { // one stage is shown in full; back on the list, that stage now has its tick and the next one is open
             const st = { n: null, text: '', key: 'stagedone', actions: ['stagedone'], t0: Date.now() / 1000 };
-            if (REC) await sleep(Math.max(3, actSecs(st.actions) + 0.6) * 1000); st.t1 = Date.now() / 1000; task.steps.push(st); task.result = 'done'; break; }
+            if (HOLD) await sleep(Math.max(3, actSecs(st.actions) + 0.6) * 1000); st.t1 = Date.now() / 1000; task.steps.push(st); task.result = 'done'; break; }
           opened.add(label);
           const st = { n: null, text, key: keyOf(text), actions: ['open:' + label.replace(/^\W*/, '')], t0: Date.now() / 1000 };
-          if (REC) await sleep(Math.max(2.5, say(text) + 0.4) * 1000);
+          if (HOLD) await sleep(Math.max(2.5, say(text) + 0.4) * 1000);
           st.ta = Date.now() / 1000; await click(cur, 1500);
-          if (REC) await sleep(Math.max(0.8, actSecs(st.actions) + 0.5 - (Date.now() / 1000 - st.ta)) * 1000);
+          if (HOLD) await sleep(Math.max(0.8, actSecs(st.actions) + 0.5 - (Date.now() / 1000 - st.ta)) * 1000);
           st.t1 = Date.now() / 1000; task.steps.push(st); continue; } }
       const sig = (sn ? sn.join('/') : '') + text.slice(0, 80);
       same = sig === lastSig ? same + 1 : 0; lastSig = sig;
@@ -174,7 +175,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       const avoidSet = new Set(same === 1 && task.steps.length ? (task.steps.at(-1).actions.filter(a => a.startsWith('choose:')).map(a => a.slice(7))) : []);
       const step = { n: sn, text, key: keyOf(text), actions: [], t0: Date.now() / 1000 };
       if (!sn) step.buttons = (await page.locator('main button:visible').allInnerTexts().catch(() => [])).map(norm).slice(0, 30);
-      if (REC) { step.pre = Math.max(2.5, say(`पायरी ${sn ? sn[0] : ''}. ${text}`) + 0.4); await sleep(step.pre * 1000); step.ta = Date.now() / 1000; }
+      if (HOLD) { step.pre = Math.max(2.5, say(`पायरी ${sn ? sn[0] : ''}. ${text}`) + 0.4); await sleep(step.pre * 1000); step.ta = Date.now() / 1000; }
       if (await photo()) step.actions.push('photo');
       const loc = page.locator('main button').filter({ hasText: /माझे ठिकाण घ्या|ठिकाण घ्या|लोकेशन घ्या/ });
       if (await vis(loc)) { await click(loc, 1500); step.actions.push('gps'); }
@@ -186,7 +187,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       const yes = page.locator('main button:visible').filter({ hasText: /^\s*(✅ होय|✅ हो|👍 हो|✅ ठीक|✅ पास|✅ बरोबर)\s*$/ }); const ny = await yes.count();
       if (ny > 1) { for (let i = 0; i < ny && i < 20; i++) await click(yes.nth(i), 300); step.actions.push('yesall'); }
       const ch = await choose(avoidSet); if (ch) step.actions.push('choose:' + ch);
-      if (REC) { const post = actSecs(step.actions) + (sn && sn[0] < sn[1] ? say(' मग पुढे दाबा.') : 0) + 0.5;
+      if (HOLD) { const post = actSecs(step.actions) + (sn && sn[0] < sn[1] ? say(' मग पुढे दाबा.') : 0) + 0.5;
         const left = post - (Date.now() / 1000 - step.ta); await sleep(Math.max(0.8, left) * 1000); }
       step.t1 = Date.now() / 1000; task.steps.push(step);
       if (await vis(nextBtn())) { await click(nextBtn(), 1200); continue; }
@@ -197,7 +198,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (!(await stepNo())) { task.result = 'done-or-left'; break; }
     }
     if (rowKey) seen.add(rowKey);
-    const tkey = task.title.replace(/AIEC-P\d+|\b(Mr|Mrs|Ms)\.\s*\S+/g, ' ').replace(/[^\u0900-\u097FA-Za-z ]/g, ' ').replace(/माझी|माझे|माझ्यासाठी/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
+    const tkey = tkeyOf(task.title);
     if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
     if (seen.has('T:' + tkey)) { console.log(`skip repeat: ${tkey}`); continue; }
     seen.add('T:' + tkey); log.tasks.push(task); ti++;
