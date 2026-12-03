@@ -33,7 +33,8 @@ def speakable(t):
 def action_words(acts):
     out = []
     for a in acts:
-        if a == 'photo': out.append('फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.')
+        if a == 'signpad': out.append('येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.')
+        elif a == 'photo': out.append('फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.')
         elif a == 'gps': out.append('माझे ठिकाण घ्या दाबा.')
         elif a == 'fill': out.append('माहिती भरा.')
         elif a.startswith('choose:'):
@@ -42,6 +43,9 @@ def action_words(acts):
         elif a.startswith('open:'):
             c = speakable(re.sub(r'^\W*\d+\.\s*', '', a[5:]))
             out.append(f'{c}, ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' if c else 'आत्ताची पायरी उघडा.')
+        elif a == 'signdone': out.append('तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.')
+        elif a.startswith('sign:'):
+            c = speakable(a[5:]); out.append(f'{c} दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' if c else 'तुमच्या सहीचे बटण दाबा.')
         elif a == 'stagedone': out.append('ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.')
         elif a == 'tickall': out.append('प्रत्येक वस्तूवर टिक करा.')
         elif a == 'yesall': out.append('प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.')

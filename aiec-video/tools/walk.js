@@ -64,9 +64,9 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   // narration time estimate (SYSPIN Marathi speaks ~11 characters a second); only Devanagari, digits and kept acronyms are spoken
   const spoken = t => norm((t || '').replace(/[^\u0900-\u097F0-9A-Z,.!? ]/g, ' ')).length;
   const say = t => spoken(t) / 11;
-  const ACT = { photo: 'फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.', gps: 'माझे ठिकाण घ्या दाबा.', fill: 'माहिती भरा.',
+  const ACT = { signpad: 'येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.', photo: 'फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.', gps: 'माझे ठिकाण घ्या दाबा.', fill: 'माहिती भरा.',
     tickall: 'प्रत्येक वस्तूवर टिक करा.', yesall: 'प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.' };
-  const actSecs = acts => say(acts.map(a => (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : '')).join(' '));
+  const actSecs = acts => say(acts.map(a => (a === 'signdone' ? 'तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.' : '') || (a.startsWith('sign:') ? a.slice(5) + ' दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' : '') || (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : '')).join(' '));
 
   // the instruction a viewer should hear for this step: the app's own words, without buttons/boilerplate
   const instruction = async () => page.evaluate(() => {
@@ -94,6 +94,15 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       else await click(page.locator('#ov button').filter({ hasText: '✖' }), 500);
     }
     return took;
+  }
+  async function signPad() { // "✍️ येथे सही करा" opens a pad: draw a signature with the finger (mouse) and press "✅ झाले"
+    const open = page.locator('main button:visible').filter({ hasText: 'येथे सही करा' }); if (!(await vis(open))) return false;
+    await click(open, 1000); const pad = page.locator('canvas.sig:visible').first(); const b = await pad.boundingBox().catch(() => null); if (!b) return false;
+    const strokes = [[0.12, 0.62, 0.30, 0.25, 0.42], [0.36, 0.55, 0.88, 0.18, 0.7]];   // [x0, y, x1, amplitude, waves]
+    for (const [x0, y, x1, amp, w] of strokes) {
+      const pts = Array.from({ length: 28 }, (_, i) => { const f = i / 27; return [b.x + b.width * (x0 + (x1 - x0) * f), b.y + b.height * (y - amp * Math.sin(f * Math.PI * 2 * w * 2) * (1 - f * 0.4))]; });
+      await page.mouse.move(...pts[0]); await page.mouse.down(); for (const p of pts.slice(1)) { await page.mouse.move(...p); await sleep(REC ? 25 : 5); } await page.mouse.up(); }
+    await sleep(500); return click(page.locator('button:visible').filter({ hasText: '✅ झाले' }), 900);
   }
   async function fill() {
     let did = false;
@@ -167,6 +176,17 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
           return out.join(' '); }).catch(() => text);
         task.steps.push({ n: null, text: otext, key: keyOf(otext), actions: ['outcome'], t0: Date.now() / 1000, hold: REC ? Math.max(3, say(otext) + 0.8) : 0 });
         if (HOLD) await sleep(task.steps.at(-1).hold * 1000); task.steps.at(-1).t1 = Date.now() / 1000; task.result = 'done'; break; }
+      if (!sn) { // a list of signatures (handover): open the one still waiting for this person (✍️); its wizard follows
+        const sg = page.locator('main button:visible').filter({ hasText: /^\s*✍️/ });
+        if (!(await vis(sg)) && [...opened].some(k => k.startsWith('S:'))) { // back on the list after signing: every line now has its tick
+          const st = { n: null, text: '', key: 'signdone', actions: ['signdone'], t0: Date.now() / 1000 };
+          if (HOLD) await sleep(Math.max(3, actSecs(st.actions) + 0.6) * 1000); st.t1 = Date.now() / 1000; task.steps.push(st); task.result = 'done'; break; }
+        if (await vis(sg)) { const label = norm(await sg.first().innerText()); if (opened.has('S:' + label)) { task.result = 'stuck'; break; } opened.add('S:' + label);
+          const st = { n: null, text, key: keyOf(text), actions: ['sign:' + label.replace(/^[^\u0900-\u097FA-Za-z0-9]*/, '')], t0: Date.now() / 1000 };
+          if (HOLD) await sleep(Math.max(2.5, say(text) + 0.4) * 1000);
+          st.ta = Date.now() / 1000; await click(sg, 1500);
+          if (HOLD) await sleep(Math.max(0.8, actSecs(st.actions) + 0.5 - (Date.now() / 1000 - st.ta)) * 1000);
+          st.t1 = Date.now() / 1000; task.steps.push(st); continue; } }
       if (!sn) { // a list of stages (installation): open the current stage (▶️); its own steps follow in this task
         const cur = page.locator('main button:visible').filter({ hasText: /^\s*▶️\s*\d+\./ });
         if (await vis(cur)) { const label = norm(await cur.first().innerText()); if (opened.has(label)) { task.result = 'stuck'; break; }
@@ -187,6 +207,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       step.buttons = (await page.locator('main button:visible').allInnerTexts().catch(() => [])).map(norm).slice(0, 30);
       if (HOLD) { step.pre = Math.max(2.5, say(`पायरी ${sn ? sn[0] : ''}. ${text}`) + 0.4); await sleep(step.pre * 1000); step.ta = Date.now() / 1000; }
       if (await photo()) step.actions.push('photo');
+      if (await signPad()) step.actions.push('signpad');
       const loc = page.locator('main button').filter({ hasText: /माझे ठिकाण घ्या|ठिकाण घ्या|लोकेशन घ्या/ });
       if (await vis(loc)) { await click(loc, 1500); step.actions.push('gps'); }
       if (await fill()) step.actions.push('fill');
