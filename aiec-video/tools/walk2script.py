@@ -33,7 +33,9 @@ def speakable(t):
 def action_words(acts):
     out = []
     for a in acts:
-        if a == 'signpad': out.append('येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.')
+        if a == 'count': out.append('अधिक चिन्ह दाबून संख्या लिहा.')
+        elif a == 'answers': out.append('प्रत्येक प्रश्नाचे उत्तर निवडा.')
+        elif a == 'signpad': out.append('येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.')
         elif a == 'photo': out.append('फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.')
         elif a == 'gps': out.append('माझे ठिकाण घ्या दाबा.')
         elif a == 'fill': out.append('माहिती भरा.')

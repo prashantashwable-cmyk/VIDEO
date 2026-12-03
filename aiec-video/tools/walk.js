@@ -64,7 +64,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   // narration time estimate (SYSPIN Marathi speaks ~11 characters a second); only Devanagari, digits and kept acronyms are spoken
   const spoken = t => norm((t || '').replace(/[^\u0900-\u097F0-9A-Z,.!? ]/g, ' ')).length;
   const say = t => spoken(t) / 11;
-  const ACT = { signpad: 'येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.', photo: 'फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.', gps: 'माझे ठिकाण घ्या दाबा.', fill: 'माहिती भरा.',
+  const ACT = { count: 'अधिक चिन्ह दाबून संख्या लिहा.', answers: 'प्रत्येक प्रश्नाचे उत्तर निवडा.', signpad: 'येथे सही करा दाबा, चौकटीत बोटाने सही करा, आणि झाले दाबा.', photo: 'फोटो घ्या दाबा, फोटो काढा, आणि हा फोटो वापरा दाबा.', gps: 'माझे ठिकाण घ्या दाबा.', fill: 'माहिती भरा.',
     tickall: 'प्रत्येक वस्तूवर टिक करा.', yesall: 'प्रत्येक तपासणीला होय किंवा नाही असे उत्तर द्या.' };
   const actSecs = acts => say(acts.map(a => (a.startsWith('preset:') ? 'ॲपने आधीच ' + a.slice(7) + ' निवडले आहे. बरोबर असेल तर तसेच ठेवा.' : '') || (a === 'signdone' ? 'तुमची सही जतन झाली. आता तिन्ही सह्यांवर हिरवी खूण आहे, आणि हस्तांतरण पूर्ण झाले.' : '') || (a.startsWith('sign:') ? a.slice(5) + ' दाबा. इतरांच्या सह्या झाल्या आहेत; आता तुमची सही बाकी आहे.' : '') || (a === 'stagedone' ? 'ही पायरी पूर्ण झाली, तिला हिरवी खूण आली. पुढची पायरी आता उघडली आहे. प्रत्येक पायरी अशीच: फोटो, टीप आणि निरीक्षकाचे मुद्दे.' : '') || ACT[a] || (a.startsWith('open:') ? a.slice(5) + ', ही आत्ताची पायरी उघडा. पूर्ण झालेल्या पायऱ्यांवर हिरवी खूण असते, पुढच्या पायऱ्या कुलूपबंद असतात.' : a.startsWith('choose:') ? a.slice(7) + ', हे निवडा.' : a.startsWith('finish:') ? 'शेवटी ' + a.slice(7) + ' दाबा.' : '')).join(' '));
 
@@ -106,18 +106,43 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       await page.mouse.move(...pts[0]); await page.mouse.down(); for (const p of pts.slice(1)) { await page.mouse.move(...p); await sleep(REC ? 25 : 5); } await page.mouse.up(); }
     await sleep(500); return click(page.locator('button:visible').filter({ hasText: '✅ झाले' }), 900);
   }
+  async function answerGroups() { // every unanswered question group on the step (tiles side by side): pick the sensible answer
+    const picked = [];
+    for (let k = 0; k < 10; k++) {
+      const found = await page.evaluate(badSrc => {
+        const BAD = new RegExp(badSrc); document.querySelectorAll('[data-walkpick]').forEach(e => e.removeAttribute('data-walkpick'));
+        const btns = [...document.querySelectorAll('main button[aria-pressed]')].filter(b => b.offsetParent !== null);
+        const groups = new Map(); for (const b of btns) { const p = b.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(b); }
+        for (const bs of groups.values()) { if (bs.length < 2 || bs.some(b => b.getAttribute('aria-pressed') === 'true')) continue;
+          const pick = bs.find(b => /✅|होय|हो\b|मंजूर|बरोबर|स्वीकार/.test(b.innerText) && !BAD.test(b.innerText)) || bs.find(b => !BAD.test(b.innerText));
+          if (pick) { pick.setAttribute('data-walkpick', '1'); return (pick.innerText.split('\n').map(l => l.trim()).filter(l => /[\u0900-\u097FA-Za-z]/.test(l))[0]) || 'ok'; } }
+        return false; }, BAD.source).catch(() => false);
+      if (!found || !(await click(page.locator('[data-walkpick="1"]'), 500))) break; picked.push(found);
+    }
+    // a counter (− 0 +) such as "how many floors": count up a few
+    const plus = page.locator('main button:visible').filter({ hasText: /^\s*\+\s*$/ });
+    if (await vis(plus) && await vis(page.locator('main button:visible').filter({ hasText: /^\s*[−-]\s*$/ }))) { for (let k = 0; k < 4; k++) await click(plus, 250); picked.push('#count'); }
+    return picked;
+  }
   async function fill() {
     let did = false;
+    if (process.env.DEBUG) console.log('inputs', JSON.stringify(await page.locator('main input, main textarea').evaluateAll(es => es.map(e => [e.tagName, e.type, e.dataset.f || e.id, e.offsetParent !== null, e.disabled, e.readOnly]))));
     for (const el of await page.locator('main input:visible, main textarea:visible').all()) {
       const ty = (await el.getAttribute('type')) || 'text'; if (['file', 'checkbox', 'radio', 'range', 'hidden'].includes(ty)) continue;
-      if (await el.inputValue().catch(() => 'x')) continue;
+      const cur = await el.inputValue().catch(() => 'x');
+      if (process.env.DEBUG && cur) console.log('skip filled', JSON.stringify([ty, await el.evaluate(e => (e.dataset.f || e.id || '')).catch(() => ''), cur]));
+      if (cur && !/^\s*\+?91\s*$/.test(cur)) continue;   // a bare "+91" prefix still needs the number
       // a sensible number for measured values: inside the stated range ("मान्य 45% ते 50%"), just above a minimum, below a maximum
       const ctxt = await el.evaluate(e => { let c = e.parentElement; for (let i = 0; i < 3 && c && c.innerText.length < 40; i++) c = c.parentElement; return c ? c.innerText : ''; }).catch(() => '');
+      // the field's OWN label and key (the surrounding box can hold the name and the mobile labels together)
+      const own = await el.evaluate(e => [(e.labels && e.labels[0] ? e.labels[0].innerText : ''), e.getAttribute('aria-label') || '', e.placeholder || '', e.dataset.f || '', e.id || ''].join(' ')).catch(() => '');
+      const phone = ty === 'tel' || (await el.getAttribute('inputmode')) === 'tel' || /phone|mobile|mob\b|tel|whats|मोबाइल|फोन नंबर|WhatsApp नंबर/i.test(own);
       const isNum = ty === 'number' || ['decimal', 'numeric'].includes(await el.getAttribute('inputmode'));
-      if (isNum && /वाढवा|कमी करा|सवलत|ऐच्छिक/.test(ctxt)) continue;   // optional adjustments and discounts stay as the app proposes
+      if (isNum && !phone && /वाढवा|कमी करा|सवलत|ऐच्छिक/.test(own + ' ' + ctxt.slice(0, 80))) continue;   // optional adjustments and discounts stay as the app proposes
       let num = '1000'; const rg = /(\d+(?:\.\d+)?)\s*%?\s*(?:ते|-|–)\s*(\d+(?:\.\d+)?)/.exec(ctxt), mn = /किमान\s*(\d+(?:\.\d+)?)/.exec(ctxt), mx = /(?:कमाल|जास्तीत जास्त)\s*(\d+(?:\.\d+)?)/.exec(ctxt);
       if (rg) num = String(Math.round((+rg[1] + +rg[2]) / 2)); else if (mn) num = String(Math.round(+mn[1] * 1.1)); else if (mx) num = String(Math.round(+mx[1] * 0.8));
-      const val = ty === 'tel' || (await el.getAttribute('inputmode')) === 'tel' || /मोबाइल|फोन नंबर|WhatsApp नंबर/.test(ctxt) ? '9822000099' : ty === 'number' || (await el.getAttribute('inputmode')) === 'decimal' || (await el.getAttribute('inputmode')) === 'numeric' ? num : ty === 'date' ? new Date().toISOString().slice(0, 10) : ty === 'email' ? 'demo@example.com' : 'नमुना माहिती';
+      const val = phone ? '9822000099' : ty === 'number' || (await el.getAttribute('inputmode')) === 'decimal' || (await el.getAttribute('inputmode')) === 'numeric' ? num : ty === 'date' ? new Date().toISOString().slice(0, 10) : ty === 'email' ? 'demo@example.com' : 'नमुना माहिती';
+      if (process.env.DEBUG) console.log('fill', JSON.stringify([ty, own.trim(), val]));
       await el.fill(val).catch(() => {}); did = true;
     }
     for (const el of await page.locator('main select:visible').all()) { const opts = await el.locator('option').count(); if (opts > 1) { await el.selectOption({ index: 1 }).catch(() => {}); did = true; } }
@@ -220,9 +245,12 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       for (let i = 0; i < nb && i < 20; i++) { await click(page.locator('main button:visible').filter({ hasText: /^\s*⬜/ }).first(), 350); }
       if (nb) step.actions.push('tickall');
       // several yes/no checks on one step: answer each with the positive option
-      const yes = page.locator('main button:visible').filter({ hasText: /^\s*(✅ होय|✅ हो|👍 हो|✅ ठीक|✅ पास|✅ बरोबर)\s*$/ }); const ny = await yes.count();
+      const yes = page.locator('main button:visible').filter({ hasText: /^\s*(✅|👍)\s*(होय|हो|ठीक|पास|बरोबर)\s*$/ }); const ny = await yes.count();
       if (ny > 1) { for (let i = 0; i < ny && i < 20; i++) await click(yes.nth(i), 300); step.actions.push('yesall'); }
-      const ch = await choose(avoidSet); // a pre-selected answer right after "answer every check" is that answer, not the app's choice
+      const pg = await answerGroups(); const ng = pg.filter(x => x !== '#count').length;
+      if (ng > 1 && !step.actions.includes('yesall')) step.actions.push('answers'); else if (ng === 1) step.actions.push('choose:' + pg.find(x => x !== '#count'));
+      if (pg.includes('#count')) step.actions.push('count');
+      const ch = ng >= 1 ? null : await choose(avoidSet); // a pre-selected answer right after "answer every check" is that answer, not the app's choice
       if (ch && !(ch.startsWith('preset:') && step.actions.some(a => a === 'yesall' || a === 'tickall'))) step.actions.push(ch.startsWith('preset:') ? ch : 'choose:' + ch);
       if (HOLD) { const post = actSecs(step.actions) + (sn && sn[0] < sn[1] ? say(' मग पुढे दाबा.') : 0) + 0.5;
         const left = post - (Date.now() / 1000 - step.ta); await sleep(Math.max(0.8, left) * 1000); }
