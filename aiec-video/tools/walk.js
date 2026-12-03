@@ -36,12 +36,19 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   // relay: who="A|B|C" signs in as each person in turn (Practice data is seeded once, so every step one person does
   // moves the project on for the next); ROUNDS=n repeats the circle
   const people = who.split('|').map(x => x.trim()).filter(Boolean);
-  const login = async name => { await page.getByText(name).first().click(); await sleep(700);
+  const logout = async () => { await page.locator('[data-a=logoutAsk]').click({ timeout: 3000 }).catch(() => {}); await sleep(600);
+    await page.locator('[data-a=logoutGo]').click({ timeout: 3000 }).catch(() => {}); await sleep(1500); };
+  const atLogin = () => page.getByText('तुम्ही कोण?').first().isVisible().catch(() => false);
+  const login = async name => {
+    for (let k = 0; k < 3 && !(await atLogin()); k++) {   // still inside the app (a sheet open, a page left half-way): close it and log out again
+      await page.keyboard.press('Escape').catch(() => {}); await page.locator('[data-a=closeSheet]:visible').first().click({ timeout: 800 }).catch(() => {});
+      await page.locator('nav.nav button[data-v="home"]').click({ timeout: 1500 }).catch(() => {}); await sleep(600); await logout(); }
+    const q = page.locator('input[type=search]:visible, input[placeholder*="शोधा"]:visible').first();
+    if (await q.count()) { await q.fill(name).catch(() => {}); await sleep(500); }   // the list is long: search narrows it to this person
+    await page.getByText(name).first().click(); await sleep(700);
     for (let i = 0; i < 4; i++) await page.getByRole('button', { name: '1', exact: true }).click();
     await sleep(1300);
     for (const n of [/मला मान्य आहे/, /वगळा/, /समजले/, /नको, धन्यवाद/]) await page.getByRole('button', { name: n }).first().click({ timeout: 900 }).catch(() => {}); };
-  const logout = async () => { await page.locator('[data-a=logoutAsk]').click({ timeout: 3000 }).catch(() => {}); await sleep(600);
-    await page.locator('[data-a=logoutGo]').click({ timeout: 3000 }).catch(() => {}); await sleep(1500); };
   await login(people[0]);
   // privacy: show the owner's personal name as HEAD QUARTER (read from the app, never stored)
   await page.evaluate(() => { const fix = () => { try { const me = App.me; if (!me || me.role !== 'owner') return;
