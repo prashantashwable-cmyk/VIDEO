@@ -127,8 +127,9 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
         const BAD = new RegExp(badSrc); document.querySelectorAll('[data-walkpick]').forEach(e => e.removeAttribute('data-walkpick'));
         const btns = [...document.querySelectorAll('main button[aria-pressed]')].filter(b => b.offsetParent !== null);
         const groups = new Map(); for (const b of btns) { const p = b.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(b); }
-        // one question on the step (a quiz, a single choice) is choose()'s job: it knows the lessons and the good/bad options
-        if (first && [...groups.values()].filter(bs => bs.length >= 2 && !bs.some(b => b.getAttribute('aria-pressed') === 'true')).length < 2) return false;
+        // one question on the step (a quiz, a single choice) is choose()'s job: it knows the lessons and the good/bad options.
+        // Several questions (some already answered by "yes to every check") are all answered here, the last one too
+        if (first && [...groups.values()].filter(bs => bs.length >= 2).length < 2) return false;
         for (const bs of groups.values()) { if (bs.length < 2 || bs.some(b => b.getAttribute('aria-pressed') === 'true')) continue;
           const pick = bs.find(b => /✅|होय|हो\b|मंजूर|बरोबर|स्वीकार/.test(b.innerText) && !BAD.test(b.innerText)) || bs.find(b => !BAD.test(b.innerText));
           if (pick) { pick.setAttribute('data-walkpick', '1'); return (pick.innerText.split('\n').map(l => l.trim()).filter(l => /[\u0900-\u097FA-Za-z]/.test(l))[0]) || 'ok'; } }
@@ -174,15 +175,20 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   let renewed = false; // a pre-filled expiry date was replaced (licence renewal)
   let lessons = ''; // training: the lessons just shown; a quiz answer is the option that best matches them
   const words = t => (t.match(/[\u0900-\u097F]{3,}/g) || []);
+  const PREFER = { hold_request: /होय, होल्डवर ठेवा/ };
+  let curK = null;   // the app's key of the task being done (PICK)
   async function choose(avoid) { // pick the first sensible option on the step
     const btns = await page.locator('main button:visible').all(); const cands = [];
-    for (const b of btns) { const t = norm(await b.innerText().catch(() => '')); if (!t || UTIL.test(t) || avoid.has(t)) continue;
+    for (const b of btns) { const t = norm(await b.innerText().catch(() => '')); if (!t || UTIL.test(t) || avoid.has(t) || /^[−+-]$/.test(t)) continue;   // a counter's − / + is not an answer
       const on = await b.evaluate(e => e.classList.contains('on') || e.getAttribute('aria-pressed') === 'true' || e.classList.contains('sel')).catch(() => false);
       // the option's own name (first line with words), without its explanation line underneath
       const label = norm(((await b.innerText().catch(() => '')).split('\n').map(norm).filter(l => /[\u0900-\u097FA-Za-z]/.test(l))[0]) || t);
       if (avoid.has(label)) continue;
       cands.push({ b, t, label, on, good: /✅|👍|हो\b|होय|मंजूर|मान्य|स्वीकार|पूर्ण|ठीक|बरोबर/.test(t), bad: BAD.test(t) }); }
     const pre = cands.find(c => c.on); if (pre) return 'preset:' + pre.label;
+    // a decision whose right answer is plain from the case on screen, though its words look like a problem answer:
+    // the customer asked to stop for a 3-day family function at the building, so the hold is approved
+    const want = PREFER[curK] && cands.find(c => PREFER[curK].test(c.t)); if (want) { await click(want.b, 700); return want.label; }
     if (lessons && cands.length >= 2 && cands.every(c => /^\W/.test(c.t))) { // quiz: most words shared with the lessons wins
       const L = new Set(words(lessons)); const sc = c => words(c.t).filter(w => L.has(w)).length / Math.sqrt(words(c.t).length || 1);
       const best = cands.filter(c => !UTIL.test(c.t)).sort((a, b) => sc(b) - sc(a))[0];
@@ -254,7 +260,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     const pid = (/AIEC-P\d+/.exec(title) || [])[0];
     const sg = pid ? await page.evaluate(id => { try { const P = S.projects[id]; return P && P.site && P.site.gps ? { latitude: P.site.gps.lat, longitude: P.site.gps.lng } : null; } catch (e) { return null; } }, pid).catch(() => null) : null;
     await ctx.setGeolocation(sg || GEO).catch(() => {});
-    const task = { title, who: person, k: pick ? pick.k : null, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && (pick && pick.k !== 'training' ? isNewK(pick) : !covered(tkeyOf(title))); // a repeat is done quickly, never shown
+    curK = pick ? pick.k : null;
+    const task = { title, who: person, k: curK, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && (pick && pick.k !== 'training' ? isNewK(pick) : !covered(tkeyOf(title))); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
       const sn = await stepNo(); const text = await instruction();
@@ -335,6 +342,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (pick && pick.k !== 'training' ? !isNewK(pick) : covered(tkey)) { console.log(`skip repeat: ${tkey}${pick ? ' [' + pick.k + ']' : ''}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3 && !PICK) break; continue; }   // the same task keeps coming back: nothing new left
     reps = 0; lastRep = '';
     seen.add('T:' + tkey); if (pick) doneK.add(pick.k); log.tasks.push(task); ti++;
+    fs.writeFileSync(path.join(outDir, 'walk.json'), JSON.stringify(log, null, 1));   // kept after every task: a long relay can be read while it runs
     console.log(`task ${log.tasks.length}: ${people.length > 1 ? person + ' · ' : ''}${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
     if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }
   }
