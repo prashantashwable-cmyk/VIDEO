@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIEC app (AI Studio) — complete video plan</title>
+<style>
+@font-face{font-family:Mukta;src:url('../../aiec-video/assets/fonts/Mukta-Regular.ttf')}
+@font-face{font-family:Mukta;src:url('../../aiec-video/assets/fonts/Mukta-Bold.ttf');font-weight:700}
+:root{--em:#0b3d32;--em2:#14604e;--gold:#B8873D;--gold2:#D9A957;--ink:#1d2320;--mut:#5d6a64;--bg:#f7f3ea;--card:#fff;--red:#b3261e;--amb:#a15c00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 28px 80px}
+header.hero{background:radial-gradient(120% 140% at 0% 0%,#1a6b57 0%,var(--em) 55%,#06241d 100%);color:#fff;border-radius:22px;padding:34px 36px;position:relative;overflow:hidden}
+header.hero h1{margin:0 0 6px;font-size:34px;line-height:1.15} header.hero p{margin:4px 0;color:#e7dcc6;max-width:820px}
+.kick{color:var(--gold2);font-weight:700;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.stat{background:rgba(255,255,255,.08);border:1px solid rgba(217,169,87,.5);border-radius:14px;padding:10px 16px}
+.stat b{display:block;font-size:26px;color:var(--gold2);line-height:1.1}.stat span{font-size:13px;color:#e7dcc6}
+h2{font-size:26px;margin:44px 0 6px;color:var(--em)} h2 .n{color:var(--gold);margin-right:8px} h3{font-size:19px;margin:22px 0 6px;color:var(--em)}
+.lead{color:var(--mut);margin:0 0 16px;max-width:900px}
+.card{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(20,40,30,.06);border:1px solid #ece4d3}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.g2,.g3,.g5{grid-template-columns:1fr}}
+.issue{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:14px 0;border-top:1px solid #eee3cf}.issue:first-child{border-top:0}
+.sev{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.r{background:var(--red)}.a{background:var(--amb)}.y{background:#7a6a1f}.g{background:var(--em2)}
+.issue h4{margin:0 0 2px;font-size:17px}.issue p{margin:2px 0;color:#38423d}.issue .do{color:var(--em);font-weight:700}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:#efe6d3;color:#6b4f1d;margin:0 4px 4px 0}
+.pill.em{background:#dcebe5;color:var(--em)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #eee3cf}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:#faf6ee}
+td.s{font-weight:700;white-space:nowrap}td .t{color:var(--mut);font-size:13px}
+.shots{display:flex;gap:12px;flex-wrap:wrap}.shot{width:180px}.shot img{width:180px;border-radius:14px;border:1px solid #e5dccb;display:block}.shot div{font-size:12.5px;color:var(--mut);margin-top:4px}
+.ad{display:grid;grid-template-columns:200px 1fr;gap:18px}.ad img{width:200px;border-radius:14px;display:block}
+.mr{font-family:Mukta,sans-serif;font-size:16px}.scene{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:6px 0}
+.scene b{color:var(--em)} .scene .k{display:inline-block;background:var(--gold2);color:#1b1206;font-weight:700;font-size:13px;border-radius:999px;padding:0 9px;margin-right:6px}
+.ep{margin:18px 0 8px}.ep summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--em)}
+.note{background:#fff8e6;border:1px solid #f0d9a3;border-radius:12px;padding:10px 14px;color:#5b4613;margin:10px 0}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.flow .st{background:#fff;border:1px solid #e5dccb;border-radius:12px;padding:8px 12px;font-weight:700}.flow .ar{color:var(--gold);font-size:20px}
+ol.tight li,ul.tight li{margin:3px 0}
+footer{margin-top:50px;color:var(--mut);font-size:13px}
+</style></head><body><div class="wrap">
+
+<header class="hero">
+  <div class="kick">AIEC · Google AI Studio app · video plan · {{DATE}}</div>
+  <h1>Every video this app needs, and what has to be true before you post them</h1>
+  <p>I opened <b>all-india-elevators-company-aiec.ai.studio</b> on a phone-size screen and a desktop screen, logged in as each of the 5 demo roles, and listed every screen.
+  The plan below covers the long tutorial (every screen), the five Marathi role ads (already made, app full-screen), and the things that will decide whether the videos help or hurt.</p>
+  <div class="stats">
+    <div class="stat"><b>{{N_SCREENS}}</b><span>screens mapped</span></div>
+    <div class="stat"><b>5</b><span>demo roles</span></div>
+    <div class="stat"><b>5</b><span>Marathi role ads made (≤ 60 s)</span></div>
+    <div class="stat"><b>{{N_EPISODES}}</b><span>tutorial episodes planned</span></div>
+    <div class="stat"><b>≈ {{TOTAL_MIN}} min</b><span>full tutorial, all roles</span></div>
+  </div>
+</header>
+
+<h2><span class="n">0</span>Read this first</h2>
+<p class="lead">The request was “a long video that explains the app” plus “Marathi ads for each role”. What actually decides the result is below. Red items block posting ads to the public; amber items change what the videos can show.</p>
+<div class="card">
+{{ISSUES}}
+</div>
+
+<h2><span class="n">1</span>What to make: the video system</h2>
+<p class="lead">One long video is the wrong shape for this app: {{N_SCREENS}} screens across 5 roles, and each person needs only their own part. Make one series of short parts, then join them for YouTube.</p>
+<div class="grid g3">
+  <div class="card"><span class="pill em">Made now</span><h3>A · 5 role ads</h3><p>Marathi, vertical 9:16, app full-screen, 45–57 s. Customer · Surveyor · Technician · Supplier · Office (HQ). Call to action: open the link → <b>डेमो मोड</b> → pick the role. Needs no account and works today.</p></div>
+  <div class="card"><span class="pill">Next</span><h3>B · Role tutorials</h3><p>Marathi, vertical, app full-screen: <b>Start</b> (everyone) + <b>Customer, Surveyor, Technician, Supplier</b>. 6–11 min each, one file per role for WhatsApp, every screen of that role.</p></div>
+  <div class="card"><span class="pill">Next</span><h3>C · Office (HQ) series</h3><p>14 episodes, 128 admin screens. Record these <b>16:9 on a desktop screen</b>, also full-screen: office staff work on a computer, and the admin menu is built for one. Same Marathi voice and captions.</p></div>
+  <div class="card"><span class="pill">Join</span><h3>D · The long video</h3><p>All parts joined, with YouTube chapters (≈ {{TOTAL_MIN}} min). It's the reference copy for search and new hires. People will watch their own part, so link each part on its own too.</p></div>
+  <div class="card"><span class="pill">Later</span><h3>E · 60 s brand trailer</h3><p>The strongest moment from each role (truck on the map, SOS button, photo proof, commission ledger, KPI cockpit) → one company film for the website, Google Business Profile and YouTube.</p></div>
+  <div class="card"><span class="pill">Later</span><h3>F · Inside the app</h3><p>Link each role tutorial from <b>Help &amp; Support Desk</b> and from each role's home screen. A video people find when they're stuck does more than one they're sent once.</p></div>
+</div>
+
+<h2><span class="n">2</span>How every video looks (your “full screen” rule)</h2>
+<div class="grid g2">
+  <div class="card">
+    <ul class="tight">
+      <li><b>App fills the whole frame.</b> Recorded at a 360×640 phone screen ×3 = exactly 1080×1920, so nothing is shrunk into a phone outline and text stays sharp.</li>
+      <li><b>Demo mode only</b>, Marathi UI switched on (<i>मराठी</i>), so headings that the app translates appear in Marathi.</li>
+      <li><b>Caption box</b> at 64–78% of the height: above the app's bottom menu, and clear of the area Instagram Reels / YouTube Shorts cover with their own text. Gold key phrase + white Marathi line, max 2 lines, plus a small “डेमो · उदाहरण माहिती” tag.</li>
+      <li><b>Gold ring + dimmed background</b> around the card being talked about; gold ripple on every tap. The target is always scrolled into the clear area between header and caption.</li>
+      <li><b>Clean recording:</b> demo phone numbers masked (•••••); the app's developer test buttons (“SIMULATE …”, simulator panels) hidden; no screen that shows another customer's or supplier's data.</li>
+      <li><b>Voice:</b> free Marathi AI voice (SYSPIN, IISc Bangalore, CC BY 4.0, credit line required). For the tutorials, your own voice will be trusted more: same script, read on your phone.</li>
+      <li><b>Sound:</b> original background music generated in code (no licence), ducked under the voice, −14 LUFS for social apps.</li>
+      <li><b>End card:</b> brand, role, the 3-step demo path, QR code to the app, and “names and amounts are demo examples”.</li>
+    </ul>
+  </div>
+  <div class="card"><div class="shots">{{LAYOUT_SHOTS}}</div></div>
+</div>
+
+<h2><span class="n">3</span>The five Marathi role ads (made)</h2>
+<p class="lead">Each ad: a hook about that person's daily problem → 4 benefits, each shown on the real screen → one call to action that works today without an account. Files: <code>aiec-studio/ads/videos/</code>, with a Marathi <code>.srt</code> each.</p>
+{{ADS}}
+<div class="card" style="margin-top:14px">
+<h3>Posting order and what to measure</h3>
+<ol class="tight">
+  <li><b>Week 1, inside the company:</b> send the office, surveyor and technician ads to your own staff first. They'll find the screens that are wrong before customers do.</li>
+  <li><b>Week 2, partners:</b> supplier ad direct to each supplier on WhatsApp; technician ad to installer / ITI groups; surveyor ad to local job groups.</li>
+  <li><b>Week 3, customers:</b> customer ad on WhatsApp Status, builder and housing-society groups, Reels, Shorts, and your Google Business Profile. Post it <b>only after the red items in section 0 are fixed</b>.</li>
+  <li><b>Measure:</b> the app keeps its launch log only on each phone, so today you can't see who opened it from an ad. Add a web analytics tool (for example Google Analytics on the app page) and log one event when someone picks a demo role. Then use one short link per role in the posts and compare.</li>
+</ol>
+</div>
+
+<h2><span class="n">4</span>The long tutorial: every screen, episode by episode</h2>
+<p class="lead">Order follows how a lift job moves: enquiry → survey → quotation → deal → payment → material → installation → handover → service. Each row is one scene (≈ 20–30 s): open the screen, show the main card, do the main action, say what it's for. Timing assumes ≈ 25 s per screen.</p>
+<div class="card">
+<h3>Part 0 · Start here (everyone) · ≈ 6 min</h3>
+<table><tr><th>Scene</th><th>Show</th><th>Say (point to make)</th></tr>
+{{START_ROWS}}
+</table></div>
+{{TUTORIAL}}
+
+<h2><span class="n">5</span>Make it: steps, tools, and who does what</h2>
+<div class="grid g2">
+<div class="card"><h3>Pipeline (in this repo, re-runnable after every app update)</h3>
+<ol class="tight">
+<li><b>Script</b>: Marathi scene JSON (key phrase + narration per screen): <code>aiec-studio/script/</code></li>
+<li><b>Voice</b>: one WAV per scene (<code>aiec-video/tools/voice.py</code>)</li>
+<li><b>Record</b>: <code>tools/record_fs.js</code> drives Demo mode, timed to the voice, app full-screen, ripples and highlights</li>
+<li><b>Clips</b>: <code>tools/frames2clips_fs.py</code> (30 fps, 1080×1920)</li>
+<li><b>Captions and end cards</b>: <code>tools/overlays_fs.js</code>; QR: <code>tools/qr_fs.py</code></li>
+<li><b>Assemble</b>: <code>tools/assemble_fs.py</code> (voice + captions + music + loudness + .srt)</li>
+</ol>
+<p class="note">Because everything is code, a Hindi or English version is a new script file plus one re-run, and so is a re-record after the app changes.</p></div>
+<div class="card"><h3>Order of work</h3>
+<table><tr><th>Step</th><th>Who</th></tr>
+<tr><td>Fix the red items (login, SOS numbers); decide which AIEC app is the one</td><td>You / app developer</td></tr>
+<tr><td>Seed one complete demo project for the demo customer; hide test buttons; fix role visibility</td><td>App developer</td></tr>
+<tr><td>Translate the top screens of each role into Marathi (list in section 0)</td><td>App developer + you to check wording</td></tr>
+<tr><td>Marathi script for Part 0 + role tutorials (scene list above)</td><td>Claude</td></tr>
+<tr><td>Read the Marathi script for natural wording; or record it in your voice</td><td>You</td></tr>
+<tr><td>Record, edit, captions, chapters, thumbnails</td><td>Claude (scripted)</td></tr>
+<tr><td>Review drafts with timestamps → final → post and measure</td><td>You</td></tr>
+</table></div>
+</div>
+
+<h2><span class="n">6</span>Decisions only you can make</h2>
+<div class="card"><ol class="tight">{{DECISIONS}}</ol></div>
+
+<footer>Screens: live app in Demo mode, 2–3 Dec 2026. Demo names, phone numbers and amounts are the app's own sample data. Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).</footer>
+</div></body></html>

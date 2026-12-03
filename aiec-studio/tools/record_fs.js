@@ -1,0 +1,242 @@
+// Full-screen recorder for the AIEC app on Google AI Studio (Demo mode only).
+// Usage: SEGMENTS=<segments.js> [DURATIONS=<voice durations.json>] node record_fs.js <script.json> <outDir> [segmentId ...]
+// Phone viewport 360x640 CSS at 3x = exactly 1080x1920, so the app fills the whole vertical frame.
+// Each segment: fresh browser context in Marathi UI, optional demo login (not recorded), then scenes recorded via the
+// Chrome screencast with visible tap ripples and gold highlight rings.
+// Writes <outDir>/<segment>/frames/*.jpg, frames.json (timestamps) and markers.json (scene start/end).
+// Recording hygiene (see README): demo phone numbers are masked, and the app's developer test controls
+// ("SIMULATE …", "PROMPT 004", simulator panels) are hidden so they do not appear in marketing videos.
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const APP = 'https://all-india-elevators-company-aiec.ai.studio/';
+const [scriptPath, outDir, ...only] = process.argv.slice(2);
+const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+const scenes = Object.fromEntries(script.chapters.flatMap(c => c.scenes.map(s => [s.id, s])));
+const CPS = 12.5;
+const VOICE = process.env.DURATIONS ? JSON.parse(fs.readFileSync(process.env.DURATIONS, 'utf8')) : null;
+const estDur = id => VOICE && VOICE[id] ? VOICE[id] + 0.45 : Math.max(3.5, scenes[id].narration.length / CPS + 0.9);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const W = 360, H = 640, DPR = 3;
+const GOLD = '#B8873D';
+
+// ---------- in-page helpers ----------
+const HELPERS = (GOLD) => {
+  if (!window.__clean) {
+    const PHONE = /(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/g;
+    const HIDE = /^(⚡\s*|⚠️\s*|🛠️\s*)?(SIMULATE|SIMULATOR)\b|^PROMPT \d+$|अनुकरण|सिम्युलेट/i;
+    const PANEL = /^(🛠️\s*)?सिम्युलेटर|^Toggle simulator/i;
+    const fix = () => {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) {
+        if (PHONE.test(n.nodeValue)) { PHONE.lastIndex = 0; n.nodeValue = n.nodeValue.replace(PHONE, '+91 ••••• •••••'); }
+        PHONE.lastIndex = 0;
+      }
+      document.querySelectorAll('button, span, div, p').forEach(e => {
+        if (e.dataset.__h) return;
+        const t = (e.innerText || '').trim();
+        if (t && t.length < 90 && HIDE.test(t) && e.children.length <= 3) {
+          // hide the control (or the small panel that only holds it)
+          let tgt = e; const par = e.parentElement;
+          if (par && /SIMULATOR SYSTEM PANEL/i.test(par.innerText || '') && par.offsetHeight < 400) tgt = par;
+          tgt.style.setProperty('display', 'none', 'important'); e.dataset.__h = 1;
+        }
+      });
+      document.querySelectorAll('div').forEach(e => {
+        if (e.dataset.__h || e.offsetHeight > 500) return;
+        const t = (e.innerText || '').trim();
+        if (/^🛠️ SIMULATOR SYSTEM PANEL/i.test(t)) { e.style.setProperty('display', 'none', 'important'); e.dataset.__h = 1; }
+      });
+      // small simulator panels (English or Marathi heading): hide the whole box, never anything taller than 320 px
+      document.querySelectorAll('h1,h2,h3,h4,p,span,div').forEach(e => {
+        if (e.dataset.__h || e.children.length > 2) return;
+        const t = (e.innerText || '').trim();
+        if (!t || t.length > 140 || !PANEL.test(t)) return;
+        let tgt = e;
+        for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) {
+          if (x.offsetHeight > 320 || (x.innerText || '').length > 600) break; tgt = x;
+        }
+        tgt.style.setProperty('display', 'none', 'important'); tgt.dataset.__h = 1; e.dataset.__h = 1;
+      });
+    };
+    window.__clean = new MutationObserver(() => { clearTimeout(window.__ct); window.__ct = setTimeout(fix, 30); });
+    window.__clean.observe(document.body, { childList: true, subtree: true, characterData: true }); fix();
+  }
+  if (window.__vh) return;
+  const st = document.createElement('style');
+  st.textContent = `
+  .__rip{position:fixed;z-index:2147483647;pointer-events:none;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+    background:rgba(184,135,61,.45);border:3px solid ${GOLD};animation:__r .7s ease-out forwards}
+  @keyframes __r{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
+  .__hl{position:fixed;z-index:2147483646;pointer-events:none;border:3px solid ${GOLD};border-radius:14px;
+    box-shadow:0 0 0 9999px rgba(10,20,16,.30),0 0 16px rgba(184,135,61,.95);transition:all .35s ease}
+  ::-webkit-scrollbar{display:none}`;
+  document.head.appendChild(st);
+  window.__vh = {
+    ripple(x, y) { const d = document.createElement('div'); d.className = '__rip'; d.style.left = x + 'px'; d.style.top = y + 'px';
+      document.body.appendChild(d); setTimeout(() => d.remove(), 800); },
+    el() { let d = document.querySelector('.__hl'); if (!d) { d = document.createElement('div'); d.className = '__hl'; document.body.appendChild(d); } return d; },
+    place(r, pad) { Object.assign(this.el().style, { left: (r.left - pad) + 'px', top: (r.top - pad) + 'px', width: (r.width + 2 * pad) + 'px', height: (r.height + 2 * pad) + 'px' }); },
+    track(t, pad = 5) { this.target = t; this.pad = pad; this.place(t.getBoundingClientRect(), pad);
+      if (!this.loop) { const f = () => { if (this.target && document.querySelector('.__hl')) this.place(this.target.getBoundingClientRect(), this.pad); requestAnimationFrame(f); }; this.loop = true; requestAnimationFrame(f); } },
+    clear() { this.target = null; document.querySelectorAll('.__hl').forEach(e => e.remove()); },
+    // find the smallest visible element whose text contains s (or matches regex source rx)
+    find(s, rx, sel) {
+      const test = t => rx ? new RegExp(s, 'i').test(t) : t.includes(s);
+      const cands = [...document.querySelectorAll(sel || 'button,a,h1,h2,h3,h4,p,span,div,label,strong,input,select')]
+        .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && test((e.innerText || e.placeholder || e.value || '').trim()); });
+      cands.sort((a, b) => (a.innerText || '').length - (b.innerText || '').length);
+      return cands[0] || null;
+    },
+    // nearest ancestor that looks like a card (border, shadow or background) and is big enough, never taller than 72% of the screen
+    card(e, minW = 300, minH = 70) {
+      let best = e;
+      for (let x = e; x && x !== document.body; x = x.parentElement) {
+        const r = x.getBoundingClientRect(), s = getComputedStyle(x);
+        if (r.height > innerHeight * 0.72) break;
+        best = x;
+        const looks = (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none') || s.boxShadow !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor);
+        if (r.width >= minW && r.height >= minH && looks) return x;
+      }
+      return best;
+    },
+  };
+};
+
+async function main() {
+  const browser = await chromium.launch();
+  const segs = SEGMENTS.filter(s => only.length === 0 || only.includes(s.id));
+  for (const seg of segs) {
+    const dir = path.join(outDir, seg.id); fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(path.join(dir, 'frames'), { recursive: true });
+    const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, locale: 'mr-IN',
+      geolocation: { latitude: 18.5204, longitude: 73.8567 }, permissions: ['geolocation'] });
+    await ctx.addInitScript(lang => { localStorage.setItem('aiec_first_launch_flag', 'false'); localStorage.setItem('aiec_app_version', '1.0.1'); localStorage.setItem('aiec_app_lang', lang); }, seg.lang || 'mr');
+    const page = await ctx.newPage();
+    page.on('dialog', d => d.dismiss().catch(() => {}));
+    page.setDefaultTimeout(6000);
+    const A = actions(page);
+    await page.goto(APP, { waitUntil: 'networkidle', timeout: 60000 });
+    await sleep(3200);
+    await page.evaluate(HELPERS, GOLD);
+    for (const step of seg.setup || []) await step(A);
+    await page.evaluate(HELPERS, GOLD); await A.clear();
+    await sleep(900);
+
+    const cdp = await ctx.newCDPSession(page);
+    const frames = [];
+    cdp.on('Page.screencastFrame', async f => {
+      const n = frames.length; const file = `f${String(n).padStart(5, '0')}.jpg`;
+      fs.writeFileSync(path.join(dir, 'frames', file), Buffer.from(f.data, 'base64'));
+      frames.push({ file, t: f.metadata.timestamp });
+      cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
+    });
+    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: W * DPR, maxHeight: H * DPR, everyNthFrame: 1 });
+    await sleep(300);
+    const markers = [];
+    for (const sc of seg.scenes) {
+      await page.evaluate(HELPERS, GOLD);
+      const t0 = Date.now() / 1000, dur = estDur(sc.id); A.t0 = t0;
+      try { await sc.run(A, dur); } catch (e) { console.log(`[${seg.id}/${sc.id}] action error: ${e.message.split('\n')[0]}`); }
+      const left = dur - (Date.now() / 1000 - t0);
+      if (left > 0) await sleep(left * 1000);
+      markers.push({ id: sc.id, start: t0, end: Date.now() / 1000, est: dur });
+    }
+    await A.clear();
+    await sleep(400);
+    await cdp.send('Page.stopScreencast');
+    await sleep(300);
+    fs.writeFileSync(path.join(dir, 'frames.json'), JSON.stringify(frames));
+    fs.writeFileSync(path.join(dir, 'markers.json'), JSON.stringify(markers, null, 1));
+    console.log(`${seg.id}: ${frames.length} frames, ${markers.length} scenes, ${(markers.at(-1).end - markers[0].start).toFixed(1)}s`);
+    await ctx.close();
+  }
+  await browser.close();
+}
+
+// ---------- action helpers ----------
+function actions(page) {
+  const A = {
+    page, sleep,
+    remain(d) { return d - (Date.now() / 1000 - A.t0); },
+    async clear() { await page.evaluate(() => window.__vh && window.__vh.clear()); },
+    // locate in-page: q = 'text' | {rx:'regex'} | {sel:'css', text?:'...'}; returns rect after scrolling into view
+    async locate(q, { block = 'center', card = false, minW, minH } = {}) {
+      const r = await page.evaluate(([q, block, card, minW, minH]) => {
+        let e;
+        if (typeof q === 'string') e = window.__vh.find(q, false);
+        else if (q.rx) e = window.__vh.find(q.rx, true, q.sel);
+        else if (q.sel) e = [...document.querySelectorAll(q.sel)].filter(x => x.getBoundingClientRect().width > 0 && (!q.text || (x.innerText || '').includes(q.text)))[q.nth || 0];
+        if (!e) return null;
+        if (card) e = window.__vh.card(e, minW || 300, minH || 70);
+        window.__tgt = e;
+        return true;
+      }, [q, block, card, minW, minH]);
+      if (!r) throw new Error('not found: ' + JSON.stringify(q));
+      if (block === 'none') return page.evaluate(() => { const r = window.__tgt.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; });
+      // place the target between the app header and the caption band (captions sit at ~64-78% of the height)
+      const zone = () => page.evaluate((block) => {
+        const hdr = Math.max(0, ...[...document.querySelectorAll('header, nav, div')].filter(x => { const s = getComputedStyle(x); if (s.position !== 'fixed' && s.position !== 'sticky') return false;
+          const q = x.getBoundingClientRect(); return q.top <= 2 && q.height < 130 && q.width > innerWidth * 0.8; }).map(x => x.getBoundingClientRect().bottom));
+        const top = hdr + 10, bot = innerHeight * 0.62, r0 = window.__tgt.getBoundingClientRect();
+        if (block !== 'start' && r0.height <= bot - top) return (r0.top < top || r0.bottom > bot) ? (r0.top + r0.height / 2) - (top + bot) / 2 : 0;
+        return Math.abs(r0.top - top) > 4 ? r0.top - top : 0;
+      }, block);
+      let delta = await zone();
+      if (Math.abs(delta) > 2) { await page.evaluate(dy => window.scrollBy({ top: dy, behavior: 'smooth' }), delta); await A.settle(); }
+      delta = await zone();   // still off: the target scrolls inside a panel (e.g. a form sheet)
+      if (Math.abs(delta) > 24) { await page.evaluate(() => window.__tgt.scrollIntoView({ behavior: 'smooth', block: 'center' })); await A.settle(); await A.sleep(250); }
+      return page.evaluate(() => { const r = window.__tgt.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; });
+    },
+    async tap(q, after = 1100, opts = {}) {
+      const b = await A.locate(q, opts);
+      await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.left + b.width / 2, b.top + b.height / 2]);
+      await sleep(330);
+      await page.evaluate(() => { const e = window.__tgt; const c = e.closest('button,a,[role=button],label') || e; c.click(); });
+      await sleep(after);
+      await page.evaluate(HELPERS, GOLD);
+    },
+    async hl(q, ms = 1600, opts = {}) {
+      await A.locate(q, opts);
+      await page.evaluate(pad => window.__vh.track(window.__tgt, pad), opts.pad ?? 5);
+      await sleep(ms);
+    },
+    async spread(items, d, fn, reserve = 0.3) { const each = Math.max(1.0, (A.remain(d) - reserve) / items.length); for (const it of items) { const t = Date.now(); await fn(it, 1).catch(e => console.log('  spread miss', JSON.stringify(it), e.message.split('\n')[0])); const used = Date.now() - t; if (each * 1000 - used > 0) await sleep(each * 1000 - used); } },
+    async settle() { let last = -1, same = 0; for (let i = 0; i < 40 && same < 3; i++) { await sleep(90); const y = await page.evaluate(() => window.scrollY); same = (y === last) ? same + 1 : 0; last = y; } },
+    async top() { await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })); await A.settle(); },
+    async scrollBy(dy, ms = 1100) { await page.evaluate(dy => window.scrollBy({ top: dy, behavior: 'smooth' }), dy); await sleep(ms); },
+    // open a screen from the "More" sheet (bottom menu, last button) by its English label
+    async go(label, after = 1400, show = !A.fast) {
+      await A.clear();
+      const more = await page.evaluate(() => {
+        const navs = [...document.querySelectorAll('nav, div')].filter(e => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return s.position === 'fixed' && r.bottom >= innerHeight - 2 && r.height < 90 && r.width > 300 && e.querySelectorAll('button').length >= 3; });
+        const nav = navs[0]; if (!nav) return null; const bs = [...nav.querySelectorAll('button')]; const b = bs[bs.length - 1]; window.__tgt = b; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      });
+      if (!more) throw new Error('no bottom menu');
+      if (show) { await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [more.x, more.y]); await sleep(300); }
+      await page.evaluate(() => window.__tgt.click()); await sleep(show ? 700 : 450);
+      const tile = await page.evaluate(label => {
+        const bs = [...document.querySelectorAll('button')].filter(b => { const r = b.getBoundingClientRect(); return r.width > 70 && r.width < 140 && r.height > 45 && (b.innerText || '').replace(/\s+/g, ' ').includes(label); });
+        const b = bs[bs.length - 1]; if (!b) return null; b.scrollIntoView({ block: 'center' }); window.__tgt = b; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }, label);
+      if (!tile) throw new Error('no screen tile ' + label);
+      await sleep(250);
+      if (show) { await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [tile.x, tile.y]); await sleep(350); }
+      await page.evaluate(() => window.__tgt.click()); await sleep(250);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await sleep(Math.max(200, after - 250));
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await page.evaluate(HELPERS, GOLD);
+    },
+    // demo login (setup, not recorded)
+    async login(persona) {
+      await page.evaluate(p => { const b = [...document.querySelectorAll('button')].find(b => (b.innerText || '').includes(p)); b.click(); }, persona);
+      await sleep(3200);
+    },
+    async dismiss() { await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => /Acknowledge|Dismiss/i.test(b.innerText || '')); if (b) b.click(); }); await sleep(500); },
+  };
+  return A;
+}
+
+const SEGMENTS = require(path.resolve(process.env.SEGMENTS))(APP);
+main().catch(e => { console.error(e); process.exit(1); });
