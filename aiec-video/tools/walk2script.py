@@ -68,6 +68,8 @@ def action_words(acts):
 
 chapters, markers = [], []
 tasks = [t for t in walk['tasks'] if t['steps']]
+if os.environ.get('WHO'):   # a relay recording holds several people's tasks: keep this person's only
+    tasks = [t for t in tasks if t.get('who') == os.environ['WHO']]
 for ti, task in enumerate(tasks, 1):
     title = speakable(task['title'].replace('←', '')) or f'काम {ti}'
     scenes = []
@@ -86,7 +88,7 @@ for ti, task in enumerate(tasks, 1):
             nxt = task['steps'][si]['t0'] if si < len(task['steps']) else st.get('t1', st['t0'] + 3) + 1.0
             markers.append({'id': f'{role_id}t{ti}s{si}', 'start': st['t0'], 'end': nxt})
     chapters.append({'id': f'{role_id}t{ti}', 'num': ti, 'title': title, 'title_en': role_en, 'scenes': scenes})
-json.dump({'title': f'{role_title} — माझी कामे, पायरी-पायरीने', 'language': 'mr', 'unit': ['काम', 'Task'],
+json.dump({'title': f'{role_title} — ' + os.environ.get('PART_TITLE', 'माझी कामे, पायरी-पायरीने'), 'language': 'mr', 'unit': ['काम', 'Task'],
            'subtitle_en': 'Every task, step by step · Marathi', 'chapters': chapters},
           open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 wdir = os.path.dirname(walk_path)

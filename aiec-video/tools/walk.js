@@ -33,10 +33,16 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   await page.goto(APP, { waitUntil: 'networkidle', timeout: 60000 });
   await page.getByText('सराव मोड').first().waitFor({ timeout: 20000 }); await sleep(900);
   await page.getByText('सराव मोड').first().click(); await sleep(900);
-  await page.getByText(who).first().click(); await sleep(700);
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: '1', exact: true }).click();
-  await sleep(1300);
-  for (const n of [/मला मान्य आहे/, /वगळा/, /समजले/, /नको, धन्यवाद/]) await page.getByRole('button', { name: n }).first().click({ timeout: 900 }).catch(() => {});
+  // relay: who="A|B|C" signs in as each person in turn (Practice data is seeded once, so every step one person does
+  // moves the project on for the next); ROUNDS=n repeats the circle
+  const people = who.split('|').map(x => x.trim()).filter(Boolean);
+  const login = async name => { await page.getByText(name).first().click(); await sleep(700);
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: '1', exact: true }).click();
+    await sleep(1300);
+    for (const n of [/मला मान्य आहे/, /वगळा/, /समजले/, /नको, धन्यवाद/]) await page.getByRole('button', { name: n }).first().click({ timeout: 900 }).catch(() => {}); };
+  const logout = async () => { await page.locator('[data-a=logoutAsk]').click({ timeout: 3000 }).catch(() => {}); await sleep(600);
+    await page.locator('[data-a=logoutGo]').click({ timeout: 3000 }).catch(() => {}); await sleep(1500); };
+  await login(people[0]);
   // privacy: show the owner's personal name as HEAD QUARTER (read from the app, never stored)
   await page.evaluate(() => { const fix = () => { try { const me = App.me; if (!me || me.role !== 'owner') return;
     const real = me.realName || (typeof APP_OWNER !== 'undefined' ? APP_OWNER : ''); if (!real || 'HEAD QUARTER'.includes(real) || real.length < 3) return;
@@ -181,13 +187,17 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ }).filter({ hasNotText: BAD });
 
   const log = { who, tasks: [] };
-  const seen = new Set(); let idle = 0, reps = 0; const extras = (process.env.EXTRA || '').split('|').filter(Boolean);
+  const seen = new Set();
+  // SEEN=titles.json: task types that already have a video are still done (the project must move on), quickly and unlogged
+  if (process.env.SEEN && fs.existsSync(process.env.SEEN)) for (const t of JSON.parse(fs.readFileSync(process.env.SEEN, 'utf8'))) seen.add('T:' + tkeyOf(t));
   const goHome = async () => { await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(async () => {
       await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 1500 }).catch(() => {}); await sleep(700);
       await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(() => {}); });
     await sleep(900); await page.evaluate(() => window.scrollTo(0, 0)); await sleep(300); };
   // every task in today's plan (rows like "09:00 ✅ …"), then whatever "Start my next task" opens
   const planRows = async () => page.locator('main button:visible').filter({ hasText: /^\s*\d{2}:\d{2}/ }).allInnerTexts().catch(() => []);
+  async function runPerson(person) {
+  let idle = 0, reps = 0, lastRep = ''; const extras = (process.env.EXTRA || '').split('|').filter(Boolean);
   for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 6; tries++) {
     await goHome();
     const more = page.locator('main button:visible').filter({ hasText: /नियोजनात आणखी/ }); if (await vis(more)) await click(more, 800);
@@ -205,7 +215,11 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     await click(opener, 1600);
     const title = norm(await page.locator('header.top').innerText().catch(() => '')).replace(/[📤🔊❓🔔🚪]|\b\d+\b|^म | म /g, ' ').trim();
     if (process.env.DEBUG) console.log('opened', JSON.stringify(rows[0] || 'next-task'), '->', title);
-    const task = { title, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && !seen.has('T:' + tkeyOf(title)); // a repeat is done quickly, never shown
+    // GPS steps happen at the project's own site (check-in, arrival); a new site (no project yet) stays where the phone is
+    const pid = (/AIEC-P\d+/.exec(title) || [])[0];
+    const sg = pid ? await page.evaluate(id => { try { const P = S.projects[id]; return P && P.site && P.site.gps ? { latitude: P.site.gps.lat, longitude: P.site.gps.lng } : null; } catch (e) { return null; } }, pid).catch(() => null) : null;
+    await ctx.setGeolocation(sg || GEO).catch(() => {});
+    const task = { title, who: person, steps: [], result: 'open' }; lessons = ''; let HOLD = REC && !seen.has('T:' + tkeyOf(title)); // a repeat is done quickly, never shown
     let lastSig = '', same = 0; const opened = new Set();
     for (let si = 0; si < 14; si++) {
       const sn = await stepNo(); const text = await instruction();
@@ -283,11 +297,22 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (rowKey) seen.add(rowKey);
     const tkey = tkeyOf(task.title);
     if (!tkey || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(tkey)) { console.log('skip non-task: ' + task.title.slice(0, 40)); if (++idle >= 3) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
-    if (seen.has('T:' + tkey)) { console.log(`skip repeat: ${tkey}`); if (++reps >= 4) break; continue; }   // the same task keeps coming back: nothing new left
-    reps = 0;
+    if (seen.has('T:' + tkey)) { console.log(`skip repeat: ${tkey}`); reps = tkey === lastRep ? reps + 1 : 1; lastRep = tkey; if (reps >= 3) break; continue; }   // the same task keeps coming back: nothing new left
+    reps = 0; lastRep = '';
     seen.add('T:' + tkey); log.tasks.push(task); ti++;
-    console.log(`task ${ti}: ${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
+    console.log(`task ${log.tasks.length}: ${people.length > 1 ? person + ' · ' : ''}${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
     if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }
+  }
+  }
+  const ROUNDS = +(process.env.ROUNDS || 1);
+  for (let r = 0; r < ROUNDS; r++) {
+    const n0 = log.tasks.length;
+    for (let k = 0; k < people.length; k++) {
+      if (r > 0 || k > 0) { await goHome(); await logout(); await login(people[k]); }
+      if (people.length > 1) console.log(`--- round ${r + 1}: ${people[k]}`);
+      await runPerson(people[k]);
+    }
+    if (people.length > 1 && log.tasks.length === n0) { console.log('nothing new in a whole round: done'); break; }
   }
   if (REC) { await sleep(400); await cdp.send('Page.stopScreencast'); await sleep(300); fs.writeFileSync(path.join(outDir, 'frames.json'), JSON.stringify(frames)); fs.writeFileSync(path.join(outDir, 'focus.json'), JSON.stringify(focus)); }
   fs.writeFileSync(path.join(outDir, 'walk.json'), JSON.stringify(log, null, 1));
