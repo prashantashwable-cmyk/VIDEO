@@ -2,14 +2,37 @@
 
 | Part | File | Length | Screens |
 |---|---|---|---|
+| 0 · Start here (everyone) | `videos/aiec-studio-tut-t0-start-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 4:27 | first visit, language, the two ways in, the five demo roles, header, bottom menu, More and its search, settings, switching role |
 | 2 · Field surveyor | `videos/aiec-studio-tut-t2-surveyor-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 7:53 | home, route, the full 5-step lead form, leads history, commission, performance, planner, history, settings |
 | 3 · Installation technician | `videos/aiec-studio-tut-t3-technician-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 5:48 | all 13 technician screens |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
-* Part 0 (start) can be made now.
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
 * The office series is 14 episodes, recorded 16:9 on a desktop screen.
+
+## What the start tutorial shows (Part 0)
+
+It starts as a brand-new visitor sees the app, with nothing saved on the phone:
+
+1. the link opens in the phone's browser (nothing to install; tip: "Add to Home screen" in the browser menu);
+2. the three welcome steps and the "What's New" sheet (English only in the app, plan issue 7);
+3. the start screen opens in English: tapping मराठी switches it;
+4. the two ways in: Demo mode and secure login (pointed at, not opened);
+5. the five demo roles, and the "Demo Protection" note (no real money or records in demo mode);
+6. the technician as the example: the header (app name and role, language buttons, red log-out button);
+7. the bottom menu: four shortcuts, then the first button back to home;
+8. More: "All Screens (13)", and the search box (it types "Safety" and opens the safety checklist);
+9. settings (Control Unit): language and theme (Dark, then back to Alabaster), and the log-out button there;
+10. log out, open the customer: same layout, a different menu ("All Screens (17)").
+
+Left out on purpose, to add once the app is fixed:
+
+* real sign-in (mobile OTP, email and password): plan issue 1;
+* the help desk: its SOS and helpline numbers are placeholders (plan issue 2).
+
+In the two search scenes the caption sits at the top of the frame: as you type, the app's screen list shrinks to the bottom of the screen, where the caption usually sits.
+On the start screen the Master Admin card carries the owner's name, shown as "AIEC office" in English and "AIEC कार्यालय" in Marathi (plan issue 11).
 
 ## What the surveyor tutorial shows
 
@@ -57,6 +80,34 @@ It follows a technician's day:
 
 As in the ads, phone numbers are masked, developer controls are hidden and a broken stock photo is hidden. The admin-only buttons on the damaged-parts screen ("Hold Payment Milestone", "Approve Replacement Claim") are hidden too, because a technician should not see them (plan issue 4).
 The technician screens are still in English even in Marathi mode (plan issue 7). The Marathi voice and captions carry the explanation.
+
+## YouTube / WhatsApp description, Part 0 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, भाग ०: सुरुवात इथून (सर्वांसाठी)
+ॲप पहिल्यांदा उघडणं, मराठी भाषा, डेमो मोड आणि पाच भूमिका, खालचा मेनू, सगळी पानं आणि शोध, सेटिंग्ज, आणि भूमिका बदलणं.
+स्वतः करून पाहा: लिंक उघडा → मराठी → डेमो मोड
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 सुरुवात इथून
+0:20 लिंक उघडा
+0:36 तीन स्वागत पानं
+1:00 नवीन काय आहे
+1:17 भाषा निवडा
+1:33 आत जाण्याचे दोन मार्ग
+1:52 पाच डेमो भूमिका
+2:14 डेमो सुरक्षित आहे
+2:30 वरची पट्टी
+2:47 खालचा मेनू
+3:03 सगळी पानं एका ठिकाणी
+3:18 पान शोधा
+3:31 भाषा आणि थीम
+3:48 भूमिका बदला
+4:06 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
 
 ## YouTube / WhatsApp description, Part 2 (paste as is)
 
@@ -139,6 +190,13 @@ SEGMENTS=tools/segments_tut_technician.js DURATIONS=$W/voice-t3/durations.json n
 for s in t3z t3; do python3 tools/frames2clips_fs.py $W/rec-t3/$s/ $W/clips-t3; done
 python3 ../aiec-video/tools/music.py $W/bed-long.wav 420 11
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-technician.json $W/clips-t3 $W/layers-t3 $W/voice-t3 $W/bed-long.wav tutorials/videos
+
+# Part 0 (start). One take from a first visit (the segment sets firstLaunch, so nothing is saved in the browser).
+python3 ../aiec-video/tools/voice.py script/tut-start.json <modelDir> mr_female_vits_30hrs.pt $W/voice-t0 0.95
+python3 tools/qr_fs.py script/tut-start.json $W/layers-t0 && node tools/overlays_fs.js script/tut-start.json $W/layers-t0
+SEGMENTS=tools/segments_tut_start.js DURATIONS=$W/voice-t0/durations.json node tools/record_fs.js script/tut-start.json $W/rec-t0
+python3 tools/frames2clips_fs.py $W/rec-t0/t0/ $W/clips-t0
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-start.json $W/clips-t0 $W/layers-t0 $W/voice-t0 $W/bed-500.wav tutorials/videos
 
 # Part 2 (surveyor). The browser gets a fake camera that shows the labelled sample photo.
 python3 ../aiec-video/tools/voice.py script/tut-surveyor.json <modelDir> mr_female_vits_30hrs.pt $W/voice-t2 0.95

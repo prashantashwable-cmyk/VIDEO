@@ -10,8 +10,9 @@ module.exports = () => [
     await A.sleep(900);
     await ok(A.hl({ rx: 'भाषा' }, 3500, S));
     await ok(A.hl('डेमो मोड', 3500, { pad: 6 }));
-    await ok(A.hl('Rajesh Patel', Math.max(2500, (A.remain(d) - 5.5) * 1000), { card: true, minW: 280, minH: 50 }));
-    await A.clear(); await ok(A.tap('Rajesh Patel', 1500, { card: true, minW: 280, minH: 50 }));
+    await ok(A.hl('Rajesh Patel', Math.max(2500, (A.remain(d) - 5.5) * 1000), { card: true, minW: 260, minH: 50 }));
+    await A.clear(); await ok(A.tap('Rajesh Patel', 150, { card: true, minW: 260, minH: 50 }));
+    await A.page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await A.sleep(1350);
   } }] },
 
   { id: 't3', setup: [A => { A.fast = true; }, A => A.login('Rajesh Patel')], scenes: [

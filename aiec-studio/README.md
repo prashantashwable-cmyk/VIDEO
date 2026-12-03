@@ -8,6 +8,7 @@ It is a different app from the one in `../aiec-video/`, and `plan/plan.html`, is
 | Full video plan: issues to fix first, video system, the five ads, every screen of every role, decisions | `plan/plan.html` (open in a browser) or `plan/renders/*.png` |
 | Five vertical Marathi role ads, app full-screen, 1080×1920 | `ads/videos/*.mp4` + `.srt` |
 | How and where to post them | `ads/POSTING.md` |
+| Tutorial part 0: start here (everyone): first visit, language, demo roles, menus and search, settings, switching role, Marathi, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
 | Tutorial part 2: field surveyor, home to commission, the whole 5-step lead form, Marathi, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
 | Tutorial part 3: installation technician, all 13 screens, 5:48, Marathi, app full-screen | `tutorials/videos/` |
 | Ad scripts (Marathi narration, key phrases, call to action) | `script/ads.json` |
@@ -31,7 +32,7 @@ Every name, amount and number in them is the app's own demo data, and the end ca
 
 * **Phone numbers are masked** (`+91 ••••• •••••`). The app's SOS, helpline and driver numbers are placeholders (plan issue 2).
 * **Developer test controls are hidden**: "Simulate …" buttons, simulator panels (English and Marathi), "Prompt 004" labels, and the "Bypass anti-fraud rule (developer override)" checkbox on the surveyor's photo step. They are visible in the live app (plan issue 5).
-* **The owner's personal name is shown as "AIEC office"** where demo text uses it ("Mr. … ", "… Sir"), because this repository is public (plan issue 11). Remove the `OWNER` line in `tools/record_fs.js` to show the name.
+* **The owner's personal name is left as the app shows it in the ads**, because plan issue 11 asks you to decide whether it belongs in them: the customer ad's first scene and the Master Admin card in every ad's last scene show it. They are recorded with `SHOW_OWNER=1`. Without it (the tutorials), the recorder shows "AIEC office" for the English forms and "AIEC कार्यालय" for the Devanagari ones. The Devanagari words are read from the app at run time, so the name is not written in this public repository.
 * **Live-camera photos are a labelled sample.** The surveyor's lead form takes photos only from the live camera, so the recorder points Chromium's fake camera at `tools/sample_photo.py`'s picture, marked "नमुना फोटो · डेमो".
 * **Screens that show other people's records are not used**: other suppliers' POs and payments, other customers' deals (plan issue 4).
 * No real account was created and nothing was written to the app's database. Everything was recorded in Demo mode.
@@ -50,7 +51,7 @@ python3 ../aiec-video/tools/voice.py script/ads.json <modelDir> mr_female_vits_3
 python3 tools/qr_fs.py script/ads.json $W/layers [https://your.short/link]
 node tools/overlays_fs.js script/ads.json $W/layers
 # 3. record the app in Demo mode, timed to the voice (app fills the 1080x1920 frame)
-SEGMENTS=tools/segments_ads.js DURATIONS=$W/voice/durations.json node tools/record_fs.js script/ads.json $W/rec [s1 s1z ...]
+SHOW_OWNER=1 SEGMENTS=tools/segments_ads.js DURATIONS=$W/voice/durations.json node tools/record_fs.js script/ads.json $W/rec [s1 s1z ...]
 for s in $W/rec/*/; do python3 tools/frames2clips_fs.py $s $W/clips; done
 # 4. music bed (original, generated) and final assembly (captions, ducked music, -14 LUFS, .srt)
 python3 ../aiec-video/tools/music.py $W/bed.wav 60

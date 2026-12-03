@@ -8,8 +8,9 @@ const C = { card: true };
 const cta = (id, sid, persona) => ({ id, scenes: [{ id: sid, run: async (A, d) => {
   await A.sleep(500);
   await ok(A.hl('डेमो मोड', 1700, { pad: 6 }));
-  await ok(A.hl(persona, Math.max(1500, (A.remain(d) - 2.6) * 1000), { card: true, minW: 280, minH: 50 }));
-  await A.clear(); await ok(A.tap(persona, 1600, { card: true, minW: 280, minH: 50 }));
+  await ok(A.hl(persona, Math.max(1500, (A.remain(d) - 2.6) * 1000), { card: true, minW: 260, minH: 50 }));
+  await A.clear(); await ok(A.tap(persona, 150, { card: true, minW: 260, minH: 50 }));
+  await A.page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await A.sleep(1450);   // the role opens at the top of its home
 } }] });
 
 module.exports = () => [

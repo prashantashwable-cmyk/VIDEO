@@ -137,23 +137,23 @@ ISSUES = [
      'Buttons such as “Simulate …”, simulator panels, “Prompt 004” labels, demo settings and “Aggregator Sandboxes” appear in the live app. The browser tab is titled “My Google AI Studio App”. Worst case: surveyors are paid per lead and the lead form takes only live-camera photos, but the “gallery blocked” message shows the surveyor a “Bypass anti-fraud rule (developer override)” checkbox, so old photos could be used for a fake lead.',
      'Remove the anti-fraud override first (or let only the office allow it for one lead), then hide the rest in the production build and set a proper page title. In the videos they were hidden during recording.'),
     ('a', 'Demo data gaps and small display bugs',
-     'The demo customer’s tracker shows 0 stages, payments show ₹0 and the greeting says “Valued Customer”. One gallery photo in the technician demo is a broken link. On the safety checklist, untested items squeeze their text into a narrow column on a phone. The demo surveyor’s commission and contest dates are July 2026, so “this month” is stale; the home card says leaderboard rank #1 while the contest board shows #2; on the shaft-sketch step the tool row is cut off on a phone; on a shorter phone screen the new-lead form is taller than the screen, so its title and close button sit off the top edge.',
+     'The demo customer’s tracker shows 0 stages, payments show ₹0 and the greeting says “Valued Customer”. One gallery photo in the technician demo is a broken link. On the safety checklist, untested items squeeze their text into a narrow column on a phone. The demo surveyor’s commission and contest dates are July 2026, so “this month” is stale; the home card says leaderboard rank #1 while the contest board shows #2; on the shaft-sketch step the tool row is cut off on a phone; on a shorter phone screen the new-lead form is taller than the screen, so its title and close button sit off the top edge. A demo session ends on a page reload (back to the start screen), although “What’s New” says returning users skip the login screen.',
      'Seed one complete sample project (all stages, payments, documents, photos) before the customer tutorial is filmed.'),
     ('a', 'Marathi is only partly translated',
-     'Headings on many screens switch to Marathi, but supplier, delivery, automation and most form fields stay English, so Marathi videos keep showing English screens.',
+     'Headings on many screens switch to Marathi, but supplier, delivery, automation and most form fields stay English, so Marathi videos keep showing English screens. A first-time visitor sees the three welcome steps and the “What’s New” sheet in English only, and the start screen opens in English until they find the language buttons.',
      'Translate the top screens of each role first: home, the main action, payments, support.'),
     ('y', 'Claims shown in the app must be provable',
      '“Established 1994”, ISO 9001:2015, IS 14665 compliance, referral rewards, AMC prices and contest prizes appear on screen. Indian guidelines on misleading ads (CCPA, 2022) apply to anything an ad shows.',
      'Confirm each one, or remove it from the app before it appears in an ad.'),
     ('y', 'The link is long and shares badly',
-     'The ai.studio address is hard to type. A WhatsApp preview shows no title or picture (no preview tags), and the app cannot be installed to the home screen (no web-app manifest).',
+     'The ai.studio address is hard to type. A WhatsApp preview shows no title or picture (no preview tags), and the app cannot be installed to the home screen (no web-app manifest). Chrome’s “Add to Home screen” still makes a plain shortcut, which Part 0 suggests.',
      'Use a short branded domain or link, add preview tags and an app icon/manifest.'),
     ('y', 'New users cannot finish sign-up today',
      'The OTP is simulated. A supplier must pass a location check. Customers are approved automatically. That is why every ad asks viewers to try Demo mode.',
      'When real sign-up works, change the ad end cards to “register”.'),
     ('y', 'The owner’s name and photo appear in the public app',
-     'The customer home has an owner assurance card. That is good branding if intended. The name also appears in surveyor text (commission approval, contest rules, the blocked-payout notice, the staff list). This repository is public, so the plan does not repeat the name.',
-     'Confirm you want it in the ads (it appears in the customer ad’s first scene). In the tutorials it is shown as “AIEC office”.'),
+     'The customer home has an owner assurance card. That is good branding if intended. The name also appears on the start screen’s Master Admin card (spelled in Devanagari in Marathi and Hindi) and in surveyor text (commission approval, contest rules, the blocked-payout notice, the staff list). This repository is public, so the plan does not repeat the name.',
+     'Confirm you want it in the ads (it appears in the customer ad’s first scene, and on the Master Admin card in every ad’s last scene). In the tutorials it is shown as “AIEC office” (“AIEC कार्यालय” in Marathi text).'),
     ('g', 'You can’t yet measure what the ads do',
      'The app keeps its launch counter only on each phone. Nothing tells you how many people opened the app from an ad, or which role they tried.',
      'Add web analytics and log one event per demo role picked. Use one short link per role in the posts.'),
@@ -164,14 +164,14 @@ issues_html = ''.join(
 
 # ---------- part 0: start ----------
 START = [
-    ('Open the link', 'WhatsApp message or QR → app opens in the phone browser. First launch shows the welcome screens.', 'Nothing to install. It runs in Chrome. Save it to the home screen from the browser menu.'),
+    ('Open the link', 'WhatsApp message or QR → app opens in the phone browser. First launch shows three welcome steps, then “What’s New”.', 'Nothing to install. It runs in Chrome. Save it to the home screen from the browser menu.'),
     ('Pick the language', '<b>Language / भाषा</b> row: English · मराठी · हिंदी. Tap मराठी and show the labels change.', 'The app works in Marathi, Hindi and English. You can switch any time.'),
     ('Two ways in', 'Tabs <b>TRY DEMO MODE</b> / <b>SECURE LOGIN</b> (in Marathi: डेमो मोड).', 'Demo mode = explore with sample data, no account. Secure login = your real account.'),
     ('Demo mode', 'The five demo cards: Client, Surveyor, Technician, Supplier, Master Admin. Tap one and it opens that role’s home.', 'Try every role safely before you sign up. Nothing you do here touches real data.'),
     ('Real sign-in', 'Mobile OTP / Email & Password tabs, +91 number, “Pending Approval” note, Account Recovery. <i>Film this only after sign-in is fixed (issue 1).</i>', 'New numbers register automatically and wait for office approval. Customers are approved at once.'),
-    ('Find your way around', 'Header: AIEC Mobile + role mode, language switch, log-out. Bottom menu: 4 shortcuts + <b>More</b> → “All Screens (N)” with search.', 'Everything for your role is under More. Type a screen name to jump to it.'),
+    ('Find your way around', 'Header: AIEC Mobile + role mode, language switch, log-out. Bottom menu: 4 shortcuts + <b>More</b> → “All Screens (N)” with search (the surveyor has no More: its 4th button is settings).', 'Everything for your role is under More. Type a screen name to jump to it.'),
     ('Control Unit (settings)', 'Partner Preferences: language, theme (Alabaster · Snow White · Dark).', 'Make it comfortable: dark theme for site work at night.'),
-    ('Get help, log out', 'Help & Support Desk, log-out button, switching to another role.', 'Stuck? The help desk and these videos are inside the app.'),
+    ('Get help, log out', 'Help & Support Desk, log-out button, switching to another role. <i>Part 0 shows log-out and switching; add the help desk once its SOS numbers are real (issue 2).</i>', 'Stuck? The help desk and these videos are inside the app.'),
 ]
 start_rows = ''.join(f'<tr><td class="s">{i}. {e(a)}</td><td>{b}</td><td>{e(c)}</td></tr>' for i, (a, b, c) in enumerate(START, 1))
 
@@ -210,6 +210,7 @@ ROLE_TUT = [
     ('Part 4 · Supplier / manufacturer', 'Sun Manufacturing (पुरवठादार)', sup,
      'Who watches: each supplier’s dispatch and accounts staff. Outcome: accept POs, update production, upload invoices, track payments. Needs issue 4 fixed first.'),
 ]
+MADE_START = '../tutorials/videos/aiec-studio-tut-t0-start-tutorial.mp4'
 MADE = {'technician': '../tutorials/videos/aiec-studio-tut-t3-technician-tutorial.mp4',
         'surveyor': '../tutorials/videos/aiec-studio-tut-t2-surveyor-tutorial.mp4'}
 tut = []
@@ -275,7 +276,7 @@ dec_html = ''.join(f'<li>{e(d)}</li>' for d in DECISIONS)
 
 out = (tpl.replace('{{DATE}}', 'Dec 2026').replace('{{N_SCREENS}}', str(n_screens)).replace('{{N_EPISODES}}', str(1 + len(ROLE_TUT) + 14))
        .replace('{{TOTAL_MIN}}', str(total_min)).replace('{{ISSUES}}', issues_html).replace('{{LAYOUT_SHOTS}}', ''.join(shots))
-       .replace('{{ADS}}', ''.join(ads_html)).replace('{{START_ROWS}}', start_rows).replace('{{TUTORIAL}}', ''.join(tut))
+       .replace('{{ADS}}', ''.join(ads_html)).replace('{{START_ROWS}}', start_rows).replace('{{START_MADE}}', f' <a class="pill em" href="{MADE_START}">Made: watch the video</a>' if os.path.exists(P('tutorials', 'videos', os.path.basename(MADE_START))) else '').replace('{{TUTORIAL}}', ''.join(tut))
        .replace('{{DECISIONS}}', dec_html))
 left = re.findall(r'\{\{[A-Z_]+\}\}', out); assert not left, left
 open(P('plan', 'plan.html'), 'w', encoding='utf-8').write(out)

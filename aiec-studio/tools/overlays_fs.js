@@ -1,6 +1,7 @@
 // Caption layers and end cards for the full-screen ads (1080x1920, transparent PNGs).
 // Usage: node overlays_fs.js <ads.json> <layersDir>   (layersDir must already hold qr_<adId>.png from qr_fs.py)
 // Caption box sits at 64-78% of the height: above the app's bottom menu and clear of the Reels/Shorts caption area.
+// A scene with "caption": "top" puts it near the top instead (for screens whose action happens in that band, e.g. a bottom sheet).
 // Writes caption PNGs, end_<adId>.png and layers.json (caption chunks with relative weights for timing).
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -18,6 +19,7 @@ const CSS = `
 *{margin:0;padding:0;box-sizing:border-box} html,body{width:1080px;height:1920px;background:transparent;font-family:Mukta,sans-serif}
 .cap{position:absolute;left:54px;right:54px;bottom:${1920 - 1500}px;background:rgba(9,58,47,.94);border:3px solid #B8873D;border-radius:30px;
   padding:26px 38px 30px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.cap.top{bottom:auto;top:120px}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .key{color:#1b1206;background:#D9A957;font-weight:700;font-size:34px;line-height:1.25;padding:4px 20px;border-radius:999px}
 .demo{color:#e9dcc3;font-size:24px;font-weight:600;border:2px solid rgba(233,220,195,.45);padding:2px 14px;border-radius:999px;white-space:nowrap}
@@ -43,7 +45,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     for (const sc of ad.scenes) {
       const list = [];
       for (const [i, c] of chunks(sc.narration).entries()) {
-        await page.setContent(`<style>${CSS}</style><div class="cap"><div class="row"><span class="key">${esc(sc.key)}</span><span class="demo">डेमो · उदाहरण माहिती</span></div><div class="txt" id="t">${esc(c)}</div></div>`);
+        await page.setContent(`<style>${CSS}</style><div class="cap${sc.caption === 'top' ? ' top' : ''}"><div class="row"><span class="key">${esc(sc.key)}</span><span class="demo">डेमो · उदाहरण माहिती</span></div><div class="txt" id="t">${esc(c)}</div></div>`);
         await page.evaluate(() => document.fonts.ready);
         // shrink if more than 2 lines
         await page.evaluate(() => { const t = document.getElementById('t'); let fs = 56; while (t.offsetHeight > fs * 1.32 * 2 + 4 && fs > 40) { fs -= 2; t.style.fontSize = fs + 'px'; } });

@@ -29,14 +29,40 @@ const HELPERS = (GOLD) => {
     const PANEL = /^(🛠️\s*)?सिम्युलेटर|^Toggle simulator|^Admin Logistics Controls|^PUNE CONCRETE URBAN CANYON SIMULATOR/i;
     // the owner's personal name appears in demo text as "Mr. First Last" or "Last Sir": shown as the role instead
     const OWNER = /\b(Mr|Mrs|Ms)\.?\s+[A-Z][a-z]+(\s+[A-Z][a-z]+){1,2}\b|\b[A-Z][a-z]+\s+Sir\b/g;
+    // In Marathi and Hindi the name is spelled in Devanagari in several forms (full name, first + last, "…जी", "… सर").
+    // Its words are learned at run time from the Master Admin card line "श्री. … (मालक आणि मॉनिटर)" and kept in
+    // localStorage for the session, so the name itself is never written in this repository.
+    const DEV_LINE = /श्री\.?\s*((?:[\u0900-\u097F]+\s+){1,2}[\u0900-\u097F]+)\s*\((?:मालक|स्व)/;
+    let toks = JSON.parse(localStorage.getItem('__ownTok') || '[]'), DEV = null;
+    const mkDev = () => {
+      if (!toks.length) return null;
+      const T = `(?:${toks.join('|')})`, ND = '(?![\\u0900-\\u097F])';
+      return new RegExp(`(?<![\\u0900-\\u097F])(?:श्री\\.?\\s*)?${T}(?:जीं?|${ND})(?:\\s+${T}${ND})*(?:\\s*सर(?=ां|${ND}))?`, 'g');
+    };
+    DEV = mkDev();
+    const learn = t => {
+      const m = t && t.match(DEV_LINE); if (!m) return;
+      const add = m[1].trim().split(/\s+/).flatMap(w => [w, w.replace(/ळ/g, 'ल')]);
+      const nt = [...new Set([...toks, ...add])];
+      if (nt.length !== toks.length) { toks = nt; localStorage.setItem('__ownTok', JSON.stringify(toks)); DEV = mkDev(); }
+    };
+    const maskText = n => {
+      let v = n.nodeValue; if (!v || !v.trim()) return;
+      learn(v);
+      let o = v.replace(PHONE, '+91 ••••• •••••');
+      if (!window.__showOwner) { o = o.replace(OWNER, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
+      if (o !== v) n.nodeValue = o;
+    };
+    const maskTree = root => {
+      if (!root) return;
+      if (root.nodeType === 3) return maskText(root);
+      if (root.nodeType !== 1) return;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) maskText(n);
+    };
+    window.__maskTree = maskTree;
     const fix = () => {
-      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
-      while ((n = w.nextNode())) {
-        if (PHONE.test(n.nodeValue)) { PHONE.lastIndex = 0; n.nodeValue = n.nodeValue.replace(PHONE, '+91 ••••• •••••'); }
-        PHONE.lastIndex = 0;
-        if (OWNER.test(n.nodeValue)) { OWNER.lastIndex = 0; n.nodeValue = n.nodeValue.replace(OWNER, 'AIEC office'); }
-        OWNER.lastIndex = 0;
-      }
+      maskTree(document.body);
       document.querySelectorAll('button, span, div, p').forEach(e => {
         if (e.dataset.__h) return;
         const t = (e.innerText || '').trim();
@@ -71,7 +97,11 @@ const HELPERS = (GOLD) => {
       t.style.setProperty('display', 'none', 'important'); i.dataset.__h = 1;
     });
     document.addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG') setTimeout(fixImg, 30); }, true);
-    window.__clean = new MutationObserver(() => { clearTimeout(window.__ct); window.__ct = setTimeout(() => { fix(); fixImg(); }, 30); });
+    // text masks run at once on the changed nodes (before the browser paints); hiding controls runs 30 ms later
+    window.__clean = new MutationObserver(recs => {
+      for (const r of recs) { if (r.type === 'characterData') maskText(r.target); else r.addedNodes.forEach(maskTree); }
+      clearTimeout(window.__ct); window.__ct = setTimeout(() => { fix(); fixImg(); }, 30);
+    });
     window.__clean.observe(document.body, { childList: true, subtree: true, characterData: true }); fix();
   }
   if (window.__vh) return;
@@ -141,7 +171,10 @@ async function main() {
     fs.mkdirSync(path.join(dir, 'frames'), { recursive: true });
     const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, locale: 'mr-IN',
       geolocation: { latitude: 18.5204, longitude: 73.8567 }, permissions: cam ? ['geolocation', 'camera'] : ['geolocation'] });
-    await ctx.addInitScript(lang => { localStorage.setItem('aiec_first_launch_flag', 'false'); localStorage.setItem('aiec_app_version', '1.0.1'); localStorage.setItem('aiec_app_lang', lang); }, seg.lang || 'mr');
+    // seg.firstLaunch: empty storage, so the take starts as a brand-new visitor sees it (welcome steps, "What's New", English)
+    if (!seg.firstLaunch) await ctx.addInitScript(lang => { localStorage.setItem('aiec_first_launch_flag', 'false'); localStorage.setItem('aiec_app_version', '1.0.1'); localStorage.setItem('aiec_app_lang', lang); }, seg.lang || 'mr');
+    // SHOW_OWNER=1 keeps the owner's name as the app shows it (the ads, until plan issue 11 is decided); default: masked
+    if (process.env.SHOW_OWNER) await ctx.addInitScript(() => { window.__showOwner = true; });
     const page = await ctx.newPage();
     page.on('dialog', d => d.dismiss().catch(() => {}));
     page.setDefaultTimeout(6000);
@@ -170,6 +203,8 @@ async function main() {
       try { await sc.run(A, dur); } catch (e) { console.log(`[${seg.id}/${sc.id}] action error: ${e.message.split('\n')[0]}`); }
       const left = dur - (Date.now() / 1000 - t0);
       if (left > 0) await sleep(left * 1000);
+      const leak = process.env.SHOW_OWNER ? 0 : await page.evaluate(() => { const t = JSON.parse(localStorage.getItem('__ownTok') || '[]'); return t.filter(w => document.body.innerText.includes(w)).length; }).catch(() => 0);
+      if (leak) console.log(`[${seg.id}/${sc.id}] WARNING: ${leak} owner-name word(s) still on screen`);
       markers.push({ id: sc.id, start: t0, end: Date.now() / 1000, est: dur });
     }
     await A.clear();
@@ -198,6 +233,7 @@ function actions(page) {
         else if (q.rx) e = window.__vh.find(q.rx, true, q.sel);
         else if (q.sel) e = [...document.querySelectorAll(q.sel)].filter(x => x.getBoundingClientRect().width > 0 && (!q.text || (x.innerText || '').includes(q.text)))[q.nth || 0];
         if (!e) return null;
+        window.__hit = e;                 // the matched element itself (a tap uses its button if the ring target is a plain container)
         if (card) e = window.__vh.card(e, minW || 300, minH || 70);
         window.__tgt = e;
         return true;
@@ -228,7 +264,7 @@ function actions(page) {
       const b = await A.locate(q, opts);
       await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.left + b.width / 2, b.top + b.height / 2]);
       await sleep(330);
-      await page.evaluate(() => { const e = window.__tgt; const c = e.closest('button,a,[role=button],label') || e; c.click(); });
+      await page.evaluate(() => { const K = 'button,a,[role=button],label'; const e = window.__tgt; const c = e.closest(K) || (window.__hit && window.__hit.closest(K)) || e; c.click(); });
       await sleep(after);
       await page.evaluate(HELPERS, GOLD);
     },

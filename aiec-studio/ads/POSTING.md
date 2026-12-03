@@ -2,7 +2,7 @@
 
 ![The five ads](gallery.jpg)
 
-All five videos are 1080×1920 and 50–58 s long, so they fit WhatsApp Status, Instagram Reels and YouTube Shorts.
+All five videos are 1080×1920 and 50–56 s long, so they fit WhatsApp Status, Instagram Reels and YouTube Shorts.
 The Marathi captions are burned in, so the ads work with the sound off, and there is a `.srt` file next to each video for YouTube.
 
 **Before posting to the public:** fix sign-in and put the real SOS number in the app first (plan issues 1 and 2, in `../plan/plan.html`).
