@@ -19,6 +19,7 @@ MONTHS = {'जाने': 'जानेवारी', 'फेब्रु': 'फ
           'नोव्हें': 'नोव्हेंबर', 'डिसें': 'डिसेंबर'}   # the app writes dates short ("4 डिसें, 2026"); the voice reads them in full
 def speakable(t):
     t = t.replace('(mm)', '')                                             # "मिलिमीटर (mm)": say the unit once
+    t = re.sub(r'(?<=\S)\s*→\s*(?=\S)', ' ते ', t)                      # "तळमजला → मजला 1" -> "तळमजला ते मजला 1"
     t = re.sub(r'(\d+)\s+(' + '|'.join(MONTHS) + r')\.?,?\s+(\d{4})', lambda m: f'{m.group(1)} {MONTHS[m.group(2)]} {m.group(3)}', t)
     for en, mr in NAMES.items(): t = t.replace(en, mr)
     t = re.sub(r'\bAIEC-P\d+\b', '', t)                                   # project codes stay on screen only

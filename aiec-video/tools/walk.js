@@ -133,7 +133,9 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (process.env.DEBUG && cur) console.log('skip filled', JSON.stringify([ty, await el.evaluate(e => (e.dataset.f || e.id || '')).catch(() => ''), cur]));
       if (cur && !/^\s*\+?91\s*$/.test(cur)) continue;   // a bare "+91" prefix still needs the number
       // a sensible number for measured values: inside the stated range ("मान्य 45% ते 50%"), just above a minimum, below a maximum
-      const ctxt = await el.evaluate(e => { let c = e.parentElement; for (let i = 0; i < 3 && c && c.innerText.length < 40; i++) c = c.parentElement; return c ? c.innerText : ''; }).catch(() => '');
+      // the hint line right under the field ("किमान 1500 mm") comes first: the wider box can hold every field's hint
+      const ctxt = await el.evaluate(e => { let n = e; for (let i = 0; i < 3 && n; i++, n = n.parentElement) { const sib = n.nextElementSibling; if (!sib) continue; if (sib.matches('input,textarea,select,.field') || sib.querySelector('input,textarea,select')) break; if (sib.innerText && sib.innerText.length < 80 && /\d/.test(sib.innerText)) return sib.innerText; }
+        let c = e.parentElement; for (let i = 0; i < 3 && c && c.innerText.length < 40; i++) c = c.parentElement; return c ? c.innerText : ''; }).catch(() => '');
       // the field's OWN label and key (the surrounding box can hold the name and the mobile labels together)
       const own = await el.evaluate(e => [(e.labels && e.labels[0] ? e.labels[0].innerText : ''), e.getAttribute('aria-label') || '', e.placeholder || '', e.dataset.f || '', e.id || ''].join(' ')).catch(() => '');
       const phone = ty === 'tel' || (await el.getAttribute('inputmode')) === 'tel' || /phone|mobile|mob\b|tel|whats|मोबाइल|फोन नंबर|WhatsApp नंबर/i.test(own);
@@ -141,6 +143,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (isNum && !phone && /वाढवा|कमी करा|सवलत|ऐच्छिक/.test(own + ' ' + ctxt.slice(0, 80))) continue;   // optional adjustments and discounts stay as the app proposes
       let num = '1000'; const rg = /(\d+(?:\.\d+)?)\s*%?\s*(?:ते|-|–)\s*(\d+(?:\.\d+)?)/.exec(ctxt), mn = /किमान\s*(\d+(?:\.\d+)?)/.exec(ctxt), mx = /(?:कमाल|जास्तीत जास्त)\s*(\d+(?:\.\d+)?)/.exec(ctxt);
       if (rg) num = String(Math.round((+rg[1] + +rg[2]) / 2)); else if (mn) num = String(Math.round(+mn[1] * 1.1)); else if (mx) num = String(Math.round(+mx[1] * 0.8));
+      else if (/door_w|दाराची उघडी रुंदी/.test(own)) num = '900'; else if (/door_h|दाराची उघडी उंची/.test(own)) num = '2100';   // real-looking site sizes on screen
+      else if (/f_floors|मजल्यांमधील/.test(own)) num = '3000';
       const val = phone ? '9822000099' : ty === 'number' || (await el.getAttribute('inputmode')) === 'decimal' || (await el.getAttribute('inputmode')) === 'numeric' ? num : ty === 'date' ? new Date().toISOString().slice(0, 10) : ty === 'email' ? 'demo@example.com' : 'नमुना माहिती';
       if (process.env.DEBUG) console.log('fill', JSON.stringify([ty, own.trim(), val]));
       await el.fill(val).catch(() => {}); did = true;
