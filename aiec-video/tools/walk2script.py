@@ -23,7 +23,7 @@ def speakable(t):
     for en, mr in NAMES.items(): t = t.replace(en, mr)
     t = re.sub(r'\bAIEC-P\d+\b', '', t)                                   # project codes stay on screen only
     t = re.sub(r'\b(Mr|Mrs|Ms)\.\s*[A-Z][a-z]+\b', '', t)                 # other customer names: on screen only
-    t = re.sub(r'[A-Za-z][A-Za-z.]*', lambda m: m.group(0) if m.group(0) in KEEP else '', t)
+    t = re.sub(r'[A-Za-z][A-Za-z.]*', lambda m: m.group(0) if m.group(0).rstrip('.') in KEEP else '', t)
     t = re.sub(r'[^ऀ-ॿA-Za-z0-9₹%,.!?;:()\-–—/ ]', ' ', t)      # emojis and symbols out
     t = re.sub(r'\(\s*[/,.\-]*\s*\)', '', t)                               # "()" left where English was removed
     t = re.sub(r'\s+([,.!?])', r'\1', re.sub(r'\s+', ' ', t)).strip(' ,;:-–—')
