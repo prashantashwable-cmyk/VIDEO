@@ -186,7 +186,10 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   let renewed = false; // a pre-filled expiry date was replaced (licence renewal)
   let lessons = ''; // training: the lessons just shown; a quiz answer is the option that best matches them
   const words = t => (t.match(/[\u0900-\u097F]{3,}/g) || []);
-  const PREFER = { hold_request: /होय, होल्डवर ठेवा/ };
+  const PREFER = { hold_request: /होय, होल्डवर ठेवा/, complete_handover: /हस्तांतरण पूर्ण करा/ };
+  // a task done on a page (no wizard) whose own button must be there: without it the task is not ready yet (the
+  // handover is completed only once the lift licence is recorded), so it is tried again in a later round
+  const REQUIRE = { complete_handover: /हस्तांतरण पूर्ण करा/ };
   // "answer the customer's question" opens the project chat (no wizard): tap Reply under the open question, write a
   // short answer, send. The practice question is in English, so the narration describes it instead of reading it.
   async function answerChat(task, HOLD) {
@@ -209,6 +212,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   async function choose(avoid) { // pick the first sensible option on the step
     const btns = await page.locator('main button:visible').all(); const cands = [];
     for (const b of btns) { const t = norm(await b.innerText().catch(() => '')); if (!t || UTIL.test(t) || avoid.has(t) || /^[−+-]$/.test(t)) continue;   // a counter's − / + is not an answer
+      // a finished or locked checklist row (a signature already given, a stage not open yet) is a status line, not an answer
+      if (await b.evaluate(e => e.classList.contains('cl-item') && (e.classList.contains('done') || e.classList.contains('lock') || e.getAttribute('aria-disabled') === 'true')).catch(() => false)) continue;
       const on = await b.evaluate(e => e.classList.contains('on') || e.getAttribute('aria-pressed') === 'true' || e.classList.contains('sel')).catch(() => false);
       // the option's own name (first line with words), without its explanation line underneath
       const label = norm(((await b.innerText().catch(() => '')).split('\n').map(norm).filter(l => /[\u0900-\u097FA-Za-z]/.test(l))[0]) || t);
@@ -297,12 +302,15 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (pick && pick.k === 'answer') await answerChat(task, HOLD);
     for (let si = 0; si < 14 && !(pick && pick.k === 'answer'); si++) {
       const sn = await stepNo(); const text = await instruction();
+      if (!sn && !task.steps.length && REQUIRE[curK] && !(await vis(page.locator('main button:visible').filter({ hasText: REQUIRE[curK] })))) { task.result = 'stuck'; break; }
       if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
       // a shared page (the profile page opens for profile, training, licence): the wizard's "तुमचे काम: …" names the task
-      if (sn && !task.renamed && (!pick || pick.k === 'training') && covered(tkeyOf(task.title))) { const mt = await mainText();
+      const generic = tkeyOf(task.title) === 'प्रशिक्षण';   // "training": its module (the lesson header) is the real task
+      if (sn && !task.renamed && (!pick || pick.k === 'training') && (generic || covered(tkeyOf(task.title)))) { const mt = await mainText();
         const ls = /धडा \d+ \/ \d+ · ([^.]+?)(?:\s💾|$)/.exec(mt);   // a lesson wizard is named by its lesson, whatever task opened it
         const m = ls ? [0, 'प्रशिक्षण: ' + ls[1].trim()] : /📋\s*तुमचे काम:\s*([^:.]+?)\s*:/.exec(mt);
-        if (m && !covered(tkeyOf(m[1]))) { task.renamed = true; task.title = '← ' + m[1].trim(); task.steps = task.steps.filter(x => x.n); HOLD = REC; } }
+        if (m && !covered(tkeyOf(m[1]))) { task.renamed = true; task.title = '← ' + m[1].trim(); task.steps = task.steps.filter(x => x.n); HOLD = REC; }
+        else if (m && generic) { task.renamed = true; task.title = '← ' + m[1].trim(); HOLD = false; } }   // a module already shown: done quickly
       if (!sn && /झाले!/.test(await mainText())) { // the app's own outcome screen: "done, what happened, what happens next"
         const otext = await page.evaluate(() => (document.querySelector('main') || document.body).innerText).then(raw => { const out = [];
           for (const l of raw.split('\n').map(norm).filter(Boolean)) { if (/माझे पुढचे काम|प्रकल्प उघडा|^🏠|मुख्य$/.test(l)) break; out.push(/[.!?।:]$/.test(l) ? l : l + '.'); }
