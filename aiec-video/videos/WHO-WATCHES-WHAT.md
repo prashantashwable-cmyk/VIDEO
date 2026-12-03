@@ -16,7 +16,7 @@ app's own on-screen Marathi instructions)
 | मालक / हेड क्वार्टर (owner) | 0–3 | 4 फोन जुळणी · 5 कंपनी सुरू करा · 6–9 (whole lift journey) · 10 व्यवसाय चालवणे · 11 | `aiec-tasks-own` (approve a quote, unblock stuck work, strike appeal) |
 | प्रशासक (admin) | 0–3 | 4 · 6–9 · 10 (प्रशासक: रोजचे निर्णय) · 11 | `aiec-tasks-adm` (approve technician pay, unblock stuck work, permit/inspection/licence) |
 | विक्री (sales) | 0–3 | 6 लीड ते सौदा · 7 करार आणि पेमेंट · 11 | `aiec-tasks-sal` (payment, cabin finish, new lead, quote comparison) |
-| फील्ड कर्मचारी (field staff) | 0–3 | 6 (आधी सुरक्षा, 8 पायऱ्यांत नवीन साइट) · 11 | `aiec-tasks-fld` |
+| फील्ड कर्मचारी (field staff) | 0–3 | 6 (आधी सुरक्षा, 8 पायऱ्यांत नवीन साइट) · 11 | `aiec-tasks-fld` (new site in 8 steps, fix and resend a lead) |
 | नवीन तंत्रज्ञ (new technician) | 0–3 | 8 साहित्य आणि बसवणी · 11 प्रशिक्षण | `aiec-tasks-tnw` (safety training + quiz) |
 | तंत्रज्ञ / बसवणारे (technician) | 0–3 | 8 · 9 तीन सह्या · 11 | `aiec-tasks-tec` (check-in, safety, installation stage) |
 | वित्त / अकाउंट्स (finance) | 0–3 | 7 पेमेंट, बँक जुळवणी · 10 येणे असलेले पैसे · 11 | `aiec-tasks-fin` (record payment, confirm it in the bank) |
