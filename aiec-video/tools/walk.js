@@ -102,6 +102,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       if (await el.inputValue().catch(() => 'x')) continue;
       // a sensible number for measured values: inside the stated range ("मान्य 45% ते 50%"), just above a minimum, below a maximum
       const ctxt = await el.evaluate(e => { let c = e.parentElement; for (let i = 0; i < 3 && c && c.innerText.length < 40; i++) c = c.parentElement; return c ? c.innerText : ''; }).catch(() => '');
+      const isNum = ty === 'number' || ['decimal', 'numeric'].includes(await el.getAttribute('inputmode'));
+      if (isNum && /वाढवा|कमी करा|सवलत|ऐच्छिक/.test(ctxt)) continue;   // optional adjustments and discounts stay as the app proposes
       let num = '1000'; const rg = /(\d+(?:\.\d+)?)\s*%?\s*(?:ते|-|–)\s*(\d+(?:\.\d+)?)/.exec(ctxt), mn = /किमान\s*(\d+(?:\.\d+)?)/.exec(ctxt), mx = /(?:कमाल|जास्तीत जास्त)\s*(\d+(?:\.\d+)?)/.exec(ctxt);
       if (rg) num = String(Math.round((+rg[1] + +rg[2]) / 2)); else if (mn) num = String(Math.round(+mn[1] * 1.1)); else if (mx) num = String(Math.round(+mx[1] * 0.8));
       const val = ty === 'tel' ? '9822000099' : ty === 'number' || (await el.getAttribute('inputmode')) === 'decimal' || (await el.getAttribute('inputmode')) === 'numeric' ? num : ty === 'date' ? new Date().toISOString().slice(0, 10) : ty === 'email' ? 'demo@example.com' : 'नमुना माहिती';
