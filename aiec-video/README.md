@@ -117,7 +117,7 @@ page is named after its lesson; a licence renewal gets a new expiry date; every 
 | QC inspector | `aiec-tasks-qc` | site check · who fixes a problem and by when · photo spot-check | 4.2 min |
 | Supplier | `aiec-tasks-sup` | accept the order · pack and dispatch (seal, photos) · arrival at site | 3.9 min |
 | Partner company | `aiec-tasks-prt` | profile · "how to use this app" training (3/3) · licence renewal | 3.1 min |
-| Customer | `aiec-tasks-cus` | report a problem with a photo · sign the handover | 1.8 min |
+| Customer | `aiec-tasks-cus` | report a problem with a photo · sign the handover | 1.9 min |
 
 Every file is under 12 MB (WhatsApp limit 16 MB). `SKIPWALK=1 tools/tasks.sh $W <role>` rebuilds a video from its
 existing recording after a narration fix, without recording again.
