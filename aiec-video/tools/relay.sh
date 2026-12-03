@@ -15,7 +15,13 @@ R=$W/relay
 if [ -z "$SKIPWALK" ]; then
   python3 - "$W" > $W/seen-titles.json <<'PY'
 import json, glob, sys
-print(json.dumps([t['title'] for f in glob.glob(sys.argv[1] + '/tasks/*/rec/walk/walk.json') for t in json.load(open(f))['tasks']], ensure_ascii=False))
+import re
+out = []
+for f in glob.glob(sys.argv[1] + '/tasks/*/rec/walk/walk.json'):
+    for t in json.load(open(f))['tasks']:
+        m = re.search(r'धडा \d+ / \d+ · ([^.]+)', ' '.join(s['text'] for s in t['steps']))
+        out.append('प्रशिक्षण: ' + m.group(1).strip() if m and t['title'].strip('← ') == 'प्रशिक्षण' else t['title'])   # a training is named by its module
+print(json.dumps(out, ensure_ascii=False))
 PY
   PEOPLE=$(for r in $ORDER; do printf '%s|' "${WHO[$r]}"; done)
   rm -rf $R; mkdir -p $R/rec

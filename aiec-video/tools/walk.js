@@ -197,7 +197,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const log = { who, tasks: [] };
   const seen = new Set();
   // a task type is covered when its key, or a covered key of 6+ letters inside it, was seen ("प्रोफाइल" covers "तुमची प्रोफाइल भरा")
-  const covered = k => seen.has('T:' + k) || [...seen].some(x => x.startsWith('T:') && x.length >= 8 && k.includes(x.slice(2)));
+  const covered = k => seen.has('T:' + k) || [...seen].some(x => x.startsWith('T:') && x.length >= 8 && x !== 'T:प्रशिक्षण' && k.includes(x.slice(2)));   // every training module is its own task
   // SEEN=titles.json: task types that already have a video are still done (the project must move on), quickly and unlogged
   if (process.env.SEEN && fs.existsSync(process.env.SEEN)) for (const t of JSON.parse(fs.readFileSync(process.env.SEEN, 'utf8'))) seen.add('T:' + tkeyOf(t));
   const goHome = async () => { await page.locator('nav.nav button[data-v="home"]').click({ timeout: 2000 }).catch(async () => {
