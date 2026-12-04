@@ -50,7 +50,7 @@ const HELPERS = (GOLD) => {
     let etoks = JSON.parse(localStorage.getItem('__ownTokEn') || '[]'), ENG = null;
     // (full name, first + last with an optional "Jr."/"Sr.", "Mr." + first name, the first name or the surname alone)
     const mkEng = () => { if (etoks.length !== 2) return null; const [F, L] = etoks, T = '(?:(?:Mr|Mrs|Ms)\\.?\\s+)?';
-      return new RegExp(`\\b${T}${F}(?:\\s+[A-Z][a-z]+)?\\s+${L}\\b(?:\\s+(?:Jr|Sr)\\b\\.?)?|\\b${T}${F}\\b|\\b${L}\\b(?:\\s+Sir\\b)?`, 'g'); };
+      return new RegExp(`\\b${T}${F}(?:\\s+[A-Z](?:[a-z]+|\\.))?\\s+${L}\\b(?:\\s+(?:Jr|Sr)\\b\\.?)?|\\b${T}${F}\\b|\\b${L}\\b(?:\\s+Sir\\b)?`, 'g'); };
     ENG = mkEng();
     // On pages where the demo data uses the owner as a *customer* (communication pages), seg.ownerAs names that customer instead.
     // The customer form is "First Middle Last" with no title, plus the surname as a building name ("Last Arcade"); office forms
@@ -60,6 +60,13 @@ const HELPERS = (GOLD) => {
       const [F, L] = etoks;
       return s.replace(new RegExp(`(?<!(?:Mr|Mrs|Ms)\\.?\\s{0,3})\\b${F}\\s+[A-Z][a-z]+\\s+${L}\\b(?!\\s*\\((?:Owner|Admin))`, 'g'), window.__ownerAs)
         .replace(new RegExp(`\\b${L}(?=\\s+(?:[A-Z][a-z]+\\s+)?(?:Arcade|Heights|Villa|Towers?|Residency|Plaza|Complex|Estate|Warehouse|Bung[a]?low|Apartments?|Park|Enclave|Society)\\b)`, 'g'), 'Demo');
+    };
+    // Either name used as a client firm or a site ("Last Realtors & Developers", "First Platinum Villa") is a customer, not the office:
+    // it reads "Demo …" on every page (the sidebar account row is never touched here)
+    const PLACE = '(?=\\s+(?:[A-Z][a-z]+\\s+)?(?:Arcade|Heights|Villa|Towers?|Residency|Plaza|Complex|Estates?|Warehouse|Bung[a]?low|Apartments?|Park|Enclave|Society|Realtors|Developers|Builders|Constructions?|Infra|Enterprises)\\b)';
+    const asPlace = (n, s) => {
+      if (etoks.length !== 2 || (n.parentElement && n.parentElement.closest('aside'))) return s;
+      return s.replace(new RegExp(`(?<!(?:Mr|Mrs|Ms)\\.?\\s{0,3})\\b(?:${etoks[0]}|${etoks[1]})${PLACE}`, 'g'), 'Demo');
     };
     const learnEn = (n, v) => {
       if (etoks.length || !n.parentElement || !n.parentElement.closest('aside')) return;
@@ -76,7 +83,7 @@ const HELPERS = (GOLD) => {
       let v = n.nodeValue; if (!v || !v.trim()) return;
       learn(v); learnEn(n, v);
       let o = v.replace(PHONE, '+91 ••••• •••••');
-      if (!window.__showOwner) { o = asCustomer(n, o); if (!ENG) o = o.replace(OWNER, 'AIEC office'); if (ENG) o = o.replace(ENG, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
+      if (!window.__showOwner) { o = asCustomer(n, o); o = asPlace(n, o); if (!ENG) o = o.replace(OWNER, 'AIEC office'); if (ENG) o = o.replace(ENG, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
       if (o !== v) n.nodeValue = o;
     };
     const maskTree = root => {
