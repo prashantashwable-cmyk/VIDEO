@@ -89,7 +89,10 @@ const HELPERS = (GOLD) => {
     // text boxes: their values are not text nodes, so they are masked here (display only; the app's state is unchanged)
     const maskInputs = () => document.querySelectorAll('input, textarea').forEach(el => {
       if (!el.value || /^(range|checkbox|radio|number|hidden)$/.test(el.type)) return;
-      const f = { nodeValue: el.value, parentElement: el }; maskText(f); if (f.nodeValue !== el.value) el.value = f.nodeValue;
+      const f = { nodeValue: el.value, parentElement: el }; maskText(f);
+      // on ownerAs pages a text box holds customer data (e.g. a sandbox's mock client name pre-filled with the owner's name)
+      if (window.__ownerAs && !el.closest('aside')) f.nodeValue = f.nodeValue.replace(/AIEC office(\s*\([^)]*\))?/g, window.__ownerAs);
+      if (f.nodeValue !== el.value) el.value = f.nodeValue;
     });
     const fix = () => {
       maskTree(document.body); maskInputs();

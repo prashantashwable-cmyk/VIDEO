@@ -251,7 +251,7 @@ module.exports = () => [
     { id: 'o3d', run: async (A, d) => {
       await steps(A, d, [['h', MB('^EN$'), P], ['h', MB('^हिन्दी$'), P], ['h', MB('^मराठी$'), P], ['t', MB('^मराठी$'), 1000], ['h', { sel: 'main textarea' }, P]]); } },
     { id: 'o3e', run: async (A, d) => {
-      await steps(A, d, [['h', M('^AIEC_Premium_Elevator_Brochure_2026.pdf$'), K(250, 40)], ['h', MB('^Download Brochure'), P], ['h', MB('^Talk to Engineer'), P],
+      await steps(A, d, [['h', M('^AIEC_Premium_Elevator_Brochure_2026.pdf$'), K(250, 40)], ['h', M('^Download Brochure'), P], ['h', M('^Talk to Engineer'), P],
         ['h', M('^फॉलबॅक रिझोल्यूशन धोरण'), P], ['h', { sel: 'main input[type=text]', nth: 1 }, P], ['h', { sel: 'main input[type=text]', nth: 2 }, P]]); } },
     { id: 'o3f', run: async (A, d) => {
       await steps(A, d, [['h', M('^रिअल-टाइम क्लायंट व्ह्यू रेंडरिंग'), P], ['h', M('^AIEC WhatsApp Gateway$'), P], ['h', M('^नमस्कार Demo Client'), K(300, 80)],
@@ -286,7 +286,7 @@ module.exports = () => [
         ['h', MB('AIEC_QUOTE_FOLLOW'), P], ['h', { sel: 'main input[placeholder^="थेट व्हॉट्सॲप"]' }, P]]); } },
     // Auto-dialer
     { id: 'o3o', run: async (A, d) => {
-      await steps(A, d, [page('ऑटो-डायल व लॉग्स'), ['h', M('^सीआरएम ऑटो-डायल आणि कॉल लॉग्स'), P], ['h', M('सर्व लीड कॉल्स$'), P], ['h', M('नियोजित कॉल्स रांग$'), P],
+      await steps(A, d, [page('ऑटो-डायल व लॉग्स'), ['h', M('^सीआरएम ऑटो-डायल आणि कॉल लॉग्स'), P], ['h', M('सर्व लीड कॉल्स'), P], ['h', M('नियोजित कॉल्स रांग'), P],
         ['h', M('पूर्ण झालेले कॉल्स$'), P], row(M('^Nilesh Kakade$'), 300, 1100), ['h', M('^Consent: ✓ Authorized$'), P], ['h', M('^Consent: ✕ Blocked$'), P]]); } },
     { id: 'o3p', run: async (A, d) => {
       await steps(A, d, [['h', M('^SCHEDULED QUEUE MEMBER$'), K(500, 90)], ['h', MB('^कॉल सुरू करा$'), P], ['h', M('^कॉल नंतरची प्रक्रिया'), P],
@@ -297,7 +297,7 @@ module.exports = () => [
         ['h', M('^CRM टप्प्यानुसार फिल्टर'), P], ['h', M('^प्रदेशानुसार फिल्टर'), P], ['h', M('^लीड स्त्रोतानुसार फिल्टर'), P], ['h', M('^अनुपालन राखण्यासाठी डीएनडी'), K(500, 30)]]); } },
     { id: 'o3r', run: async (A, d) => {
       await steps(A, d, [['h', M('^CAMPAIGN BROADCAST LABEL'), P], ['h', { sel: 'main textarea' }, P], ['h', M('वर्ण शिल्लक'), P], ['h', M('^Pre-flight Verification'), P],
-        ['h', M('^पात्र संपर्क'), K(250, 60)], ['h', M('^अंदाजित खर्च'), K(250, 60)], ['h', M('^REGULATORY COMPLIANCE WARNING'), K(800, 60)]]); } },
+        ['h', M('^पात्र संपर्क'), K(250, 60)], ['h', M('^अंदाजित खर्च'), K(250, 60)], ['h', M('^TRAI अनुपालन'), K(800, 60)]]); } },
     { id: 'o3s', run: async (A, d) => {
       await steps(A, d, [['t', MB('ब्रॉडकास्ट लॉग आणि विश्लेषण'), 1100], ['h', M('^Ganesh Chaturthi Premium Lift Offer$'), K(600, 80)], ['h', M('^Target: 250 Contacts$'), P],
         ['h', M('^Monsoon Installation Safety'), K(600, 80)], ['h', M('^Pune Commercial Elevators Seminar Invite$'), K(600, 80)], ['h', M('^Scheduled - 12th July'), P],
