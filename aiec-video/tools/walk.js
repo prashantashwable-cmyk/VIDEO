@@ -316,7 +316,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     if (pick && pick.k === 'answer') await answerChat(task, HOLD);
     for (let si = 0; si < 14 && !(pick && pick.k === 'answer'); si++) {
       const sn = await stepNo(); const text = await instruction();
-      if (!sn && !task.steps.length && REQUIRE[curK] && !(await vis(page.locator('main button:visible').filter({ hasText: REQUIRE[curK] })))) { task.result = 'stuck'; break; }
+      if (!sn && !task.steps.length && REQUIRE[curK] && !(await vis(page.locator('main button:visible').filter({ hasText: REQUIRE[curK] })))) { task.result = 'notready'; break; }
       if (/धडा \d+ \/ \d+/.test(text)) lessons += ' ' + text;
       // a shared page (the profile page opens for profile, training, licence): the wizard's "तुमचे काम: …" names the task
       const generic = tkeyOf(task.title) === 'प्रशिक्षण';   // "training": its module (the lesson header) is the real task
@@ -396,8 +396,11 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     // was opened). Something recorded: the same task may come back for the next part (site preparation items,
     // installation stages, the next training module), so it may be done again this turn, up to 12 times.
     if (pick) { const ev1 = await page.evaluate(() => EVENTS.length).catch(() => -1), key = pick.k + '|' + pick.pid;
-      const progressed = ev0 >= 0 && ev1 > ev0; if (!progressed && task.result !== 'stuck') task.result = 'stuck';
+      const progressed = ev0 >= 0 && ev1 > ev0; if (!progressed && !/^(stuck|notready)$/.test(task.result)) task.result = 'stuck';
       const c = (cnt.get(key) || 0) + 1; cnt.set(key, c); if (!progressed || c >= 12) tried.add(key); }
+    // the task's last step cannot be taken yet (the handover before the lift licence): not a failure, so its type stays
+    // open and it is tried again in a later turn, once the people before it have done their part
+    if (task.result === 'notready') { console.log(`not ready yet: ${task.title.slice(0, 60)}`); await goHome(); continue; }
     const tkey = tkeyOf(task.title);
     const hkey = tkeyOf(title);   // the screen's own header: a project page or the home screen is not a task, whatever opened it
     if (!tkey || (!hkey && !(pick && pick.k === 'answer')) || /^(मुख्य|आज|लिफ्ट|कामे)$/.test(hkey)) { console.log('skip non-task: ' + title.slice(0, 40)); if (++idle >= 3 && !PICK) break; if (task.result === 'stuck' || task.steps.length) await goHome(); continue; }
