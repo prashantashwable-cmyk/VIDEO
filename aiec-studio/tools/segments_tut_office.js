@@ -2,7 +2,8 @@
 // Episode 1 (o1): start screen on a computer -> Master Admin -> sidebar menu, language, account -> KPI cockpit: period,
 // six numbers, a ledger list, funnel-to-cash, bottleneck, captured leads -> Customer Portal (what the customer sees) ->
 // Project Status Tracker (stages, photo proof, next stages) -> back to the dashboard.
-// Left alone on purpose: the Gemini "Grounded Location Search" box (no AI features in the videos), the "+ लीड्स" button,
+// Episode 2 (o2): the nine lead (CRM) pages; see the comment above its scenes.
+// Left alone on purpose (episode 1): the Gemini "Grounded Location Search" box (no AI features in the videos), the "+ लीड्स" button,
 // "Call …" buttons and "Pay Now Online" (no calls or payments), and stage 1's "View Highlights" (its photo is a broken link).
 const P = { pad: 6 };
 const K = (minW = 120, minH = 100) => ({ card: true, minW, minH });   // a box (KPI card, insight card, stage card …)
@@ -47,6 +48,23 @@ const slow = (A, q, to, ms) => A.page.evaluate(([q, to, ms]) => new Promise(res 
 }), [q, to, ms]);
 const page = (t, after = 1600) => [A => A.clear().then(() => A.tap(side(t), after)).then(() => toTop(A)).then(() => A.sleep(300)).then(() => tag(A))];
 const IN = (rx, box = 'drawer') => ({ rx, sel: `[data-vh=${box}] *` });   // a text inside a tagged box only
+const M = rx => ({ rx, sel: 'main *' });                                  // a text in the page itself (not the sidebar)
+const MB = rx => ({ rx, sel: 'main button' });                            // a button in the page
+// ring a whole row: the matched element's nearest ancestor at least w px wide (rows often have no border of their own)
+const row = (q, w = 600, ms = 1300) => [async A => {
+  await A.locate(q);
+  await A.page.evaluate(w => { let e = window.__tgt; while (e.parentElement && e.getBoundingClientRect().width < w) e = e.parentElement; window.__tgt = e; window.__vh.track(e, 4); }, w);
+  await A.sleep(ms);
+}];
+// choose an option in a <select>: pointer and ripple on the box, then the option (a native list is not drawn in the screencast)
+const pick = (q, optRx) => [async A => {
+  const b = await A.locate(q); await A.point(b);
+  await A.page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.left + b.width / 2, b.top + b.height / 2]);
+  await A.sleep(450);
+  await A.page.evaluate(rx => { const s = window.__tgt, r = new RegExp(rx); const o = [...s.options].find(o => r.test(o.text.trim()));
+    if (o) { s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); } }, optRx);
+  await A.sleep(900);
+}];
 
 module.exports = () => [
   { id: 'o1', scenes: [
@@ -101,5 +119,100 @@ module.exports = () => [
     // back to the dashboard
     { id: 'o1q', run: async (A, d) => {
       await steps(A, d, [page('मुख्य डॅशबोर्ड'), ['h', 'CONSOLIDATION PERIOD', K(700, 50)], ['h', 'थकीत देयके', K()], ['h', { rx: '^सर्वात अरुंद टप्पा' }, K(240, 90)], ['h', side('Customer Portal'), FX(3)], ['h', side('Project Status Tracker'), FX(3)]]); } },
+  ] },
+  // Episode 2 (o2): leads and CRM. The nine lead pages in menu order. Only looking, filtering and opening: no stage change,
+  // no ownership transfer, no merge, no disqualification, no import (the practice sheet is cancelled at the preview), no download.
+  // Hidden: the Kanban page's "sync conflict test" button (a developer test).
+  { id: 'o2', setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), A => A.hide('^समक्रमण संघर्ष चाचणी$'), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o2a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['Lead Inbox', 'Lead Kanban', 'लीड वाटप', 'विलीनीकरण स्टुडिओ', 'लीड स्कोअरिंग', 'फॉलो-अप नियोजक', 'स्त्रोत व मोहीम', 'अयोग्य नियुक्त', 'थोक आयात/निर्यात']
+        .map(t => ['h', side(t), { pad: 3 }])); } },
+    // Lead Inbox
+    { id: 'o2b', run: async (A, d) => {
+      await steps(A, d, [page('Lead Inbox'), ['h', M('^लीड इनबॉक्स आणि'), P], row(M('^Vikas Mehta$'), 900, 900),
+        ['h', M('^8 Floors$'), P], ['h', M('^Pune West'), P], ['h', M('^Amit Sharma$'), P], ['h', M('^करार मंजूर \\(विजय\\)'), P]]); } },
+    { id: 'o2c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^158 दिवसांपासून प्रलंबित'), P], ['h', M('^151 दिवसांपासून प्रलंबित'), P], ['h', { sel: 'main select' }, P], row(M('^Vikas Mehta$'), 900, 900)]); } },
+    { id: 'o2d', run: async (A, d) => {
+      await steps(A, d, [['h', { sel: 'main input[type=text]' }, K(900, 100)],
+        [A => A.clear().then(() => A.fill({ sel: 'main input[type=text]' }, 'Patil', { delay: 110 }))], row(M('^Suresh Patil$'), 900, 900),
+        ['t', MB('फिल्टर्स रीसेट करा$'), 1000], ['h', M('^Rohan Deshmukh$'), P]]); } },
+    { id: 'o2e', run: async (A, d) => {
+      await steps(A, d, [['t', M('^Vikas Mehta$'), 1300], [tag], ['h', IN('^लिफ्ट प्रगती नोड'), P], ['h', IN('^करार मंजूर \\(विजय\\)'), P],
+        ['h', IN('^संपर्क माहिती$'), P], ['h', IN('^नोंदणी स्रोत$'), K(300, 40)], ['h', IN('^कॉल करा$'), P], ['h', IN('^व्हॉट्सॲपवर पाठवा$'), P],
+        ['h', IN('^✕$'), P], ['t', IN('^✕$'), 900]]); } },
+    // Kanban
+    { id: 'o2f', run: async (A, d) => {
+      await steps(A, d, [page('Lead Kanban'), ['h', M('^सीआरएम पाईपलाईन'), P],
+        ...['captured', 'assigned', 'contacted', 'survey_done', 'quoted', 'negotiating', 'closed_won'].map(t => ['h', M(`^${t}$`), K(200, 50)])]); } },
+    { id: 'o2g', run: async (A, d) => {
+      await steps(A, d, [['h', M('^एकूण प्रणाली उद्दिष्ट प्रगती'), K(800, 60)], ['h', M('^₹१२,५०,००० / ₹४३'), P],
+        ['h', M('^Shanti Niwas Co-op Housing Society$'), K(200, 150)], ['h', M('^₹14.0L$'), P], ['h', M('^🏢 4 Floors$'), P], ['h', M('^RESIDENTIAL$'), P],
+        ['h', M('150 दिवस प्रलंबित'), P], ['h', M('^मजला बदलण्यासाठी कार्ड ओढा'), P]]); } },
+    // Lead Assignment
+    { id: 'o2h', run: async (A, d) => {
+      await steps(A, d, [page('लीड वाटप'), ['h', M('^लीड वाटप आणि नियुक्ती केंद्र'), P], ['h', M('^एकूण जागतिक लीड मालकी दर'), K(400, 80)],
+        ['h', MB('^केवळ न सोपवलेले लीड्स$'), P], ['h', M('^या रांगेत कोणतेही लीड्स आढळले नाहीत'), K(600, 100)]]); } },
+    { id: 'o2i', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^सर्व लीड्स दाखवा$'), 1100], ['h', M('^Plot 45$'), K(900, 80)], ['h', M('^CURRENT OWNER'), P], ['h', MB('^लीड मालकी हस्तांतरित करा$'), P],
+        ['h', M('^वाटप विवाद लॉग'), P], ['h', M('^LEAD ID: lead_1'), K(600, 80)], ['h', M('^Reason:'), P]]); } },
+    // Merge Studio
+    { id: 'o2j', run: async (A, d) => {
+      await steps(A, d, [page('विलीनीकरण स्टुडिओ'), ['h', M('^डुप्लिकेट लीड एकत्रीकरण केंद्र'), P], ['h', M('^फ्लॅग केलेली डुप्लिकेट रांग'), P],
+        ['h', M('^Plot 104$'), K(300, 120)], ['h', M('^भौतिक अंतर: 12 मीटर'), P], ['h', M('^⍺ Amit Sharma'), P], ['h', M('^β Sanjay Deshmukh'), P]]); } },
+    { id: 'o2k', run: async (A, d) => {
+      await steps(A, d, [['t', M('^एकत्रीकरण अचूकता'), 1300], ['h', M('^शेजारी-शेजारी एकत्रीकरण स्टुडिओ'), P], ['h', M('^Stage Overwrite Warning'), K(500, 50)],
+        ['h', M('^लीड रेकॉर्ड अल्फा'), K(250, 80)], ['h', M('^लीड रेकॉर्ड बीटा'), K(250, 80)], ['h', M('^Field-Level Reconciler Overrides'), P],
+        row(M('^Contact Name$'), 600, 900), row(M('^Site Address$'), 600, 900), row(M('^Floor Count$'), 600, 900)]); } },
+    { id: 'o2l', run: async (A, d) => {
+      await steps(A, d, [['t', MB('कमिशन परिणाम मोजा'), 1200], ['h', M('^⚖️ Split Compensation'), K(200, 80)], ['h', M('^🥇 First Capture Wins'), K(200, 80)],
+        ['h', M('^⚙️ Active Owner Wins'), K(200, 80)], ['h', M('^मी दोन्ही सर्वेक्षकांशी'), K(500, 50)], ['h', MB('अंतिम डेटाबेस एकत्रीकरण करा$'), P]]); } },
+    // Lead Scoring
+    { id: 'o2m', run: async (A, d) => {
+      await steps(A, d, [page('लीड स्कोअरिंग'), ['h', M('^लीड प्राधान्य आणि स्कोअरिंग'), P], ['h', M('^66$'), P],
+        ...['^इमारत मोजमाप', '^बांधकाम टप्पा सज्जता$', '^संपर्क प्रतिसाद इतिहास$', '^प्रादेशिक रूपांतरण यश$'].map(r => ['h', M(r), P]),
+        ['h', M('^ॲडमिन वेटिंग आणि टाय-ब्रेकर'), P]]); } },
+    { id: 'o2n', run: async (A, d) => {
+      await steps(A, d, [['t', M('^Vikas Mehta$'), 1300], ['h', M('^प्राधान्य स्कोअर विश्लेषण सूत्र'), P], ['h', M('^Building Scale'), K(200, 40)],
+        ['h', M('^Territory Conversion Success'), K(200, 40)], ['h', M('^सोप्या भाषेतील स्कोअर स्पष्टीकरण'), K(400, 60)]]); } },
+    // Follow-ups
+    { id: 'o2o', run: async (A, d) => {
+      await steps(A, d, [page('फॉलो-अप नियोजक'), ['h', M('फॉलो-अप कार्ये थकीत आहेत'), K(800, 40)], ['h', M('^थकीत फॉलो-अप'), P],
+        ['h', M('^Call client regarding elevator'), K(600, 250)], ['h', M('^ग्राहकाचे नाव'), P], ['h', M('^Amit Sharma$'), P],
+        ['h', MB('^पूर्ण करा$'), P], ['h', MB('^वेळ बदला$'), P], ['h', MB('^पुनर्नियुक्त करा$'), P]]); } },
+    { id: 'o2p', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^आठवडा व्ह्यू$'), 1100], ['h', M('^ROLLING WEEKLY SCHEDULER STRIP'), K(800, 100)],
+        ['h', M('^फील्ड स्टाफ उपस्थिती'), K(250, 200)], ['h', MB('^रजेवर नोंदवा$'), P]]); } },
+    // Source & campaigns
+    { id: 'o2q', run: async (A, d) => {
+      await steps(A, d, [page('स्त्रोत व मोहीम'), ['h', M('^लीड स्त्रोत आणि मोहीम'), P],
+        ...['^संबंधित लीड्स$', '^TOTAL REVENUE ATTRIBUTED$', '^सरासरी प्रति लीड खर्च', '^मिश्रित चॅनेल परतावा'].map(r => ['h', M(r), K(150, 100)]),
+        ...['^फील्ड सर्वेक्षक संपादन$', '^ग्राहक आणि एजंट रेफरल$', '^इनबाउंड वेबसाइट', '^पुन्हा येणारे ग्राहक'].map(r => ['h', M(r), K(200, 200)])]); } },
+    { id: 'o2r', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सक्रिय मोहिमा आणि क्षेत्र प्रोत्साहन'), P], ['h', { sel: 'main tr', text: 'Google Search Elevators Pune' }, P],
+        ['h', { sel: 'main tr', text: 'Field Survey Outrider' }, P], ['h', M('^332.3x ROI$'), P]]); } },
+    // Disqualify
+    { id: 'o2s', run: async (A, d) => {
+      await steps(A, d, [page('अयोग्य नियुक्त'), ['h', M('^संधी बाद आणि बंद-तोटा'), P], pick({ sel: 'main select' }, 'Suresh Patil'), ['h', M('^मुख्य तोट्याचे कारण'), P],
+        ...['^किंमत / बजेट जास्त आहे$', '^वेळापत्रक / ग्राहकाने', '^स्थानिक स्पर्धकाची', '^जागा तयार नाही', '^अप्रतिसादी'].map(r => ['h', MB(r), P])]); } },
+    { id: 'o2t', run: async (A, d) => {
+      await steps(A, d, [['h', M('^संधी सद्यस्थिती आणि ऐतिहासिक'), P], ['h', M('^CLOSED LOST'), P], ['h', M('^पुन्हा भेट देण्याचे स्वयंचलित'), K(500, 40)],
+        ['h', MB('^संधी बाद करण्याचे निश्चित करा$'), P], ['h', M('^थोक पाइपलाइन स्वच्छता'), P], ['h', M('निष्क्रिय संधी आढळल्या'), K(500, 30)]]); } },
+    // Bulk import / export (a practice sheet from the app, cancelled at the preview)
+    { id: 'o2u', run: async (A, d) => {
+      await steps(A, d, [page('थोक आयात/निर्यात'), ['h', M('^थोक लीड स्थलांतर'), P], ['h', M('^MIGRATION JOURNEY$'), K(200, 180)],
+        ['h', M('^स्प्रेडशीट फाइल अपलोड करा'), P], ['h', MB('^शुद्ध एंटरप्राइझ सीआरएम शीट'), P], ['t', MB('^शुद्ध एंटरप्राइझ सीआरएम शीट'), 1300]]); } },
+    { id: 'o2v', run: async (A, d) => {
+      await steps(A, d, [['h', M('^कॉलम मॅपिंग कॉन्फिगरेशन'), P], row(M('^Contact Name$'), 600, 1000), pick({ sel: 'main select' }, '^Client$'),
+        row(M('^Contact Phone$'), 600, 900), ['t', MB('^सत्यापन व पूर्वदृश्य$'), 1300]]); } },
+    { id: 'o2w', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सत्यापन पूर्वदृश्य आणि डुप्लिकेट'), P], ['h', M('^आयातीसाठी तयार शुद्ध ओळी'), K(150, 60)], ['h', M('^बाद केलेल्या ओळी'), K(150, 60)],
+        ['h', M('^डुप्लिकेट चेतावणी'), K(150, 60)], ['h', M('^Duplicate Resolution System Rule'), K(500, 60)], ['h', MB('^SKIP DUPLICATE ROWS$'), P],
+        ['t', MB('^CANCEL AND START OVER$'), 1000]]); } },
+    { id: 'o2x', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^फिल्टर केलेले सीआरएम लेजर निर्यात$'), 1100], ['h', M('^निर्यात फिल्टर आणि कॉन्फिगर'), P], ['h', M('^लीड टप्प्यानुसार फिल्टर'), P],
+        ['h', M('^संवेदनशील संपर्क क्रमांक'), K(500, 50)], ['h', MB('^शुद्ध CSV लेजर डाउनलोड करा$'), P]]); } },
+    { id: 'o2y', run: async (A, d) => {
+      await steps(A, d, [page('Lead Inbox'), ['h', { sel: 'main select' }, P], ...['Lead Inbox', 'लीड वाटप', 'विलीनीकरण स्टुडिओ', 'फॉलो-अप नियोजक', 'अयोग्य नियुक्त'].map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
 ];
