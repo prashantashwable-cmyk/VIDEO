@@ -6,7 +6,7 @@ const path = require('path');
 const LABELS = require('./labels-mr.json');
 const T = en => LABELS[en] || en;
 const DOC = path.resolve(__dirname, '../assets/doc-sample.jpg');
-const ok = p => p.catch(e => console.log('  skip:', e.message.split('\n')[0]));
+const ok = p => p.catch(e => console.log(`  skip [${global.__scene || ''}]:`, e.message.split('\n')[0]));
 const mr = A => A.page.evaluate(() => localStorage.setItem('aiec.language', 'mr'));
 const reload = (A, p, after) => A.reload(p, after);
 const nav = async (A, href, after = 1300) => { if (await A.navLink(href).count()) await ok(A.tap(A.navLink(href), after)); else await A.go(href, after); };
@@ -99,7 +99,10 @@ module.exports = () => [
     { id: 'w3s11', run: async (A, d) => { await A.clear(); await fill(A, 0, 'Rahul Kulkarni'); await fill(A, 1, '9822012345'); await A.sleep(500); await ring(A, /नवीन संपर्क/, 0); } },
     { id: 'w3s12', run: async (A, d) => { await A.clear(); await ok(A.scrollTo(/फोन क्रमांक दिला नाही/)); await ring(A, /फोन क्रमांक दिला नाही/, 4500); await A.clear();
         await ok(A.scrollTo(/कंपनी \(असल्यास\)/)); await ring(A, /कंपनी \(असल्यास\)/, 1500); await A.clear();
-        await ok(A.tap(exact(A, 'मालक'), 600)); await eachR(A, d, ['कंत्राटदार', 'आर्किटेक्ट', 'फॅसिलिटी मॅनेजर'], 0.2); } },
+        // the role is a dropdown: pick each role on camera, then back to the first
+        const rs = A.page.locator('select:visible', { has: A.page.locator('option', { hasText: 'कंत्राटदार' }) }).first();
+        await ok(A.scrollTo(rs)); await ring(A, rs, 0); const per = Math.max(700, (A.remain(d) - 0.3) * 250);
+        for (const label of ['कंत्राटदार', 'आर्किटेक्ट', 'फॅसिलिटी मॅनेजर', 'मालक']) { await ok(rs.selectOption({ label })); await A.sleep(per); } } },
     { id: 'w3s13', run: async (A, d) => { await A.clear(); const cb = A.page.locator('[role=checkbox]:visible, input[type=checkbox]:visible').last();
         await ok(A.scrollTo(/संपर्क साधण्यास ते तयार/)); await ok(A.tap(cb, 600)); await card(A, /संपर्क साधण्यास ते तयार/); } },
     { id: 'w3s14', run: async (A, d) => { await A.clear(); await next(A); await ok(A.tap(exact(A, 'निवासी'), 900)); await ring(A, /मिश्र वापर/, 2600); await A.clear();
@@ -268,14 +271,14 @@ module.exports = () => [
     { id: 'w8s1', run: async (A, d) => { await A.sleep(200); await side(A, 'कोटेशन', '/admin/quotes', 1300); await ring(A, sel(A, 0), 1600); await ok(A.select(sel(A, 0), 1, 900));
         await A.clear(); await ring(A, A.btn('कोटेशन सुरू करा')); } },
     { id: 'w8s2', run: async (A, d) => { await A.clear(); await ok(A.tap(A.btn('कोटेशन सुरू करा'), 1600)); await ring(A, /सर्वेक्षकाच्या साइट कॅप्चरमधून/, 4000); await A.clear();
-        await card(A, sel(A, 0), 0, { minW: 300, minH: 60 }); } },
+        await card(A, A.page.locator('select:visible', { has: A.page.locator('option', { hasText: 'MRL' }) }).first(), 0, { minW: 300, minH: 60 }); } },
     { id: 'w8s3', run: async (A, d) => { await A.clear(); await eachR(A, d - 2.2, [/^क्षमता \(व्यक्ती\)/, /^क्षमता \(किलो\)/, /केबिन फिनिश स्तर/, /थांब्यांची संख्या/, /प्रवास उंची/], 0);
         await A.clear(); await ring(A, A.btn('सर्वेक्षणातून पुन्हा सुचवा'), 1400); await close(A); } },
     { id: 'w8s4', run: async (A, d) => { await A.clear(); await ok(A.scrollTo('सर्व कोटेशन्स', 'start')); await card(A, M(A, /AIEC-Q-1006/), 2600); await A.clear();
         await eachR(A, d, ['मसुदा', 'पाठवले', 'पाहिले', T('Superseded'), T('Expired')].map(t => M(A, t)), 0.2, 4); } },
     { id: 'w8s5', run: async (A, d) => { await A.clear(); await A.go('/admin/quotes/compare', 1300); await ok(A.select(sel(A, 0), 15, 700));
         await ok(A.tap(A.btn(/तुलना तयार करा/), 1600)); await each(A, d, ['बेसिक', 'प्रीमियम', 'लक्झरी']); } },
-    { id: 'w8s6', run: async (A, d) => { await A.clear(); await eachR(A, d, [/वॉरंटी/, /देखभाल/, /केबिन/]); } },
+    { id: 'w8s6', run: async (A, d) => { await A.clear(); await eachR(A, d, [/केबिन फिनिश/, /वॉरंटी/, /AMC/]); } },   // the card's rows: cabin finish, warranty, AMC (yearly upkeep)
     { id: 'w8s7', run: async (A, d) => { await A.clear(); await ok(A.scrollTo(/ARD/)); await ring(A, /ARD/, 0, 8); } },
     { id: 'w8s8', run: async (A, d) => { await A.clear(); await A.go('/admin/quotes/q-1/cost', 1300); await card(A, M(A, T('Final price')), 3200, { minW: 400, minH: 80 }); await A.clear();
         await ring(A, T('GST-inclusive — this is what the customer sees.')); } },

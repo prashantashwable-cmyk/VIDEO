@@ -45,8 +45,8 @@ const HELPERS = () => {
     clear() { this.target = null; document.querySelectorAll('.__hl').forEach(e => e.remove()); },
   };
 };
-// privacy: in the Admin demo the account holder's personal name is shown as "प्रशासक" in every recording.
-// The name is read from the running app's Settings page at sign-in and never stored in this code.
+// privacy: in the Admin demo the account holder's personal name is shown as "प्रशासक" and the account's phone number as
+// "90000 00000" in every recording. Both are read from the running app's Settings page at sign-in, never stored in this code.
 const MASK = names => {
   window.__maskNames = Object.assign(window.__maskNames || {}, names);
   const fix = n => { for (const [a, b] of Object.entries(window.__maskNames)) if (n.nodeValue && n.nodeValue.includes(a)) n.nodeValue = n.nodeValue.split(a).join(b); };
@@ -98,7 +98,7 @@ async function main() {
     const markers = [];
     for (const sc of seg.scenes) {
       await page.evaluate(HELPERS);
-      const t0 = Date.now() / 1000, dur = estDur(sc.id); A.t0 = t0;
+      const t0 = Date.now() / 1000, dur = estDur(sc.id); A.t0 = t0; A.scene = global.__scene = sc.id;
       try { await sc.run(A, dur); } catch (e) { console.log(`[${seg.id}/${sc.id}] action error: ${e.message.split('\n')[0]}`); }
       const left = dur - (Date.now() / 1000 - t0);
       if (left > 0) await sleep(left * 1000);
@@ -150,7 +150,7 @@ function actions(page) {
       A.mark(r); await sleep(ms);
     },
     remain(d) { return d - (Date.now() / 1000 - A.t0); },
-    async spread(items, d, fn, reserve = 0.4) { const each = Math.max(0.9, (A.remain(d) - reserve) / items.length); for (const it of items) await fn(it, each * 1000).catch(e => console.log('  spread:', e.message.split('\n')[0])); },
+    async spread(items, d, fn, reserve = 0.4) { const each = Math.max(0.9, (A.remain(d) - reserve) / items.length); for (const it of items) await fn(it, each * 1000).catch(e => console.log(`  spread [${A.scene}] ${String(it)}:`, e.message.split('\n')[0])); },
     async clear() { await page.evaluate(() => window.__vh.clear()); },
     async esc(after = 700) { await page.keyboard.press('Escape'); await sleep(after); },
     async scrollTo(t, block = 'center') {
@@ -173,8 +173,12 @@ function actions(page) {
       if (role === 'admin') {   // account name = the line after the "नाव" label on Settings
         const lines = (await page.locator('body').innerText()).split('\n').map(x => x.trim()).filter(Boolean);
         const name = lines[lines.indexOf('नाव') + 1];
-        if (name && lines.indexOf('नाव') >= 0) { const names = { [name]: 'प्रशासक' };
-          await page.addInitScript(MASK, names); await page.evaluate(MASK, names); }
+        const names = {};
+        if (name && lines.indexOf('नाव') >= 0) names[name] = 'प्रशासक';
+        // the account's phone number (the line after "फोन") is shown as a neutral demo number
+        const phone = lines.indexOf('फोन') >= 0 ? lines[lines.indexOf('फोन') + 1] : '';
+        if (/^[+\d][\d\s-]{7,}$/.test(phone || '')) names[phone] = '90000 00000';
+        if (Object.keys(names).length) { await page.addInitScript(MASK, names); await page.evaluate(MASK, names); }
       }
     },
     // full page load (e.g. to show the splash again); the in-page helpers are added back

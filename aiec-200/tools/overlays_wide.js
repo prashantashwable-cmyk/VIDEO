@@ -40,8 +40,8 @@ const CSS = `
 .card .floors{display:flex;gap:14px;margin-top:8px}
 .card .floors i{display:block;width:70px;height:14px;border-radius:7px;background:${C.gold}}.card .floors i.off{background:#ffffff22}
 .card .tl{position:absolute;left:0;right:0;bottom:70px;font:700 36px Martel,serif;color:${C.goldL}cc}
-#panel{position:absolute;left:40px;top:40px;width:1640px;background:rgba(10,58,47,.95);border-radius:22px;border-left:10px solid ${C.gold};
-  padding:14px 34px 12px;box-shadow:0 12px 40px rgba(0,0,0,.42)}
+#panel{position:absolute;left:40px;top:40px;width:1480px;background:rgba(10,58,47,.95);border-radius:22px;border-left:10px solid ${C.gold};
+  padding:14px 34px 12px}
 #panel .k{display:flex;align-items:center;gap:16px;margin-bottom:2px}
 #panel .p{font:700 24px Hind,sans-serif;color:${C.green};background:${C.goldL};border-radius:999px;padding:3px 14px 0;white-space:nowrap}
 #panel .h{font:700 30px/1.35 Martel,serif;color:${C.goldL}}
@@ -56,7 +56,7 @@ const CSS = `
 .chap{position:absolute;left:900px;top:56px;font:600 30px Hind,sans-serif;color:#cfe0d9}
 .frame{position:absolute;left:${SLOT.x - SLOT.bezel}px;top:${SLOT.y - SLOT.bezel}px;width:${SLOT.w + 2 * SLOT.bezel}px;height:${SLOT.h + 2 * SLOT.bezel}px;
   border-radius:${SLOT.r + SLOT.bezel}px;border:${SLOT.bezel}px solid #0b0f0d;box-shadow:0 0 0 2px #2b3a34, 0 24px 70px rgba(0,0,0,.55)}
-.hole{position:absolute;left:${SLOT.x}px;top:${SLOT.y}px;width:${SLOT.w}px;height:${SLOT.h}px;border-radius:${SLOT.r}px;box-shadow:0 0 0 40px #0b0f0d}
+.hole{position:absolute;left:${SLOT.bezel}px;top:${SLOT.bezel}px;width:${SLOT.w}px;height:${SLOT.h}px;border-radius:${SLOT.r}px;box-shadow:0 0 0 40px #0b0f0d}
 .clipbox{position:absolute;left:${SLOT.x - SLOT.bezel}px;top:${SLOT.y - SLOT.bezel}px;width:${SLOT.w + 2 * SLOT.bezel}px;height:${SLOT.h + 2 * SLOT.bezel}px;
   border-radius:${SLOT.r + SLOT.bezel}px;overflow:hidden}
 `;
@@ -76,7 +76,7 @@ const floors = (k, n) => `<div class="floors">${Array.from({ length: n }, (_, i)
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   const set = async html => { await page.setContent(page_(html), { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready); };
-  const layers = { slot: SLOT, scenes: {} };
+  const layers = { slot: SLOT, panel_x: 400, scenes: {} };   // desk captions sit over the page, clear of the 360 px sidebar
   const N = script.chapters.length;
   const [t1, t2] = script.title.split(' — ');
   await set(`<div class="bg"></div><div class="card">${LOGO}<div class="t">${t1}</div><div class="n">${t2 || ''}</div><div class="e">${script.subtitle_en}</div>
@@ -92,7 +92,7 @@ const floors = (k, n) => `<div class="floors">${Array.from({ length: n }, (_, i)
     for (const [si, sc] of ch.scenes.entries()) {
       layers.scenes[sc.id] = { view: ch.view, parts: [] };
       if (ch.view === 'desk') {
-        for (const [k, text] of chunks(sc.narration, 104).entries()) {
+        for (const [k, text] of chunks(sc.narration, 96).entries()) {
           await set(`<div id="panel"><div class="k"><span class="p">भाग ${ch.num}</span><span class="h">${sc.key}</span></div><div class="c">${text}</div></div>`);
           const el = await page.$('#panel'); const box = await el.boundingBox();
           const file = `panel_${sc.id}_${k}.png`;
