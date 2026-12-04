@@ -54,7 +54,9 @@ def add(p):
     parts.append(p); clock += dur(p)
 
 card(os.path.join(layers, 'card_title.png'), 3.5, os.path.join(tmp, '000_title.mp4')); add(os.path.join(tmp, '000_title.mp4'))
+chap_t = []   # where each chapter starts, for the YouTube description
 for ch in script['chapters']:
+    chap_t.append((0.0 if not chap_t else clock, ch))
     if ch['num'] > 0:
         p = os.path.join(tmp, f"{ch['id']}_card.mp4"); card(os.path.join(layers, f"card_{ch['id']}.png"), 3.0, p); add(p)
     for sc in ch['scenes']:
@@ -87,4 +89,14 @@ open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
 run(['-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', os.path.join(out_dir, f'{name}.mp4')])
 with open(os.path.join(out_dir, f'{name}.srt'), 'w', encoding='utf-8') as fh:
     for i, (a, b, text) in enumerate(srt, 1): fh.write(f'{i}\n{ts(a)} --> {ts(b)}\n{text}\n\n')
+# YouTube / server description: chapter times (the first at 0:00, as YouTube needs), the Practice PIN, the voice credit
+mmss = lambda t: f'{int(t // 60)}:{int(t % 60):02d}'
+unit = script.get('unit', ['भाग', 'Chapter'])[0]
+with open(os.path.join(out_dir, f'{name}-description.txt'), 'w', encoding='utf-8') as fh:
+    fh.write(f"AIEC एलिव्हेटर OS — {script['title']}\n\n")
+    fh.write('सर्व स्क्रीन सराव मोडमधील आहेत — येथे काहीही खरे नाही. प्रत्येक पायरीचे निवेदन ॲपच्या स्वतःच्या मराठी सूचनेतून आहे.\n\n')
+    fh.write(f"{unit} / {script.get('unit', ['', 'Chapter'])[1]}s:\n")
+    for t, ch in chap_t: fh.write(f"{mmss(t)} {unit} {ch['num']}: {ch['title']}\n")
+    fh.write('\nसराव मोड: प्रत्येक PIN 1111 आहे.\n\n')
+    fh.write('Marathi AI voice: SYSPIN project, IISc Bangalore — "tts_vits_coquiai_MarathiFemale" (CC BY 4.0).\n')
 print(f'{name}.mp4: {clock / 60:.1f} min')
