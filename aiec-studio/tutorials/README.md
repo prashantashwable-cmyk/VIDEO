@@ -3,7 +3,7 @@
 | Part | File | Length | Screens |
 |---|---|---|---|
 | 0 · Start here (everyone) | `videos/aiec-studio-tut-t0-start-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 4:27 | first visit, language, the two ways in, the five demo roles, header, bottom menu, More and its search, settings, switching role |
-| 2 · Field surveyor | `videos/aiec-studio-tut-t2-surveyor-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 7:53 | home, route, the full 5-step lead form, leads history, commission, performance, planner, history, settings |
+| 2 · Field surveyor | `videos/aiec-studio-tut-t2-surveyor-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 7:54 | home, route, the full 5-step lead form, leads history, commission, performance, planner, history, settings |
 | 3 · Installation technician | `videos/aiec-studio-tut-t3-technician-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 5:48 | all 13 technician screens |
 | 5 · Office series, episode 1 (16:9) | `videos/aiec-studio-tut-o1-office-01-dashboard.mp4` (+ `.srt`, `.chapters.txt`) | 4:53 | Master Admin on a computer: sidebar menu, KPI cockpit (period, six numbers, a ledger, funnel to cash, bottleneck, leads), Customer Portal, Project Status Tracker |
 | 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | about 7½ min | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
@@ -169,21 +169,21 @@ https://all-india-elevators-company-aiec.ai.studio/
 2:34 खूण आणि संमती
 2:56 पायरी दोन · शाफ्ट
 3:16 क्षमता आणि रेखाचित्र
-3:35 पायरी तीन · जीपीएस
-3:55 पायरी चार · फोटो
-4:17 वेळ आणि ठिकाणाचा शिक्का
-4:37 पायरी पाच · तपासणी
-4:54 या लीडचं कमिशन
-5:17 लीड्स इतिहास
-5:35 प्रत्येक लीड
-5:46 माझे कमिशन
-5:56 प्रत्येक रकमेची नोंद
-6:14 कामगिरी आणि पुरस्कार
-6:27 स्पर्धा आणि क्रमवारी
-6:42 फॉलो-अप नियोजक
-7:06 कमिशनचा इतिहास
-7:24 भाषा आणि थीम
-7:34 थोडक्यात
+3:36 पायरी तीन · जीपीएस
+3:56 पायरी चार · फोटो
+4:18 वेळ आणि ठिकाणाचा शिक्का
+4:38 पायरी पाच · तपासणी
+4:55 या लीडचं कमिशन
+5:18 लीड्स इतिहास
+5:36 प्रत्येक लीड
+5:47 माझे कमिशन
+5:58 प्रत्येक रकमेची नोंद
+6:16 कामगिरी आणि पुरस्कार
+6:29 स्पर्धा आणि क्रमवारी
+6:43 फॉलो-अप नियोजक
+7:08 कमिशनचा इतिहास
+7:25 भाषा आणि थीम
+7:36 थोडक्यात
 
 व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत. फोटो हा नमुना फोटो आहे.
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
