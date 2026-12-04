@@ -6,7 +6,7 @@
 | 2 · Field surveyor | `videos/aiec-studio-tut-t2-surveyor-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 7:54 | home, route, the full 5-step lead form, leads history, commission, performance, planner, history, settings |
 | 3 · Installation technician | `videos/aiec-studio-tut-t3-technician-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 5:48 | all 13 technician screens |
 | 5 · Office series, episode 1 (16:9) | `videos/aiec-studio-tut-o1-office-01-dashboard.mp4` (+ `.srt`, `.chapters.txt`) | 4:53 | Master Admin on a computer: sidebar menu, KPI cockpit (period, six numbers, a ledger, funnel to cash, bottleneck, leads), Customer Portal, Project Status Tracker |
-| 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | about 7½ min | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
+| 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | 7:14 | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
@@ -246,6 +246,44 @@ https://all-india-elevators-company-aiec.ai.studio/
 3:57 फोटो पुरावा
 4:14 पुढचे टप्पे
 4:30 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube description, office episode 2 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग २: लीड्स आणि सीआरएम
+ऑफिस कर्मचारी, विक्री समन्वयक आणि व्यवस्थापकांसाठी: लीड इनबॉक्स, कानबान बोर्ड, लीड वाटप, डुप्लिकेट लीड्स एकत्र करणं आणि कमिशन, लीड स्कोअरिंग, फॉलो-अप नियोजक, स्त्रोत आणि मोहिमा, हरवलेली लीड, आणि जुन्या याद्यांची आयात-निर्यात.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 लीड्स आणि सीआरएम
+0:17 लीड इनबॉक्स
+0:34 शिळ्या लीड्स आधी
+0:48 शोध आणि फिल्टर
+1:07 लीडचा तपशील
+1:25 कानबान बोर्ड
+1:44 कार्ड आणि उद्दिष्ट
+2:03 लीड वाटप
+2:22 मालकी आणि नोंद
+2:38 डुप्लिकेट लीड्स
+2:57 शेजारी शेजारी तुलना
+3:17 कमिशनचा निर्णय
+3:34 लीड स्कोअरिंग
+3:52 गुण कसे मिळाले
+4:06 फॉलो-अप नियोजक
+4:26 आठवड्याचं नियोजन
+4:40 लीड्स कुठून येतात
+5:01 मोहिमांचा हिशोब
+5:13 हरवलेली लीड
+5:32 पुन्हा संधी
+5:48 जुनी यादी आयात
+6:03 कॉलम जुळवा
+6:18 आयातीपूर्वी तपासणी
+6:35 यादी निर्यात
+6:50 थोडक्यात
 
 व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
