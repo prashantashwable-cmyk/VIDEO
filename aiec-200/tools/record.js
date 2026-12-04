@@ -12,7 +12,9 @@ const APP = process.env.APP || 'https://aiec-200-screen-build.vercel.app';
 const [scriptPath, outDir, ...only] = process.argv.slice(2);
 const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
 const scenes = Object.fromEntries(script.chapters.flatMap(c => c.scenes.map(s => [s.id, s])));
-const VIEW = { width: 480, height: 853, dsf: 2.25, k: 2.25 };          // CSS px -> frame px factor k
+// VIEW=desk: the app's desktop layout at 1280x720 CSS px x1.5 = 1920x1080 frames (landscape guide); default: 480 px phone x2.25 = 1080x1920
+const VIEW = process.env.VIEW === 'desk' ? { width: 1280, height: 720, dsf: 1.5, k: 1.5, mobile: false }
+                                         : { width: 480, height: 853, dsf: 2.25, k: 2.25, mobile: true };   // CSS px -> frame px factor k
 const CLOCK = process.env.CLOCK || '2026-12-04T10:05:00+05:30';
 const CPS = 12.5;
 const VOICE = process.env.DURATIONS ? JSON.parse(fs.readFileSync(process.env.DURATIONS, 'utf8')) : null;
@@ -66,7 +68,7 @@ async function main() {
   for (const seg of segs) {
     const dir = path.join(outDir, seg.id); fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(path.join(dir, 'frames'), { recursive: true });
-    const ctx = await browser.newContext({ viewport: { width: VIEW.width, height: VIEW.height }, deviceScaleFactor: VIEW.dsf, isMobile: true, hasTouch: true,
+    const ctx = await browser.newContext({ viewport: { width: VIEW.width, height: VIEW.height }, deviceScaleFactor: VIEW.dsf, isMobile: VIEW.mobile, hasTouch: VIEW.mobile,
       locale: 'mr-IN', timezoneId: 'Asia/Kolkata', geolocation: seg.geo || { latitude: 18.5913, longitude: 73.7389 }, permissions: ['geolocation', 'camera'] });
     const page = await ctx.newPage();
     await page.clock.setFixedTime(new Date(CLOCK));
@@ -89,7 +91,7 @@ async function main() {
       frames.push({ file, t: f.metadata.timestamp });
       cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
     });
-    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 1920, everyNthFrame: 1 });
+    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: Math.round(VIEW.width * VIEW.dsf), maxHeight: Math.round(VIEW.height * VIEW.dsf), everyNthFrame: 1 });
     await sleep(300);
     const markers = [];
     for (const sc of seg.scenes) {
@@ -117,28 +119,29 @@ async function main() {
 function actions(page) {
   const A = {
     page, sleep, focus: [],
-    mark(r) { if (r && r.height > 0) A.focus.push({ t: Date.now() / 1000, top: r.top * VIEW.k, h: r.height * VIEW.k }); },
+    mark(r) { if (r && r.height > 0) A.focus.push({ t: Date.now() / 1000, top: r.top * VIEW.k, h: r.height * VIEW.k,
+      left: (r.left ?? 0) * VIEW.k, w: (r.width ?? VIEW.width) * VIEW.k }); },
     loc(t, exact = false) { return typeof t === 'string' ? page.getByText(t, { exact }).filter({ visible: true }).first()
       : (t instanceof RegExp ? page.getByText(t).filter({ visible: true }).first() : t); },
     btn(name) { return page.getByRole('button', { name, exact: typeof name === 'string' }).filter({ visible: true }).first(); },
     navLink(href) { return page.locator(`a[href="${href}"]:visible`).last(); },
     async tap(t, after = 900) {
       const l = A.loc(t); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {});
-      const b = await l.boundingBox({ timeout: 4000 }); A.mark({ top: b.y, height: b.height });
+      const b = await l.boundingBox({ timeout: 4000 }); A.mark({ top: b.y, height: b.height, left: b.x, width: b.width });
       await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.x + b.width / 2, b.y + b.height / 2]);
       await sleep(320); await l.click({ timeout: 4000 }); await sleep(after);
       await page.evaluate(HELPERS); await page.evaluate(HIDE_DEV);
     },
     async type(t, text, after = 400) { const l = A.loc(t); await A.tap(l, 200); await l.pressSequentially(text, { delay: 70 }); await sleep(after); },
     async select(t, index, after = 900) { const l = A.loc(t); await A.ripple(l); await l.selectOption({ index }); await sleep(after); },
-    async ripple(t) { const b = await A.loc(t).boundingBox(); A.mark({ top: b.y, height: b.height }); await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.x + b.width / 2, b.y + b.height / 2]); await sleep(600); },
+    async ripple(t) { const b = await A.loc(t).boundingBox(); A.mark({ top: b.y, height: b.height, left: b.x, width: b.width }); await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.x + b.width / 2, b.y + b.height / 2]); await sleep(600); },
     // highlight an element, or its card (nearest wide box) when card=true
     async hl(t, ms = 1600, { card = false, pad = 6 } = {}) {
       const l = A.loc(t); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {});
       await sleep(250);
       const r = await l.evaluate((el, [card, pad]) => {
         if (card) { let e = el; while (e.parentElement && (e.offsetWidth < 300 || e.offsetHeight < 44) && e.parentElement.tagName !== 'MAIN') e = e.parentElement; el = e; }
-        window.__vh.track(el, pad); const q = el.getBoundingClientRect(); return { top: q.top, height: q.height };
+        window.__vh.track(el, pad); const q = el.getBoundingClientRect(); return { top: q.top, height: q.height, left: q.left, width: q.width };
       }, [card, pad]);
       A.mark(r); await sleep(ms);
     },
@@ -147,7 +150,7 @@ function actions(page) {
     async clear() { await page.evaluate(() => window.__vh.clear()); },
     async scrollTo(t, block = 'center') {
       await A.loc(t).evaluate((el, block) => el.scrollIntoView({ behavior: 'smooth', block }), block); await A.settle();
-      A.mark(await A.loc(t).evaluate(el => { const q = el.getBoundingClientRect(); return { top: q.top, height: q.height }; }).catch(() => null));
+      A.mark(await A.loc(t).evaluate(el => { const q = el.getBoundingClientRect(); return { top: q.top, height: q.height, left: q.left, width: q.width }; }).catch(() => null));
     },
     async scrollBy(dy, ms = 1200) { await page.evaluate(dy => window.scrollBy({ top: dy, behavior: 'smooth' }), dy); await sleep(ms); },
     async settle() { let last = -1, same = 0; for (let i = 0; i < 40 && same < 3; i++) { await sleep(100); const y = await page.evaluate(() => window.scrollY); same = (y === last) ? same + 1 : 0; last = y; } },
