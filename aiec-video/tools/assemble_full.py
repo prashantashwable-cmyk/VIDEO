@@ -37,9 +37,16 @@ def place(seg, m, a, b, h, k=1.0):
     ttl = float(os.environ.get('FOCUS_TTL', '1e9'))   # task videos: a tap ring lasts ~1 s, so older taps don't count
     before = [e for e in scene_ev if sa - ttl <= e['t'] <= sa]
     ev = ([before[-1]] if before else []) + [e for e in scene_ev if sa < e['t'] <= sb]
-    over = lambda y: sum(max(0, min(e['top'] + e['h'], y + h + 10) - max(e['top'], y - 10)) for e in ev)
+    over = lambda y, ev: sum(max(0, min(e['top'] + e['h'], y + h + 10) - max(e['top'], y - 10)) for e in ev)
     if os.environ.get('PANEL') == 'top': return yt
-    return yt if over(yb) > over(yt) else yb
+    if os.environ.get('FOCUS_AHEAD'):
+        # task videos: the button this step ends on ("पुढे", "जतन करा") stays visible from the start of the caption, not only
+        # once it is tapped. Places: bottom, just above that button, or under the header; the least covered wins.
+        ahead = [e for e in focus_of.get(seg, []) if sb < e['t'] <= m['end'] + 0.3]
+        ya = min(e['top'] for e in ahead) - GAP - h if ahead else 0
+        cands = [yb] + ([ya] if yt < ya < yb else []) + [yt]
+        return min(cands, key=lambda y: (over(y, ev) * 3 + over(y, ahead), cands.index(y)))
+    return yt if over(yb, ev) > over(yt, ev) else yb
 
 parts, srt, clock = [], [], 0.0
 def add(p):

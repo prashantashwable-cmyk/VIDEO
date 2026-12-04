@@ -42,7 +42,7 @@ ts = [t for t in json.load(open(sys.argv[1]))['tasks'] if t.get('who') in sys.ar
 out, a, acc = [], 0, 0.0
 for i, t in enumerate(ts):
     d = (t['steps'][-1].get('t1', t['steps'][-1]['t0']) - t['steps'][0]['t0']) + 8   # + title card
-    if acc and acc + d > 300: out.append(f'{a}:{i}'); a, acc = i, 0.0
+    if acc and acc + d > 240: out.append(f'{a}:{i}'); a, acc = i, 0.0   # the voice runs ~8% past the recording: ~4.3 min videos
     acc += d
 if ts: out.append(f'{a}:{len(ts)}')
 print(' '.join(out))
@@ -58,7 +58,12 @@ PY
       $PY $T/voice.py $D/script.json $W/models/syspin-f mr_female_vits_30hrs.pt $D/voice > $D/voice.log 2>&1
       python3 $T/frames2clips.py $D/rec/walk $D/clips > /dev/null
       node $T/overlays_full.js $D/script.json $D/layers > /dev/null
-      FOCUS_TTL=1.2 python3 $T/assemble_full.py $D/script.json $D/rec $D/clips $D/layers $D/voice $D/out aiec-tasks-$r-$p | tail -1
+      FOCUS_AHEAD=1 FOCUS_TTL=1.2 python3 $T/assemble_full.py $D/script.json $D/rec $D/clips $D/layers $D/voice $D/out aiec-tasks-$r-$p | tail -1
+      # WhatsApp sends up to 16 MB as a playable video: a busy screen that came out larger is encoded again, a little softer
+      f=$D/out/aiec-tasks-$r-$p.mp4
+      for crf in 22 25 28; do [ $(stat -c %s $f) -le 15500000 ] && break
+        ffmpeg -y -loglevel error -i $f -c:v libx264 -preset medium -crf $crf -pix_fmt yuv420p -c:a copy -movflags +faststart $f.tmp.mp4 && mv $f.tmp.mp4 $f
+        echo "re-encoded at crf $crf: $(( $(stat -c %s $f) / 1000000 )) MB"; done
     ) || echo "FAILED: $r part $p"
     p=$((p+1))
   done
