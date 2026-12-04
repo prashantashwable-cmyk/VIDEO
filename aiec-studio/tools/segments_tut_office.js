@@ -92,6 +92,20 @@ const slide = (from, to, sel = 'main input[type=range]', ms = 300) => [async A =
   await A.sleep(700);
 }];
 
+// rewrite a text the app builds around the owner's name (a greeting, a footer) wherever it appears: the deepest element whose
+// own text nodes match gets the replacement; stays rewritten on re-render
+const retext = (src, to) => A => A.page.evaluate(([src, to]) => {
+  const r = new RegExp(src);
+  const run = () => { const m = document.querySelector('main'); if (!m || !r.test(m.textContent || '')) return;
+    m.querySelectorAll('*').forEach(e => {
+      if (!r.test(e.textContent || '') || [...e.children].some(c => r.test(c.textContent || ''))) return;
+      const ts = [...e.childNodes].filter(n => n.nodeType === 3), all = ts.map(n => n.nodeValue).join('');
+      if (r.test(all)) ts.forEach((n, i) => { n.nodeValue = i ? '' : all.replace(r, to); });
+    }); };
+  let q = 0; const sch = () => { if (!q) { q = 1; requestAnimationFrame(() => { q = 0; run(); }); } };
+  run(); const o = new MutationObserver(sch); o.observe(document.body, { childList: true, subtree: true, characterData: true }); (window.__hideObs = window.__hideObs || []).push(o);
+}, [src, to]);
+
 module.exports = () => [
   { id: 'o1', scenes: [
     // start screen on a computer (Marathi already chosen)
@@ -466,5 +480,103 @@ module.exports = () => [
         ['h', M('^सरकारी जीएसटी'), P], ['h', MB('^Lock Pricing Rules$'), P]]); } },
     { id: 'o4x', run: async (A, d) => {
       await steps(A, d, [[toTop], ...['कोटेशन तपशील', 'खर्च आणि नफा', 'पॅकेज तुलना', 'सवलत आणि मंजुरी', 'ई-वितरण केंद्र'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
+  // Episode 5 (o5): the ten negotiation and closing pages, in menu order. Only looked at, filtered and switched: the bot's tone
+  // and the counter-offer bundle (dropdowns, not saved), the staff / customer view of the deal terms, the contract's state, the
+  // objection and filters. Ringed, never pressed: Save Bot Parameters, take over, approve / reject / new offer, verify terms,
+  // accept and sign, add addendum, go to e-sign, verify OTP, request bypass, save feedback, approve commission.
+  // Hidden as test tools: the live page's customer-reply simulator, the contract page's developer sandbox, and the OTP line that
+  // says any four digits pass. The closed-won greeting and a footer of the counter page are built around the owner's name:
+  // the greeting shows only "अभिनंदन!", the footer leaves the name out (plan issue 11).
+  { id: 'o5',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^ग्राहक प्रतिसाद सिम्युलेटर', 900, 700), hideBox('DEVELOPER TESTING SANDBOX', 360, 1000),
+      hideBox('^\\*Enter any 4 digits', 40, 900), retext('^\\s*अभिनंदन,[^!]{1,40}जी!\\s*$', 'अभिनंदन!'),
+      retext('सर्व निर्णय .{1,60}? यांच्या नेतृत्वाखाली ', 'सर्व निर्णय '), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o5a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['ऑटो-नेगोशिएशन बॉट', 'थेट संभाषण', 'काउंटर मंजुरी', 'करार निश्चिती', 'करारनामा निर्माता', 'ई-स्वाक्षरी रेकॉर्ड', 'सौदा समाप्ती घोषणा',
+        'Objection Library', 'Competitor Battlecards', 'Win Celebration'].map(t => ['h', side(t), { pad: 3 }])); } },
+    // Auto-negotiation bot
+    { id: 'o5b', run: async (A, d) => {
+      await steps(A, d, [page('ऑटो-नेगोशिएशन बॉट'), ['h', M('^ऑटो-नेगोशिएशन बॉट रचना'), P], ['h', M('^MARGIN GUARANTEES INTEGRITY LATCH$'), K(400, 50)],
+        ['h', M('^नेगोशिएशन बॉट कंट्रोलर$'), P], ['h', M('^किमान नफा मर्यादा \\(Profit Floor'), K(300, 60)], ['h', M('^जास्तीत जास्त चर्चा फेऱ्या'), K(300, 60)]]); } },
+    { id: 'o5c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^बॉटचे संभाषण कौशल्य आणि टोन$'), P], pick({ sel: 'main select' }, '^मूल्य-केंद्रित'), pick({ sel: 'main select' }, '^लवचिक'),
+        pick({ sel: 'main select' }, '^आदरयुक्त'), ['h', M('^स्वयंचलित करार मंजुरी अधिकार$'), K(300, 60)], ['h', MB('^Save Bot Parameters$'), P]]); } },
+    { id: 'o5d', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सध्या चालू असलेल्या चर्चा'), P], ['h', M('^Karan Malhotra \\(Penthouse\\)$'), K(300, 200)], ['h', M('^"If you can do'), P],
+        ['h', M('^एआय बॉट चर्चेत$'), P], ['h', M('^Shree Krishna Developers$'), K(300, 200)], ['h', M('^मानवी मदतीची गरज$'), P],
+        ['h', M('^Dr. Deshpande Clinic$'), K(300, 200)], ['h', M('^सौदा निश्चित झाला!$'), P], ['h', M('^शंका आणि उत्तर संच'), P]]); } },
+    // Live negotiation thread (the customer-reply simulator is hidden)
+    { id: 'o5e', run: async (A, d) => {
+      await steps(A, d, [page('थेट संभाषण'), ['h', M('^थेट नेगोशिएशन टर्मिनल'), P], ['h', M('^मूळ आधार किंमत$'), K(150, 50)], ['h', M('^सध्याची बोलणी किंमत$'), K(150, 50)],
+        ['h', M('^किमान नफा मर्यादा \\(FLOOR\\)$'), K(150, 50)], ['h', M('^\\(केवळ अंतर्गत कर्मचाऱ्यांनाच दिसते\\)$'), P]]); } },
+    { id: 'o5f', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Hello, our society has reviewed'), K(300, 50)], ['h', M('^Hello Karan\\.'), K(300, 50)], ['h', M('^LOCK VERSION: AIEC-QT-1092-V2$'), P],
+        ['h', M('^That is better'), K(300, 50)], ['h', M('^LOCK VERSION: AIEC-QT-1092-V3$'), P], ['h', MB('^ताबा घ्या \\(बॉट थांबवा\\)$'), P], ['h', MB('^💡 We can include'), P]]); } },
+    // Counter-offer approval (the bundle dropdown is changed, nothing is approved, rejected or sent)
+    { id: 'o5g', run: async (A, d) => {
+      await steps(A, d, [page('काउंटर मंजुरी'), ['h', M('^काऊंटर-ऑफर मंजुरी कक्ष'), P], ['h', M('^Karan Malhotra \\(Penthouse\\)$'), K(250, 110)], ['h', M('^36m SLA$'), P],
+        ['h', M('^मानक आधारभूत किंमत$'), K(110, 40)], ['h', M('^ग्राहकाची काउंटर-ऑफर$'), K(110, 40)], ['t', MB('^सवलत बंडलसह$'), 1300], ['t', MB('^सर्व काउंटर-ऑफर$'), 900]]); } },
+    { id: 'o5h', run: async (A, d) => {
+      await steps(A, d, [['h', M('^प्रकल्प नफा \\(MARGIN\\) परिणाम$'), K(250, 70)], ['h', M('^🚨 Borderline Margin Limit$'), P], ['h', M('^SECURITY MARGIN STANDARD'), K(400, 60)],
+        pick({ sel: 'main select' }, '^१-वर्ष प्रीमियम AMC'), ['h', MB('^किंमत मंजूर करा$'), P], ['h', MB('^प्रस्ताव फेटाळा$'), P], ['h', MB('^नवीन ऑफर पाठवा$'), P]]); } },
+    // Deal terms
+    { id: 'o5i', run: async (A, d) => {
+      await steps(A, d, [page('करार निश्चिती'), ['h', M('^करार अटी निश्चिती'), P], ['h', M('^TOTAL CONTRACT VALUE$'), K(200, 60)], ['h', M('^निश्चित लिफ्ट तपशील'), P],
+        ['h', M('^पेमेंट टप्पे वेळापत्रक$'), P], ...['^बुकिंग आगाऊ रक्कम', '^उत्पादन सुरू करणे', '^साइटवर लिफ्ट साहित्य', '^यांत्रिक उभारणी', '^परवाना आणि हस्तांतरण'].map(r => [row(M(r), 500, 800)[0]])]); } },
+    { id: 'o5j', run: async (A, d) => {
+      await steps(A, d, [['h', M('^टप्पा १: प्रशासक'), K(300, 60)], ['h', MB('^तांत्रिक अटींच्या अचूकतेची खात्री करा$'), P], ['h', M('^टप्पा २: ग्राहकाची स्वाक्षरी'), K(300, 60)],
+        ['h', MB('^करार अटी मान्य करा आणि स्वाक्षरी करा$'), P], ['h', MB('^स्टाफ$'), P], ['t', MB('^ग्राहक$'), 1300], ['t', MB('^स्टाफ$'), 900]]); } },
+    // Contract builder (the state is switched and set back; the sandbox is hidden)
+    { id: 'o5k', run: async (A, d) => {
+      await steps(A, d, [page('करारनामा निर्माता'), ['h', M('^डिजिटल करारनामा निर्माता'), P], ['h', M('^अंतिम स्वाक्षरी रक्कम$'), K(200, 60)], ['h', M('^ग्राहकाचे राज्य$'), P],
+        ['h', MB('^Maharashtra'), P], ['t', MB('^Karnataka'), 1200], ['h', MB('^Delhi'), P], ['h', MB('^Other \\(Goa\\)'), P],
+        ['h', M('^We apply the specific laws of Karnataka'), P], ['t', MB('^Maharashtra'), 900]]); } },
+    { id: 'o5l', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सोप्या भाषेतील ग्राहक सुरक्षा मार्गदर्शक$'), P],
+        ...['^COMMERCIAL PRICING GUARANTEE$', '^LOCAL SAFETY LAW COMPLIANCE$', '^THE THREE-PARTY RESPONSIBILITY MODEL$'].map(r => ['h', M(r), K(250, 90)]),
+        ['h', M('^जबाबदारी व व्यावसायिक दायित्व विभागणी$'), P], ...['^AIEC Supervision & Design$', '^Technician & Erector Site Security$', '^Client Civil Preparedness$'].map(r => ['h', M(r), K(200, 80)])]); } },
+    { id: 'o5m', run: async (A, d) => {
+      await steps(A, d, [['h', M('^अधिकृत कायदेशीर करारनामा मजकूर$'), P], ['h', M('^ALL INDIA ELEVATORS CONTRACT AGREEMENT'), P], ['h', M('^\\*Contract was cryptographically'), P],
+        ['h', M('^विशेष प्रशासकीय पुरवणी पत्र'), P], ['h', MB('^पुरवणी पत्र जोडा$'), P], ['h', MB('^थेट ई-स्वाक्षरी प्रक्रियेकडे जा$'), P]]); } },
+    // E-sign (nothing verified or requested; the "any four digits" line is hidden)
+    { id: 'o5n', run: async (A, d) => {
+      await steps(A, d, [page('ई-स्वाक्षरी रेकॉर्ड'), ['h', M('^ई-स्वाक्षरी केंद्र'), P], ['h', M('^E-Sign Execution Sequence$'), K(300, 150)],
+        ['h', M('^२. स्वाक्षरी प्रक्रिया$'), P], ['h', M('^३. AIEC प्रति-स्वाक्षरी'), P], ['h', M('^\\+91'), P], ['h', { sel: 'main input[type=text]' }, P],
+        ['h', MB('^ओटीपी पडताळणी करा$'), P], ['h', M('^TECHNICAL ASSISTANCE & ALTERNATIVES$'), K(300, 80)], ['h', MB('^REQUEST BYPASS$'), P]]); } },
+    // Deal closed
+    { id: 'o5o', run: async (A, d) => {
+      await steps(A, d, [page('सौदा समाप्ती घोषणा'), ['h', M('^सौदा यशस्वीरीत्या पूर्ण'), P], ['h', M('^अभिनंदन!$'), P], ['h', M('^तुमचा लाइव्ह प्रगती प्रवास$'), P],
+        ['h', M('^Pune Factory Order Transmitted'), K(300, 50)], ['h', M('^Shaft Site-Preparation Visit'), K(300, 50)], ['h', M('^तुमचे नियुक्त केलेले प्रोजेक्ट लीड$'), K(300, 120)],
+        ['h', M('^श्री. रमेश गायकवाड$'), P]]); } },
+    { id: 'o5p', run: async (A, d) => {
+      await steps(A, d, [['h', M('^विक्री आणि कमिशन वाटप लेजर$'), P], ['h', M('^सर्वेक्षक कमिशन'), K(200, 50)], ['h', M('^विक्री प्रतिनिधी कमिशन'), K(200, 50)],
+        ['h', M('^DISPATCHED TO FINANCE SYSTEM'), P], ['h', M('^ऑटोमेशन आणि लॉजिस्टिक्स ट्रॅकर$'), P], ['h', M('^पेमेंट शेड्युल यशस्वीरीत्या'), P],
+        ['h', M('^सप्लायर मॅन्युफॅक्चरिंग ऑर्डर'), P], ['h', M("^CRM स्टेज 'Closed Won'"), P]]); } },
+    // Objection library (a filter is changed and set back)
+    { id: 'o5q', run: async (A, d) => {
+      await steps(A, d, [page('Objection Library'), ['h', M('^ग्राहक आक्षेप निवारण स्क्रिप्ट$'), P], ['h', M('^Brand Safety & Lesser Known Brand$'), K(400, 200)], ['h', M('^94% Success$'), P],
+        ...['^Installation Civil Disruption$', '^Fear of Infinite Project Delays$', '^Comparison to Unorganized Local Assemblers$'].map(r => ['h', M(r), K(400, 200)])]); } },
+    { id: 'o5r', run: async (A, d) => {
+      await steps(A, d, [['h', M('^क्षेत्रीय यश आणि परिणामकारकता$'), K(300, 80)], ['h', M('^Pune West$'), P], ['h', M('^Mumbai South$'), P], ['h', M('^Nagpur Central$'), P],
+        ['h', MB('^सुरक्षा आणि कायदेशीर नियम$'), P], ['h', MB('^वेळ आणि विलंब$'), P], ['t', MB('^किंमत आणि मूल्य$'), 1300], ['t', MB('^ALL CATEGORIES$'), 900],
+        ['h', MB('^नवीन स्क्रिप्ट सुचवा$'), P]]); } },
+    // Competitor battlecards
+    { id: 'o5s', run: async (A, d) => {
+      await steps(A, d, [page('Competitor Battlecards'), ['h', M('^⚠️ केवळ अंतर्गत माहिती'), P], ['h', M('^स्पर्धक तुलना बॅटलकार्ड्स$'), P],
+        ...['^Otis India / Schindler$', '^Regional Unorganized Fabricators$', '^Elite Custom Boutique Designers$'].map(r => ['h', M(r), K(380, 300)]),
+        ['h', M('^किंमत श्रेणी: Premium Global'), P], ['h', M('^अंदाजित मार्केट शेअर$'), K(150, 50)]]); } },
+    { id: 'o5t', run: async (A, d) => {
+      await steps(A, d, [['h', M('^स्पर्धकांचे बलस्थान$'), P], ['h', M('^स्पर्धकांचे उणिवा$'), P], ['h', M('^AIEC चे मुख्य फायदे आणि मूल्य$'), P], ['h', M('^अंतिम पडताळणी: 2026-06-10$'), P],
+        ['h', M('^बदलाव आवश्यक$'), P], ['h', MB('^माहिती अद्ययावत करा$'), P]]); } },
+    // Win celebration (no feedback saved, no commission approved)
+    { id: 'o5u', run: async (A, d) => {
+      await steps(A, d, [page('Win Celebration'), ['h', M('^⚠️ केवळ अंतर्गत वापरासाठी'), P], ['h', M('^सदा सेवा! सौदा पूर्ण झाला!$'), P], ['h', M('^सहभागी कर्मचारी कमिशन आणि बक्षिसे$'), P],
+        ...['^Sanjay Deshmukh$', '^Anand Shinde$', '^Ramesh Gaikwad$'].map(r => ['h', M(r), K(300, 150)]), ['h', M('^BONUS: \\+₹3,000$'), P], ['h', M('^CONTEST: \\+250 pts$'), P]]); } },
+    { id: 'o5v', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सौदा पूर्वलक्ष्यी आढावा$'), P], ['h', { sel: 'main textarea' }, P], ['h', MB('^अभिप्राय जतन करा$'), P], ['h', M('^चालू सेल्स स्पर्धा लीडरबोर्ड$'), K(300, 120)],
+        ['h', M('^1,850 / 2,000 pts$'), P], ['h', MB('^सप्लायर मॅन्युफॅक्चरिंग PO पहा$'), P], ['h', MB('^पेमेंट शेड्युल तपासा$'), P], ['h', MB('^कमिशन मंजूर करा$'), P]]); } },
+    { id: 'o5w', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['ऑटो-नेगोशिएशन बॉट', 'काउंटर मंजुरी', 'करारनामा निर्माता', 'ई-स्वाक्षरी रेकॉर्ड', 'सौदा समाप्ती घोषणा'].map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
 ];
