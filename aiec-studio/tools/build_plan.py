@@ -230,7 +230,8 @@ tut.append(f'<div class="card" style="margin-top:14px"><h3>Part 5 · Office / HQ
 CUR_ROLE[0] = 'admin'
 MADE_OFFICE = {'A1': '../tutorials/videos/aiec-studio-tut-o1-office-01-dashboard.mp4',
                'A2': '../tutorials/videos/aiec-studio-tut-o2-office-02-leads-crm.mp4',
-               'A3': '../tutorials/videos/aiec-studio-tut-o3-office-03-communication.mp4'}   # episode code -> made video
+               'A3': '../tutorials/videos/aiec-studio-tut-o3-office-03-communication.mp4',
+               'A4': '../tutorials/videos/aiec-studio-tut-o4-office-04-quotations.mp4'}   # episode code -> made video
 for ep in inv['admin']:
     n = len(ep['screens'])
     mo = MADE_OFFICE.get(ep['episode'].split(' ')[0])

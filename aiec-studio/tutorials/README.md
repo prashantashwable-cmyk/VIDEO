@@ -8,11 +8,12 @@
 | 5 · Office series, episode 1 (16:9) | `videos/aiec-studio-tut-o1-office-01-dashboard.mp4` (+ `.srt`, `.chapters.txt`) | 4:53 | Master Admin on a computer: sidebar menu, KPI cockpit (period, six numbers, a ledger, funnel to cash, bottleneck, leads), Customer Portal, Project Status Tracker |
 | 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | 7:14 | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
 | 5 · Office series, episode 3 (16:9) | `videos/aiec-studio-tut-o3-office-03-communication.mp4` (+ `.srt`, `.chapters.txt`) | 9:04 | the ten communication pages: templates, sequences, WhatsApp console, auto-dialer, SMS broadcast, AI bot settings, reply inbox, compliance and DND, stage triggers, analytics |
+| 5 · Office series, episode 4 (16:9) | `videos/aiec-studio-tut-o4-office-04-quotations.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten quotation pages: specification wizard, cost and margin, branding, customer preview, package comparison, version history, discount approval, e-delivery, analytics, pricing rules |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 3 are made; episodes 4 to 14 follow the plan's episode list (A4 quotations and pricing … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 4 are made; episodes 5 to 14 follow the plan's episode list (A5 negotiation and closing … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -144,6 +145,25 @@ Customer communication: the ten communication pages of the sidebar, in menu orde
 Only looked at, filtered and opened: no template, sequence, rule or bot setting was saved or deployed, no message, broadcast or call was sent or started, and no chat was taken over, assigned or resolved.
 Hidden as test tools (plan issue 5): the box that fakes a customer's reply on the WhatsApp page, the bot's live test chat, the trigger simulator, the "simulate missing data" switches of the template preview, "Manual Bypass Log" and the dialer's "Switch Mode".
 The demo data uses the owner as a customer on these pages (the first WhatsApp chat, the first call in the queue, the template preview), and their surname as a building name. There the recorder shows "Demo Client" and "Demo Arcade"; where the text means the office ("Modified by", "Assign to Owner", the bot's hand-over rule, trigger rule 4, the seminar invitation), it shows "AIEC office" (plan issue 11). The segment turns this on with `ownerAs: 'Demo Client'`.
+
+## What office episode 4 shows (16:9)
+
+Quotations and pricing: the ten quotation pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 3.
+
+1. the ten quotation pages in the menu;
+2. Quote Specs, the four-step wizard: the surveyed building (stops, shaft size, travel) and the machine the shaft suits; drive type, persons, cabin finish (stops and height come from the survey); doors, power supply, speed, the rescue device (ARD) and the fireman switch; the final check;
+3. Cost and Margin: each cost line (lift package, extra floors, pit and shaft work, installation labour, transport), the taxable subtotal, the margin slider moved from 25% to 20% and the customer price falling with it, the 18% safe floor and the 18% GST;
+4. Quote Branding: the three templates, logo, logo position (moved to the centre), footer slogan, validity in days, terms and the state lift act, and the live preview of the customer's quotation;
+5. Quote Preview, the customer's room: number, version, customer and expiry (no cost or margin is shown), the three tabs (proposal, technical, terms with the 50 / 40 / 10 payment stages), approve or request changes, and how often the customer opened it;
+6. Package Comparison: the three tiers (basic, premium as the most popular, luxury), the feature-by-feature table (cabin, door sensor, speed, backup, warranty, AMC), and hiding a tier the customer should not see;
+7. Version History: the four versions and why each changed, the active one, what changed from the version before (price, warranty, validity), the office-only note, and an older version opened;
+8. Discount and Approval: a new request (the 5% sales limit, the margin left after the discount, the reason), the pending requests (base price, discount asked, margin left, the reason, approve / reject / counter, the urgent and repeated-request warnings), and the record of past decisions;
+9. E-Delivery: WhatsApp and PDF e-mail, the note that a service message may still go to a customer who refused marketing SMS, the cover message, send now or schedule, the older version's dispatch cancelled automatically, and the delivery log (opened or not);
+10. Quotation Analytics: quotes sent, win rate, days to decide, the main reason for losses, the residential / commercial filter, win rate by package and by region with the small-sample warning, and the quote list with loss reasons;
+11. Pricing Rules: base price per lift type and the rise per extra floor, changes applying only to new quotes, the 15% margin floor that blocks a quote, the AMC plans and the GST rate.
+
+Only looked at, stepped through and filtered: no draft, branding, price, rule or AMC plan was saved or locked, no package was selected, no revision added, no discount submitted, approved, rejected or countered, and no quotation sent or scheduled.
+Hidden as test tools (plan issue 5): "Simulate Sales Revision Edit" on the preview, the price playground under the package table, the "Admin Offline Fallback" switch of the discount page and the "Failover & Fallback Diagnostics" box of the delivery page. The office name in "Approved by" shows "AIEC office" (plan issue 11).
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -355,6 +375,43 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 4 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ४: कोटेशन आणि किंमत
+ऑफिस कर्मचारी, विक्री समन्वयक, अंदाजपत्रक करणारे आणि व्यवस्थापकांसाठी: सर्वेक्षणावरून कोटेशन, खर्च आणि नफा, कोटेशनचं रूप आणि अटी, ग्राहकाला दिसणारं कोटेशन, तीन पॅकेजची तुलना, आवृत्ती इतिहास, सवलतीची मंजुरी, व्हॉट्सॲप आणि ईमेलने कोटेशन पाठवणं, यश-अपयशाचा हिशोब, आणि किमतीचे नियम.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 कोटेशन आणि किंमत
+0:18 सर्वेक्षणातून कोटेशन
+0:38 लिफ्टची रचना
+0:59 सुरक्षा आणि वीज
+1:20 खर्चाचा तपशील
+1:37 नफा ठरवा
+1:53 कोटेशनचं रूप
+2:10 मुदत आणि अटी
+2:27 ग्राहकाला दिसणारं कोटेशन
+2:44 ग्राहकाचा प्रतिसाद
+3:01 तीन पर्याय
+3:19 सुविधांची तुलना
+3:38 आवृत्ती इतिहास
+3:55 काय बदललं
+4:16 सवलतीचा अर्ज
+4:34 मंजूर की नामंजूर
+4:52 निर्णयांची नोंद
+5:07 कोटेशन पाठवा
+5:24 वेळ आणि मागोवा
+5:42 यश आणि अपयश
+6:01 कुठे जिंकतो
+6:15 मूळ दर
+6:33 नफ्याची किमान मर्यादा
+6:50 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -407,6 +464,13 @@ PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-03.json $W
 # its true peak came out at -1.0 dBTP, so the sound is lowered 0.5 dB (video copied): -1.5 dBTP, -14.7 LUFS
 V=tutorials/videos/aiec-studio-tut-o3-office-03-communication.mp4
 ffmpeg -i $V -map 0 -c:v copy -af volume=-0.5dB -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart $W/o3.mp4 && mv $W/o3.mp4 $V
+# Office series, episode 4. Scenes o4k and o4l were taken again after a fix and spliced in (any scenes can be,
+# from the full take's clips folder: record them alone with a segments file that keeps only those scenes)
+python3 ../aiec-video/tools/voice.py script/tut-office-04.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o4 0.95
+python3 tools/qr_fs.py script/tut-office-04.json $W/layers-o4 && node tools/overlays_fs.js script/tut-office-04.json $W/layers-o4
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o4/durations.json node tools/record_fs.js script/tut-office-04.json $W/rec-o4 o4
+python3 tools/frames2clips_fs.py $W/rec-o4/o4/ $W/clips-o4
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-04.json $W/clips-o4 $W/layers-o4 $W/voice-o4 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 

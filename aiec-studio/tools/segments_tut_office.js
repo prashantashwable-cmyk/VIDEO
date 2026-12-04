@@ -69,7 +69,7 @@ const pick = (q, optRx) => [async A => {
 // hide a whole test/sandbox box by its heading (the recorder already hides the heading itself): climb while the parent stays
 // within maxH x maxW, so a card is hidden but never the column or page around it; stays hidden on re-render
 const hideBox = (rx, maxH = 400, maxW = 2000) => A => A.page.evaluate(([src, maxH, maxW]) => {
-  const r = new RegExp(src);
+  const r = new RegExp(src, 'i');   // case-insensitive: a heading may be upper case only by its style
   const run = () => document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main span, main div').forEach(e => {
     if (e.dataset.__hb || e.children.length > 3) return;
     const t = (e.textContent || '').trim(); if (t.length > 140 || !r.test(t)) return;
