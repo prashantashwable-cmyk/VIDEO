@@ -9,11 +9,12 @@
 | 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | 7:14 | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
 | 5 · Office series, episode 3 (16:9) | `videos/aiec-studio-tut-o3-office-03-communication.mp4` (+ `.srt`, `.chapters.txt`) | 9:04 | the ten communication pages: templates, sequences, WhatsApp console, auto-dialer, SMS broadcast, AI bot settings, reply inbox, compliance and DND, stage triggers, analytics |
 | 5 · Office series, episode 4 (16:9) | `videos/aiec-studio-tut-o4-office-04-quotations.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten quotation pages: specification wizard, cost and margin, branding, customer preview, package comparison, version history, discount approval, e-delivery, analytics, pricing rules |
+| 5 · Office series, episode 5 (16:9) | `videos/aiec-studio-tut-o5-office-05-closing.mp4` (+ `.srt`, `.chapters.txt`) | 6:51 | the ten negotiation and closing pages: negotiation bot, live negotiation, counter approval, deal terms, contract builder, e-sign, deal closed, objection library, competitor battlecards, win celebration |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 4 are made; episodes 5 to 14 follow the plan's episode list (A5 negotiation and closing … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 5 are made; episodes 6 to 14 follow the plan's episode list (A6 payments and loans … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -164,6 +165,25 @@ Quotations and pricing: the ten quotation pages of the sidebar, in menu order. S
 
 Only looked at, stepped through and filtered: no draft, branding, price, rule or AMC plan was saved or locked, no package was selected, no revision added, no discount submitted, approved, rejected or countered, and no quotation sent or scheduled.
 Hidden as test tools (plan issue 5): "Simulate Sales Revision Edit" on the preview, the price playground under the package table, the "Admin Offline Fallback" switch of the discount page and the "Failover & Fallback Diagnostics" box of the delivery page. The office name in "Approved by" shows "AIEC office" (plan issue 11).
+
+## What office episode 5 shows (16:9)
+
+Negotiation and closing: the ten negotiation and closing pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 4.
+
+1. the ten pages in the menu;
+2. Auto-Negotiation Bot: the bot is tied to the pricing rules and never offers below the profit floor (18%), the maximum rounds (4) before a person takes over, the bot's tone (three styles), whether it may close a deal on its own, the three live negotiations (bot talking, rounds used up and a person needed, deal won) and the bot's approved answers to common objections;
+3. Live Negotiation: the whole thread between customer and bot, the base price, current price and the profit floor (shown only to staff), each offer locked as a new quotation version, taking over from the bot, and the quick-reply buttons;
+4. Counter Approval: offers beyond the bot's limit with the time left to decide, base price and the customer's offer, the urgent and bundle filters, the margin left (15.8%, below the bot's 16.5%), adding a gift instead of a price cut (AMC, drive upgrade, cabin finish), and approve / reject / new offer;
+5. Deal Terms: the final specification, the five payment stages (booking 10%, production 40%, material on site 30%, erection 15%, handover 5%), the office's check and then the customer's signature, and the staff / customer views;
+6. Contract Builder: the agreed price, the customer's state (Maharashtra, Karnataka, Delhi, other) and its lift law in the contract, the plain-language summary (price lock, state rules, responsibility split between company, installer and customer), the locked contract text, the addendum, and the way to e-sign;
+7. E-Sign: the three steps (customer OTP, customer signature, company countersign) and the manual verification request when the OTP does not arrive;
+8. Deal Closed: what the customer sees next (factory order, site visit, installation, their project lead), the commission worked out on its own (surveyor 1.5%, sales 2.5%) and the work started on its own (payment schedule and advance link, factory order, lead moved to Closed Won);
+9. Objection Library: the approved answers to four common objections with their success rate, success by region, and the category filter;
+10. Competitor Battlecards: internal only; the three kinds of competitor, their price range and market share, strengths, weaknesses, our advantages, and when each card was last checked;
+11. Win Celebration: the team's commission, bonus and contest points, the lessons-learned note for the bot, the sales contest progress, and the links to the order and the payment schedule.
+
+Only looked at, filtered and switched: no bot setting, feedback or script was saved, no conversation taken over, no counter-offer approved, rejected or answered, no terms verified or signed, no addendum added, no OTP checked or bypass requested, and no commission approved. The dropdowns changed on screen (the bot's tone, the counter-offer gift) were not saved.
+Hidden as test tools (plan issue 5): the customer-reply simulator of the live page, the contract page's developer sandbox, and the OTP line that says any four digits pass. Two texts are built around the owner's name (plan issue 11): the deal-closed greeting shows only "अभिनंदन!", and the counter page's footer leaves the name out.
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -412,6 +432,42 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 5 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ५: वाटाघाटी आणि सौदा निश्चिती
+ऑफिस कर्मचारी, विक्री समन्वयक आणि व्यवस्थापकांसाठी: नफ्याची मर्यादा सांभाळून बोलणारा वाटाघाटी बॉट, ग्राहकाशी थेट संभाषण, मर्यादेबाहेरच्या ऑफरची मंजुरी, पेमेंट टप्पे आणि करार अटी, राज्याच्या लिफ्ट कायद्यासह करारनामा, ओटीपीने ई-स्वाक्षरी, सौदा पूर्ण झाल्यावर आपोआप होणारी कामं, आक्षेपांची मान्य उत्तरं, स्पर्धकांची तुलना, आणि टीमचं कौतुक.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 वाटाघाटी आणि सौदा निश्चिती
+0:19 वाटाघाटी करणारा बॉट
+0:39 बॉटचा स्वभाव
+0:56 चालू चर्चा
+1:16 थेट संभाषण
+1:32 प्रत्येक ऑफर, नवी आवृत्ती
+1:51 काउंटर ऑफर मंजुरी
+2:10 नफ्यावर परिणाम
+2:34 करार अटी निश्चिती
+2:57 दोघांची मंजुरी
+3:12 डिजिटल करारनामा
+3:33 सोप्या भाषेत
+3:50 कराराचा मजकूर
+4:03 ई-स्वाक्षरी
+4:21 सौदा पूर्ण
+4:38 पुढची कामं आपोआप
+4:55 आक्षेपांची उत्तरं
+5:13 विभागानुसार यश
+5:30 स्पर्धकांची तुलना
+5:48 आपले फायदे
+6:03 विजयाचा आनंद
+6:20 शिकवण आणि पुढे
+6:35 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -471,6 +527,16 @@ python3 tools/qr_fs.py script/tut-office-04.json $W/layers-o4 && node tools/over
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o4/durations.json node tools/record_fs.js script/tut-office-04.json $W/rec-o4 o4
 python3 tools/frames2clips_fs.py $W/rec-o4/o4/ $W/clips-o4
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-04.json $W/clips-o4 $W/layers-o4 $W/voice-o4 $W/bed-500.wav tutorials/videos
+# Office series, episode 5. Scenes o5f, o5h, o5o and o5p were taken again after fixes and spliced in: record them alone
+# with a segments file that keeps only those scenes, opening the page before them first, then copy their clips over.
+# The closing chime peaked above 0 dBTP, so the sound goes through a limiter (video copied): -2.0 dBTP, -14.2 LUFS
+python3 ../aiec-video/tools/voice.py script/tut-office-05.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o5 0.95
+python3 tools/qr_fs.py script/tut-office-05.json $W/layers-o5 && node tools/overlays_fs.js script/tut-office-05.json $W/layers-o5
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o5/durations.json node tools/record_fs.js script/tut-office-05.json $W/rec-o5 o5
+python3 tools/frames2clips_fs.py $W/rec-o5/o5/ $W/clips-o5
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-05.json $W/clips-o5 $W/layers-o5 $W/voice-o5 $W/bed-500.wav tutorials/videos
+V=tutorials/videos/aiec-studio-tut-o5-office-05-closing.mp4
+ffmpeg -i $V -map 0 -c:v copy -af "alimiter=limit=0.75:attack=3:release=60:level=disabled" -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart $W/o5.mp4 && mv $W/o5.mp4 $V
 unset FRAME
 ```
 
