@@ -103,8 +103,9 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     for (const el of m.querySelectorAll('h1,h2,h3,p,li,.q,.hint,.note,label,legend,.big,b,strong')) {
       if (el.closest('button') || el.offsetParent === null) continue;
       const t = el.innerText.replace(/\s+/g, ' ').trim();
-      if (!t || t.length < 4 || t.length > 220 || skip.test(t) || seen.has(t)) continue;
-      if ([...seen].some(s => s.includes(t))) continue;
+      const amt = /^₹[\d,.]+$/.test(t);   // an amount repeated under another label (the total, and the price "so far") is kept
+      if (!t || t.length < 4 || t.length > 220 || skip.test(t) || (!amt && seen.has(t))) continue;
+      if (!amt && [...seen].some(s => s.includes(t))) continue;
       seen.add(t); out.push(t); if (out.join(' ').length > 360) break;
     }
     return out.map(t => /[.!?।:]$/.test(t) ? t : t + '.').join(' ');

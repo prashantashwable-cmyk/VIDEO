@@ -13,6 +13,14 @@ NAMES = {'Mrs. Kale': 'मिसेस काळे', 'Ganesh Kale': 'गणे�
          'Mahesh Shinde': 'महेश शिंदे', 'Priya Kulkarni': 'प्रिया कुलकर्णी', 'Meena Joshi': 'मीना जोशी', 'Sunita Patil': 'सुनीता पाटील',
          'Ramesh Jadhav': 'रमेश जाधव', 'Sachin More': 'सचिन मोरे', 'Sunil Gaikwad': 'सुनील गायकवाड', 'Kaveri Lift Supply': 'कावेरी लिफ्ट सप्लाय',
          'Om Elevator Services': 'ओम एलिव्हेटर सर्व्हिसेस', 'Shree Lift Works': 'श्री लिफ्ट वर्क्स', 'HEAD QUARTER': 'हेड क्वार्टर'}
+# practice customers are named "Mr. Pawar": the honorific and a known surname are spoken; an unknown one becomes "ग्राहक"
+HON = {'Mr': 'मिस्टर', 'Mrs': 'मिसेस', 'Ms': 'मिस'}
+SURN = {'Pawar': 'पवार', 'Kale': 'काळे', 'Patil': 'पाटील', 'Joshi': 'जोशी', 'Deshmukh': 'देशमुख', 'Kulkarni': 'कुलकर्णी', 'Shinde': 'शिंदे',
+        'Jadhav': 'जाधव', 'More': 'मोरे', 'Gaikwad': 'गायकवाड', 'Sharma': 'शर्मा', 'Mehta': 'मेहता'}
+PLACES = {'Near Swargate bus stand, Pune येथील': 'पुण्यात स्वारगेट बस स्टँडजवळच्या', 'Near Swargate bus stand, Pune': 'पुण्यात स्वारगेट बस स्टँडजवळ', 'AIEC (Practice)': 'AIEC'}
+# a price-table's column headings read out as sentences say nothing: the instruction around them stays
+NOISE = re.compile(r'मार्जिन (म्हणजे )?\(|नमुना आकडे|सवलत (म्हणजे )?यादी किमतीवर|सवलतीचे टप्पे|प्रस्तावित — मंजूर नाही')
+PRICE_LABEL = re.compile(r'^(एकूण|यादी किंमत|करापूर्वी किंमत)$')
 KEEP = {'mm', 'IS', 'AIEC', 'QC', 'PIN', 'UPI', 'UTR', 'GST', 'AMC', 'SOS', 'QR', 'OTP', 'GPS', 'EMI', 'CSV', 'WhatsApp'}
 
 MONTHS = {'जाने': 'जानेवारी', 'फेब्रु': 'फेब्रुवारी', 'एप्रि': 'एप्रिल', 'ऑग': 'ऑगस्ट', 'सप्टें': 'सप्टेंबर', 'ऑक्टो': 'ऑक्टोबर',
@@ -24,12 +32,20 @@ def speakable(t):
     t = re.sub(r'🎤\s*(ने|दाबा)', lambda m: 'माइकने' if m.group(1) == 'ने' else 'माइक बटण दाबा', t)
     t = re.sub(r'(?<=\S)\s*→\s*(?=\S)', ' ते ', t)                      # "तळमजला → मजला 1" -> "तळमजला ते मजला 1"
     t = re.sub(r'(\d+)\s+(' + '|'.join(MONTHS) + r')\.?,?\s+(\d{4})', lambda m: f'{m.group(1)} {MONTHS[m.group(2)]} {m.group(3)}', t)
-    for en, mr in NAMES.items(): t = t.replace(en, mr)
+    for en, mr in list(NAMES.items()) + list(PLACES.items()): t = t.replace(en, mr)
+    t = re.sub(r'\b(Mr|Mrs|Ms)\.\s*([A-Z][a-z]+)\b', lambda m: HON[m.group(1)] + ' ' + SURN[m.group(2)] if m.group(2) in SURN else 'ग्राहक', t)
+    # a project code inside a sentence ("AIEC-P010 मध्ये जतन झाला") becomes "this project" in the right case, so the
+    # sentence still reads; a code on its own is left to the screen
+    code = r'\b(?:AIEC-P\d+|[A-Z]{2,}(?:-[A-Z0-9]+){2,})\b\s*'
+    t = re.sub(code + r'(मध्ये|साठी|ला|चा|ची|चे|च्या|वर)(?![ऀ-ॿ])', lambda m: {'मध्ये': 'या प्रकल्पात', 'वर': 'या प्रकल्पावर'}.get(m.group(1), 'या प्रकल्पा' + m.group(1)), t)
     t = re.sub(r'\b[A-Z]{2,}(?:-[A-Z0-9]+){2,}\b', '', t)                 # document codes ("DWG-AIEC-P005-R1") too
     t = re.sub(r'(\d)\s*मी\.(?=\s|$)', r'\1 मीटर', t)                        # "12531 मी." is metres, not "मी" (I)
     t = re.sub(r'\bAIEC-P\d+\b', '', t)                                   # project codes stay on screen only
     t = re.sub(r'\b(Mr|Mrs|Ms)\.\s*[A-Z][a-z]+\b', '', t)                 # other customer names: on screen only
     t = re.sub(r'[A-Za-z][A-Za-z.]*', lambda m: m.group(0) if m.group(0).rstrip('.') in KEEP else '', t)
+    t = re.sub(r'(?<=[ऀ-ॿ])\s*\+\s*(?=[ऀ-ॿ])', ' आणि ', t)                  # "टोकन + साहित्य"
+    W_ = r'[0-9A-Za-zऀ-ॿ]'   # between words only: "🔢 = …" is an icon's legend, said without the sign
+    t = re.sub(rf'(?<={W_})\s*\+\s*(?={W_})', ' अधिक ', t); t = re.sub(rf'(?<={W_})\s*=\s*(?={W_})', ' म्हणजे ', t)   # "तळमजला + 3 मजले = 4 थांबे"
     t = re.sub(r'[^ऀ-ॿA-Za-z0-9₹%,.!?;:()\-–—/ ]', ' ', t)      # emojis and symbols out
     t = re.sub(r'\(\s*[/,.\-]*\s*\)', '', t)                               # "()" left where English was removed
     t = re.sub(r'\s+([,.!?])', r'\1', re.sub(r'\s+', ' ', t)).strip(' ,;:-–—')
@@ -39,8 +55,11 @@ def speakable(t):
     seen, out = set(), []   # a screen that shows its instruction twice (spoken line + heading) is read once
     for sen in re.split(r'(?<=[.!?])\s+', t):
         k = sen.strip(' .!?')
-        if k and k in seen: continue
+        if k and NOISE.search(k): continue
+        if k and k in seen and not re.match(r'^[₹\d]', k): continue   # an amount shown twice (total and "so far") is still read
         seen.add(k); out.append(sen)
+    # a price label whose amount is not on the line after it (the recording kept it under another label) is not read alone
+    if len(out) > 1: out = [x for i, x in enumerate(out) if not (PRICE_LABEL.match(x.strip(' .!?')) and not (i + 1 < len(out) and re.match(r'^[₹\d]', out[i + 1])))]
     return ' '.join(out)
 
 def action_words(acts):
