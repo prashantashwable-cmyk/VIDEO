@@ -12,6 +12,7 @@ It is a different app from the one in `../aiec-video/`, and `plan/plan.html`, is
 | Tutorial part 2: field surveyor, home to commission, the whole 5-step lead form, Marathi, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
 | Tutorial part 3: installation technician, all 13 screens, 5:48, Marathi, app full-screen | `tutorials/videos/` |
 | Office series, episode 1: dashboard and project tracking, 4:53, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
+| Office series, episode 2: leads and CRM, all nine lead pages, about 7½ min, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Ad scripts (Marathi narration, key phrases, call to action) | `script/ads.json` |
 | Screen inventory per role (185 screens) | `plan/inventory.json` |
 | Recording and editing tools | `tools/` |
@@ -33,7 +34,7 @@ Every name, amount and number in them is the app's own demo data, and the end ca
 
 * **Phone numbers are masked** (`+91 ••••• •••••`). The app's SOS, helpline and driver numbers are placeholders (plan issue 2).
 * **Developer test controls are hidden**: "Simulate …" buttons, simulator panels (English and Marathi), "Prompt 004" labels, and the "Bypass anti-fraud rule (developer override)" checkbox on the surveyor's photo step. They are visible in the live app (plan issue 5).
-* **The owner's personal name is left as the app shows it in the ads**, because plan issue 11 asks you to decide whether it belongs in them: the customer ad's first scene and the Master Admin card in every ad's last scene show it. They are recorded with `SHOW_OWNER=1`. Without it (the tutorials), the recorder shows "AIEC office" for the English forms and "AIEC कार्यालय" for the Devanagari ones. The Devanagari words are read from the app at run time, so the name is not written in this public repository.
+* **The owner's personal name is left as the app shows it in the ads**, because plan issue 11 asks you to decide whether it belongs in them: the customer ad's first scene and the Master Admin card in every ad's last scene show it. They are recorded with `SHOW_OWNER=1`. Without it (the tutorials), the recorder shows "AIEC office" for the English forms and "AIEC कार्यालय" for the Devanagari ones. The words are read from the app at run time (Devanagari from the start screen, English from the office sidebar's account row), so the name is not written in this public repository. Every scene ends with a check that none of the words is still on the page.
 * **Live-camera photos are a labelled sample.** The surveyor's lead form takes photos only from the live camera, so the recorder points Chromium's fake camera at `tools/sample_photo.py`'s picture, marked "नमुना फोटो · डेमो".
 * **Screens that show other people's records are not used**: other suppliers' POs and payments, other customers' deals (plan issue 4).
 * **The office series hides the portrait beside the account name.** In the tutorials the sidebar shows "AIEC office" with a plain AIEC icon instead of the photo, so no face is tied to the masked name.

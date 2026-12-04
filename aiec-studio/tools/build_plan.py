@@ -228,7 +228,8 @@ adm_total = sum(len(ep['screens']) for ep in inv['admin'])
 tut.append(f'<div class="card" style="margin-top:14px"><h3>Part 5 · Office / HQ (Master Admin) · 14 episodes · {adm_total} screens · ≈ {round(adm_total * SEC_PER_SCREEN / 60 + 14)} min</h3>'
            '<p><span class="pill em">Demo persona: Master Admin (मास्टर ॅडमिन)</span> Who watches: office staff, managers, and a new owner of a branch. Record on a desktop screen, 16:9, app full-screen. One episode per job, so staff watch only the part they do.</p>')
 CUR_ROLE[0] = 'admin'
-MADE_OFFICE = {'A1': '../tutorials/videos/aiec-studio-tut-o1-office-01-dashboard.mp4'}   # episode code -> made video
+MADE_OFFICE = {'A1': '../tutorials/videos/aiec-studio-tut-o1-office-01-dashboard.mp4',
+               'A2': '../tutorials/videos/aiec-studio-tut-o2-office-02-leads-crm.mp4'}   # episode code -> made video
 for ep in inv['admin']:
     n = len(ep['screens'])
     mo = MADE_OFFICE.get(ep['episode'].split(' ')[0])

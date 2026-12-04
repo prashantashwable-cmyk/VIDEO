@@ -6,11 +6,12 @@
 | 2 · Field surveyor | `videos/aiec-studio-tut-t2-surveyor-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 7:53 | home, route, the full 5-step lead form, leads history, commission, performance, planner, history, settings |
 | 3 · Installation technician | `videos/aiec-studio-tut-t3-technician-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 5:48 | all 13 technician screens |
 | 5 · Office series, episode 1 (16:9) | `videos/aiec-studio-tut-o1-office-01-dashboard.mp4` (+ `.srt`, `.chapters.txt`) | 4:53 | Master Admin on a computer: sidebar menu, KPI cockpit (period, six numbers, a ledger, funnel to cash, bottleneck, leads), Customer Portal, Project Status Tracker |
+| 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | about 7½ min | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episode 1 is made; episodes 2 to 14 follow the plan's episode list (A2 leads … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 and 2 are made; episodes 3 to 14 follow the plan's episode list (A3 customer communication … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -100,6 +101,26 @@ Recorded on a desktop screen (1280×720 at 1.5×, so exactly 1920×1080). A mous
 
 Left alone on purpose: the Gemini "Grounded Location Search" box, the "+ लीड्स" button, the "Call …" buttons, "Pay Now Online", and stage 1's "View Highlights" (its photo is a broken link).
 The sidebar shows the account as "AIEC office" with a plain AIEC icon in place of the portrait, and the Master Admin card on the start screen says "AIEC कार्यालय" (plan issue 11).
+
+## What office episode 2 shows (16:9)
+
+Leads and CRM: the nine lead pages of the sidebar, in menu order. Same desktop recording as episode 1.
+
+1. the nine lead pages in the menu;
+2. Lead Inbox: the master list (name, floors, address, sales area, account owner, stage), the red "days without progress" marks and the "stale leads first" sorting;
+3. search and the four filters: typing a name narrows the list, "reset filters" brings it back;
+4. a lead's side panel: the stage line, contact, where the lead came from, and the call and WhatsApp buttons;
+5. Lead Kanban: one column per stage with its total value, the target bar, what a card shows, and "drag a card to change its stage";
+6. Lead Assignment: the ownership rate, the unassigned queue (empty here), all leads with their owner, and the log of every hand-over with its reason;
+7. Merge Studio: a duplicate pair found by GPS distance (12 m, two surveyors), the side-by-side comparison, the field-by-field choice and the three commission options;
+8. Lead Scoring: the four weights, a lead's score out of 100 and its plain-language explanation;
+9. Follow-ups: overdue, today's and finished tasks with their buttons, the week view and the field staff's load;
+10. Source & Campaigns: leads, revenue, cost per lead and return by channel, and each running campaign;
+11. Disqualify Lead: choosing a lead and the reason it was lost, its journey, the automatic revisit, and the bulk clean-up of leads idle for 30 days;
+12. Bulk Import/Export: the four import steps with the app's practice sheet (one column mapped by hand, the check before import), then cancelled; the export tab with its "mask phone numbers" option.
+
+Only looked at, filtered and opened: nothing was moved to another stage, re-assigned, merged, disqualified, imported or downloaded. The Kanban page's "sync conflict test" button (a developer test) is hidden.
+The app's practice import sheet has a row named after the owner; it is shown as "AIEC office", like the sidebar account (plan issue 11). The recorder learns the English name from the sidebar while recording, so it is not written in this repository either.
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -264,6 +285,13 @@ python3 tools/qr_fs.py script/tut-office-01.json $W/layers-o1 && node tools/over
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o1/durations.json node tools/record_fs.js script/tut-office-01.json $W/rec-o1 o1
 python3 tools/frames2clips_fs.py $W/rec-o1/o1/ $W/clips-o1
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-01.json $W/clips-o1 $W/layers-o1 $W/voice-o1 $W/bed-500.wav tutorials/videos
+
+# Office series, episode 2 (same steps; the segments file holds every episode, so name the one to record)
+python3 ../aiec-video/tools/voice.py script/tut-office-02.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o2 0.95
+python3 tools/qr_fs.py script/tut-office-02.json $W/layers-o2 && node tools/overlays_fs.js script/tut-office-02.json $W/layers-o2
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o2/durations.json node tools/record_fs.js script/tut-office-02.json $W/rec-o2 o2
+python3 tools/frames2clips_fs.py $W/rec-o2/o2/ $W/clips-o2
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-02.json $W/clips-o2 $W/layers-o2 $W/voice-o2 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 
