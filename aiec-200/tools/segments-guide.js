@@ -134,10 +134,10 @@ module.exports = () => [
   // ---------- chapter 6: admin quotations ----------
   { id: 'G6', start: '/login', setup: [A => A.demoAs('admin'), A => A.go('/admin')], scenes: [
     { id: 'g6s1', run: async (A, d) => { await A.sleep(200); await nav(A, '/admin/quotes'); await ok(A.select(A.page.locator('select:visible').first(), 15, 900));
-        await ok(A.hl(A.btn(/कोटेशन सुरु करा/), 2200, { pad: 6 })); await A.clear(); await card(A, 'सर्व कोटेशन्स', 0); } },
+        await ok(A.hl(A.page.locator('select:visible').first().locator('xpath=following::button[1]'), 2200, { pad: 6 })); await A.clear(); await card(A, 'सर्व कोटेशन्स', 0); } },
     { id: 'g6s2', run: async (A, d) => { await A.clear(); await A.go('/admin/quotes/compare', 1300); await ok(A.select(A.page.locator('select:visible').first(), 15, 600));
         await ok(A.tap(A.btn(/तुलना तयार करा/), 1500)); await each(A, d - 3, ['बेसिक', 'प्रीमियम', 'लक्झरी'], 0); } },
-    { id: 'g6s3', run: async (A, d) => { await A.clear(); await ok(A.scrollTo(/ARD/)); await card(A, /ARD/); } },
+    { id: 'g6s3', run: async (A, d) => { await A.clear(); await ok(A.scrollTo(/ARD/)); await ok(A.hl(/ARD/, 0, { pad: 8 })); } },
     { id: 'g6s4', run: async (A, d) => { await A.clear(); await A.go('/admin/quotes/q-1/cost', 1300); await card(A, 'तपशीलवार खर्च', 4500); await A.clear();
         await ok(A.scrollTo(/प्रत्येक अतिरिक्त थांबा/)); await ok(A.hl(/प्रत्येक अतिरिक्त थांबा/, 0, { pad: 6 })); } },
     { id: 'g6s5', run: async (A, d) => { await A.clear(); await ok(A.scrollTo('मार्जिन', 'start')); await ok(A.hl(/हे नेहमी सेल्सला/, 2600, { pad: 6 })); await A.clear();
