@@ -95,12 +95,13 @@ const slide = (from, to, sel = 'main input[type=range]', ms = 300) => [async A =
 // rewrite a text the app builds around the owner's name (a greeting, a footer) wherever it appears: the deepest element whose
 // own text nodes match gets the replacement; stays rewritten on re-render
 const retext = (src, to) => A => A.page.evaluate(([src, to]) => {
-  const r = new RegExp(src);
-  const run = () => { const m = document.querySelector('main'); if (!m || !r.test(m.textContent || '')) return;
+  const r = new RegExp(src), loose = new RegExp(src.replace(/^\^/, '').replace(/\$$/, ''));   // the page as a whole: no anchors
+  const run = () => { const m = document.querySelector('main'); if (!m || !loose.test(m.textContent || '')) return;
     m.querySelectorAll('*').forEach(e => {
       if (!r.test(e.textContent || '') || [...e.children].some(c => r.test(c.textContent || ''))) return;
       const ts = [...e.childNodes].filter(n => n.nodeType === 3), all = ts.map(n => n.nodeValue).join('');
       if (r.test(all)) ts.forEach((n, i) => { n.nodeValue = i ? '' : all.replace(r, to); });
+      else e.textContent = e.textContent.replace(r, to);    // the name is an element of its own: rewrite the whole text
     }); };
   let q = 0; const sch = () => { if (!q) { q = 1; requestAnimationFrame(() => { q = 0; run(); }); } };
   run(); const o = new MutationObserver(sch); o.observe(document.body, { childList: true, subtree: true, characterData: true }); (window.__hideObs = window.__hideObs || []).push(o);
@@ -490,7 +491,7 @@ module.exports = () => [
   // the greeting shows only "अभिनंदन!", the footer leaves the name out (plan issue 11).
   { id: 'o5',
     setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^ग्राहक प्रतिसाद सिम्युलेटर', 900, 700), hideBox('DEVELOPER TESTING SANDBOX', 360, 1000),
-      hideBox('^\\*Enter any 4 digits', 40, 900), retext('^\\s*अभिनंदन,[^!]{1,40}जी!\\s*$', 'अभिनंदन!'),
+      hideBox('^\\*Enter any 4 digits', 40, 900), retext('^\\s*अभिनंदन,[^!]{1,40}!\\s*$', 'अभिनंदन!'),
       retext('सर्व निर्णय .{1,60}? यांच्या नेतृत्वाखाली ', 'सर्व निर्णय '), A => toTop(A), A => tag(A)], scenes: [
     { id: 'o5a', run: async (A, d) => { await tag(A);
       await steps(A, d, ['ऑटो-नेगोशिएशन बॉट', 'थेट संभाषण', 'काउंटर मंजुरी', 'करार निश्चिती', 'करारनामा निर्माता', 'ई-स्वाक्षरी रेकॉर्ड', 'सौदा समाप्ती घोषणा',
@@ -511,14 +512,14 @@ module.exports = () => [
       await steps(A, d, [page('थेट संभाषण'), ['h', M('^थेट नेगोशिएशन टर्मिनल'), P], ['h', M('^मूळ आधार किंमत$'), K(150, 50)], ['h', M('^सध्याची बोलणी किंमत$'), K(150, 50)],
         ['h', M('^किमान नफा मर्यादा \\(FLOOR\\)$'), K(150, 50)], ['h', M('^\\(केवळ अंतर्गत कर्मचाऱ्यांनाच दिसते\\)$'), P]]); } },
     { id: 'o5f', run: async (A, d) => {
-      await steps(A, d, [['h', M('^Hello, our society has reviewed'), K(300, 50)], ['h', M('^Hello Karan\\.'), K(300, 50)], ['h', M('^LOCK VERSION: AIEC-QT-1092-V2$'), P],
-        ['h', M('^That is better'), K(300, 50)], ['h', M('^LOCK VERSION: AIEC-QT-1092-V3$'), P], ['h', MB('^ताबा घ्या \\(बॉट थांबवा\\)$'), P], ['h', MB('^💡 We can include'), P]]); } },
+      await steps(A, d, [['h', M('^Hello, our society has reviewed'), K(300, 50)], ['h', M('^Hello Karan\\.'), K(300, 50)], ['h', M('^LOCK VERSION: AIEC-QT-1092-V2'), P],
+        ['h', M('^That is better'), K(300, 50)], ['h', M('^LOCK VERSION: AIEC-QT-1092-V3'), P], ['h', MB('^ताबा घ्या \\(बॉट थांबवा\\)$'), P], ['h', MB('^💡 We can include'), P]]); } },
     // Counter-offer approval (the bundle dropdown is changed, nothing is approved, rejected or sent)
     { id: 'o5g', run: async (A, d) => {
       await steps(A, d, [page('काउंटर मंजुरी'), ['h', M('^काऊंटर-ऑफर मंजुरी कक्ष'), P], ['h', M('^Karan Malhotra \\(Penthouse\\)$'), K(250, 110)], ['h', M('^36m SLA$'), P],
         ['h', M('^मानक आधारभूत किंमत$'), K(110, 40)], ['h', M('^ग्राहकाची काउंटर-ऑफर$'), K(110, 40)], ['t', MB('^सवलत बंडलसह$'), 1300], ['t', MB('^सर्व काउंटर-ऑफर$'), 900]]); } },
     { id: 'o5h', run: async (A, d) => {
-      await steps(A, d, [['h', M('^प्रकल्प नफा \\(MARGIN\\) परिणाम$'), K(250, 70)], ['h', M('^🚨 Borderline Margin Limit$'), P], ['h', M('^SECURITY MARGIN STANDARD'), K(400, 60)],
+      await steps(A, d, [['h', M('^प्रकल्प नफा \\(MARGIN\\) परिणाम$'), K(140, 60)], ['h', M('^🚨 Borderline Margin Limit$'), P], ['h', M('^SECURITY MARGIN STANDARD'), K(400, 60)],
         pick({ sel: 'main select' }, '^१-वर्ष प्रीमियम AMC'), ['h', MB('^किंमत मंजूर करा$'), P], ['h', MB('^प्रस्ताव फेटाळा$'), P], ['h', MB('^नवीन ऑफर पाठवा$'), P]]); } },
     // Deal terms
     { id: 'o5i', run: async (A, d) => {
