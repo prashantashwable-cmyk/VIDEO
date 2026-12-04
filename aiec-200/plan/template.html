@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIEC video plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Martel:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working plan for the owner — finding first, every fact once, calm text under headings that state their point.
+   IDEA: the hall lantern above a lift door — a row of floor lamps, lit where the app is built.
+   PICTURE: 20 floor lamps (the app's 20 modules), lit 1–7, dark 8–20, with the videos each run of floors feeds.
+   COLOUR and TYPE: the app's own brand — deep green field, gold accent, alabaster page; Martel headings, Hind text.
+   LAYOUT: green band with title, lantern and three figures; then plain sections with one row of section links. */
+:root{color-scheme:light dark;--bg:light-dark(#F8F6F1,#101714);--ink:light-dark(#22201c,#ebe7de);--mute:light-dark(#655f57,#a9a398);
+  --card:light-dark(#ffffff,#18211d);--line:light-dark(#e4ded3,#2a3530);--green:#0E4B3D;--green2:#0a3a2f;--gold:#B8873D;--goldL:#E6C68C;
+  --gtext:light-dark(#0E4B3D,#9fd3c1);--warn:light-dark(#9a3b1f,#f0a487)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Hind,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Martel,Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}h3{font-size:19px;line-height:1.3}
+p{margin:.4em 0 .8em;max-width:70ch}a{color:var(--gtext)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(180deg,#125a49,var(--green) 55%,var(--green2));color:#fff}
+.hero p{color:#d5e6df;font-size:18px}.hero .kick{color:var(--goldL);font-weight:600;margin:0 0 10px}
+.lantern{margin:30px 0 8px;background:#06261f;border-radius:22px;padding:22px clamp(12px,2vw,26px) 16px;box-shadow:inset 0 0 0 2px #1d5a4a}
+.lamps{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(3px,.6vw,8px)}
+.lamp{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(10px,1.3vw,17px) Hind,sans-serif;color:#5d7f74;background:#0d3a30;box-shadow:inset 0 0 0 2px #1b5446}
+.lamp.on{background:radial-gradient(circle at 40% 35%,#ffe3a6,var(--gold) 70%);color:#3b2a0e;box-shadow:0 0 14px #d8a95a99}
+.lamp.half{background:radial-gradient(circle at 40% 35%,#f3d595,#a07434 75%);color:#3b2a0e;box-shadow:0 0 8px #d8a95a66}
+.lamp.mark{box-shadow:inset 0 0 0 3px var(--goldL)}
+.spans{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(3px,.6vw,8px);margin-top:12px;font-size:14px;line-height:1.3}
+.span{border-top:3px solid var(--gold);padding-top:6px;color:#f3e2bf}.span.dim{border-color:#2f6a5a;color:#9cc0b3}
+.tags{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:#b9d3ca}.tags b{color:var(--goldL)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.fig3{border-top:1px solid #ffffff33;padding-top:12px}.fig3 b{display:block;font:800 clamp(28px,4vw,44px)/1.1 Martel,serif;color:#fff;white-space:nowrap}
+.fig3 span{color:#cfe2da;font-size:15px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.scroll a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--card);outline:2px solid var(--gold)}
+@media(max-width:900px){nav.scroll{position:static}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box h3{margin-bottom:6px}.lay{color:var(--gold);font-weight:700;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}td.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.ok{background:light-dark(#dcefe7,#173d32);color:var(--gtext)}.wait{background:light-dark(#f5e6cc,#3b2f19);color:light-dark(#7a5317,#f1cf8f)}
+.ch{border-top:1px solid var(--line);padding:16px 0}.ch summary{cursor:pointer;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;min-height:44px}
+.ch summary h3{flex:1 1 260px}.ch .t{font-weight:700;color:var(--gold);white-space:nowrap}.ch .e{color:var(--mute);font-size:15px}
+.sc{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.sc .k{font-weight:700;color:var(--gtext)}.sc .en{color:var(--mute);font-size:15px}.sc .mr{font-size:16px}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:18px}
+.ad header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:8px}.ad header h3{flex:1 1 280px}
+.cta{margin-top:10px;padding:10px 14px;border-radius:12px;background:light-dark(#eef5f1,#13302a)}
+.fix li{margin:0 0 12px;max-width:80ch}.fix b{color:var(--warn)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.5;white-space:pre}
+.copy{float:right;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Hind,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--gold)}
+.small{font-size:14px;color:var(--mute)}footer{border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.sc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}.lamp{font-size:9px}.spans{font-size:12px}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.lamp.on{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:0 0 22px #e7b866cc}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <p class="kick">AIEC · Marathi video plan · built from the live app on __DATE__</p>
+  <h1>Six Marathi ads and a __GUIDE_MIN__-minute guide are ready, filmed only on the 68 screens that work today</h1>
+  <p>The app at aiec-200-screen-build.vercel.app is a new build, not the app your earlier videos show. So everything here was planned, scripted, voiced and recorded again from scratch. Each video only shows screens that really work, and nothing promises a feature that is not built yet.</p>
+  <div class="lantern" role="img" aria-label="Twenty floor lamps for the app's twenty modules. Floors one to four are fully lit, five to seven are lit, eight to twenty are dark. Floor thirteen is the technician app and floor eighteen the customer app.">
+    <div class="lamps" id="lamps"></div>
+    <div class="spans"><div class="span" style="grid-column:1/8">Filmed now: 6 ads + guide</div><div class="span dim" style="grid-column:8/21">Not built yet (screens 069–200): the next videos are filmed when these ship</div></div>
+    <div class="tags"><span><b>1–4</b> foundation: sign-in, command centre, analytics, lead capture (screens 001–040)</span><span><b>5–7</b> quotations, communication (041–068)</span><span><b>13</b> technician app</span><span><b>18</b> customer app</span></div>
+  </div>
+  <div class="figs">
+    <div class="fig3"><b>6 ads</b><span>vertical 1080×1920, each under 60 s, −14 LUFS, captions burned in plus .srt</span></div>
+    <div class="fig3"><b>__CHAPTERS__ chapters</b><span>__GUIDE_MIN__-minute full-screen guide, plus one file per chapter for WhatsApp</span></div>
+    <div class="fig3"><b>68 / 200</b><span>screens built. The technician and customer home screens are placeholders</span></div>
+  </div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#layers">Three layers</a><a href="#system">The video system</a><a href="#week">Post this week</a><a href="#guide">Guide, scene by scene</a>
+  <a href="#ads">Ad scripts</a><a href="#fix">Fix before next filming</a><a href="#decide">Your decisions</a><a href="#specs">Specs</a><a href="#update">Updating</a>
+</nav>
+
+<main>
+<section class="band" id="layers"><div class="wrap">
+  <h2>What you asked, what you need, and what you didn't know to ask</h2>
+  <div class="grid3">
+    <div class="box"><p class="lay">Asked</p><h3>A long how-to video, and a Marathi ad for each role</h3>
+      <p>Done. The long guide has __CHAPTERS__ chapters (__GUIDE_MIN__ min). There are six vertical ads: a brand film plus one for customers and builders, surveyors, technicians, suppliers and the office.</p></div>
+    <div class="box"><p class="lay">Meant</p><h3>A video system that sells, trains and keeps up with the app</h3>
+      <p>The ads sell: one role, one benefit backed by a real screen, and one action. The guide trains: every built screen, in the order people meet them. Both are rebuilt from scripts by one command, so when new screens ship you re-record instead of re-editing.</p></div>
+    <div class="box"><p class="lay">Didn't know to ask</p><h3>Some things in the app would hurt the videos, or the business</h3>
+      <p>Your earlier videos show the older github.io app. Nobody can sign in for real yet, because SMS codes are not sent. The technician and customer homes show developer notes. Some demo figures contradict each other on camera. These are listed under <a href="#fix">Fix before next filming</a>.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="system"><div class="wrap">
+  <h2>The video system: who watches what, and where</h2>
+  <table class="stack"><thead><tr><th>Video</th><th>Who it is for</th><th>Length</th><th>Where</th><th>Status</th></tr></thead><tbody id="sysRows"></tbody></table>
+  <p class="small">All videos are in Marathi with captions burned in, so they work with the sound off. An .srt caption file sits beside each one for YouTube and Facebook.</p>
+</div></section>
+
+<section class="band" id="week"><div class="wrap">
+  <h2>Post this week: brand first, then one role a day</h2>
+  <div class="grid2">
+    <div class="box"><h3>Order</h3><ol id="weekList"></ol></div>
+    <div class="box"><h3>How to tell what works</h3>
+      <p>The surveyor, technician, supplier and office ads end on a QR code that opens the exact screen they talk about. The brand film and the customer ad end on “message us”, because there is no customer sign-up yet. Post those from the business WhatsApp or Instagram, so replies come straight to you.</p>
+      <p>Count, per ad: replies or DMs, demo opens your team hears about, and sign-ups started (technician and supplier forms). After 7 days, re-post the best performer as a paid boost. Stop the weakest one.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="guide"><div class="wrap">
+  <h2>The long guide, scene by scene</h2>
+  <p>Full-screen: the app fills the phone frame, a Marathi caption panel sits above the bottom menu, and a gold ring and tap ripple show where to look. Times are from the finished master. Each chapter is also a separate file for WhatsApp.</p>
+  <div id="chapters"></div>
+</div></section>
+
+<section class="band" id="ads"><div class="wrap">
+  <h2>Ad scripts: one role, one proof per scene, one action</h2>
+  <p>Each scene shows the real screen behind its claim. The floor indicator in the corner lights one more floor per scene, like a lift going up.</p>
+  <div id="adList"></div>
+</div></section>
+
+<section class="band" id="fix"><div class="wrap">
+  <h2>Fix before the next filming</h2>
+  <p>None of these were filmed. The videos avoid each one, but customers and staff will meet them in the app.</p>
+  <ul class="fix" id="fixList"></ul>
+</div></section>
+
+<section class="band" id="decide"><div class="wrap">
+  <h2>Decisions only you can make</h2>
+  <ul class="fix" id="decideList"></ul>
+</div></section>
+
+<section class="band" id="specs"><div class="wrap">
+  <h2>Specs</h2>
+  <table class="stack"><thead><tr><th>Item</th><th>Ads</th><th>Guide</th></tr></thead><tbody id="specRows"></tbody></table>
+</div></section>
+
+<section class="band" id="update"><div class="wrap">
+  <h2>When new screens ship: re-record, don't re-edit</h2>
+  <p>Add scenes to the script, point each one at its screen in the segments file, and run the steps below. Voice, recording, captions, cards and loudness are rebuilt the same way every time.</p>
+  <button class="copy" id="copyBtn" type="button">Copy</button>
+  <pre id="cmds">__COMMANDS__</pre>
+</div></section>
+</main>
+
+<footer class="band small"><div class="wrap">
+  <p>Marathi AI voice: SYSPIN project, IISc Bangalore, “tts_vits_coquiai_MarathiFemale” (CC BY 4.0). Put this credit line in every video description. Fonts: Martel and Hind (SIL OFL). The background music is original, generated in code. All screens are from the app's demo mode (sample data, no real money). In the recordings, the demo admin account's personal name is shown as “प्रशासक”.</p>
+</div></footer>
+
+<script>
+{
+const DATA = __DATA__;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lamps = document.getElementById('lamps');
+lamps.innerHTML = Array.from({ length: 20 }, (_, i) => { const n = i + 1; const c = n <= 4 ? 'on' : n <= 7 ? 'half' : (n === 13 || n === 18) ? 'mark' : '';
+  return `<div class="lamp ${c}" title="Module ${n}">${n}</div>`; }).join('');
+document.getElementById('sysRows').innerHTML = DATA.system.map(r => `<tr><td><b>${esc(r.v)}</b></td><td>${esc(r.who)}</td><td class="n">${esc(r.len)}</td><td>${esc(r.where)}</td><td><span class="pill ${r.ok ? 'ok' : 'wait'}">${esc(r.status)}</span></td></tr>`).join('');
+document.getElementById('weekList').innerHTML = DATA.week.map(w => `<li><b>${esc(w.day)}:</b> ${esc(w.what)}</li>`).join('');
+document.getElementById('chapters').innerHTML = DATA.guide.map((ch, i) => `<details class="ch"${i < 1 ? ' open' : ''}><summary><span class="t">${esc(ch.time)}</span><h3>भाग ${ch.num}: ${esc(ch.title)}</h3><span class="e">${esc(ch.title_en)} · ${ch.scenes.length} scenes</span></summary>
+  ${ch.scenes.map(s => `<div class="sc"><div class="k">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}</details>`).join('');
+document.getElementById('adList').innerHTML = DATA.ads.map(a => `<article class="ad"><header><h3>${esc(a.title_en)}</h3><span class="pill ${a.post_now ? 'ok' : 'wait'}">${a.post_now ? 'Post now' : 'Hold'}</span><span class="small">${esc(a.file)} · ${esc(a.len)}</span></header>
+  <p class="small">${esc(a.audience)}</p>${a.scenes.map(s => `<div class="sc"><div class="k" lang="mr">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}
+  <div class="cta" lang="mr"><b>${esc(a.cta)}</b> — ${esc(a.cta_sub)}${a.link !== '/' ? ` <span class="small">(QR opens ${esc(a.link)})</span>` : ''}</div></article>`).join('');
+document.getElementById('fixList').innerHTML = DATA.fix.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('');
+document.getElementById('decideList').innerHTML = DATA.decide.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('');
+document.getElementById('specRows').innerHTML = DATA.specs.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+const btn = document.getElementById('copyBtn');
+btn.addEventListener('click', () => { navigator.clipboard.writeText(document.getElementById('cmds').textContent).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1500); }, () => { btn.textContent = 'Select and copy'; }); });
+}
+</script>
+</body>
+</html>
