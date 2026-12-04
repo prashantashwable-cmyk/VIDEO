@@ -1,15 +1,16 @@
-# Tutorials: Marathi, vertical, app full-screen
+# Tutorials: Marathi, app full-screen (phone parts vertical, office series 16:9)
 
 | Part | File | Length | Screens |
 |---|---|---|---|
 | 0 · Start here (everyone) | `videos/aiec-studio-tut-t0-start-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 4:27 | first visit, language, the two ways in, the five demo roles, header, bottom menu, More and its search, settings, switching role |
 | 2 · Field surveyor | `videos/aiec-studio-tut-t2-surveyor-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 7:53 | home, route, the full 5-step lead form, leads history, commission, performance, planner, history, settings |
 | 3 · Installation technician | `videos/aiec-studio-tut-t3-technician-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 5:48 | all 13 technician screens |
+| 5 · Office series, episode 1 (16:9) | `videos/aiec-studio-tut-o1-office-01-dashboard.mp4` (+ `.srt`, `.chapters.txt`) | 4:53 | Master Admin on a computer: sidebar menu, KPI cockpit (period, six numbers, a ledger, funnel to cash, bottleneck, leads), Customer Portal, Project Status Tracker |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen.
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episode 1 is made; episodes 2 to 14 follow the plan's episode list (A2 leads … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -80,6 +81,25 @@ It follows a technician's day:
 
 As in the ads, phone numbers are masked, developer controls are hidden and a broken stock photo is hidden. The admin-only buttons on the damaged-parts screen ("Hold Payment Milestone", "Approve Replacement Claim") are hidden too, because a technician should not see them (plan issue 4).
 The technician screens are still in English even in Marathi mode (plan issue 7). The Marathi voice and captions carry the explanation.
+
+## What office episode 1 shows (16:9)
+
+Recorded on a desktop screen (1280×720 at 1.5×, so exactly 1920×1080). A mouse pointer glides to each button before it is clicked, and the caption runs along the bottom, right of the app's sidebar.
+
+1. who the office series is for, and that there are 14 episodes, one per job;
+2. the start screen on a computer: Marathi, Demo mode, the Master Admin card;
+3. the sidebar: every office page in work order (it scrolls through all of them, more than 125);
+4. the language buttons, the account and the log-out button;
+5. the KPI cockpit: last refresh time, the period buttons (it switches to "today" and back to "this month");
+6. the six numbers: leads captured, SOP success rate, revenue collected, gross margin, active installations, overdue payments;
+7. "Ledger →" opens the list behind a number (the three leads of the month), then closes;
+8. funnel to cash: eight stages from lead to full revenue, and the bottleneck (contracts signed);
+9. the captured leads with their status (Quoted, Captured, Closed Won);
+10. Customer Portal: the customer's own screen, seen from the office (stage, 65%, next milestone, next instalment);
+11. Project Status Tracker: overall progress, the seven SOP stages, the technician who did the current stage, site photos with GPS and time, and the stages still to come.
+
+Left alone on purpose: the Gemini "Grounded Location Search" box, the "+ लीड्स" button, the "Call …" buttons, "Pay Now Online", and stage 1's "View Highlights" (its photo is a broken link).
+The sidebar shows the account as "AIEC office" with a plain AIEC icon in place of the portrait, and the Master Admin card on the start screen says "AIEC कार्यालय" (plan issue 11).
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -180,6 +200,36 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 1 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग १: डॅशबोर्ड आणि प्रकल्पांचा मागोवा
+ऑफिस कर्मचारी आणि व्यवस्थापकांसाठी: संगणकावर मास्टर ॲडमिन, डावीकडचा मेनू, केपीआय कॉकपिट, कालावधी, लेजर, फनेल आणि बॉटलनेक, कस्टमर पोर्टल, आणि प्रोजेक्ट स्टेटस ट्रॅकर.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 ऑफिस मालिका
+0:17 संगणकावर उघडा
+0:34 डावीकडचा मेनू
+0:52 भाषा आणि लॉग आउट
+1:08 केपीआय कॉकपिट
+1:22 कालावधी निवडा
+1:40 सहा मुख्य आकडे
+1:56 लेजर, म्हणजे तपशील
+2:14 फनेल ते रोख
+2:36 अडथळा कुठे आहे
+2:55 नोंदवलेल्या लीड्स
+3:12 ग्राहक काय पाहतो
+3:27 प्रकल्पाची स्थिती
+3:43 प्रकल्प प्रगती
+3:57 फोटो पुरावा
+4:14 पुढचे टप्पे
+4:30 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -206,6 +256,15 @@ FAKE_CAM=$W/cam/sample.y4m SEGMENTS=tools/segments_tut_surveyor.js DURATIONS=$W/
 for s in t2-start t2-lead t2-more; do python3 tools/frames2clips_fs.py $W/rec-t2/$s/ $W/clips-t2; done
 python3 ../aiec-video/tools/music.py $W/bed-500.wav 500 11
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-surveyor.json $W/clips-t2 $W/layers-t2 $W/voice-t2 $W/bed-500.wav tutorials/videos
+
+# Office series, episode 1 (16:9). FRAME=desk switches every tool to 1920x1080: desktop viewport, pointer, captions, end card.
+export FRAME=desk
+python3 ../aiec-video/tools/voice.py script/tut-office-01.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o1 0.95
+python3 tools/qr_fs.py script/tut-office-01.json $W/layers-o1 && node tools/overlays_fs.js script/tut-office-01.json $W/layers-o1
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o1/durations.json node tools/record_fs.js script/tut-office-01.json $W/rec-o1
+python3 tools/frames2clips_fs.py $W/rec-o1/o1/ $W/clips-o1
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-01.json $W/clips-o1 $W/layers-o1 $W/voice-o1 $W/bed-500.wav tutorials/videos
+unset FRAME
 ```
 
 Check the frames before assembling: the lead form is longer than a phone screen, so a change in the app's layout can move a button off screen and the take will stop on that step.

@@ -1,7 +1,8 @@
 """Assemble one full-screen vertical ad per role: app clip (fills the 1080x1920 frame) + Marathi voice + caption box,
 end card with QR, original music ducked under the voice, loudness set for social apps (-14 LUFS).
 Usage: python3 assemble_fs.py <ads.json> <clipsDir> <layersDir> <voiceDir> <music.wav> <outDir> [adId ...]
-Also used for the tutorials (same script format); writes .srt and a YouTube .chapters.txt next to each video."""
+Also used for the tutorials (same script format); writes .srt and a YouTube .chapters.txt next to each video.
+FRAME=desk: 16:9 1920x1080 (the office series)."""
 import json, os, shutil, subprocess, sys, tempfile
 
 ads_path, clips, layers, voice_dir, music, out_dir = sys.argv[1:7]
@@ -13,6 +14,7 @@ tmp = tempfile.mkdtemp(prefix='aiec-parts-')  # per-scene parts; removed at the 
 VENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '30']
 AENC = ['-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2']
 END = 3.5
+SIZE = '1920:1080' if os.environ.get('FRAME') == 'desk' else '1080:1920'
 
 dur = lambda f: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 def run(cmd): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + cmd, check=True)
@@ -33,7 +35,7 @@ for ad in ads['chapters']:
         inputs = ['-i', clip]
         for c in subs: inputs += ['-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(layers, c['file'])]
         inputs += ['-i', wav]; ai = 1 + len(subs)
-        f = ['[0:v]tpad=stop_mode=clone:stop_duration=30,scale=1080:1920,setsar=1[v0]']
+        f = [f'[0:v]tpad=stop_mode=clone:stop_duration=30,scale={SIZE},setsar=1[v0]']
         last = 'v0'
         for k, (a, b) in enumerate(times):
             f.append(f"[{last}][{1 + k}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[s{k}]"); last = f's{k}'

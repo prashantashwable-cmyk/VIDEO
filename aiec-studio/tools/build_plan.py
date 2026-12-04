@@ -228,9 +228,12 @@ adm_total = sum(len(ep['screens']) for ep in inv['admin'])
 tut.append(f'<div class="card" style="margin-top:14px"><h3>Part 5 · Office / HQ (Master Admin) · 14 episodes · {adm_total} screens · ≈ {round(adm_total * SEC_PER_SCREEN / 60 + 14)} min</h3>'
            '<p><span class="pill em">Demo persona: Master Admin (मास्टर ॅडमिन)</span> Who watches: office staff, managers, and a new owner of a branch. Record on a desktop screen, 16:9, app full-screen. One episode per job, so staff watch only the part they do.</p>')
 CUR_ROLE[0] = 'admin'
+MADE_OFFICE = {'A1': '../tutorials/videos/aiec-studio-tut-o1-office-01-dashboard.mp4'}   # episode code -> made video
 for ep in inv['admin']:
     n = len(ep['screens'])
-    tut.append(f'<details class="ep" open><summary>{e(ep["episode"])} · {n} screens · ≈ {round(n * SEC_PER_SCREEN / 60 + 1)} min</summary>'
+    mo = MADE_OFFICE.get(ep['episode'].split(' ')[0])
+    mo_html = f' <a class="pill em" href="{mo}">Made: watch the video</a>' if mo and os.path.exists(P('tutorials', 'videos', os.path.basename(mo))) else ''
+    tut.append(f'<details class="ep" open><summary>{e(ep["episode"])} · {n} screens · ≈ {round(n * SEC_PER_SCREEN / 60 + 1)} min{mo_html}</summary>'
                f'{table(row(i, s) for i, s in enumerate(ep["screens"], 1))}</details>')
 tut.append('</div>')
 total_screens += adm_total

@@ -1,7 +1,9 @@
-"""Full-screen 1080x1920 version. Turn a recorded segment (screencast frames + markers) into one CFR MP4 per scene.
+"""Full-screen 1080x1920 version (FRAME=desk: 1920x1080). Turn a recorded segment (screencast frames + markers) into one CFR MP4 per scene.
 Usage: python3 frames2clips.py <segmentDir> <clipsOutDir>
 Each frame is shown until the next frame arrives; scenes are cut on the recorder's markers."""
 import json, os, subprocess, sys
+
+SIZE = '1920:1080' if os.environ.get('FRAME') == 'desk' else '1080:1920'
 
 seg_dir, out_dir = sys.argv[1], sys.argv[2]
 os.makedirs(out_dir, exist_ok=True)
@@ -30,7 +32,7 @@ for m in markers:
     open(lst, 'w').write('\n'.join(lines) + '\n')
     out = os.path.join(out_dir, f"{m['id']}.mp4")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
-                    '-vf', 'fps=30,scale=1080:1920:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '18',
+                    '-vf', f'fps=30,scale={SIZE}:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '18',
                     '-preset', 'medium', '-t', f'{end - start:.3f}', out], check=True)
     os.remove(lst)
     print(f"{m['id']}: {end - start:.1f}s ({len(seq)} frames)")

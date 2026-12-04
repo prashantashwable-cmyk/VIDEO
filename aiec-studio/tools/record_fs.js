@@ -1,6 +1,8 @@
 // Full-screen recorder for the AIEC app on Google AI Studio (Demo mode only).
-// Usage: SEGMENTS=<segments.js> [DURATIONS=<voice durations.json>] node record_fs.js <script.json> <outDir> [segmentId ...]
+// Usage: [FRAME=desk] SEGMENTS=<segments.js> [DURATIONS=<voice durations.json>] node record_fs.js <script.json> <outDir> [segmentId ...]
 // Phone viewport 360x640 CSS at 3x = exactly 1080x1920, so the app fills the whole vertical frame.
+// FRAME=desk (office series): desktop viewport 1280x720 CSS at 1.5x = exactly 1920x1080 (16:9), no touch, and a mouse pointer
+// that moves to each target before it clicks.
 // Each segment: fresh browser context in Marathi UI, optional demo login (not recorded), then scenes recorded via the
 // Chrome screencast with visible tap ripples and gold highlight rings.
 // Writes <outDir>/<segment>/frames/*.jpg, frames.json (timestamps) and markers.json (scene start/end).
@@ -18,7 +20,9 @@ const CPS = 12.5;
 const VOICE = process.env.DURATIONS ? JSON.parse(fs.readFileSync(process.env.DURATIONS, 'utf8')) : null;
 const estDur = id => VOICE && VOICE[id] ? VOICE[id] + 0.45 : Math.max(3.5, scenes[id].narration.length / CPS + 0.9);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const W = 360, H = 640, DPR = 3;
+const DESK = process.env.FRAME === 'desk';
+const W = DESK ? 1280 : 360, H = DESK ? 720 : 640, DPR = DESK ? 1.5 : 3;
+const CAPTOP = DESK ? 0.74 : 0.62;   // targets are placed above the caption band (phone: 64-78% of the height; desk: bottom ~20%)
 const GOLD = '#B8873D';
 
 // ---------- in-page helpers ----------
@@ -97,16 +101,25 @@ const HELPERS = (GOLD) => {
       t.style.setProperty('display', 'none', 'important'); i.dataset.__h = 1;
     });
     document.addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG') setTimeout(fixImg, 30); }, true);
+    // the small portrait beside the owner's (masked) name gets a plain AIEC icon, so no face is tied to "AIEC office"
+    const ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#0E4B3D"/><path d="M13 29V11h10v18M23 16h4v13M11 29h18" stroke="#D9A957" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M16 15h4M16 19h4M16 23h4" stroke="#fff" stroke-width="1.6"/></svg>');
+    const fixFace = () => { if (window.__showOwner) return; document.querySelectorAll('img').forEach(i => {
+      if (i.dataset.__f || i.getBoundingClientRect().width > 72) return;
+      for (let box = i.parentElement, k = 0; box && k < 3 && box.offsetHeight < 120; box = box.parentElement, k++)
+        if (/AIEC office|AIEC कार्यालय/.test(box.innerText || '')) { i.dataset.__f = 1; i.srcset = ''; i.src = ICON; break; }
+    }); };
     // text masks run at once on the changed nodes (before the browser paints); hiding controls runs 30 ms later
     window.__clean = new MutationObserver(recs => {
       for (const r of recs) { if (r.type === 'characterData') maskText(r.target); else r.addedNodes.forEach(maskTree); }
-      clearTimeout(window.__ct); window.__ct = setTimeout(() => { fix(); fixImg(); }, 30);
+      clearTimeout(window.__ct); window.__ct = setTimeout(() => { fix(); fixImg(); fixFace(); }, 30);
     });
-    window.__clean.observe(document.body, { childList: true, subtree: true, characterData: true }); fix();
+    window.__clean.observe(document.body, { childList: true, subtree: true, characterData: true }); fix(); fixFace();
   }
-  if (window.__vh) return;
+  if (window.__vh) { if (window.__desk) window.__vh.cursor(); return; }
   const st = document.createElement('style');
   st.textContent = `
+  .__rip.d{width:36px;height:36px;margin:-18px 0 0 -18px;border-width:2px}
+  .__cur{position:fixed;z-index:2147483647;pointer-events:none;width:24px;height:24px;margin:-2px 0 0 -3px;transition:left .55s cubic-bezier(.4,0,.2,1),top .55s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
   .__rip{position:fixed;z-index:2147483647;pointer-events:none;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
     background:rgba(184,135,61,.45);border:3px solid ${GOLD};animation:__r .7s ease-out forwards}
   @keyframes __r{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
@@ -115,7 +128,12 @@ const HELPERS = (GOLD) => {
   ::-webkit-scrollbar{display:none}`;
   document.head.appendChild(st);
   window.__vh = {
-    ripple(x, y) { const d = document.createElement('div'); d.className = '__rip'; d.style.left = x + 'px'; d.style.top = y + 'px';
+    // desk: a mouse pointer that glides to where the next click happens
+    cursor(x, y) { let c = document.querySelector('.__cur');
+      if (!c) { c = document.createElement('div'); c.className = '__cur'; c.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 2l15 11-6.5 1.2L15.5 21l-3 1.4-3.6-6.7L3 20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+        Object.assign(c.style, { left: (window.__curX ?? innerWidth * 0.6) + 'px', top: (window.__curY ?? innerHeight * 0.55) + 'px' }); document.body.appendChild(c); c.getBoundingClientRect(); }
+      if (x != null) { window.__curX = x; window.__curY = y; c.style.left = x + 'px'; c.style.top = y + 'px'; } },
+    ripple(x, y) { const d = document.createElement('div'); d.className = '__rip' + (window.__desk ? ' d' : ''); d.style.left = x + 'px'; d.style.top = y + 'px';
       document.body.appendChild(d); setTimeout(() => d.remove(), 800); },
     el() { let d = document.querySelector('.__hl'); if (!d) { d = document.createElement('div'); d.className = '__hl'; document.body.appendChild(d); } return d; },
     place(r, pad) { Object.assign(this.el().style, { left: (r.left - pad) + 'px', top: (r.top - pad) + 'px', width: (r.width + 2 * pad) + 'px', height: (r.height + 2 * pad) + 'px', opacity: r.height < 10 ? 0 : 1 }); },
@@ -130,8 +148,9 @@ const HELPERS = (GOLD) => {
       return { left: L, top: T, width: Math.max(0, R - L), height: Math.max(0, B - T) };
     },
     track(t, pad = 5) { this.target = t; this.pad = pad;
+      const cw = (document.querySelector('main') || document.body).getBoundingClientRect().width || innerWidth;
       this.hdrs = [...document.querySelectorAll('header, nav, div')].filter(x => { const s = getComputedStyle(x); if (s.position !== 'fixed' && s.position !== 'sticky') return false;
-        const q = x.getBoundingClientRect(); return q.top <= 2 && q.bottom > 0 && q.bottom < innerHeight * 0.45 && q.width > innerWidth * 0.8 && !x.contains(t); });
+        const q = x.getBoundingClientRect(); return q.top <= 2 && q.bottom > 0 && q.bottom < innerHeight * 0.45 && q.width > cw * 0.8 && !x.contains(t); });
       this.place(this.vis(t), pad);
       if (!this.loop) { const f = () => { if (this.target && document.querySelector('.__hl')) this.place(this.vis(this.target), this.pad); requestAnimationFrame(f); }; this.loop = true; requestAnimationFrame(f); } },
     clear() { this.target = null; document.querySelectorAll('.__hl').forEach(e => e.remove()); },
@@ -159,22 +178,28 @@ const HELPERS = (GOLD) => {
       return best;
     },
   };
+  if (window.__desk) window.__vh.cursor();
 };
 
 async function main() {
   // FAKE_CAM=<file.y4m>: Chromium's fake camera shows this (labelled sample photo) for live-camera screens
   const cam = process.env.FAKE_CAM;
-  const browser = await chromium.launch(cam ? { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-video-capture=' + cam] } : {});
+  // --force-device-scale-factor: without it the headless screencast sends CSS-pixel frames (360x640 / 1280x720) that would have
+  // to be upscaled; with it the frames are real device pixels (1080x1920 / 1920x1080), so text stays sharp
+  const args = [`--force-device-scale-factor=${DPR}`];
+  if (cam) args.push('--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-file-for-fake-video-capture=' + cam);
+  const browser = await chromium.launch({ args });
   const segs = SEGMENTS.filter(s => only.length === 0 || only.includes(s.id));
   for (const seg of segs) {
     const dir = path.join(outDir, seg.id); fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(path.join(dir, 'frames'), { recursive: true });
-    const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, locale: 'mr-IN',
+    const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: !DESK, hasTouch: !DESK, locale: 'mr-IN',
       geolocation: { latitude: 18.5204, longitude: 73.8567 }, permissions: cam ? ['geolocation', 'camera'] : ['geolocation'] });
     // seg.firstLaunch: empty storage, so the take starts as a brand-new visitor sees it (welcome steps, "What's New", English)
     if (!seg.firstLaunch) await ctx.addInitScript(lang => { localStorage.setItem('aiec_first_launch_flag', 'false'); localStorage.setItem('aiec_app_version', '1.0.1'); localStorage.setItem('aiec_app_lang', lang); }, seg.lang || 'mr');
     // SHOW_OWNER=1 keeps the owner's name as the app shows it (the ads, until plan issue 11 is decided); default: masked
     if (process.env.SHOW_OWNER) await ctx.addInitScript(() => { window.__showOwner = true; });
+    if (DESK) await ctx.addInitScript(() => { window.__desk = true; });
     const page = await ctx.newPage();
     page.on('dialog', d => d.dismiss().catch(() => {}));
     page.setDefaultTimeout(6000);
@@ -242,26 +267,30 @@ function actions(page) {
       if (block === 'none') return page.evaluate(() => { const r = window.__tgt.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; });
       // place the target between the app header and the caption band (captions sit at ~64-78% of the height)
       // a target inside a scrolling panel (e.g. the lead-form dialog) is placed inside that panel's visible part, below its own header
-      const zone = () => page.evaluate((block) => {
+      const zone = () => page.evaluate(([block, capTop]) => {
+        const cw = (document.querySelector('main') || document.body).getBoundingClientRect().width || innerWidth;
         const hdr = Math.max(0, ...[...document.querySelectorAll('header, nav, div')].filter(x => { const s = getComputedStyle(x); if (s.position !== 'fixed' && s.position !== 'sticky') return false;
-          const q = x.getBoundingClientRect(); return q.top <= 2 && q.bottom > 0 && q.bottom < innerHeight * 0.45 && q.width > innerWidth * 0.8; }).map(x => x.getBoundingClientRect().bottom));
+          const q = x.getBoundingClientRect(); return q.top <= 2 && q.bottom > 0 && q.bottom < innerHeight * 0.45 && q.width > cw * 0.8; }).map(x => x.getBoundingClientRect().bottom));
         let sc = window.__tgt.parentElement;
         for (; sc && sc !== document.body && sc !== document.documentElement; sc = sc.parentElement) {
           const s = getComputedStyle(sc); if (/(auto|scroll)/.test(s.overflowY) && sc.scrollHeight > sc.clientHeight + 4) break; }
         window.__sc = (sc && sc !== document.body && sc !== document.documentElement) ? sc : null;
         const cr = window.__sc ? window.__sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
-        const top = Math.max(hdr, cr.top) + 10, bot = Math.min(innerHeight * 0.62, cr.bottom - 10), r0 = window.__tgt.getBoundingClientRect();
+        const capped = window.__desk && window.__tgt.closest('aside') ? 1 : capTop;
+        const top = Math.max(hdr, cr.top) + 10, bot = Math.min(innerHeight * capped, cr.bottom - 10), r0 = window.__tgt.getBoundingClientRect();
         if (block !== 'start' && r0.height <= bot - top) return (r0.top < top || r0.bottom > bot) ? (r0.top + r0.height / 2) - (top + bot) / 2 : 0;
         return Math.abs(r0.top - top) > 4 ? r0.top - top : 0;
-      }, block);
+      }, [block, CAPTOP]);
       let delta = await zone();
       if (Math.abs(delta) > 2) { await page.evaluate(dy => (window.__sc || window).scrollBy({ top: dy, behavior: 'smooth' }), delta); await A.settle(); }
       delta = await zone();   // still off: e.g. a nested panel
       if (Math.abs(delta) > 24) { await page.evaluate(() => window.__tgt.scrollIntoView({ behavior: 'smooth', block: 'center' })); await A.settle(); await A.sleep(250); }
       return page.evaluate(() => { const r = window.__tgt.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; });
     },
+    async point(b) { if (!DESK) return; await page.evaluate(([x, y]) => window.__vh.cursor(x, y), [b.left + b.width / 2, b.top + b.height / 2]); await sleep(620); },
     async tap(q, after = 1100, opts = {}) {
       const b = await A.locate(q, opts);
+      await A.point(b);
       await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.left + b.width / 2, b.top + b.height / 2]);
       await sleep(330);
       await page.evaluate(() => { const K = 'button,a,[role=button],label'; const e = window.__tgt; const c = e.closest(K) || (window.__hit && window.__hit.closest(K)) || e; c.click(); });
@@ -303,6 +332,7 @@ function actions(page) {
     // type into a text box like a person (q locates the input; Playwright typing works with React inputs)
     async fill(q, text, opts = {}) {
       const b = await A.locate(q, opts);
+      await A.point(b);
       await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.left + b.width / 2, b.top + b.height / 2]);
       await page.evaluate(() => { window.__tgt.focus(); });
       await page.keyboard.press('Control+A');           // replace any default value (e.g. a prefilled 1500)

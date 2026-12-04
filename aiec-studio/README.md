@@ -11,6 +11,7 @@ It is a different app from the one in `../aiec-video/`, and `plan/plan.html`, is
 | Tutorial part 0: start here (everyone): first visit, language, demo roles, menus and search, settings, switching role, Marathi, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
 | Tutorial part 2: field surveyor, home to commission, the whole 5-step lead form, Marathi, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
 | Tutorial part 3: installation technician, all 13 screens, 5:48, Marathi, app full-screen | `tutorials/videos/` |
+| Office series, episode 1: dashboard and project tracking, 4:53, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
 | Ad scripts (Marathi narration, key phrases, call to action) | `script/ads.json` |
 | Screen inventory per role (185 screens) | `plan/inventory.json` |
 | Recording and editing tools | `tools/` |
@@ -35,7 +36,13 @@ Every name, amount and number in them is the app's own demo data, and the end ca
 * **The owner's personal name is left as the app shows it in the ads**, because plan issue 11 asks you to decide whether it belongs in them: the customer ad's first scene and the Master Admin card in every ad's last scene show it. They are recorded with `SHOW_OWNER=1`. Without it (the tutorials), the recorder shows "AIEC office" for the English forms and "AIEC कार्यालय" for the Devanagari ones. The Devanagari words are read from the app at run time, so the name is not written in this public repository.
 * **Live-camera photos are a labelled sample.** The surveyor's lead form takes photos only from the live camera, so the recorder points Chromium's fake camera at `tools/sample_photo.py`'s picture, marked "नमुना फोटो · डेमो".
 * **Screens that show other people's records are not used**: other suppliers' POs and payments, other customers' deals (plan issue 4).
+* **The office series hides the portrait beside the account name.** In the tutorials the sidebar shows "AIEC office" with a plain AIEC icon instead of the photo, so no face is tied to the masked name.
 * No real account was created and nothing was written to the app's database. Everything was recorded in Demo mode.
+
+### Picture sharpness
+
+The recorder starts Chromium with `--force-device-scale-factor` equal to the page's scale (3 for the phone, 1.5 for desktop). Without it the headless screencast sends frames in CSS pixels (360×640 or 1280×720) that have to be upscaled 3× or 1.5×, which leaves text soft. With it the frames are real device pixels (1080×1920 or 1920×1080).
+`FRAME=desk` switches all tools to the 16:9 office format: desktop viewport, a mouse pointer that moves to each button before the click, captions right of the app's sidebar, a two-column end card.
 
 ## Re-make the ads after the app changes
 
