@@ -51,6 +51,15 @@ const HELPERS = (GOLD) => {
     const mkEng = () => { if (etoks.length !== 2) return null; const [F, L] = etoks, T = '(?:(?:Mr|Mrs|Ms)\\.?\\s+)?';
       return new RegExp(`\\b${T}${F}(?:\\s+[A-Z][a-z]+)?\\s+${L}\\b(?:\\s+(?:Jr|Sr)\\b\\.?)?|\\b${T}${F}\\b|\\b${L}\\b`, 'g'); };
     ENG = mkEng();
+    // On pages where the demo data uses the owner as a *customer* (communication pages), seg.ownerAs names that customer instead.
+    // The customer form is "First Middle Last" with no title, plus the surname as a building name ("Last Arcade"); office forms
+    // ("Mr. First", "First Last (Admin)", "Owner (Last)") stay "AIEC office". The sidebar account row is never touched here.
+    const asCustomer = (n, s) => {
+      if (!window.__ownerAs || etoks.length !== 2 || (n.parentElement && n.parentElement.closest('aside'))) return s;
+      const [F, L] = etoks;
+      return s.replace(new RegExp(`(?<!(?:Mr|Mrs|Ms)\\.?\\s{0,3})\\b${F}\\s+[A-Z][a-z]+\\s+${L}\\b(?!\\s*\\((?:Owner|Admin))`, 'g'), window.__ownerAs)
+        .replace(new RegExp(`\\b${L}(?=\\s+(?:[A-Z][a-z]+\\s+)?(?:Arcade|Heights|Villa|Towers?|Residency|Plaza|Complex|Estate|Warehouse|Bung[a]?low|Apartments?|Park|Enclave|Society)\\b)`, 'g'), 'Demo');
+    };
     const learnEn = (n, v) => {
       if (etoks.length || !n.parentElement || !n.parentElement.closest('aside')) return;
       const m = v.trim().match(/^(?:Mr|Mrs|Ms)\.?\s+([A-Z][a-z]+)\s+[A-Z][a-z]+\s+([A-Z][a-z]+)$/);
@@ -66,7 +75,7 @@ const HELPERS = (GOLD) => {
       let v = n.nodeValue; if (!v || !v.trim()) return;
       learn(v); learnEn(n, v);
       let o = v.replace(PHONE, '+91 ••••• •••••');
-      if (!window.__showOwner) { o = o.replace(OWNER, 'AIEC office'); if (ENG) o = o.replace(ENG, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
+      if (!window.__showOwner) { o = asCustomer(n, o); o = o.replace(OWNER, 'AIEC office'); if (ENG) o = o.replace(ENG, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
       if (o !== v) n.nodeValue = o;
     };
     const maskTree = root => {
@@ -77,8 +86,13 @@ const HELPERS = (GOLD) => {
       while ((n = w.nextNode())) maskText(n);
     };
     window.__maskTree = maskTree;
+    // text boxes: their values are not text nodes, so they are masked here (display only; the app's state is unchanged)
+    const maskInputs = () => document.querySelectorAll('input, textarea').forEach(el => {
+      if (!el.value || /^(range|checkbox|radio|number|hidden)$/.test(el.type)) return;
+      const f = { nodeValue: el.value, parentElement: el }; maskText(f); if (f.nodeValue !== el.value) el.value = f.nodeValue;
+    });
     const fix = () => {
-      maskTree(document.body);
+      maskTree(document.body); maskInputs();
       document.querySelectorAll('button, span, div, p').forEach(e => {
         if (e.dataset.__h) return;
         const t = (e.innerText || '').trim();
@@ -212,6 +226,7 @@ async function main() {
     // SHOW_OWNER=1 keeps the owner's name as the app shows it (the ads, until plan issue 11 is decided); default: masked
     if (process.env.SHOW_OWNER) await ctx.addInitScript(() => { window.__showOwner = true; });
     if (DESK) await ctx.addInitScript(() => { window.__desk = true; });
+    if (seg.ownerAs) await ctx.addInitScript(c => { window.__ownerAs = c; }, seg.ownerAs);
     const page = await ctx.newPage();
     page.on('dialog', d => d.dismiss().catch(() => {}));
     page.setDefaultTimeout(6000);
@@ -240,7 +255,7 @@ async function main() {
       try { await sc.run(A, dur); } catch (e) { console.log(`[${seg.id}/${sc.id}] action error: ${e.message.split('\n')[0]}`); }
       const left = dur - (Date.now() / 1000 - t0);
       if (left > 0) await sleep(left * 1000);
-      const leak = process.env.SHOW_OWNER ? 0 : await page.evaluate(() => { const t = [...JSON.parse(localStorage.getItem('__ownTok') || '[]'), ...JSON.parse(localStorage.getItem('__ownTokEn') || '[]')]; return t.filter(w => document.body.innerText.includes(w)).length; }).catch(() => 0);
+      const leak = process.env.SHOW_OWNER ? 0 : await page.evaluate(() => { const t = [...JSON.parse(localStorage.getItem('__ownTok') || '[]'), ...JSON.parse(localStorage.getItem('__ownTokEn') || '[]')]; const vals = [...document.querySelectorAll('input, textarea')].map(i => i.value).join(' '); return t.filter(w => document.body.innerText.includes(w) || vals.includes(w)).length; }).catch(() => 0);
       if (leak) console.log(`[${seg.id}/${sc.id}] WARNING: ${leak} owner-name word(s) still on screen`);
       markers.push({ id: sc.id, start: t0, end: Date.now() / 1000, est: dur });
     }

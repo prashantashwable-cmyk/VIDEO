@@ -66,6 +66,19 @@ const pick = (q, optRx) => [async A => {
   await A.sleep(900);
 }];
 
+// hide a whole test/sandbox box by its heading (the recorder already hides the heading itself): climb while the parent stays
+// within maxH x maxW, so a card is hidden but never the column or page around it; stays hidden on re-render
+const hideBox = (rx, maxH = 400, maxW = 2000) => A => A.page.evaluate(([src, maxH, maxW]) => {
+  const r = new RegExp(src);
+  const run = () => document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main span, main div').forEach(e => {
+    if (e.dataset.__hb || e.children.length > 3) return;
+    const t = (e.textContent || '').trim(); if (t.length > 140 || !r.test(t)) return;
+    let tgt = e; for (let x = e.parentElement; x && x.tagName !== 'MAIN'; x = x.parentElement) { if (x.offsetHeight > maxH || x.offsetWidth > maxW) break; tgt = x; }
+    tgt.style.setProperty('display', 'none', 'important'); e.dataset.__hb = 1;
+  });
+  run(); const o = new MutationObserver(run); o.observe(document.body, { childList: true, subtree: true }); (window.__hideObs = window.__hideObs || []).push(o);
+}, [rx, maxH, maxW]);
+
 module.exports = () => [
   { id: 'o1', scenes: [
     // start screen on a computer (Marathi already chosen)
@@ -214,5 +227,121 @@ module.exports = () => [
         ['h', M('^संवेदनशील संपर्क क्रमांक'), K(500, 50)], ['h', MB('^शुद्ध CSV लेजर डाउनलोड करा$'), P]]); } },
     { id: 'o2y', run: async (A, d) => {
       await steps(A, d, [page('Lead Inbox'), ['h', { sel: 'main select' }, P], ...['Lead Inbox', 'लीड वाटप', 'विलीनीकरण स्टुडिओ', 'फॉलो-अप नियोजक', 'अयोग्य नियुक्त'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
+  // Episode 3 (o3): the ten communication pages. The demo data uses the owner as a customer here, so seg.ownerAs names that
+  // customer "Demo Client" (office mentions stay "AIEC office"). Hidden: the test boxes (simulate a customer reply, the bot's
+  // live test chat, the trigger simulator, "simulate missing data"), "Manual Bypass Log" and the dialer's "Switch Mode".
+  // Never pressed: deploy/save/send, take over/release, start call, dispositions, broadcast, cancel broadcast, resolve,
+  // assign, grant consent, opt-out, export, create/deactivate rule, Verify & Deploy, version restore.
+  { id: 'o3', ownerAs: 'Demo Client',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), A => A.hide('^समक्रमण संघर्ष चाचणी$|^Inbound 📲$|^Manual Bypass Log|^Switch Mode$'),
+      hideBox('^ग्राहक प्रतिसादाचे अनुकरण करा', 320, 600), hideBox('^थेट संभाषण सिम्युलेटर', 1400, 600),
+      hideBox('^लीड जीवनचक्र ट्रिगर सिम्युलेटर', 600, 600), hideBox('^अपूर्ण माहितीचे अनुकरण करा', 200, 700), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o3a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['संप्रेषण टेम्पलेट्स', 'संप्रेषण अनुक्रम', 'व्हॉट्सॲप कन्सोल', 'ऑटो-डायल व लॉग्स', 'एसएमएस ब्रॉडकास्ट', 'एआय बोट सेटिंग्स',
+        'उत्तर इनबॉक्स', 'अनुपालन आणि डीएनडी', 'स्टेज ट्रिगर नियम', 'संप्रेषण विश्लेषण'].map(t => ['h', side(t), { pad: 3 }])); } },
+    // Templates
+    { id: 'o3b', run: async (A, d) => {
+      await steps(A, d, [page('संप्रेषण टेम्पलेट्स'), ['h', M('^ओम्नी-चॅनेल संप्रेषण टेम्पलेट्स'), P],
+        ['h', M('^New Lead Welcome Elevator Brochure$'), K(300, 120)], ['h', M('^Quotation Budget Summary'), K(300, 120)],
+        ['h', M('^Material Dispatch Stage-2'), K(300, 120)], ['h', M('^Auto-IVR Call script'), K(300, 120)], ['h', { sel: 'main select' }, P]]); } },
+    { id: 'o3c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^गव्हर्नन्स मर्ज टोकन्स'), P], ...['client_name', 'building_name', 'quote_amount', 'elevator_floors', 'surveyor_name'].map(t => ['h', MB(`\\{\\{${t}\\}\\}`), P]),
+        ['h', { sel: 'main textarea' }, P]]); } },
+    { id: 'o3d', run: async (A, d) => {
+      await steps(A, d, [['h', MB('^EN$'), P], ['h', MB('^हिन्दी$'), P], ['h', MB('^मराठी$'), P], ['t', MB('^मराठी$'), 1000], ['h', { sel: 'main textarea' }, P]]); } },
+    { id: 'o3e', run: async (A, d) => {
+      await steps(A, d, [['h', M('^AIEC_Premium_Elevator_Brochure_2026.pdf$'), K(250, 40)], ['h', MB('^Download Brochure'), P], ['h', MB('^Talk to Engineer'), P],
+        ['h', M('^फॉलबॅक रिझोल्यूशन धोरण'), P], ['h', { sel: 'main input[type=text]', nth: 1 }, P], ['h', { sel: 'main input[type=text]', nth: 2 }, P]]); } },
+    { id: 'o3f', run: async (A, d) => {
+      await steps(A, d, [['h', M('^रिअल-टाइम क्लायंट व्ह्यू रेंडरिंग'), P], ['h', M('^AIEC WhatsApp Gateway$'), P], ['h', M('^नमस्कार Demo Client'), K(300, 80)],
+        ['h', M('^PDF Document$'), K(250, 40)]]); } },
+    { id: 'o3g', run: async (A, d) => {
+      await steps(A, d, [['h', M('^मसुदा आवृत्ती इतिहास'), P], ['h', M('^DRAFT #3$'), K(500, 60)], ['h', M('^Modified by:'), P], ['h', M('^DRAFT #2$'), K(500, 60)],
+        ['h', MB('^या आवृत्तीवर जा$'), P]]); } },
+    // Sequences (wizard steps 1-5, nothing deployed)
+    { id: 'o3h', run: async (A, d) => {
+      await steps(A, d, [page('संप्रेषण अनुक्रम'), ['h', M('^स्वयंचलित मोहीम अनुक्रम निर्माता'), P], ['h', M('^New Client Elevator Selection Welcome Sequence$'), K(250, 150)],
+        ['h', M('^LIVE DISPATCH$'), P], ['h', M('^Quotation & Drawings Approval Sequence$'), K(250, 150)], ['h', M('^INACTIVE / PAUSED$'), P]]); } },
+    { id: 'o3i', run: async (A, d) => {
+      await steps(A, d, [['h', M('^१. ट्रिगर सेटिंग्स'), P], ['h', M('^५. पुनरावलोकन आणि तैनात'), P], ['h', { sel: 'main select' }, P], ['h', { sel: 'main select', nth: 1 }, P],
+        ['h', M('^कमाल संदेश मर्यादा'), P], ['h', { sel: 'main input[type=number]' }, P]]); } },
+    { id: 'o3j', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Next Step'), 1100], ['h', M('^Design Communication Timeline'), P], ['h', M('^#1$'), K(500, 120)],
+        ['h', M('^कृतीपूर्वी प्रतीक्षा कालावधी'), P], ['h', M('^गव्हर्नन्स संदेश टेम्पलेट'), P], ['h', M('^#2$'), K(500, 120)]]); } },
+    { id: 'o3k', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Next Step'), 1100], ['h', M('^प्रतिसाद वर्गीकरण शाखा'), P], ['h', M('^ग्राहक सकारात्मक प्रतिसाद दिल्यास'), P],
+        ['h', M('^ग्राहक प्रतिसाद न दिल्यास'), P], ['t', MB('^Next Step'), 1100], ['h', M('^सिम्युलेशन इंजिन आणि सँडबॉक्स'), P],
+        ['t', MB('^Next Step'), 1100], ['h', M('^Governance Audit'), P], ['h', MB('^Deploy Sequences'), P]]); } },
+    // WhatsApp console
+    { id: 'o3l', run: async (A, d) => {
+      await steps(A, d, [page('व्हॉट्सॲप कन्सोल'), ['h', M('^व्हॉट्सॲप बिझनेस चॅट कन्सोल'), P], ['h', M('^आज पाठवलेली एकूण चॅट्स'), K(400, 60)],
+        ['h', M('^सक्रिय ग्राहक प्रतिसाद एसएलए'), K(400, 60)], ['h', M('^Demo Client$'), K(250, 110)], ['h', M('^🏢 Pratik Heights, Kothrud$'), P],
+        ['h', M('^Bot Active$'), P], ['h', M('^Bot Paused$'), P]]); } },
+    { id: 'o3m', run: async (A, d) => {
+      await steps(A, d, [['h', M('^स्वयंचलित बॉट$'), K(300, 60)], ['h', M('^संभाव्य ग्राहक$'), K(250, 50)], ['h', M('^स्टाफ एजंट$'), K(300, 80)],
+        ['h', M('^AIEC_Standard_Shaft_Dimension'), K(250, 40)], ['h', MB('^ताबा सोडा$'), P]]); } },
+    { id: 'o3n', run: async (A, d) => {
+      await steps(A, d, [['t', M('^Nilesh Kakade$'), 1200], ['h', MB('^संभाषण ताब्यात घ्या$'), P], ['h', MB('AIEC_WELCOME'), P], ['h', MB('AIEC_SURVEY_SCHED'), P],
+        ['h', MB('AIEC_QUOTE_FOLLOW'), P], ['h', { sel: 'main input[placeholder^="थेट व्हॉट्सॲप"]' }, P]]); } },
+    // Auto-dialer
+    { id: 'o3o', run: async (A, d) => {
+      await steps(A, d, [page('ऑटो-डायल व लॉग्स'), ['h', M('^सीआरएम ऑटो-डायल आणि कॉल लॉग्स'), P], ['h', M('सर्व लीड कॉल्स$'), P], ['h', M('नियोजित कॉल्स रांग$'), P],
+        ['h', M('पूर्ण झालेले कॉल्स$'), P], row(M('^Nilesh Kakade$'), 300, 1100), ['h', M('^Consent: ✓ Authorized$'), P], ['h', M('^Consent: ✕ Blocked$'), P]]); } },
+    { id: 'o3p', run: async (A, d) => {
+      await steps(A, d, [['h', M('^SCHEDULED QUEUE MEMBER$'), K(500, 90)], ['h', MB('^कॉल सुरू करा$'), P], ['h', M('^कॉल नंतरची प्रक्रिया'), P],
+        ...['^कनेक्टेड - इच्छुक आहेत', '^कनेक्टेड - इच्छुक नाहीत', '^उत्तर नाही', '^चुकीचा नंबर'].map(r => ['h', MB(r), P]), ['h', { sel: 'main textarea' }, P]]); } },
+    // SMS broadcast
+    { id: 'o3q', run: async (A, d) => {
+      await steps(A, d, [page('एसएमएस ब्रॉडकास्ट'), ['h', M('^एसएमएस ब्रॉडकास्ट आणि डिलिव्हरी इंजिन'), P], ['h', M('^इंटेलिजेंट सेगमेंट बिल्डर'), P],
+        ['h', M('^CRM टप्प्यानुसार फिल्टर'), P], ['h', M('^प्रदेशानुसार फिल्टर'), P], ['h', M('^लीड स्त्रोतानुसार फिल्टर'), P], ['h', M('^अनुपालन राखण्यासाठी डीएनडी'), K(500, 30)]]); } },
+    { id: 'o3r', run: async (A, d) => {
+      await steps(A, d, [['h', M('^CAMPAIGN BROADCAST LABEL'), P], ['h', { sel: 'main textarea' }, P], ['h', M('वर्ण शिल्लक'), P], ['h', M('^Pre-flight Verification'), P],
+        ['h', M('^पात्र संपर्क'), K(250, 60)], ['h', M('^अंदाजित खर्च'), K(250, 60)], ['h', M('^REGULATORY COMPLIANCE WARNING'), K(800, 60)]]); } },
+    { id: 'o3s', run: async (A, d) => {
+      await steps(A, d, [['t', MB('ब्रॉडकास्ट लॉग आणि विश्लेषण'), 1100], ['h', M('^Ganesh Chaturthi Premium Lift Offer$'), K(600, 80)], ['h', M('^Target: 250 Contacts$'), P],
+        ['h', M('^Monsoon Installation Safety'), K(600, 80)], ['h', M('^Pune Commercial Elevators Seminar Invite$'), K(600, 80)], ['h', M('^Scheduled - 12th July'), P],
+        ['h', MB('^नियोजित ब्रॉडकास्ट रद्द करा$'), P]]); } },
+    // AI bot settings (its live test chat is hidden)
+    { id: 'o3t', run: async (A, d) => {
+      await steps(A, d, [page('एआय बोट सेटिंग्स'), ['h', M('^कन्वर्सेशन एआय बोट कॉन्फिगरेशन'), P], ['h', M('^बोट व्यक्तिमत्त्व आणि टोन'), P],
+        ...['^Warm & Helpful$', '^Firm & Assertive$', '^Highly Professional$', '^Dynamic & Selling$'].map(r => ['h', M(r), K(200, 60)]),
+        ['h', M('^अधिकृत सवलत मर्यादा'), P], ['h', M('^10% Maximum$'), P]]); } },
+    { id: 'o3u', run: async (A, d) => {
+      await steps(A, d, [['h', M('^मानवी हस्तांतरण ट्रिगर्स'), P], ['h', M('^सुरक्षा आणि कायदेशीर तक्रारी'), K(400, 40)], ['h', M('^कायदेशीर वाद'), K(400, 40)],
+        ['h', M('^उच्च मूल्याचे लिफ्ट कोटेशन'), K(400, 40)], ['h', M('^अतिशय रागावलेले'), K(400, 40)]]); } },
+    { id: 'o3v', run: async (A, d) => {
+      await steps(A, d, [['h', M('^बोट कामगिरी विश्लेषण'), P], ['h', M('^स्वयं निरसन दर'), K(200, 80)], ['h', M('^मानवी हस्तांतरण दर'), K(200, 80)],
+        ['h', MB('^Verify & Deploy Rules$'), P]]); } },
+    // Reply inbox
+    { id: 'o3w', run: async (A, d) => {
+      await steps(A, d, [page('उत्तर इनबॉक्स'), ['h', M('^एकीकृत ग्राहक उत्तर इनबॉक्स'), P], ['h', MB('^कृती आवश्यक'), P], ['h', MB('^बोट हाताळलेले'), P],
+        ['h', MB('^निकाली काढलेले$'), P], ['h', MB('^व्हॉट्सॲप 💬$'), P], ['h', MB('^एसएमएस ✉️$'), P], ['h', MB('^मिस्ड कॉल्स'), P],
+        ['h', M('^इनबॉक्स पूर्णपणे रिकामा आहे!'), K(300, 100)]]); } },
+    { id: 'o3x', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^बोट हाताळलेले'), 1100], ['h', M('^Sanjay Shinde \\(Elite Heights\\)$'), K(300, 100)], ['h', M('^Negotiation Round 2$'), P],
+        ['h', M('^₹18.5 Lakhs$'), P], ['h', { sel: 'main select' }, P], ['h', MB('^Standard Alabaster Specification PDF sent'), P], ['h', MB('^निकाली घोषित करा$'), P]]); } },
+    // Compliance and DND
+    { id: 'o3y', run: async (A, d) => {
+      await steps(A, d, [page('अनुपालन आणि डीएनडी'), ['h', M('^संप्रेषण अनुपालन आणि ऑप्ट-आउट'), P], row(M('^Ganesh Gaikwad$'), 900, 1100),
+        ['h', M('^Received STOP text reply'), P], ['h', M('^सर्व चॅनेल्स ब्लॉक$'), P], ['h', M('^फक्त कॉल ब्लॉक$'), P], ['h', M('^फक्त एसएमएस ब्लॉक$'), P],
+        ['h', M('^नियामक सुरक्षा फरक'), K(800, 60)]]); } },
+    // Stage trigger rules (the simulator box is hidden)
+    { id: 'o3z', run: async (A, d) => {
+      await steps(A, d, [page('स्टेज ट्रिगर नियम'), ['h', M('^फॉलो-अप स्टेज ट्रिगर नियम'), P], ['h', M('^Onboard New Inbound Lead'), K(500, 90)], ['h', M('^Delay: 0 Hours'), P],
+        ['h', M('^Nudge Lead Following Quotation'), K(500, 90)], ['h', M('^Delay: 24 Hours'), P], ['h', M('^Follow-up Survey Booking'), K(500, 90)], ['h', M('^Delay: 2 Hours Before'), P]]); } },
+    { id: 'o3za', run: async (A, d) => {
+      await steps(A, d, [['h', M('^RULE ENABLED$'), P], ['h', M('^Unresponsive Negotiation Recovery'), K(500, 90)], ['h', M('^RULE DISABLED$'), P],
+        ['h', MB('^नवीन ट्रिगर नियम तयार करा$'), P]]); } },
+    // Communication analytics
+    { id: 'o3zb', run: async (A, d) => {
+      await steps(A, d, [page('संप्रेषण विश्लेषण'), ['h', M('^संप्रेषण विश्लेषण डॅशबोर्ड'), P],
+        ...['^SLA प्रतिसाद अनुपालन', '^व्हॉट्सॲप बिझनेस COST', '^एसएमएस गेटवे VOLUME', '^आयव्हीआर ऑटो-डायल CONNECTS'].map(r => ['h', M(r), K(200, 100)]),
+        ['t', MB('^7 Days$'), 1300], ['h', M('^संदेश प्रमाण कल'), K(600, 300)], ['h', M('^१० जुलै रोजी'), P]]); } },
+    { id: 'o3zc', run: async (A, d) => {
+      await steps(A, d, [['h', M('^चॅनेल खर्च आणि वितरण सारांश'), K(300, 300)], ['h', M('^TOTAL API BUDGET RECONCILED'), K(250, 60)], ['h', M('^सर्वोत्तम कामगिरी करणारे टेम्पलेट्स'), P],
+        ['h', M('^Rule #3: Site Survey'), K(400, 50)], ['h', M('^पुनरावलोकनाची आवश्यकता'), P], ['h', M('^Legacy Promotional Discount'), K(400, 50)]]); } },
+    { id: 'o3zd', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['संप्रेषण टेम्पलेट्स', 'संप्रेषण अनुक्रम', 'स्टेज ट्रिगर नियम', 'एआय बोट सेटिंग्स', 'उत्तर इनबॉक्स'].map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
 ];
