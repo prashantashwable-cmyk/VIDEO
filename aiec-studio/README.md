@@ -13,7 +13,7 @@ It is a different app from the one in `../aiec-video/`, and `plan/plan.html`, is
 | Tutorial part 3: installation technician, all 13 screens, 5:48, Marathi, app full-screen | `tutorials/videos/` |
 | Office series, episode 1: dashboard and project tracking, 4:53, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` (how to re-make: `tutorials/README.md`) |
 | Office series, episode 2: leads and CRM, all nine lead pages, 7:14, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
-| Office series, episode 3: customer communication, all ten communication pages (WhatsApp, calls, SMS, AI bot, replies, DND), about 9 min, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
+| Office series, episode 3: customer communication, all ten communication pages (WhatsApp, calls, SMS, AI bot, replies, DND), 9:04, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Ad scripts (Marathi narration, key phrases, call to action) | `script/ads.json` |
 | Screen inventory per role (185 screens) | `plan/inventory.json` |
 | Recording and editing tools | `tools/` |

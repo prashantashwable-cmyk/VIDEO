@@ -7,7 +7,7 @@
 | 3 · Installation technician | `videos/aiec-studio-tut-t3-technician-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 5:48 | all 13 technician screens |
 | 5 · Office series, episode 1 (16:9) | `videos/aiec-studio-tut-o1-office-01-dashboard.mp4` (+ `.srt`, `.chapters.txt`) | 4:53 | Master Admin on a computer: sidebar menu, KPI cockpit (period, six numbers, a ledger, funnel to cash, bottleneck, leads), Customer Portal, Project Status Tracker |
 | 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | 7:14 | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
-| 5 · Office series, episode 3 (16:9) | `videos/aiec-studio-tut-o3-office-03-communication.mp4` (+ `.srt`, `.chapters.txt`) | about 9 min | the ten communication pages: templates, sequences, WhatsApp console, auto-dialer, SMS broadcast, AI bot settings, reply inbox, compliance and DND, stage triggers, analytics |
+| 5 · Office series, episode 3 (16:9) | `videos/aiec-studio-tut-o3-office-03-communication.mp4` (+ `.srt`, `.chapters.txt`) | 9:04 | the ten communication pages: templates, sequences, WhatsApp console, auto-dialer, SMS broadcast, AI bot settings, reply inbox, compliance and DND, stage triggers, analytics |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
@@ -312,6 +312,49 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 3 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ३: ग्राहक संवाद
+ऑफिस कर्मचारी, ग्राहक सेवा आणि व्यवस्थापकांसाठी: संदेश टेम्पलेट्स आणि मर्ज टोकन्स, आपोआप जाणारे संदेश अनुक्रम, व्हॉट्सॲप कन्सोल, ऑटो-डायल आणि कॉलची नोंद, एसएमएस ब्रॉडकास्ट, एआय बोटचे नियम, उत्तर इनबॉक्स, डीएनडी आणि अनुपालन, टप्प्यानुसार नियम, आणि संवादाचा हिशोब.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 ग्राहक संवाद
+0:16 संदेश टेम्पलेट्स
+0:34 मर्ज टोकन्स
+0:51 तीन भाषा
+1:07 पीडीएफ आणि बटणं
+1:29 ग्राहकाला कसा दिसतो
+1:43 आवृत्ती इतिहास
+1:55 स्वयंचलित अनुक्रम
+2:14 पहिली पायरी, ट्रिगर
+2:30 संदेशांची वेळ
+2:47 उत्तर आलं तर
+3:10 व्हॉट्सॲप कन्सोल
+3:30 बॉट आणि कर्मचारी
+3:50 संभाषण ताब्यात घ्या
+4:10 ऑटो-डायल रांग
+4:29 कॉलनंतरची नोंद
+4:51 एसएमएस ब्रॉडकास्ट
+5:08 संदेश आणि खर्च
+5:29 पाठवलेल्या मोहिमा
+5:42 एआय बोट
+6:02 माणसाकडे केव्हा
+6:17 बोटची कामगिरी
+6:31 उत्तर इनबॉक्स
+6:51 उत्तर आणि सोपवणी
+7:10 अनुपालन आणि डीएनडी
+7:33 टप्प्यानुसार नियम
+7:54 नियम चालू किंवा बंद
+8:07 संवादाचा हिशोब
+8:27 कोणते संदेश चालतात
+8:41 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -354,13 +397,16 @@ SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o2/durations.json node 
 python3 tools/frames2clips_fs.py $W/rec-o2/o2/ $W/clips-o2
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-02.json $W/clips-o2 $W/layers-o2 $W/voice-o2 $W/bed-500.wav tutorials/videos
 
-# Office series, episode 3 (about 9 min, so it needs a longer music bed)
+# Office series, episode 3 (9:04, so it needs a longer music bed)
 python3 ../aiec-video/tools/voice.py script/tut-office-03.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o3 0.95
 python3 tools/qr_fs.py script/tut-office-03.json $W/layers-o3 && node tools/overlays_fs.js script/tut-office-03.json $W/layers-o3
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o3/durations.json node tools/record_fs.js script/tut-office-03.json $W/rec-o3 o3
 python3 tools/frames2clips_fs.py $W/rec-o3/o3/ $W/clips-o3
 python3 ../aiec-video/tools/music.py $W/bed-620.wav 620 11
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-03.json $W/clips-o3 $W/layers-o3 $W/voice-o3 $W/bed-620.wav tutorials/videos
+# its true peak came out at -1.0 dBTP, so the sound is lowered 0.5 dB (video copied): -1.5 dBTP, -14.7 LUFS
+V=tutorials/videos/aiec-studio-tut-o3-office-03-communication.mp4
+ffmpeg -i $V -map 0 -c:v copy -af volume=-0.5dB -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart $W/o3.mp4 && mv $W/o3.mp4 $V
 unset FRAME
 ```
 
