@@ -8,10 +8,11 @@ os.makedirs(out_dir, exist_ok=True)
 frames = json.load(open(os.path.join(seg_dir, 'frames.json')))
 markers = json.load(open(os.path.join(seg_dir, 'markers.json')))
 fdir = os.path.join(seg_dir, 'frames')
-# keep the native frame size (1080x1920 in full-screen mode); old phone recordings (430x932) are scaled to 860x1864
+# keep the native frame size: desktop recordings 1920x1080, phone 1080x1920 (2.25x device pixels, 1080x1919 set to exactly
+# 1080x1920); old phone recordings (430x932) are scaled to 860x1864
 W, H = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
                                           os.path.join(fdir, frames[0]['file'])]).decode().strip().split(','))
-SIZE = '1080:1920' if W >= 1000 else '860:1864'   # new app: 2.25x device pixels (1080x1919) set to exactly 1080x1920
+SIZE = '1920:1080' if W > H else ('1080:1920' if W >= 1000 else '860:1864')
 
 def frame_at(t):
     """index of the frame visible at time t"""

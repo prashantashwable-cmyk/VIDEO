@@ -1,6 +1,6 @@
 // Record screen clips of the AIEC app (aiec-200-screen-build) for the Marathi videos.
 // Usage: SEGMENTS=tools/segments-ads.js [DURATIONS=voice/durations.json] node record.js <script.json> <outDir> [segmentId ...]
-// Each segment: fresh browser, setup steps (not recorded: demo sign-in, language, start screen), then its scenes are
+// Each segment: fresh browser (phone or desk view), setup steps (not recorded: demo sign-in, language, start screen), then its scenes are
 // recorded with the Chrome screencast at 1080x1920 device pixels (a 480 px wide phone at 2.25x), with a gold tap ripple
 // and a highlight ring. Writes <outDir>/<segment>/frames/*.jpg, frames.json, markers.json (scene start/end), focus.json.
 // The browser clock is set to a working morning in Pune (Asia/Kolkata), so the demo's "due at" times read like a real day.
@@ -12,9 +12,10 @@ const APP = process.env.APP || 'https://aiec-200-screen-build.vercel.app';
 const [scriptPath, outDir, ...only] = process.argv.slice(2);
 const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
 const scenes = Object.fromEntries(script.chapters.flatMap(c => c.scenes.map(s => [s.id, s])));
-// VIEW=desk: the app's desktop layout at 1280x720 CSS px x1.5 = 1920x1080 frames (landscape guide); default: 480 px phone x2.25 = 1080x1920
-const VIEW = process.env.VIEW === 'desk' ? { width: 1280, height: 720, dsf: 1.5, k: 1.5, mobile: false }
-                                         : { width: 480, height: 853, dsf: 2.25, k: 2.25, mobile: true };   // CSS px -> frame px factor k
+// view 'desk': the app's desktop layout at 1280x720 CSS px x1.5 = 1920x1080 frames (landscape guide); 'phone': 480 px x2.25 = 1080x1920.
+// A segment's own `view` wins, else VIEW=desk|phone from the environment (default phone). k = CSS px -> frame px.
+const VIEWS = { desk: { width: 1280, height: 720, dsf: 1.5, k: 1.5, mobile: false }, phone: { width: 480, height: 853, dsf: 2.25, k: 2.25, mobile: true } };
+let VIEW = VIEWS[process.env.VIEW] || VIEWS.phone;
 const CLOCK = process.env.CLOCK || '2026-12-04T10:05:00+05:30';
 const CPS = 12.5;
 const VOICE = process.env.DURATIONS ? JSON.parse(fs.readFileSync(process.env.DURATIONS, 'utf8')) : null;
@@ -62,10 +63,11 @@ const HIDE_DEV = () => { for (const h of document.querySelectorAll('section,div'
 
 async function main() {
   // headless screencast frames come at CSS size unless the scale factor is forced at launch (then 1080x1920)
-  const browser = await chromium.launch({ args: [`--force-device-scale-factor=${VIEW.dsf}`, '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream',
-    ...(process.env.CAMERA ? [`--use-file-for-fake-video-capture=${process.env.CAMERA}`] : [])] });
   const segs = SEGMENTS.filter(s => only.length === 0 || only.includes(s.id));
   for (const seg of segs) {
+    VIEW = VIEWS[seg.view] || VIEWS[process.env.VIEW] || VIEWS.phone;   // one browser per segment: the scale factor is fixed at launch
+    const browser = await chromium.launch({ args: [`--force-device-scale-factor=${VIEW.dsf}`, '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream',
+      ...(process.env.CAMERA ? [`--use-file-for-fake-video-capture=${process.env.CAMERA}`] : [])] });
     const dir = path.join(outDir, seg.id); fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(path.join(dir, 'frames'), { recursive: true });
     const ctx = await browser.newContext({ viewport: { width: VIEW.width, height: VIEW.height }, deviceScaleFactor: VIEW.dsf, isMobile: VIEW.mobile, hasTouch: VIEW.mobile,
@@ -109,10 +111,11 @@ async function main() {
     fs.writeFileSync(path.join(dir, 'frames.json'), JSON.stringify(frames));
     fs.writeFileSync(path.join(dir, 'markers.json'), JSON.stringify(markers, null, 1));
     fs.writeFileSync(path.join(dir, 'focus.json'), JSON.stringify(A.focus));
+    fs.writeFileSync(path.join(dir, 'view.json'), JSON.stringify({ view: VIEW === VIEWS.desk ? 'desk' : 'phone', w: Math.round(VIEW.width * VIEW.dsf), h: Math.round(VIEW.height * VIEW.dsf) }));
     console.log(`${seg.id}: ${frames.length} frames, ${markers.length} scenes, ${(markers.at(-1).end - markers[0].start).toFixed(1)}s`);
     await ctx.close();
+    await browser.close();
   }
-  await browser.close();
 }
 
 // ---------- action helpers (all coordinates in CSS px; focus marks stored in frame px) ----------
@@ -136,18 +139,20 @@ function actions(page) {
     async select(t, index, after = 900) { const l = A.loc(t); await A.ripple(l); await l.selectOption({ index }); await sleep(after); },
     async ripple(t) { const b = await A.loc(t).boundingBox(); A.mark({ top: b.y, height: b.height, left: b.x, width: b.width }); await page.evaluate(([x, y]) => window.__vh.ripple(x, y), [b.x + b.width / 2, b.y + b.height / 2]); await sleep(600); },
     // highlight an element, or its card (nearest wide box) when card=true
-    async hl(t, ms = 1600, { card = false, pad = 6 } = {}) {
+    // (card: climb to the nearest box at least minW x minH CSS px: 300x44 by default; a desktop stat tile is about 150x60)
+    async hl(t, ms = 1600, { card = false, pad = 6, minW = 300, minH = 44 } = {}) {
       const l = A.loc(t); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {});
       await sleep(250);
-      const r = await l.evaluate((el, [card, pad]) => {
-        if (card) { let e = el; while (e.parentElement && (e.offsetWidth < 300 || e.offsetHeight < 44) && e.parentElement.tagName !== 'MAIN') e = e.parentElement; el = e; }
+      const r = await l.evaluate((el, [card, pad, minW, minH]) => {
+        if (card) { let e = el; while (e.parentElement && (e.offsetWidth < minW || e.offsetHeight < minH) && e.parentElement.tagName !== 'MAIN') e = e.parentElement; el = e; }
         window.__vh.track(el, pad); const q = el.getBoundingClientRect(); return { top: q.top, height: q.height, left: q.left, width: q.width };
-      }, [card, pad]);
+      }, [card, pad, minW, minH]);
       A.mark(r); await sleep(ms);
     },
     remain(d) { return d - (Date.now() / 1000 - A.t0); },
     async spread(items, d, fn, reserve = 0.4) { const each = Math.max(0.9, (A.remain(d) - reserve) / items.length); for (const it of items) await fn(it, each * 1000).catch(e => console.log('  spread:', e.message.split('\n')[0])); },
     async clear() { await page.evaluate(() => window.__vh.clear()); },
+    async esc(after = 700) { await page.keyboard.press('Escape'); await sleep(after); },
     async scrollTo(t, block = 'center') {
       await A.loc(t).evaluate((el, block) => el.scrollIntoView({ behavior: 'smooth', block }), block); await A.settle();
       A.mark(await A.loc(t).evaluate(el => { const q = el.getBoundingClientRect(); return { top: q.top, height: q.height, left: q.left, width: q.width }; }).catch(() => null));
