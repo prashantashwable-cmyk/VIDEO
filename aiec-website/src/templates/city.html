@@ -1,0 +1,78 @@
+<!--meta {"title": "Home Lifts & Elevators in {city} | All India Elevator Company", "description": "Home lifts, passenger elevators, external glass lifts, goods lifts and AMC service in {city}. Free site survey and instant price estimate from All India Elevator Company.", "nav": ""} -->
+<section class="page-hero">
+  <div class="container page-hero-split" style="text-align:left">
+    <div>
+      <span class="pill">{{city.name}}</span>
+      <h1 style="margin-inline:0">Home Lifts &amp; Elevators in {{city.name}}</h1>
+      <p class="lead" style="margin-inline:0">{{company.name}} installs and maintains home lifts, passenger elevators, external glass lifts and goods lifts in {{city.name}} and nearby areas.</p>
+      <ul class="hero-badges" style="margin-top:22px">
+        <li>Free site survey in {{city.name}}</li>
+        <li>Written quotation</li>
+        <li>AMC &amp; breakdown support</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-dark" href="enquiry.html">Get Free Quote <span class="arr">→</span></a>
+        <a class="btn btn-wa" href="{{block:whatsapp_url}}" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </div>
+    <img src="assets/img/hero-villa.svg" width="1100" height="1000" alt="Villa with an external glass lift" style="border-radius:24px;box-shadow:var(--shadow-lg)">
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our services in {{city.name}}</span>
+      <h2>Everything Your Lift Needs, Locally</h2>
+    </div>
+    <div class="card-grid cols-4">
+      <div class="card card-hover reveal"><h3>New Home Lifts</h3><p>Hydraulic, MRL and staircase-gap lifts for bungalows, villas and duplexes in {{city.name}}.</p><a class="link-arrow" href="home-lifts.html">Home lift guide <span class="arr">→</span></a></div>
+      <div class="card card-hover reveal"><h3>External Glass Lifts</h3><p>Steel-and-glass towers for existing {{city.name}} homes with no room inside.</p><a class="link-arrow" href="external-structure.html">How it works <span class="arr">→</span></a></div>
+      <div class="card card-hover reveal"><h3>Passenger &amp; Goods Lifts</h3><p>MRL and traction lifts for societies, offices, hospitals, plus goods and car lifts.</p><a class="link-arrow" href="products.html">All products <span class="arr">→</span></a></div>
+      <div class="card card-hover reveal"><h3>AMC &amp; Repairs</h3><p>Planned maintenance and breakdown support for our lifts and most other makes.</p><a class="link-arrow" href="safety-amc.html">AMC plans <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sand">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Getting a Lift in {{city.name}}</h2>
+    </div>
+    <div class="process">
+      <div class="process-step reveal"><div class="num"><b>1</b></div><h3>Call or WhatsApp</h3><p>Share your building details</p></div>
+      <div class="process-step reveal"><div class="num"><b>2</b></div><h3>Site Survey</h3><p>Our engineer visits your {{city.name}} property</p></div>
+      <div class="process-step reveal"><div class="num"><b>3</b></div><h3>Layout &amp; Quote</h3><p>Drawing and written price</p></div>
+      <div class="process-step reveal"><div class="num"><b>4</b></div><h3>Install &amp; Test</h3><p>Full safety checks and handover</p></div>
+      <div class="process-step reveal"><div class="num"><b>5</b></div><h3>AMC Care</h3><p>Service visits &amp; breakdown help</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band dark grid-bg reveal">
+      <div>
+        <span class="pill">{{city.name}}</span>
+        <h2>Book a Free Site Survey in {{city.name}}</h2>
+        <p class="lead">Tell us where you are and what you need. We will call you to fix a convenient time.</p>
+        <ul class="ticks"><li>No obligation</li><li>Exact measurements</li><li>Written quote</li></ul>
+      </div>
+      <div class="form-card">
+        <form data-wa="I would like a free site survey in {{city.name}}." novalidate>
+          <h3>Request a Visit</h3>
+          <p>We reply on WhatsApp, usually within working hours.</p>
+          <div class="form-grid">
+            <div class="field full"><label for="s-name">Full name *</label><input id="s-name" name="name" autocomplete="name" required><span class="err">Please enter your name</span></div>
+            <div class="field"><label for="s-phone">Mobile number *</label><input id="s-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="err">Enter a 10-digit mobile number</span></div>
+            <div class="field"><label for="s-area">Area in {{city.name}} *</label><input id="s-area" name="area" required><span class="err">Please enter your area</span></div>
+            <div class="field full"><label for="s-type">Property type</label><select id="s-type" name="property"><option>Independent bungalow</option><option>Villa / row house</option><option>Duplex / penthouse</option><option>Apartment building</option><option>Commercial building</option><option>Factory / warehouse</option></select></div>
+          </div>
+          <button class="btn btn-dark" type="submit">Request Free Site Survey <span class="arr">→</span></button>
+        </form>
+        <div class="form-ok"><h3>Thank you!</h3><p>WhatsApp has opened with your request — just press send.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
