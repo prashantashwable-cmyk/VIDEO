@@ -5,7 +5,7 @@ The videos in `../aiec-video/` show the **older** github.io app (AIEC Elevator O
 
 | Folder / file | What it is |
 |---|---|
-| `plan/plan.html` | The video plan: build map, three layers, video system, guide scene by scene, ad scripts, fixes, decisions, specs (built by `plan/build_plan.py`) |
+| `index.html` | The video plan page: build map, three layers, video system, guide scene by scene, ads with scripts, fixes, decisions, specs. Every ad and guide chapter plays on it (built by `plan/build_plan.py` from `plan/template.html`; posters in `plan/posters/`) |
 | `ads/videos/` | Six vertical Marathi ads (1080×1920, under 60 s, −14 LUFS) + `.srt` |
 | `ads/POSTING.md` | What to post when, ready-to-paste Marathi messages, what to count |
 | `guide/` | The long Marathi guide: `aiec-guide-full.mp4` (+ `.srt`, YouTube description with chapter times) and `chapters/` (one file per chapter, for WhatsApp) |
@@ -44,7 +44,7 @@ for g in $W/rec-guide/*/; do python3 tools/frames2clips.py $g $W/clips-guide; do
 node tools/overlays_full.js script/guide.json $W/layers-guide
 python3 tools/assemble_full.py script/guide.json $W/rec-guide $W/clips-guide $W/layers-guide $W/voice-guide $W/out-guide aiec-guide
 python3 tools/build_master.py $W/master script/guide.json $W/out-guide
-# plan page (uses the finished videos' timings)
+# plan page index.html (uses the finished videos' timings)
 python3 plan/build_plan.py $W/master $W/out-ads
 ```
 

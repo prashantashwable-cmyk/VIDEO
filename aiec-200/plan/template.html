@@ -54,6 +54,11 @@ th{font-weight:600;color:var(--mute);font-size:14px}td.n{text-align:right;white-
 .ad{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:18px}
 .ad header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:8px}.ad header h3{flex:1 1 280px}
 .cta{margin-top:10px;padding:10px 14px;border-radius:12px;background:light-dark(#eef5f1,#13302a)}
+.media{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:start;margin-top:10px}
+.vid{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:var(--green);box-shadow:0 8px 22px #0b2a2233}
+.vcap{font-size:13px;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
+@media(min-width:901px){.vbox{position:sticky;top:70px}}
+@media(max-width:600px){.media{grid-template-columns:minmax(0,1fr)}.vbox{max-width:280px;width:100%;margin:0 auto}}
 .fix li{margin:0 0 12px;max-width:80ch}.fix b{color:var(--warn)}
 pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.5;white-space:pre}
 .copy{float:right;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Hind,sans-serif;cursor:pointer}
@@ -71,7 +76,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <header class="band hero"><div class="wrap">
   <p class="kick">AIEC · Marathi video plan · built from the live app on __DATE__</p>
   <h1>Six Marathi ads and a __GUIDE_MIN__-minute guide are ready, filmed only on the 68 screens that work today</h1>
-  <p>The app at aiec-200-screen-build.vercel.app is a new build, not the app your earlier videos show. So everything here was planned, scripted, voiced and recorded again from scratch. Each video only shows screens that really work, and nothing promises a feature that is not built yet.</p>
+  <p>The app at aiec-200-screen-build.vercel.app is a new build, not the app your earlier videos show. So everything here was planned, scripted, voiced and recorded again from scratch. Each video only shows screens that really work, and nothing promises a feature that is not built yet. Every video plays on this page: the ads beside their scripts, each guide chapter inside its chapter.</p>
   <div class="lantern" role="img" aria-label="Twenty floor lamps for the app's twenty modules. Floors one to four are fully lit, five to seven are lit, eight to twenty are dark. Floor thirteen is the technician app and floor eighteen the customer app.">
     <div class="lamps" id="lamps"></div>
     <div class="spans"><div class="span" style="grid-column:1/8">Filmed now: 6 ads + guide</div><div class="span dim" style="grid-column:8/21">Not built yet (screens 069–200): the next videos are filmed when these ship</div></div>
@@ -86,7 +91,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 
 <nav class="scroll" aria-label="Sections">
   <a href="#layers">Three layers</a><a href="#system">The video system</a><a href="#week">Post this week</a><a href="#guide">Guide, scene by scene</a>
-  <a href="#ads">Ad scripts</a><a href="#fix">Fix before next filming</a><a href="#decide">Your decisions</a><a href="#specs">Specs</a><a href="#update">Updating</a>
+  <a href="#ads">Ads</a><a href="#fix">Fix before next filming</a><a href="#decide">Your decisions</a><a href="#specs">Specs</a><a href="#update">Updating</a>
 </nav>
 
 <main>
@@ -120,12 +125,12 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 
 <section class="band" id="guide"><div class="wrap">
   <h2>The long guide, scene by scene</h2>
-  <p>Full-screen: the app fills the phone frame, a Marathi caption panel sits above the bottom menu, and a gold ring and tap ripple show where to look. Times are from the finished master. Each chapter is also a separate file for WhatsApp.</p>
+  <p>Full-screen: the app fills the phone frame, a Marathi caption panel sits above the bottom menu, and a gold ring and tap ripple show where to look. Times are from the finished master. The players are the chapter files, one per chapter, for WhatsApp. The full __GUIDE_MIN__-minute file for YouTube (__FULL_MB__ MB) is <code>guide/aiec-guide-full.mp4</code> in the repository, with its chapter list in <code>guide/aiec-guide-full-description.txt</code>.</p>
   <div id="chapters"></div>
 </div></section>
 
 <section class="band" id="ads"><div class="wrap">
-  <h2>Ad scripts: one role, one proof per scene, one action</h2>
+  <h2>The ads and their scripts: one role, one proof per scene, one action</h2>
   <p>Each scene shows the real screen behind its claim. The floor indicator in the corner lights one more floor per scene, like a lift going up.</p>
   <div id="adList"></div>
 </div></section>
@@ -161,17 +166,20 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <script>
 {
 const DATA = __DATA__;
+const VB = '__VBASE__';
+const player = (src, poster, label) => `<div class="vbox"><video class="vid" controls preload="none" playsinline poster="${VB}${poster}" src="${VB}${src}" aria-label="${esc(label)}"></video><div class="vcap">${esc(src.split('/').pop())}</div></div>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lamps = document.getElementById('lamps');
 lamps.innerHTML = Array.from({ length: 20 }, (_, i) => { const n = i + 1; const c = n <= 4 ? 'on' : n <= 7 ? 'half' : (n === 13 || n === 18) ? 'mark' : '';
   return `<div class="lamp ${c}" title="Module ${n}">${n}</div>`; }).join('');
 document.getElementById('sysRows').innerHTML = DATA.system.map(r => `<tr><td><b>${esc(r.v)}</b></td><td>${esc(r.who)}</td><td class="n">${esc(r.len)}</td><td>${esc(r.where)}</td><td><span class="pill ${r.ok ? 'ok' : 'wait'}">${esc(r.status)}</span></td></tr>`).join('');
 document.getElementById('weekList').innerHTML = DATA.week.map(w => `<li><b>${esc(w.day)}:</b> ${esc(w.what)}</li>`).join('');
-document.getElementById('chapters').innerHTML = DATA.guide.map((ch, i) => `<details class="ch"${i < 1 ? ' open' : ''}><summary><span class="t">${esc(ch.time)}</span><h3>भाग ${ch.num}: ${esc(ch.title)}</h3><span class="e">${esc(ch.title_en)} · ${ch.scenes.length} scenes</span></summary>
-  ${ch.scenes.map(s => `<div class="sc"><div class="k">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}</details>`).join('');
-document.getElementById('adList').innerHTML = DATA.ads.map(a => `<article class="ad"><header><h3>${esc(a.title_en)}</h3><span class="pill ${a.post_now ? 'ok' : 'wait'}">${a.post_now ? 'Post now' : 'Hold'}</span><span class="small">${esc(a.file)} · ${esc(a.len)}</span></header>
-  <p class="small">${esc(a.audience)}</p>${a.scenes.map(s => `<div class="sc"><div class="k" lang="mr">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}
-  <div class="cta" lang="mr"><b>${esc(a.cta)}</b> — ${esc(a.cta_sub)}${a.link !== '/' ? ` <span class="small">(QR opens ${esc(a.link)})</span>` : ''}</div></article>`).join('');
+document.getElementById('chapters').innerHTML = DATA.guide.map((ch, i) => `<details class="ch"${i < 1 ? ' open' : ''}><summary><span class="t">${esc(ch.time)}</span><h3>भाग ${ch.num}: ${esc(ch.title)}</h3><span class="e">${esc(ch.title_en)} · ${ch.scenes.length} scenes · ${esc(ch.len)}</span></summary>
+  <div class="media">${player('guide/chapters/' + ch.video + '.mp4', 'plan/posters/' + ch.video + '.jpg', 'Chapter ' + ch.num + ': ' + ch.title_en)}<div>${ch.scenes.map(s => `<div class="sc"><div class="k">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}</div></div></details>`).join('');
+document.getElementById('adList').innerHTML = DATA.ads.map(a => `<article class="ad"><header><h3>${esc(a.title_en)}</h3><span class="pill ${a.post_now ? 'ok' : 'wait'}">${a.post_now ? 'Post now' : 'Hold'}</span><span class="small">${esc(a.len)}</span></header>
+  <div class="media">${player('ads/videos/' + a.file, 'plan/posters/' + a.file.replace('.mp4', '.jpg'), a.title_en)}<div><p class="small">${esc(a.audience)}</p>${a.scenes.map(s => `<div class="sc"><div class="k" lang="mr">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}
+  <div class="cta" lang="mr"><b>${esc(a.cta)}</b> — ${esc(a.cta_sub)}${a.link !== '/' ? ` <span class="small">(QR opens ${esc(a.link)})</span>` : ''}</div></div></div></article>`).join('');
+document.addEventListener('play', e => { for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause(); }, true);
 document.getElementById('fixList').innerHTML = DATA.fix.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('');
 document.getElementById('decideList').innerHTML = DATA.decide.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('');
 document.getElementById('specRows').innerHTML = DATA.specs.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');

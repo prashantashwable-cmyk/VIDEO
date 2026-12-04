@@ -1,4 +1,4 @@
-"""Build plan/plan.html from the same scripts the videos are made from, plus the finished videos' timings.
+"""Build index.html (the plan page, with every video playable) from the same scripts the videos are made from, plus the finished videos' timings.
 Usage: python3 plan/build_plan.py <guide master dir (aiec-guide-chapters.json)> <ads out dir> [date]"""
 import datetime, json, os, subprocess, sys
 
@@ -86,13 +86,21 @@ commands = '\n'.join([
     '# ads: same steps with script/ads.json and tools/segments-ads.js, then assemble_ads.py (see README)',
 ])
 
+chdir = os.path.join(master_dir, 'chapters')
+full = os.path.join(master_dir, 'aiec-guide-full.mp4')
+full_mb = round(os.path.getsize(full) / 1e6) if os.path.exists(full) else 0
+def chlen(num):
+    p = os.path.join(chdir, f'aiec-guide-ch{num:02d}.mp4')
+    return mmss(dur(p)) if os.path.exists(p) else ''
 data = {'system': system, 'week': week, 'fix': fix, 'decide': decide, 'specs': specs, 'ads': ad_rows,
-        'guide': [{'num': c['num'], 'title': c['title'], 'title_en': c['title_en'], 'time': mmss(start.get(c['id'], 0)),
+        'guide': [{'num': c['num'], 'title': c['title'], 'title_en': c['title_en'], 'time': mmss(start.get(c['id'], 0)), 'video': f"aiec-guide-ch{c['num']:02d}", 'len': chlen(c['num']),
                    'scenes': [{k: s[k] for k in ('key', 'en', 'narration')} for s in c['scenes']]} for c in guide['chapters']]}
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 html = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
 html = (html.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
             .replace('__GUIDE_MIN__', str(gmin)).replace('__CHAPTERS__', str(len(guide['chapters'])))
-            .replace('__DATE__', date).replace('__COMMANDS__', esc(commands)))
-open(os.path.join(HERE, 'plan.html'), 'w', encoding='utf-8').write(html)
-print('plan.html written:', len(html) // 1024, 'KB')
+            .replace('__DATE__', date).replace('__COMMANDS__', esc(commands))
+            .replace('__FULL_MB__', str(full_mb)).replace('__VBASE__', os.environ.get('VBASE', '')))
+out = os.environ.get('PLAN_OUT', os.path.join(ROOT, 'index.html'))
+open(out, 'w', encoding='utf-8').write(html)
+print(os.path.basename(out), 'written:', len(html) // 1024, 'KB')
