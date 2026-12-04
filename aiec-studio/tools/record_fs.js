@@ -44,6 +44,18 @@ const HELPERS = (GOLD) => {
       return new RegExp(`(?<![\\u0900-\\u097F])(?:श्री\\.?\\s*)?${T}(?:जीं?|${ND})(?:\\s+${T}${ND})*(?:\\s*सर(?=ां|${ND}))?`, 'g');
     };
     DEV = mkDev();
+    // The English form is learned the same way, from the signed-in account row of the office sidebar ("Mr. First Middle Last"),
+    // so the bare forms in demo data are masked as well
+    let etoks = JSON.parse(localStorage.getItem('__ownTokEn') || '[]'), ENG = null;
+    // (full name, first + last with an optional "Jr."/"Sr.", "Mr." + first name, the first name or the surname alone)
+    const mkEng = () => { if (etoks.length !== 2) return null; const [F, L] = etoks, T = '(?:(?:Mr|Mrs|Ms)\\.?\\s+)?';
+      return new RegExp(`\\b${T}${F}(?:\\s+[A-Z][a-z]+)?\\s+${L}\\b(?:\\s+(?:Jr|Sr)\\b\\.?)?|\\b${T}${F}\\b|\\b${L}\\b`, 'g'); };
+    ENG = mkEng();
+    const learnEn = (n, v) => {
+      if (etoks.length || !n.parentElement || !n.parentElement.closest('aside')) return;
+      const m = v.trim().match(/^(?:Mr|Mrs|Ms)\.?\s+([A-Z][a-z]+)\s+[A-Z][a-z]+\s+([A-Z][a-z]+)$/);
+      if (m) { etoks = [m[1], m[2]]; localStorage.setItem('__ownTokEn', JSON.stringify(etoks)); ENG = mkEng(); }
+    };
     const learn = t => {
       const m = t && t.match(DEV_LINE); if (!m) return;
       const add = m[1].trim().split(/\s+/).flatMap(w => [w, w.replace(/ळ/g, 'ल')]);
@@ -52,9 +64,9 @@ const HELPERS = (GOLD) => {
     };
     const maskText = n => {
       let v = n.nodeValue; if (!v || !v.trim()) return;
-      learn(v);
+      learn(v); learnEn(n, v);
       let o = v.replace(PHONE, '+91 ••••• •••••');
-      if (!window.__showOwner) { o = o.replace(OWNER, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
+      if (!window.__showOwner) { o = o.replace(OWNER, 'AIEC office'); if (ENG) o = o.replace(ENG, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
       if (o !== v) n.nodeValue = o;
     };
     const maskTree = root => {
@@ -228,7 +240,7 @@ async function main() {
       try { await sc.run(A, dur); } catch (e) { console.log(`[${seg.id}/${sc.id}] action error: ${e.message.split('\n')[0]}`); }
       const left = dur - (Date.now() / 1000 - t0);
       if (left > 0) await sleep(left * 1000);
-      const leak = process.env.SHOW_OWNER ? 0 : await page.evaluate(() => { const t = JSON.parse(localStorage.getItem('__ownTok') || '[]'); return t.filter(w => document.body.innerText.includes(w)).length; }).catch(() => 0);
+      const leak = process.env.SHOW_OWNER ? 0 : await page.evaluate(() => { const t = [...JSON.parse(localStorage.getItem('__ownTok') || '[]'), ...JSON.parse(localStorage.getItem('__ownTokEn') || '[]')]; return t.filter(w => document.body.innerText.includes(w)).length; }).catch(() => 0);
       if (leak) console.log(`[${seg.id}/${sc.id}] WARNING: ${leak} owner-name word(s) still on screen`);
       markers.push({ id: sc.id, start: t0, end: Date.now() / 1000, est: dur });
     }

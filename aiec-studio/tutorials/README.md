@@ -261,7 +261,7 @@ PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-surveyor.json $W/
 export FRAME=desk
 python3 ../aiec-video/tools/voice.py script/tut-office-01.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o1 0.95
 python3 tools/qr_fs.py script/tut-office-01.json $W/layers-o1 && node tools/overlays_fs.js script/tut-office-01.json $W/layers-o1
-SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o1/durations.json node tools/record_fs.js script/tut-office-01.json $W/rec-o1
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o1/durations.json node tools/record_fs.js script/tut-office-01.json $W/rec-o1 o1
 python3 tools/frames2clips_fs.py $W/rec-o1/o1/ $W/clips-o1
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-01.json $W/clips-o1 $W/layers-o1 $W/voice-o1 $W/bed-500.wav tutorials/videos
 unset FRAME
