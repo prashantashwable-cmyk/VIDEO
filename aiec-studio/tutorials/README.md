@@ -7,11 +7,12 @@
 | 3 · Installation technician | `videos/aiec-studio-tut-t3-technician-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 5:48 | all 13 technician screens |
 | 5 · Office series, episode 1 (16:9) | `videos/aiec-studio-tut-o1-office-01-dashboard.mp4` (+ `.srt`, `.chapters.txt`) | 4:53 | Master Admin on a computer: sidebar menu, KPI cockpit (period, six numbers, a ledger, funnel to cash, bottleneck, leads), Customer Portal, Project Status Tracker |
 | 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | 7:14 | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
+| 5 · Office series, episode 3 (16:9) | `videos/aiec-studio-tut-o3-office-03-communication.mp4` (+ `.srt`, `.chapters.txt`) | about 9 min | the ten communication pages: templates, sequences, WhatsApp console, auto-dialer, SMS broadcast, AI bot settings, reply inbox, compliance and DND, stage triggers, analytics |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 and 2 are made; episodes 3 to 14 follow the plan's episode list (A3 customer communication … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 3 are made; episodes 4 to 14 follow the plan's episode list (A4 quotations and pricing … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -121,6 +122,28 @@ Leads and CRM: the nine lead pages of the sidebar, in menu order. Same desktop r
 
 Only looked at, filtered and opened: nothing was moved to another stage, re-assigned, merged, disqualified, imported or downloaded. The Kanban page's "sync conflict test" button (a developer test) is hidden.
 The app's practice import sheet has a row named after the owner; it is shown as "AIEC office", like the sidebar account (plan issue 11). The recorder learns the English name from the sidebar while recording, so it is not written in this repository either.
+
+## What office episode 3 shows (16:9)
+
+Customer communication: the ten communication pages of the sidebar, in menu order. Same desktop recording as episodes 1 and 2.
+
+1. the ten communication pages in the menu;
+2. Comm Templates: the four ready messages (welcome, quotation, payment due, handover call), the channel and stage filters;
+3. the editor: merge tokens (customer name, building, amount, floors, surveyor), the English / Hindi / Marathi versions of one message, the WhatsApp brochure PDF and its two reply buttons, the fallback words used when a detail is missing;
+4. the live preview of the message on the customer's phone, and the version history (who changed it, going back to an older version);
+5. Comm Sequences: the two sequences (one live, one paused) and the five wizard steps: trigger stage, priority and message cap; waits and templates; what to send when the customer replies or not; the sample run; the final check (not deployed);
+6. WhatsApp Console: today's message count and reply-time compliance, the chat list (building, last message, bot on or paused), a chat where staff took over from the bot, and a chat where the bot is still answering, with the template buttons;
+7. Auto-Dialer & Logs: the call queue with its three tabs, the customer's consent per number, the call panel and the four call outcomes that move the lead's stage;
+8. SMS Broadcast: choosing recipients by stage, area and lead source (DND and opted-out numbers left out), the message and its 160-character unit, reach and cost before sending, the TRAI 9 pm to 9 am rule, and the log of sent and scheduled campaigns;
+9. AI Bot Config: the bot's tone, its maximum discount, the cases always handed to a person (safety, legal, quotes over 20 lakh, angry customers), and how many chats it solved on its own;
+10. Reply Inbox: the three tabs (needs a person, handled by the bot, resolved), the channel filters, a reply with its stage and amount, assignment, quick replies and "mark resolved";
+11. Compliance & DND: customers who opted out or are on the DND list, the reason, the date and which channels are blocked, and the difference between promotional and service messages;
+12. Stage Trigger Rules: which message goes out how long after a stage change, rules on and off, and their order;
+13. Comm Analytics: reply-time compliance, WhatsApp cost, SMS volume, call connects, the 7-day message chart (with the WhatsApp outage of 10 July), cost per channel, and the best and weakest templates.
+
+Only looked at, filtered and opened: no template, sequence, rule or bot setting was saved or deployed, no message, broadcast or call was sent or started, and no chat was taken over, assigned or resolved.
+Hidden as test tools (plan issue 5): the box that fakes a customer's reply on the WhatsApp page, the bot's live test chat, the trigger simulator, the "simulate missing data" switches of the template preview, "Manual Bypass Log" and the dialer's "Switch Mode".
+The demo data uses the owner as a customer on these pages (the first WhatsApp chat, the first call in the queue, the template preview), and their surname as a building name. There the recorder shows "Demo Client" and "Demo Arcade"; where the text means the office ("Modified by", "Assign to Owner", the bot's hand-over rule, trigger rule 4, the seminar invitation), it shows "AIEC office" (plan issue 11). The segment turns this on with `ownerAs: 'Demo Client'`.
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -330,6 +353,14 @@ python3 tools/qr_fs.py script/tut-office-02.json $W/layers-o2 && node tools/over
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o2/durations.json node tools/record_fs.js script/tut-office-02.json $W/rec-o2 o2
 python3 tools/frames2clips_fs.py $W/rec-o2/o2/ $W/clips-o2
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-02.json $W/clips-o2 $W/layers-o2 $W/voice-o2 $W/bed-500.wav tutorials/videos
+
+# Office series, episode 3 (about 9 min, so it needs a longer music bed)
+python3 ../aiec-video/tools/voice.py script/tut-office-03.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o3 0.95
+python3 tools/qr_fs.py script/tut-office-03.json $W/layers-o3 && node tools/overlays_fs.js script/tut-office-03.json $W/layers-o3
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o3/durations.json node tools/record_fs.js script/tut-office-03.json $W/rec-o3 o3
+python3 tools/frames2clips_fs.py $W/rec-o3/o3/ $W/clips-o3
+python3 ../aiec-video/tools/music.py $W/bed-620.wav 620 11
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-03.json $W/clips-o3 $W/layers-o3 $W/voice-o3 $W/bed-620.wav tutorials/videos
 unset FRAME
 ```
 
