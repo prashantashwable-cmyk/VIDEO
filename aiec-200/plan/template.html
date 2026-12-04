@@ -33,7 +33,7 @@ p{margin:.4em 0 .8em;max-width:70ch}a{color:var(--gtext)}
 .spans{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(3px,.6vw,8px);margin-top:12px;font-size:14px;line-height:1.3}
 .span{border-top:3px solid var(--gold);padding-top:6px;color:#f3e2bf}.span.dim{border-color:#2f6a5a;color:#9cc0b3}
 .tags{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:#b9d3ca}.tags b{color:var(--goldL)}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
 .fig3{border-top:1px solid #ffffff33;padding-top:12px}.fig3 b{display:block;font:800 clamp(28px,4vw,44px)/1.1 Martel,serif;color:#fff;white-space:nowrap}
 .fig3 span{color:#cfe2da;font-size:15px}
 nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
@@ -56,6 +56,7 @@ th{font-weight:600;color:var(--mute);font-size:14px}td.n{text-align:right;white-
 .cta{margin-top:10px;padding:10px 14px;border-radius:12px;background:light-dark(#eef5f1,#13302a)}
 .media{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:start;margin-top:10px}
 .vid{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:var(--green);box-shadow:0 8px 22px #0b2a2233}
+.media.w{grid-template-columns:minmax(0,1fr)}.media.w .vbox{position:static;max-width:960px}.vid.w{aspect-ratio:16/9}
 .vcap{font-size:13px;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
 @media(min-width:901px){.vbox{position:sticky;top:70px}}
 @media(max-width:600px){.media{grid-template-columns:minmax(0,1fr)}.vbox{max-width:280px;width:100%;margin:0 auto}}
@@ -66,6 +67,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:12px;paddi
 .small{font-size:14px;color:var(--mute)}footer{border-top:1px solid var(--line)}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
 @media(max-width:860px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.sc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}.lamp{font-size:9px}.spans{font-size:12px}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.lamp.on{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:0 0 22px #e7b866cc}}}
@@ -75,22 +77,23 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <body>
 <header class="band hero"><div class="wrap">
   <p class="kick">AIEC · Marathi video plan · built from the live app on __DATE__</p>
-  <h1>Six Marathi ads and a __GUIDE_MIN__-minute guide are ready, filmed only on the 68 screens that work today</h1>
-  <p>The app at aiec-200-screen-build.vercel.app is a new build, not the app your earlier videos show. So everything here was planned, scripted, voiced and recorded again from scratch. Each video only shows screens that really work, and nothing promises a feature that is not built yet. Every video plays on this page: the ads beside their scripts, each guide chapter inside its chapter.</p>
+  <h1>Six Marathi ads, a __GUIDE_MIN__-minute phone guide and a __WIDE_MIN__-minute detailed 16:9 guide are ready, filmed only on the 68 screens that work today</h1>
+  <p>The app at aiec-200-screen-build.vercel.app is a new build, not the app your earlier videos show. So everything here was planned, scripted, voiced and recorded again from scratch. Each video only shows screens that really work, and nothing promises a feature that is not built yet. Every video plays on this page: the ads beside their scripts, each guide chapter inside its chapter. The detailed 16:9 guide shows the office screens in the app's real desktop layout, full screen, and walks every tab, filter, field and button.</p>
   <div class="lantern" role="img" aria-label="Twenty floor lamps for the app's twenty modules. Floors one to four are fully lit, five to seven are lit, eight to twenty are dark. Floor thirteen is the technician app and floor eighteen the customer app.">
     <div class="lamps" id="lamps"></div>
-    <div class="spans"><div class="span" style="grid-column:1/8">Filmed now: 6 ads + guide</div><div class="span dim" style="grid-column:8/21">Not built yet (screens 069–200): the next videos are filmed when these ship</div></div>
+    <div class="spans"><div class="span" style="grid-column:1/8">Filmed now: 6 ads + 2 guides</div><div class="span dim" style="grid-column:8/21">Not built yet (screens 069–200): the next videos are filmed when these ship</div></div>
     <div class="tags"><span><b>1–4</b> foundation: sign-in, command centre, analytics, lead capture (screens 001–040)</span><span><b>5–7</b> quotations, communication (041–068)</span><span><b>13</b> technician app</span><span><b>18</b> customer app</span></div>
   </div>
   <div class="figs">
     <div class="fig3"><b>6 ads</b><span>vertical 1080×1920, each under 60 s, −14 LUFS, captions burned in plus .srt</span></div>
-    <div class="fig3"><b>__CHAPTERS__ chapters</b><span>__GUIDE_MIN__-minute full-screen guide, plus one file per chapter for WhatsApp</span></div>
+    <div class="fig3"><b>__WIDE_MIN__ min</b><span>detailed 16:9 guide in __WIDE_CHAPTERS__ chapters: desktop screens full screen, phone screens beside a large caption</span></div>
+    <div class="fig3"><b>__CHAPTERS__ chapters</b><span>__GUIDE_MIN__-minute vertical phone guide, plus one file per chapter for WhatsApp</span></div>
     <div class="fig3"><b>68 / 200</b><span>screens built. The technician and customer home screens are placeholders</span></div>
   </div>
 </div></header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#layers">Three layers</a><a href="#system">The video system</a><a href="#week">Post this week</a><a href="#guide">Guide, scene by scene</a>
+  <a href="#layers">Three layers</a><a href="#system">The video system</a><a href="#week">Post this week</a><a href="#wide">Detailed 16:9 guide</a><a href="#guide">Phone guide</a>
   <a href="#ads">Ads</a><a href="#fix">Fix before next filming</a><a href="#decide">Your decisions</a><a href="#specs">Specs</a><a href="#update">Updating</a>
 </nav>
 
@@ -99,7 +102,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
   <h2>What you asked, what you need, and what you didn't know to ask</h2>
   <div class="grid3">
     <div class="box"><p class="lay">Asked</p><h3>A long how-to video, and a Marathi ad for each role</h3>
-      <p>Done. The long guide has __CHAPTERS__ chapters (__GUIDE_MIN__ min). There are six vertical ads: a brand film plus one for customers and builders, surveyors, technicians, suppliers and the office.</p></div>
+      <p>Done, twice. The detailed 16:9 guide (__WIDE_MIN__ min, __WIDE_CHAPTERS__ chapters) is for YouTube and training on a screen; the vertical phone guide (__GUIDE_MIN__ min, __CHAPTERS__ chapters) is for WhatsApp. There are six vertical ads: a brand film plus one for customers and builders, surveyors, technicians, suppliers and the office.</p></div>
     <div class="box"><p class="lay">Meant</p><h3>A video system that sells, trains and keeps up with the app</h3>
       <p>The ads sell: one role, one benefit backed by a real screen, and one action. The guide trains: every built screen, in the order people meet them. Both are rebuilt from scripts by one command, so when new screens ship you re-record instead of re-editing.</p></div>
     <div class="box"><p class="lay">Didn't know to ask</p><h3>Some things in the app would hurt the videos, or the business</h3>
@@ -123,9 +126,15 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
   </div>
 </div></section>
 
+<section class="band" id="wide"><div class="wrap">
+  <h2>The detailed 16:9 guide, chapter by chapter</h2>
+  <p>Landscape 1920×1080, for YouTube, a laptop or a projector in a training room. The office chapters are filmed in the app's own desktop layout, with its left menu, and fill the whole frame; the caption sits over the page and moves to the top whenever the highlighted item is at the bottom. The surveyor and joining chapters show the phone screen beside a large Marathi caption. __WIDE_SCENES__ scenes: every tab, filter, field, dialog and button that works today. Times are from the finished master. The players are the chapter files (each under 16 MB, so they also go on WhatsApp). The full __WIDE_MIN__-minute file (__WIDE_MB__ MB) is <code>guide-wide/aiec-guide-wide-full.mp4</code> in the repository, with its YouTube description and chapter times in <code>guide-wide/aiec-guide-wide-full-description.txt</code>.</p>
+  <div id="wideChapters"></div>
+</div></section>
+
 <section class="band" id="guide"><div class="wrap">
-  <h2>The long guide, scene by scene</h2>
-  <p>Full-screen: the app fills the phone frame, a Marathi caption panel sits above the bottom menu, and a gold ring and tap ripple show where to look. Times are from the finished master. The players are the chapter files, one per chapter, for WhatsApp. The full __GUIDE_MIN__-minute file for YouTube (__FULL_MB__ MB) is <code>guide/aiec-guide-full.mp4</code> in the repository, with its chapter list in <code>guide/aiec-guide-full-description.txt</code>.</p>
+  <h2>The vertical phone guide, scene by scene</h2>
+  <p>Full-screen on a phone: the app fills the phone frame, a Marathi caption panel sits above the bottom menu, and a gold ring and tap ripple show where to look. Times are from the finished master. The players are the chapter files, one per chapter, for WhatsApp. The full __GUIDE_MIN__-minute file for YouTube (__FULL_MB__ MB) is <code>guide/aiec-guide-full.mp4</code> in the repository, with its chapter list in <code>guide/aiec-guide-full-description.txt</code>.</p>
   <div id="chapters"></div>
 </div></section>
 
@@ -148,7 +157,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 
 <section class="band" id="specs"><div class="wrap">
   <h2>Specs</h2>
-  <table class="stack"><thead><tr><th>Item</th><th>Ads</th><th>Guide</th></tr></thead><tbody id="specRows"></tbody></table>
+  <table class="stack"><thead><tr><th>Item</th><th>Ads</th><th>Phone guide</th><th>Detailed 16:9 guide</th></tr></thead><tbody id="specRows"></tbody></table>
 </div></section>
 
 <section class="band" id="update"><div class="wrap">
@@ -160,7 +169,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 </main>
 
 <footer class="band small"><div class="wrap">
-  <p>Marathi AI voice: SYSPIN project, IISc Bangalore, “tts_vits_coquiai_MarathiFemale” (CC BY 4.0). Put this credit line in every video description. Fonts: Martel and Hind (SIL OFL). The background music is original, generated in code. All screens are from the app's demo mode (sample data, no real money). In the recordings, the demo admin account's personal name is shown as “प्रशासक”.</p>
+  <p>Marathi AI voice: SYSPIN project, IISc Bangalore, “tts_vits_coquiai_MarathiFemale” (CC BY 4.0). Put this credit line in every video description. Fonts: Martel and Hind (SIL OFL). The background music is original, generated in code. All screens are from the app's demo mode (sample data, no real money). In the recordings, the demo admin account's personal name is shown as “प्रशासक” and its phone number as a neutral number.</p>
 </div></footer>
 
 <script>
@@ -176,13 +185,16 @@ document.getElementById('sysRows').innerHTML = DATA.system.map(r => `<tr><td><b>
 document.getElementById('weekList').innerHTML = DATA.week.map(w => `<li><b>${esc(w.day)}:</b> ${esc(w.what)}</li>`).join('');
 document.getElementById('chapters').innerHTML = DATA.guide.map((ch, i) => `<details class="ch"${i < 1 ? ' open' : ''}><summary><span class="t">${esc(ch.time)}</span><h3>भाग ${ch.num}: ${esc(ch.title)}</h3><span class="e">${esc(ch.title_en)} · ${ch.scenes.length} scenes · ${esc(ch.len)}</span></summary>
   <div class="media">${player('guide/chapters/' + ch.video + '.mp4', 'plan/posters/' + ch.video + '.jpg', 'Chapter ' + ch.num + ': ' + ch.title_en)}<div>${ch.scenes.map(s => `<div class="sc"><div class="k">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}</div></div></details>`).join('');
+const playerW = (src, poster, label) => player(src, poster, label).replace('class="vid"', 'class="vid w"');
+document.getElementById('wideChapters').innerHTML = DATA.wide.map((ch, i) => `<details class="ch"${i < 1 ? ' open' : ''}><summary><span class="t">${esc(ch.time)}</span><h3>भाग ${ch.num}: ${esc(ch.title)}</h3><span class="e">${esc(ch.title_en)} · ${ch.view === 'desk' ? 'desktop' : 'phone'} · ${ch.scenes.length} scenes · ${esc(ch.len)}</span></summary>
+  <div class="media w">${playerW('guide-wide/chapters/' + ch.video + '.mp4', 'plan/posters/' + ch.video + '.jpg', 'Chapter ' + ch.num + ': ' + ch.title_en)}<div>${ch.scenes.map(s => `<div class="sc"><div class="k">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}</div></div></details>`).join('');
 document.getElementById('adList').innerHTML = DATA.ads.map(a => `<article class="ad"><header><h3>${esc(a.title_en)}</h3><span class="pill ${a.post_now ? 'ok' : 'wait'}">${a.post_now ? 'Post now' : 'Hold'}</span><span class="small">${esc(a.len)}</span></header>
   <div class="media">${player('ads/videos/' + a.file, 'plan/posters/' + a.file.replace('.mp4', '.jpg'), a.title_en)}<div><p class="small">${esc(a.audience)}</p>${a.scenes.map(s => `<div class="sc"><div class="k" lang="mr">${esc(s.key)}</div><div><div class="en">${esc(s.en)}</div><div class="mr" lang="mr">${esc(s.narration)}</div></div></div>`).join('')}
   <div class="cta" lang="mr"><b>${esc(a.cta)}</b> — ${esc(a.cta_sub)}${a.link !== '/' ? ` <span class="small">(QR opens ${esc(a.link)})</span>` : ''}</div></div></div></article>`).join('');
 document.addEventListener('play', e => { for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause(); }, true);
 document.getElementById('fixList').innerHTML = DATA.fix.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('');
 document.getElementById('decideList').innerHTML = DATA.decide.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('');
-document.getElementById('specRows').innerHTML = DATA.specs.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+document.getElementById('specRows').innerHTML = DATA.specs.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
 const btn = document.getElementById('copyBtn');
 btn.addEventListener('click', () => { navigator.clipboard.writeText(document.getElementById('cmds').textContent).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1500); }, () => { btn.textContent = 'Select and copy'; }); });
 }
