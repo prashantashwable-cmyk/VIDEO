@@ -186,7 +186,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   let renewed = false; // a pre-filled expiry date was replaced (licence renewal)
   let lessons = ''; // training: the lessons just shown; a quiz answer is the option that best matches them
   const words = t => (t.match(/[\u0900-\u097F]{3,}/g) || []);
-  const PREFER = { hold_request: /होय, होल्डवर ठेवा/, complete_handover: /हस्तांतरण पूर्ण करा/, rate_crew: /उत्तम/, rate_work: /उत्तम/ };
+  const PREFER = { send_quote: /व्हॉट्सॲप/, hold_request: /होय, होल्डवर ठेवा/, complete_handover: /हस्तांतरण पूर्ण करा/, rate_crew: /उत्तम/, rate_work: /उत्तम/ };
   // a task done on a page (no wizard) whose own button must be there: without it the task is not ready yet (the
   // handover is completed only once the lift licence is recorded), so it is tried again in a later round
   const REQUIRE = { complete_handover: /हस्तांतरण पूर्ण करा/ };
@@ -210,7 +210,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   }
   let curK = null;   // the app's key of the task being done (PICK)
   async function choose(avoid) { // pick the first sensible option on the step
-    const btns = await page.locator('main button:visible').all(); const cands = [];
+    const btns = await page.locator('main button:visible').all(); let cands = [];
     for (const b of btns) { const t = norm(await b.innerText().catch(() => '')); if (!t || UTIL.test(t) || avoid.has(t) || /^[−+-]$/.test(t)) continue;   // a counter's − / + is not an answer
       // a finished or locked checklist row (a signature already given, a stage not open yet) is a status line, not an answer
       if (await b.evaluate(e => e.classList.contains('cl-item') && (e.classList.contains('done') || e.classList.contains('lock') || e.getAttribute('aria-disabled') === 'true')).catch(() => false)) continue;
@@ -218,11 +218,14 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
       // the option's own name (first line with words), without its explanation line underneath
       const label = norm(((await b.innerText().catch(() => '')).split('\n').map(norm).filter(l => /[\u0900-\u097FA-Za-z]/.test(l))[0]) || t);
       if (avoid.has(label)) continue;
-      cands.push({ b, t, label, on, good: /✅|👍|हो\b|होय|मंजूर|मान्य|स्वीकार|पूर्ण|ठीक|बरोबर/.test(t), bad: BAD.test(t) }); }
+      // a button that opens another page (the quotation PDF, a project, a chat) leaves the task: used only when nothing else is on the step
+      const leave = await b.evaluate(e => /^(open(Doc|DocP|DocV|Drawings|Project|ProjectTab|Chat)|print|waOpen)$/.test(e.dataset.a || '')).catch(() => false);
+      cands.push({ b, t, label, on, leave, good: /✅|👍|हो\b|होय|मंजूर|मान्य|स्वीकार|पूर्ण|ठीक|बरोबर/.test(t), bad: BAD.test(t) }); }
     const pre = cands.find(c => c.on); if (pre) return 'preset:' + pre.label;
     // a decision whose right answer is plain from the case on screen, though its words look like a problem answer:
     // the customer asked to stop for a 3-day family function at the building, so the hold is approved
     const want = PREFER[curK] && cands.find(c => PREFER[curK].test(c.t)); if (want) { await click(want.b, 700); return want.label; }
+    { const stay = cands.filter(c => !c.leave); if (stay.length) cands = stay; }
     if (lessons && cands.length >= 2 && cands.every(c => /^\W/.test(c.t))) { // quiz: most words shared with the lessons wins
       const L = new Set(words(lessons)); const sc = c => words(c.t).filter(w => L.has(w)).length / Math.sqrt(words(c.t).length || 1);
       const best = cands.filter(c => !UTIL.test(c.t)).sort((a, b) => sc(b) - sc(a))[0];
