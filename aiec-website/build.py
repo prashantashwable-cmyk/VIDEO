@@ -50,6 +50,14 @@ def esc(v):
     return html.escape(str(v), quote=True)
 
 
+def slugify(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def city_file(name):
+    return f"home-lift-{slugify(name)}.html"
+
+
 # ---------------------------------------------------------------- blocks
 
 def block_nav(cfg, page):
@@ -77,7 +85,7 @@ def block_cities_footer(cfg, page):
     cities = cfg.get("cities") or []
     if not cities:
         return '<li>Service across India — ask us about your city</li>'
-    return "\n".join(f"<li>{esc(c)}</li>" for c in cities)
+    return "\n".join(f'<li><a href="{city_file(c)}">Home lifts in {esc(c)}</a></li>' for c in cities)
 
 
 def block_cities_options(cfg, page):
@@ -89,7 +97,7 @@ def block_cities_options(cfg, page):
 def block_cities_grid(cfg, page):
     cities = cfg.get("cities") or []
     return "\n".join(
-        f'<div class="city reveal">{icon_svg("pin")}<span>{esc(c)}</span></div>' for c in cities
+        f'<a class="city reveal" href="{city_file(c)}">{icon_svg("pin")}<span>{esc(c)}</span></a>' for c in cities
     )
 
 
@@ -226,20 +234,29 @@ def build():
 
     layout = (SRC / "partials" / "layout.html").read_text(encoding="utf-8")
     pages = []
-    for f in sorted((SRC / "pages").glob("*.html")):
-        raw = f.read_text(encoding="utf-8")
+
+    def build_page(raw, name, page_cfg):
         m = re.match(r"<!--meta\s+(\{.*?\})\s*-->\s*", raw, re.S)
         if not m:
-            raise ValueError(f"{f.name}: first line must be <!--meta {{...}} -->")
+            raise ValueError(f"{name}: first line must be <!--meta {{...}} -->")
         page = json.loads(m.group(1))
-        page["file"] = f.name
+        page["file"] = name
         page.setdefault("nav", "")
-        page["canonical"] = cfg["site_url"].rstrip("/") + "/" + ("" if f.name == "index.html" else f.name)
+        page["canonical"] = cfg["site_url"].rstrip("/") + "/" + ("" if name == "index.html" else name)
         body = raw[m.end():]
-        out = render(layout.replace("{{content}}", body), cfg, page)
-        (OUT / f.name).write_text(out, encoding="utf-8")
+        out = render(layout.replace("{{content}}", body), page_cfg, page)
+        (OUT / name).write_text(out, encoding="utf-8")
         pages.append(page)
-        print(f"  built {f.name}")
+        print(f"  built {name}")
+
+    for f in sorted((SRC / "pages").glob("*.html")):
+        build_page(f.read_text(encoding="utf-8"), f.name, cfg)
+
+    # one landing page per service city listed in config.json
+    city_tpl = (SRC / "templates" / "city.html").read_text(encoding="utf-8")
+    for c in cfg.get("cities") or []:
+        raw = city_tpl.replace("{city}", json.dumps(c, ensure_ascii=False)[1:-1])
+        build_page(raw, city_file(c), dict(cfg, city={"name": c, "slug": slugify(c)}))
 
     base = cfg["site_url"].rstrip("/")
     urls = "\n".join(f"  <url><loc>{esc(p['canonical'])}</loc></url>" for p in pages if p["file"] != "404.html")

@@ -15,6 +15,8 @@ All text, the logo and the illustrations here are original, in AIEC's own graphi
 | `about.html` | Vision & mission, who we are, services, values, optional leadership block |
 | `products.html` | MRL, traction (MR), hydraulic, glass capsule, external structure, goods and car lifts with specs; cabin & door options |
 | `external-structure.html` | External steel-and-glass lift towers for existing homes |
+| `home-lifts.html` | Home lift guide: who it helps, lift types compared, site-survey checks, price factors |
+| `home-lift-<city>.html` | One local landing page per city in `config.json` → `cities` (created automatically; none until you add cities) |
 | `safety-amc.html` | Safety systems and the Basic / Standard / Comprehensive AMC plans |
 | `gallery.html` | Cabin finishes, door systems and lift types, with filters and a zoom view |
 | `career.html` | Roles you hire for and an application form |
@@ -42,7 +44,7 @@ python3 build.py        # writes site/
 | `site_url` | Your domain, e.g. `https://www.aiec.in` | `https://www.example.in` |
 | `company.established` | Year founded (optional) | empty |
 | `stats` | The four numbers under the hero. Replace them with real facts, such as lifts installed, years in business and cities served | service commitments |
-| `cities` | Cities you serve, e.g. `["Pune", "Mumbai", "Nashik"]`. Fills the footer, the Contact page grid and the form lists | empty |
+| `cities` | Cities you serve, e.g. `["Pune", "Mumbai", "Nashik"]`. Creates a landing page for each city (good for Google searches like "home lift in Pune") and links them from the footer and Contact page | empty |
 | `leader` | Director name, title and a short quote, shown on About | empty (hidden) |
 | `testimonials` | Real customer reviews: `[{"text": "...", "name": "...", "detail": "G+2 bungalow", "city": "Pune"}]`. The section appears only when this has entries | empty (hidden) |
 | `social` | Facebook / Instagram / YouTube / LinkedIn URLs | empty (hidden) |
@@ -60,6 +62,7 @@ your workshop (About page) and your team (Career page).
 ## Editing pages
 
 * Page content: `src/pages/*.html`
+* City landing page layout: `src/templates/city.html` (`{{city.name}}` is replaced by each city)
 * Header / footer / logo: `src/partials/`
 * Colours, fonts, layout: `src/assets/css/style.css` (colour variables at the top)
 * Behaviour (menu, calculator, forms, gallery): `src/assets/js/main.js`
