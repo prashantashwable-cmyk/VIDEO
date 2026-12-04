@@ -1,0 +1,99 @@
+<!--meta {"title": "About Us | All India Elevator Company", "description": "Meet All India Elevator Company: lift design, manufacturing, installation, modernisation and AMC service for homes, apartments, hospitals and industry.", "nav": "about"} -->
+<section class="page-hero">
+  <div class="container">
+    <span class="pill">About {{company.short}}</span>
+    <h1>Building Lifts People Trust Every Day</h1>
+    <p class="lead">{{company.name}} plans, installs and maintains lifts for homes, housing societies, hospitals and businesses, with one team responsible from the first survey to every service visit after.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container vm">
+    <div class="card reveal">
+      <span class="eyebrow">Our vision</span>
+      <h3>Every Building Within Reach</h3>
+      <p>A lift should never be a luxury that only big buildings can have. We want every family, elder and business in India to move between floors safely and with dignity.</p>
+    </div>
+    <div class="card card-dark reveal">
+      <span class="eyebrow">Our mission</span>
+      <h3>Safe Engineering, Honest Service</h3>
+      <p>Design each lift to the site rather than the catalogue, follow Indian safety codes without shortcuts, quote clearly in writing, and answer the phone when a customer needs us.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2>One Team, Start to Finish</h2>
+      <p>Most lift problems start when sales, installation and service are handled by different people who never talk to each other. At {{company.short}} the same team surveys your site, prepares the layout, supervises fabrication, installs and tests the lift, and then looks after it under AMC.</p>
+      <p>Our engineers and technicians work across passenger lifts, home lifts, hydraulic systems, external glass structures and goods lifts. We also modernise and take over maintenance of lifts from other makers.</p>
+      <ul class="checks">
+        <li>Site survey and shaft layout drawings</li>
+        <li>Cabin, door and frame fabrication to your size</li>
+        <li>Installation, testing and handover documentation</li>
+        <li>AMC, breakdown support and modernisation</li>
+      </ul>
+    </div>
+    <div class="art reveal"><img src="assets/img/workshop.svg" width="800" height="600" loading="lazy" alt="Illustration of a lift fabrication workshop with a cabin, laser cutter and guide rails"></div>
+  </div>
+</section>
+
+<!--if:leader.name-->
+<section class="section-tight">
+  <div class="container">
+    <div class="leader dark grid-bg reveal">
+      <span class="pill">Leadership</span>
+      <h2 style="margin-bottom:4px">{{leader.name}}</h2>
+      <p class="gold" style="font-weight:700">{{leader.title}} — {{company.name}}</p>
+      <blockquote>“{{leader.quote}}”</blockquote>
+      <a class="btn btn-outline-light" href="contact.html">Contact Our Office <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+<!--endif:leader.name-->
+
+<section class="section-sand">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Complete Lift Services</h2>
+    </div>
+    <div class="card-grid cols-4">
+      <div class="card card-hover reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 3v18M9 9l1.5-2L12 9M12 15l1.5 2 1.5-2"/></svg></span><h3>New Installations</h3><p>Home, passenger, hospital, goods and car lifts designed around your building.</p></div>
+      <div class="card card-hover reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><h3>Modernisation</h3><p>New controllers, VVVF drives, automatic doors, ARD and cabin makeovers for old lifts.</p></div>
+      <div class="card card-hover reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2 2 4-4"/></svg></span><h3>AMC Service</h3><p>Planned maintenance visits with checklists, logbooks and safety reports.</p></div>
+      <div class="card card-hover reveal"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/></svg></span><h3>Breakdown Repairs</h3><p>Fast response for stuck lifts, door faults and controller problems — any make.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our values</span>
+      <h2>What You Can Expect From Us</h2>
+    </div>
+    <div class="card-grid cols-3">
+      <div class="card card-soft reveal"><h3>Safety Without Shortcuts</h3><p>ARD, door interlocks, overspeed governor and light curtains are standard — never optional extras.</p></div>
+      <div class="card card-soft reveal"><h3>Clear Written Quotes</h3><p>Every proposal lists the specification, civil work, timeline and payment stages, so there are no surprises.</p></div>
+      <div class="card card-soft reveal"><h3>Answer the Phone</h3><p>Our service desk keeps a record of every lift we look after and responds to breakdowns around the clock.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-bottom:96px">
+  <div class="container">
+    <div class="cta-band dark grid-bg reveal">
+      <div>
+        <h2>Planning a Lift?</h2>
+        <p class="lead">Tell us about your building and we will arrange a free site survey.</p>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end">
+        <a class="btn btn-gold" href="enquiry.html">Get Free Quote <span class="arr">→</span></a>
+        <a class="btn btn-outline-light" href="tel:{{contact.phone_tel}}">Call {{contact.phone_display}}</a>
+      </div>
+    </div>
+  </div>
+</section>
