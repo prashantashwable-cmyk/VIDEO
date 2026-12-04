@@ -46,11 +46,11 @@ fix = [
     {'t': 'The technician and customer homes show developer notes', 'd': 'They say the module\'s “prompt files are not in this folder”. Replace them with a plain “coming soon” screen before any technician or customer opens the app. The guide does not film them.'},
     {'t': 'That placeholder text is also out of date', 'd': 'It says only screens 001–040 exist, but quotations and communication (to screen 068) are built.'},
     {'t': 'Sign-up forms may not reach you', 'd': 'The technician, supplier and surveyor forms work on screen. Check that a submitted form actually arrives at the office. This is why the technician and supplier ads are on hold.'},
-    {'t': 'Demo figures that contradict each other on camera', 'd': 'Surveyor “My leads” shows 6 reported, 1 converted, yet a 100% conversion rate. The admin home says booked revenue is “not known yet”, Revenue shows ₹0, but Cash flow shows ₹27.12L received. A technician shows “504 h on site” (checked in 13 Nov, never checked out). The guide films these screens without pointing at those figures.'},
+    {'t': 'Demo figures that contradict each other on camera', 'd': 'Surveyor “My leads” shows 6 reported, 1 converted, yet a 100% conversion rate. The admin home says booked revenue is “not known yet”, Revenue shows ₹0, but Cash flow shows ₹27.12L received. A technician shows “504 h on site” (checked in 13 Nov, never checked out). The surveyor and technician chapters do not point at those figures, but chapter 8 shows the Revenue page’s ₹0 cards right before ₹27.12L on Cash flow. Fix the demo data, then re-record chapters 3, 4 and 8 with one command (see Update commands).'},
     {'t': 'Demo times follow the viewer\'s clock', 'd': 'Opened at night, the surveyor\'s follow-ups read 5:00 AM and 7:00 AM. Demo records are placed hours before “now”, so even at 10:05 AM the call log lists calls at 2:05 AM and 5:05 AM. The recordings fix the clock at 10:05 AM, 4 Dec 2026, and the guide does not point at those times. Anchor demo times to working hours (9 AM–7 PM).'},
     {'t': 'The demo admin account uses the owner\'s real name', 'd': 'It appears in the WhatsApp console, activity feed and discount requests. The recorder shows it as “प्रशासक”, but anyone opening the demo sees the real name. Use a neutral demo name.'},
     {'t': 'Customer sign-up opens on an existing account', 'd': '/onboarding/customer goes straight to “you already have an account” for a demo customer, so a fresh customer sign-up cannot be shown.'},
-    {'t': 'Some demo text stays in English in Marathi mode', 'd': 'Follow-up tasks (“Share revised timeline after client asked for delay”), automation entries and checklist notes are stored in English, so they show in English on Marathi screens. The guide films them as they are. Translate the demo records, or store them in all three languages.'},
+    {'t': 'Some demo text stays in English in Marathi mode', 'd': 'Follow-up tasks (“Share revised timeline after client asked for delay”), automation entries and checklist notes are stored in English, so they show in English on Marathi screens. The custom report preview lists raw stage keys (captured, site_visit, negotiation) instead of stage names. The guide films them as they are. Translate the demo records, or store them in all three languages.'},
     {'t': 'Eight items in the admin bottom menu', 'd': 'On a phone the labels are tiny. The videos zoom in, but staff will squint.'},
 ]
 decide = [
@@ -79,6 +79,10 @@ commands = '\n'.join([
     'node tools/overlays_full.js script/guide.json $W/layers-guide',
     'python3 tools/assemble_full.py script/guide.json $W/rec-guide $W/clips-guide $W/layers-guide $W/voice-guide $W/out-guide aiec-guide',
     'python3 tools/build_master.py $W/master script/guide.json $W/out-guide',
+    '# after an app or demo-data fix, re-record only the affected segments, then repeat step 3',
+    '# segments: G0 = ch 0, G1a+G1b = ch 1, G2 = ch 2-3, G4..G9 = ch 4..9, G10a = ch 10',
+    'SEGMENTS=tools/segments-guide.js DURATIONS=$W/voice-guide/durations.json node tools/record.js script/guide.json $W/rec-guide G2 G4 G8',
+    'for g in G2 G4 G8; do python3 tools/frames2clips.py $W/rec-guide/$g $W/clips-guide; done',
     '# ads: same steps with script/ads.json and tools/segments-ads.js, then assemble_ads.py (see README)',
 ])
 
