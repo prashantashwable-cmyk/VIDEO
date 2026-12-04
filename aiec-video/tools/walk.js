@@ -14,6 +14,11 @@ const GEO = process.env.GEO ? (([a, b]) => ({ latitude: +a, longitude: +b }))(pr
 const DUR = durPath && fs.existsSync(durPath) ? JSON.parse(fs.readFileSync(durPath, 'utf8')) : {};
 fs.mkdirSync(path.join(outDir, 'frames'), { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// RESUME=1: a long relay goes on from its last checkpoint (the machine restarted): the Practice data, the recording so far
+// and what was already shown are saved after every logged task and every person's turn
+const CK = path.join(outDir, 'ckpt.json'), KVF = path.join(outDir, 'kv.json');
+const RES = process.env.RESUME && fs.existsSync(CK) && fs.existsSync(KVF) ? JSON.parse(fs.readFileSync(CK, 'utf8')) : null;
+const writeAtomic = (f, s) => { fs.writeFileSync(f + '.tmp', s); fs.renameSync(f + '.tmp', f); };
 const norm = s => (s || '').replace(/\s+/g, ' ').trim();
 // an installation stage opened straight from the plan ("12 पैकी टप्पा 6") is the same task type as "इन्स्टॉलेशनच्या पायऱ्या करा"
 const tkeyOf = t => (/पैकी टप्पा/.test(t) ? 'इन्स्टॉलेशनच्या पायऱ्या करा' : t).replace(/AIEC-P\d+|\b(Mr|Mrs|Ms)\.\s*\S+/g, ' ').replace(/[^\u0900-\u097FA-Za-z ]/g, ' ').replace(/माझी|माझे|माझ्यासाठी/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
@@ -33,6 +38,13 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   page.on('dialog', d => d.accept().catch(() => {}));
   await page.goto(APP, { waitUntil: 'networkidle', timeout: 60000 });
   await page.getByText('सराव मोड').first().waitFor({ timeout: 20000 }); await sleep(900);
+  if (RES) {   // put the saved Practice data back, then open Practice mode as usual: it is not seeded again
+    const kv = JSON.parse(fs.readFileSync(KVF, 'utf8'));
+    // the settings come back with the start screen's mode, so Practice mode is opened the usual way
+    await page.evaluate(async kv => { for (const [k, v] of kv) await KV.set(k, k === 'settings' && v ? Object.assign({}, v, { mode: 'real' }) : v); }, kv);
+    await page.reload({ waitUntil: 'networkidle', timeout: 60000 });
+    await page.getByText('सराव मोड').first().waitFor({ timeout: 20000 }); await sleep(900);
+    console.log(`resumed: round ${RES.r + 1}, person ${RES.k + 1}, ${RES.n} tasks so far, ${kv.length} saved keys`); }
   await page.getByText('सराव मोड').first().click(); await sleep(900);
   // relay: who="A|B|C" signs in as each person in turn (Practice data is seeded once, so every step one person does
   // moves the project on for the next); ROUNDS=n repeats the circle
@@ -50,7 +62,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     for (let i = 0; i < 4; i++) await page.getByRole('button', { name: '1', exact: true }).click();
     await sleep(1300);
     for (const n of [/मला मान्य आहे/, /वगळा/, /समजले/, /नको, धन्यवाद/]) await page.getByRole('button', { name: n }).first().click({ timeout: 900 }).catch(() => {}); };
-  await login(people[0]);
+  let loggedAs = people[RES ? Math.min(RES.k, people.length - 1) : 0]; await login(loggedAs);
   // privacy: show the owner's personal name as HEAD QUARTER (read from the app, never stored)
   await page.evaluate(() => { const fix = () => { try { const me = App.me; if (!me || me.role !== 'owner') return;
     const real = me.realName || (typeof APP_OWNER !== 'undefined' ? APP_OWNER : ''); if (!real || 'HEAD QUARTER'.includes(real) || real.length < 3) return;
@@ -58,7 +70,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     new MutationObserver(fix).observe(document.body, { childList: true, subtree: true, characterData: true }); fix(); });
 
   // recording
-  const frames = [], marks = [], focus = [];
+  const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(outDir, f), 'utf8')); } catch (e) { return d; } };
+  const frames = RES ? readJ('frames.json', []) : [], marks = [], focus = RES ? readJ('focus.json', []) : [];
   let cdp = null;
   if (REC) {
     cdp = await ctx.newCDPSession(page);
@@ -246,8 +259,8 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const nextBtn = () => page.locator('[data-a=wizNext]');
   const finishBtn = () => page.locator('main button:visible').filter({ hasText: /जतन करा|सेव्ह|पूर्ण करा|सबमिट|पाठवा|सही करा|मंजूर करा|नोंदवा$/ }).filter({ hasNotText: BAD });
 
-  const log = { who, tasks: [] };
-  const seen = new Set();
+  const log = { who, tasks: RES ? readJ('walk.json', { tasks: [] }).tasks.slice(0, RES.n) : [] };
+  const seen = new Set(RES ? RES.seen : []);
   // a task type is covered when its key, or a covered key of 6+ letters inside it, was seen ("प्रोफाइल" covers "तुमची प्रोफाइल भरा")
   const covered = k => seen.has('T:' + k) || [...seen].some(x => x.startsWith('T:') && x.length >= 8 && x !== 'T:प्रशिक्षण' && k.includes(x.slice(2)));   // every training module is its own task
   // SEEN=titles.json: task types that already have a video are still done (the project must move on), quickly and unlogged
@@ -268,7 +281,18 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   const appTasks = () => page.evaluate(() => (App.tasks || []).map((n, i) => ({ i, k: n.k, pid: n.pid || '', label: t('tk_' + n.k) }))).catch(() => []);
   // a task type is the app's own key (n.k): one screen title can carry another task's name (a "stuck work" follow-up is
   // titled after the stuck task), and one type can have two titles. The SEEN titles are turned into keys with the app's task names.
-  const covK = new Set(), doneK = new Set(), stuckK = {};
+  const covK = new Set(), doneK = new Set(RES ? RES.doneK : []), stuckK = RES ? RES.stuckK : {};
+  // checkpoint: the app's own data (flushed first), then the walker's; the checkpoint file is written last, so a restart
+  // mid-save resumes from the one before
+  let pos = { r: 0, k: 0, n0: 0, dry: 0 };
+  const checkpoint = async over => {
+    const kv = await page.evaluate(async () => { await saveAll(); const out = [];
+      for (const k of await KV.keys('p:')) if (k !== 'p:snap') out.push([k, await KV.get(k)]);
+      out.push(['settings', await KV.get('settings')]); return out; }).catch(() => null);   // the phone's own id and event counter: the same phone after a restart
+    if (!kv) return;
+    writeAtomic(KVF, JSON.stringify(kv)); writeAtomic(path.join(outDir, 'walk.json'), JSON.stringify(log, null, 1));
+    if (REC) { writeAtomic(path.join(outDir, 'frames.json'), JSON.stringify(frames)); writeAtomic(path.join(outDir, 'focus.json'), JSON.stringify(focus)); }
+    writeAtomic(CK, JSON.stringify(Object.assign({}, pos, over || {}, { n: log.tasks.length, seen: [...seen], doneK: [...doneK], stuckK }))); };
   if (PICK && process.env.SEEN && fs.existsSync(process.env.SEEN)) {
     const lab = await page.evaluate(() => Object.fromEntries(Object.keys(L).filter(k => k.startsWith('tk_')).map(k => [k.slice(3), t(k)]))).catch(() => ({}));
     for (const tt of JSON.parse(fs.readFileSync(process.env.SEEN, 'utf8'))) for (const [k, v] of Object.entries(lab)) if (v && tt.includes(v)) covK.add(k);
@@ -410,19 +434,20 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     // finish; after two stuck tries the type is given up
     if (!(PICK && task.result === 'stuck') || (stuckK[pick.k] = (stuckK[pick.k] || 0) + 1) >= 2) { seen.add('T:' + tkey); if (pick) doneK.add(pick.k); }
     log.tasks.push(task); if (task.result !== 'stuck') ti++;
-    fs.writeFileSync(path.join(outDir, 'walk.json'), JSON.stringify(log, null, 1));   // kept after every task: a long relay can be read while it runs
-    if (REC) { fs.writeFileSync(path.join(outDir, 'frames.json'), JSON.stringify(frames)); fs.writeFileSync(path.join(outDir, 'focus.json'), JSON.stringify(focus)); }   // and cut into videos if it is stopped
+    await checkpoint();   // kept after every task: a long relay can be read while it runs, cut into videos if it is stopped, or resumed
     console.log(`task ${log.tasks.length}: ${people.length > 1 ? person + ' · ' : ''}${task.title.slice(0, 60)} — ${task.steps.length} steps, ${task.result}`);
     if (task.result === 'stuck') { await page.locator('button').filter({ hasText: '←' }).first().click({ timeout: 2000 }).catch(() => {}); await sleep(800); }
   }
   }
-  const ROUNDS = +(process.env.ROUNDS || 1); let dry = 0;
-  for (let r = 0; r < ROUNDS; r++) {
-    const n0 = log.tasks.length;
-    for (let k = 0; k < people.length; k++) {
-      if (r > 0 || k > 0) { await goHome(); await logout(); await login(people[k]); }
+  const ROUNDS = +(process.env.ROUNDS || 1); let dry = RES ? RES.dry : 0, first = true;
+  for (let r = RES ? RES.r : 0; r < ROUNDS; r++) {
+    const n0 = RES && r === RES.r ? RES.n0 : log.tasks.length;
+    for (let k = RES && r === RES.r ? RES.k : 0; k < people.length; k++) {
+      if (!first || loggedAs !== people[k]) { await goHome(); await logout(); await login(people[k]); loggedAs = people[k]; } first = false;
       if (people.length > 1) console.log(`--- round ${r + 1}: ${people[k]}`);
+      pos = { r, k, n0, dry };
       await runPerson(people[k]);
+      await checkpoint({ k: k + 1 });   // this person's turn is over: a restart goes on with the next one
     }
     // a round with nothing new may still have moved projects on (PICK does the pending work): stop after two such rounds
     if (people.length > 1 && log.tasks.length === n0 && (!PICK || ++dry >= 2)) { console.log('nothing new in a whole round: done'); break; }

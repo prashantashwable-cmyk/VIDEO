@@ -6,6 +6,8 @@
 # Then each person's new tasks are cut from the one recording into their own videos: part 2, and part 3… when they run past ~5 minutes.
 # Usage: tools/relay.sh <workDir>                 ROUNDS=6 by default (stops after two rounds with nothing new)
 #        SKIPWALK=1 tools/relay.sh <workDir>      rebuild the videos from the existing relay recording
+#        RESUME=1 tools/relay.sh <workDir>        the machine restarted: go on recording from the last checkpoint
+#                                                 (saved after every logged task and every person's turn)
 W=$1; shift
 T=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-$W/tts-venv/bin/python}
@@ -27,9 +29,9 @@ for f in glob.glob(sys.argv[1] + '/tasks/*/rec/walk/walk.json'):
 print(json.dumps(out, ensure_ascii=False))
 PY
   PEOPLE=$(for r in $ORDER; do printf '%s|' "${WHO[$r]}"; done)   # A|B roles add both people
-  rm -rf $R; mkdir -p $R/rec
+  if [ -n "$RESUME" ] && [ -f $R/rec/walk/ckpt.json ]; then echo "resuming the relay recording"; else rm -rf $R; mkdir -p $R/rec; fi
   # part-1 tasks whose screen title was not the app's task name: compare quotations, the statutory page, the profile
-  PICK=1 COVK=mkt_pick,record_licence,onb_profile SEEN=$W/seen-titles.json ROUNDS=${ROUNDS:-6} node $T/walk.js "${PEOPLE%|}" $R/rec/walk 6 1 2>&1 | tee $R/walk.log | grep -E "^task|^--- round|nothing new" || true
+  PICK=1 COVK=mkt_pick,record_licence,onb_profile SEEN=$W/seen-titles.json ROUNDS=${ROUNDS:-6} RESUME=$RESUME node $T/walk.js "${PEOPLE%|}" $R/rec/walk 6 1 2>&1 | tee -a $R/walk.log | grep -E "^task|^--- round|nothing new" || true
 fi
 for r in $ORDER; do
   name=${WHO[$r]}
