@@ -107,6 +107,13 @@ const retext = (src, to) => A => A.page.evaluate(([src, to]) => {
   run(); const o = new MutationObserver(sch); o.observe(document.body, { childList: true, subtree: true, characterData: true }); (window.__hideObs = window.__hideObs || []).push(o);
 }, [src, to]);
 
+// tag every <select> of the page as sel0, sel1 … (they share one look, so a ring needs the index)
+const sels = [A => A.page.evaluate(() => document.querySelectorAll('main select').forEach((s, i) => { s.dataset.vh = 'sel' + i; }))];
+// choose an option in the n-th <select> of the page (tags it first: several selects share one look)
+const pickN = (n, optRx) => [async A => {
+  await A.page.evaluate(n => { const s = [...document.querySelectorAll('main select')][n]; if (s) s.dataset.vh = 'sel' + n; }, n);
+  await pick(sel('sel' + n), optRx)[0](A);
+}];
 module.exports = () => [
   { id: 'o1', scenes: [
     // start screen on a computer (Marathi already chosen)
@@ -579,5 +586,113 @@ module.exports = () => [
         ['h', M('^1,850 / 2,000 pts$'), P], ['h', MB('^सप्लायर मॅन्युफॅक्चरिंग PO पहा$'), P], ['h', MB('^पेमेंट शेड्युल तपासा$'), P], ['h', MB('^कमिशन मंजूर करा$'), P]]); } },
     { id: 'o5w', run: async (A, d) => {
       await steps(A, d, [[toTop], ...['ऑटो-नेगोशिएशन बॉट', 'काउंटर मंजुरी', 'करारनामा निर्माता', 'ई-स्वाक्षरी रेकॉर्ड', 'सौदा समाप्ती घोषणा'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
+  // Episode 6 (o6): the ten payment pages. Only looked at, switched and filtered: presets, the dispatch-delay preview, the preview
+  // tab, filters, payment-method tabs, the loan tenure and step 2, the new-invoice tab and the dispute form (closed with Cancel).
+  // Never pressed: save, activate, pay, mark paid, remind, escalate, dispute, pause, resume, verify, call, generate, download,
+  // notice, hold or settle. The "milestone shift" what-if box is a product feature, so seg.keep stops the recorder hiding it.
+  { id: 'o6', keep: 'मायलस्टोन शिफ्ट',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o6a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['Payment Schedule', 'Payment Collection', 'Reminder Rules', 'Digital Checkout', 'Loan & EMI Application', 'Loan Desk & Reconciliation',
+        'Invoices & Credit Notes', 'Payment Ledger & Receipts', 'Overdue Escalations', 'Disputes & Refunds'].map(t => ['h', side(t), { pad: 3 }])); } },
+    // Payment schedule (a preset is tried and set back; nothing saved or activated)
+    { id: 'o6b', run: async (A, d) => {
+      await steps(A, d, [page('Payment Schedule'), ['h', M('^पेमेंट टप्पे वेळापत्रक सेटअप$'), P], ['h', M('^सक्रिय करार संदर्भ$'), K(300, 60)], ['h', M('^एकूण मान्य करार मूल्य$'), K(150, 60)],
+        ['h', M('^CLIENT / SITE$'), K(200, 50)], ['h', M('^ELEVATOR TYPE$'), K(160, 50)], ['h', M('^मानक वेळापत्रक प्रीसेट$'), P],
+        ['h', MB('^४-टप्पा मानक'), P], ['t', MB('^३-टप्पा एक्सप्रेस'), 1100], ['h', MB('^५-टप्पा हाय-राइज'), P], ['h', MB('^बँक गॅरंटी \\(BG/LC\\)'), P], ['t', MB('^४-टप्पा मानक'), 900]]); } },
+    { id: 'o6c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Stage Breakdowns & Trigger Setup$'), P], ['h', M('^भार \\(%\\)$'), K(150, 60)], ['h', M('^रक्कम \\(₹\\)$'), K(150, 60)],
+        ['h', M('^मायलस्टोन ट्रिगर$'), K(150, 60)], ['h', { sel: 'main select', rx: 'करार स्वाक्षरीवर' }, P], ['h', M('^अंदाजित देय तारीख$'), K(120, 60)],
+        ['h', M('^STAGE #4$'), K(600, 100)], ['h', M('^Sum: 100.0%'), P]]); } },
+    { id: 'o6d', run: async (A, d) => {
+      await steps(A, d, [['h', M('^मायलस्टोन शिफ्ट सिम्युलेटर$'), K(400, 80)], ['t', MB('^Delayed \\(\\+7d\\)$'), 1300], ['h', M('^Simulating \\+7 days'), P],
+        ['h', M('^\\+7d$'), P], ['h', M('^अंदाजित देय तारीख$'), K(120, 60)], ['t', MB('^On-Time \\(\\+0d\\)$'), 900]]); } },
+    { id: 'o6e', run: async (A, d) => {
+      await steps(A, d, [[toTop], ['t', MB('^ग्राहक पोर्टल पूर्वावलोकन$'), 1500], ['h', M('^CUSTOMER PORTAL VIEW'), P], ['h', M('^Total Investment Schedule$'), K(500, 80)],
+        ['h', M('^PAID & RECEIPTED$'), K(500, 80)], ['h', M('^Pending Milestone$'), K(500, 80)], ['h', M('^Target Due Date: 2026-08-25$'), P],
+        ['h', MB('^मसुदा जतन करा$'), P], ['h', MB('^सक्रिय आणि सिंक करा$'), P]]); } },
+    // Payment collection (a status filter is used and set back; no payment marked, no reminder, escalation, dispute or pause)
+    { id: 'o6f', run: async (A, d) => {
+      await steps(A, d, [page('Payment Collection'), ['h', M('^पेमेंट संकलन डॅशबोर्ड$'), P], ['h', M('^एकूण जमा$'), K(250, 70)], ['h', M('^एकूण उर्वरित थकबाकी$'), K(250, 70)],
+        ['h', M('^एकूण थकीत धोका$'), K(250, 70)], sels, pickN(0, '^थकीत$'), ['h', sel('sel1'), P], ['h', sel('sel2'), P], pickN(0, '^स्थिती: सर्व स्थिती$')]); } },
+    { id: 'o6g', run: async (A, d) => {
+      await steps(A, d, [['h', M('^PAYMENT STAGE$'), K(300, 120)], ['h', M('^TOTAL AMOUNT DUE$'), K(140, 50)], ['h', M('^SALES OWNER$'), K(140, 50)],
+        ['h', M('^प्राप्त रक्कम$'), K(120, 50)], ['h', M('^उर्वरित शिल्लक$'), K(120, 50)],
+        ...['^भरले म्हणून नोंदवा$', '^रिमाइंडर पाठवा$', '^वरिष्ठांकडे पाठवा$'].map(r => ['h', MB(r), P]), ['h', M('^वाद नोंदवा$'), P], ['h', M('^थंबवा$'), P]]); } },
+    { id: 'o6h', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Dispute Logged:'), K(400, 50)], ['h', M('^Mehta Heights$'), K(450, 300)], ['h', M('^Nudges Paused:'), K(400, 60)], ['h', M('^पुन्हा सुरू करा$'), P]]); } },
+    // Reminder rules (no rule added or edited, the test run is not started, no reminder resumed)
+    { id: 'o6i', run: async (A, d) => {
+      await steps(A, d, [page('Reminder Rules'), ['h', M('^स्वयंचलित भरणा रिमाइंडर नियम संरचना$'), P], ['h', M('^सक्रिय एस्केलेशन रिमाइंडर नियम$'), P],
+        ...['^Pre-Due Upcoming Courtesy Nudge$', '^Due Date Official Digital Invoice$', '^Post-Due First Grace Nudge$', '^Post-Due Escalated Notice & Admin Task$', '^Severe Overdue Direct Call Task$']
+          .map(r => ['h', M(r), K(700, 70)])]); } },
+    { id: 'o6j', run: async (A, d) => {
+      await steps(A, d, [[toTop], ['h', M('^ऑप्ट-आउट पालन आणि डीएनडी संरक्षण$'), K(600, 60)], ['h', M('^नमूना टप्प्यासाठी प्रत्यक्ष टाइमलाइन सिमुलेशन$'), P],
+        ['h', M('^22 Aug 2026 \\(-3 days pre-due\\)$'), K(600, 70)], ['h', M('^25 Aug 2026 \\(Due Date\\)$'), K(600, 70)], ['h', M('^Trigger Offset: 15 days$'), K(600, 70)],
+        ['h', M('^Shanti Niwas Co-op'), K(350, 150)], ['h', MB('^रिमायंडर पुन्हा सुरू करा$'), P]]); } },
+    // Digital checkout (payment methods switched; nothing paid)
+    { id: 'o6k', run: async (A, d) => {
+      await steps(A, d, [page('Digital Checkout'), ['h', M('^एआयईसी डिजिटल चेकआउट$'), P], ['h', M('^SSL 256-BIT ENCRYPTED$'), P], ['h', M('^भरण्यासाठी टप्पा निवडा$'), P],
+        ['h', { sel: 'main select' }, P], ['h', M('^प्रमाणित टप्पा देय रक्कम$'), K(600, 80)], ['h', M('^Site: Kothrud'), P]]); } },
+    { id: 'o6l', run: async (A, d) => {
+      await steps(A, d, [['h', M('^पसंतीची पेमेंट पद्धत निवडा$'), P], ['h', MB('^यूपीआय पेमेंट'), P], ['t', MB('^क्रेडिट / डेबिट कार्ड'), 1200], ['t', MB('^नेट बँकिंग'), 1200],
+        ['t', MB('^यूपीआय पेमेंट'), 900], ['h', MB('^आता सुरक्षित पेमेंट करा'), P], ['h', M('^१००% सुरक्षित आणि जीएसटी सुसंगत'), P],
+        ['h', M('^हप्त्यांची सोय हवी आहे का\\?$'), K(600, 60)], ['h', MB('^कर्ज / ईएमआय साठी अर्ज करा$'), P]]); } },
+    // Loan and EMI application (tenure chosen, step 2 opened; nothing applied for)
+    { id: 'o6m', run: async (A, d) => {
+      await steps(A, d, [page('Loan & EMI Application'), ['h', M('^एआयईसी लिफ्ट कर्ज आणि ईएमआय पोर्टल$'), P], ['h', M('^1\\. पात्रता व रक्कम$'), K(800, 30)],
+        ['h', M('^लिफ्ट प्रकल्प डील निवडा$'), K(300, 60)], ['h', M('^मासिक व्यवसाय / कौटुंबिक उत्पन्न$'), K(300, 60)], ['h', M('^कर्ज रक्कम \\(₹\\)$'), K(700, 60)],
+        ['h', M('^कालावधी \\(महिने\\)$'), K(700, 60)], ['t', MB('^24 Months$'), 1100], ['h', M('^पात्रता प्री-चेक पास!$'), K(600, 60)]]); } },
+    { id: 'o6n', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^2\\. पार्टनर व ईएमआय प्लॅन$'), 1500], ['h', M('^फायनान्सिंग पार्टनर निवडा$'), P],
+        ...['^Bajaj Finserv Commercial EMI$', '^HDFC Bank Infra Equipment Finance$', '^Tata Capital Equipment Loan$'].map(r => ['h', { rx: r, sel: 'main button *, main button' }, K(220, 80)]),
+        ['h', M('^रोख विरुद्ध ईएमआय पारदर्शकता तुलना$'), P], ['h', M('^एआयईसी थेट रोख किंमत$'), K(200, 80)], ['h', M('^मासिक ईएमआय रक्कम$'), K(200, 80)],
+        ['h', M('^एकूण ईएमआय परतफेड रक्कम$'), K(200, 80)], ['h', M('^तुमचा ईएमआय अर्ज ट्रॅकर$'), P]]); } },
+    // Loan desk (a status filter is used and set back; nothing verified, escalated, reverted or called)
+    { id: 'o6o', run: async (A, d) => {
+      await steps(A, d, [page('Loan Desk & Reconciliation'), ['h', M('^कर्ज पार्टनर एकत्रीकरण व सलोखा डेस्क$'), P],
+        ...['^एकूण वितरित रक्कम$', '^सरासरी वितरण वेळ$', '^एकूण मंजूर दर$', '^प्रक्रियेतील कर्जे$'].map(r => ['h', M(r), K(200, 80)]),
+        ['h', TD('^loan_app_101'), P], ['h', TD('^Bajaj Finserv Commercial EMI'), P], ['h', TD('^₹ 4,50,000'), P]]); } },
+    { id: 'o6p', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^विंलबित / जोखीम$'), 1200], ['h', M('^DELAYED \\(> 3 DAYS\\)$'), P], ['h', MB('^वितरण पावतीची खात्री करा$'), P], ['h', MB('^Escalate Desk$'), P],
+        ['t', MB('^सर्व स्थिती$'), 900], ['h', M('^UTR: BAJAJ-DISB-99812$'), P], ['h', M('^थेट नोडल संपर्क$'), P], ['h', M('^Nodal Officer: Rajesh'), K(250, 150)]]); } },
+    // Invoices (a type filter is used and set back; the new-invoice form is only looked at)
+    { id: 'o6q', run: async (A, d) => {
+      await steps(A, d, [page('Invoices & Credit Notes'), ['h', M('^Tax Invoice & Credit Note Generator$'), P], ['h', M('^INV-2026-001$'), K(450, 200)], ['h', M('^GSTIN: 27AABCD'), P],
+        ['h', M('^Taxable Value:$'), K(400, 30)], ['h', M('^GST \\(18%\\): ₹22,882$'), P], pickN(0, '^Stage Invoices$'), ['h', sel('sel0'), P], pickN(0, '^All Invoice Types$')]); } },
+    { id: 'o6r', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Issue New GST Invoice$'), 1300], ['h', M('^Auto-Generate GST Tax Invoice$'), P], ['h', M('^Invoice amounts are derived strictly'), P],
+        ['h', M('^Select Customer Deal \\*$'), K(500, 60)], ['h', M('^Select Payment Stage Record \\*$'), K(500, 60)],
+        ['h', MB('^Generate GST Compliant Invoice$'), P], ['t', MB('^Invoices Ledger$'), 900]]); } },
+    // Payment ledger and the customer's instalment view (a method filter is used and set back; nothing exported or downloaded)
+    { id: 'o6s', run: async (A, d) => {
+      await steps(A, d, [page('Payment Ledger & Receipts'), ['h', M('^Payment Receipts & Account History$'), P],
+        ...['^TOTAL AGREED PROJECT VALUE$', '^TOTAL AMOUNT PAID TO DATE$', '^RUNNING BALANCE REMAINING$'].map(r => ['h', M(r), K(250, 90)]),
+        pickN(0, '^UPI'), pickN(0, '^All Payment Methods$'), ['h', M('^RCP-pay_1$'), K(700, 150)], ['h', M('^Reference / Bank UTR Number:$'), K(300, 50)],
+        ['h', M('^Linked Tax Invoice:$'), K(300, 50)], ['h', MB('^View Official Receipt$'), P]]); } },
+    { id: 'o6t', run: async (A, d) => {
+      await steps(A, d, [['h', M('^हप्ते आणि देयके$'), K(700, 50)], ['h', M('^Installment Payment Progress$'), K(700, 50)], ['h', M('^Stage 3 Installment Action Required'), K(700, 60)],
+        ['h', M('^STAGE_01$'), K(700, 120)], ['h', MB('^Download Receipt$'), P], ['h', M('^Eligible for 0% EMI Loan Financing$'), P]]); } },
+    // Overdue escalations (a tier filter is used and set back; no call logged, notice sent or hold flagged)
+    { id: 'o6u', run: async (A, d) => {
+      await steps(A, d, [page('Overdue Escalations'), ['h', M('^Overdue Payment Escalation Desk$'), P], ['h', M('^Human judgment review'), P], sels, ['h', sel('sel0'), P],
+        pickN(0, '^Tier 1'), pickN(0, '^Tier 3'), pickN(0, '^All Escalation Tiers$'), ['h', M('^TIER 3: CONSIDER INSTALLATION HOLD$'), P]]); } },
+    { id: 'o6v', run: async (A, d) => {
+      await steps(A, d, [['h', M('^OVERDUE AMOUNT & DELAY$'), K(160, 60)], ['h', M('^⚠️ 14 Days Past Due$'), P], ['h', M('^Account Context & Relationship Profile$'), K(700, 60)],
+        ['h', M('^Last Call Logged Outcome:$'), K(600, 70)], ['h', M('^📅 Promised Clearance Date'), P],
+        ...['^Log Call Disposition$', '^Send Formal Notice Template$', '^Flag to Pause Installation Progress$'].map(r => ['h', MB(r), P])]); } },
+    // Disputes and refunds (the resolution form is opened and closed with Cancel; nothing settled)
+    { id: 'o6w', run: async (A, d) => {
+      await steps(A, d, [page('Disputes & Refunds'), ['h', M('^Refund & Dispute Management Desk$'), P], ['h', M('^DISP-9901$'), K(800, 250)], ['h', M('^DISPUTED AMOUNT$'), K(120, 60)],
+        ['h', M('^CUSTOMER DISPUTE REASON & EVIDENCE:$'), K(800, 80)], ['h', M('^Evidence Attached:'), P], ['h', M('^SLA: 24h Review Window$'), P],
+        ['h', M('^Downstream Financial Ripple Awareness:$'), K(800, 50)]]); } },
+    { id: 'o6x', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Investigate & Finalize Dispute Resolution$'), 1300], ['h', M('^Finalize Dispute Resolution Workflow$'), P],
+        ...['^Full Refund$', '^Partial Refund$', '^Rejected$'].map(r => ['h', MB(r), P]), ['h', M('^Resolution Explanation & Audit Notes \\*$'), K(400, 60)],
+        ['h', MB('^Execute Settlement$'), P], ['t', MB('^Cancel$'), 900], ['h', MB('^View Credit Notes Ledger$'), P]]); } },
+    { id: 'o6y', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['Payment Schedule', 'Reminder Rules', 'Digital Checkout', 'Loan & EMI Application', 'Invoices & Credit Notes', 'Payment Ledger & Receipts']
+        .map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
 ];

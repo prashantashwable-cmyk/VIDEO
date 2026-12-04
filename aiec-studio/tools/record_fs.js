@@ -104,9 +104,12 @@ const HELPERS = (GOLD) => {
     });
     const fix = () => {
       maskTree(document.body); maskInputs();
+      // seg.keep: a product feature whose heading happens to say "simulator" (e.g. a what-if preview of due dates) stays visible
+      const KEEP = window.__keep ? new RegExp(window.__keep) : null;
       document.querySelectorAll('button, span, div, p').forEach(e => {
         if (e.dataset.__h) return;
         const t = (e.innerText || '').trim();
+        if (KEEP && KEEP.test(t)) return;
         if (t && t.length < 90 && HIDE.test(t) && e.children.length <= 3) {
           // hide the control (or the small panel that only holds it)
           let tgt = e.closest('label') || e; const par = e.parentElement;
@@ -117,12 +120,14 @@ const HELPERS = (GOLD) => {
       document.querySelectorAll('div').forEach(e => {
         if (e.dataset.__h || e.offsetHeight > 500) return;
         const t = (e.innerText || '').trim();
+        if (KEEP && KEEP.test(t)) return;
         if (/^🛠️ SIMULATOR SYSTEM PANEL/i.test(t)) { e.style.setProperty('display', 'none', 'important'); e.dataset.__h = 1; }
       });
       // small simulator panels (English or Marathi heading): hide the whole box, never anything taller than 320 px
       document.querySelectorAll('h1,h2,h3,h4,p,span,div').forEach(e => {
         if (e.dataset.__h || e.children.length > 2) return;
         const t = (e.innerText || '').trim();
+        if (KEEP && KEEP.test(t)) return;
         if (!t || t.length > 140 || !PANEL.test(t)) return;
         let tgt = e;
         for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) {
@@ -238,6 +243,7 @@ async function main() {
     if (process.env.SHOW_OWNER) await ctx.addInitScript(() => { window.__showOwner = true; });
     if (DESK) await ctx.addInitScript(() => { window.__desk = true; });
     if (seg.ownerAs) await ctx.addInitScript(c => { window.__ownerAs = c; }, seg.ownerAs);
+    if (seg.keep) await ctx.addInitScript(k => { window.__keep = k; }, seg.keep);
     const page = await ctx.newPage();
     page.on('dialog', d => d.dismiss().catch(() => {}));
     page.setDefaultTimeout(6000);
