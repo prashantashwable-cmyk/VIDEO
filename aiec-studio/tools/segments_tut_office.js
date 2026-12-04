@@ -231,6 +231,7 @@ module.exports = () => [
   // Episode 3 (o3): the ten communication pages. The demo data uses the owner as a customer here, so seg.ownerAs names that
   // customer "Demo Client" (office mentions stay "AIEC office"). Hidden: the test boxes (simulate a customer reply, the bot's
   // live test chat, the trigger simulator, "simulate missing data"), "Manual Bypass Log" and the dialer's "Switch Mode".
+  // The SMS page's 9 pm - 9 am warning box appears only at certain hours, so o3r rings the send-time choice instead.
   // Never pressed: deploy/save/send, take over/release, start call, dispositions, broadcast, cancel broadcast, resolve,
   // assign, grant consent, opt-out, export, create/deactivate rule, Verify & Deploy, version restore.
   { id: 'o3', ownerAs: 'Demo Client',
@@ -297,7 +298,7 @@ module.exports = () => [
         ['h', M('^CRM टप्प्यानुसार फिल्टर'), P], ['h', M('^प्रदेशानुसार फिल्टर'), P], ['h', M('^लीड स्त्रोतानुसार फिल्टर'), P], ['h', M('^अनुपालन राखण्यासाठी डीएनडी'), K(500, 30)]]); } },
     { id: 'o3r', run: async (A, d) => {
       await steps(A, d, [['h', M('^CAMPAIGN BROADCAST LABEL'), P], ['h', { sel: 'main textarea' }, P], ['h', M('वर्ण शिल्लक'), P], ['h', M('^Pre-flight Verification'), P],
-        ['h', M('^पात्र संपर्क'), K(250, 60)], ['h', M('^अंदाजित खर्च'), K(250, 60)], ['h', M('^TRAI अनुपालन'), K(800, 60)]]); } },
+        ['h', M('^पात्र संपर्क'), K(250, 60)], ['h', M('^अंदाजित खर्च'), K(250, 60)], ['h', M('^पाठवण्याची नियोजित वेळ'), P], ['h', M('^भविष्यासाठी'), P]]); } },
     { id: 'o3s', run: async (A, d) => {
       await steps(A, d, [['t', MB('ब्रॉडकास्ट लॉग आणि विश्लेषण'), 1100], ['h', M('^Ganesh Chaturthi Premium Lift Offer$'), K(600, 80)], ['h', M('^Target: 250 Contacts$'), P],
         ['h', M('^Monsoon Installation Safety'), K(600, 80)], ['h', M('^Pune Commercial Elevators Seminar Invite$'), K(600, 80)], ['h', M('^Scheduled - 12th July'), P],
