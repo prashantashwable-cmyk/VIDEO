@@ -79,6 +79,19 @@ const hideBox = (rx, maxH = 400, maxW = 2000) => A => A.page.evaluate(([src, max
   run(); const o = new MutationObserver(run); o.observe(document.body, { childList: true, subtree: true }); (window.__hideObs = window.__hideObs || []).push(o);
 }, [rx, maxH, maxW]);
 
+const TD = rx => ({ rx, sel: 'main td' });                                // a table cell
+// move a range slider step by step (the native setter, so React sees each value), with a ring on it; nothing is saved
+const slide = (from, to, sel = 'main input[type=range]', ms = 300) => [async A => {
+  await A.locate({ sel }); await A.page.evaluate(() => window.__vh.track(window.__tgt, 6));
+  for (let v = from; v !== to + Math.sign(to - from); v += Math.sign(to - from)) {
+    await A.page.evaluate(([sel, v]) => { const s = document.querySelector(sel); if (!s) return;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(s, v);
+      s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); }, [sel, v]);
+    await A.sleep(ms);
+  }
+  await A.sleep(700);
+}];
+
 module.exports = () => [
   { id: 'o1', scenes: [
     // start screen on a computer (Marathi already chosen)
@@ -344,5 +357,114 @@ module.exports = () => [
         ['h', M('^Rule #3: Site Survey'), K(400, 50)], ['h', M('^पुनरावलोकनाची आवश्यकता'), P], ['h', M('^Legacy Promotional Discount'), K(400, 50)]]); } },
     { id: 'o3zd', run: async (A, d) => {
       await steps(A, d, [[toTop], ...['संप्रेषण टेम्पलेट्स', 'संप्रेषण अनुक्रम', 'स्टेज ट्रिगर नियम', 'एआय बोट सेटिंग्स', 'उत्तर इनबॉक्स'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
+  // Episode 4 (o4): the ten quotation pages, in menu order. Only looked at, stepped through and filtered: the wizard's "Next"
+  // (local), the margin slider (25 -> 20, not locked), the logo position, the preview's tabs, version 2, a tier toggle and the
+  // analytics filter. Ringed, never pressed: save draft, lock price, save branding, approve / request changes, select package,
+  // add revision, submit / approve / reject / counter a discount, send quotation, add AMC plan, Lock Pricing Rules.
+  // Hidden as test tools: "Simulate Sales Revision Edit" (by the recorder), the package price playground, the discount page's
+  // "Admin Offline Fallback" switch and the delivery page's "Failover & Fallback Diagnostics" box.
+  { id: 'o4',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^ADJUSTMENT PLAYGROUND$', 700, 600), hideBox('^Admin Offline Fallback$', 120, 420),
+      hideBox('^Failover & Fallback Diagnostics$', 420, 800), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o4a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['कोटेशन तपशील', 'खर्च आणि नफा', 'कोट ब्रँडिंग', 'कोट पूर्वावलोकन', 'पॅकेज तुलना', 'आवृत्ती इतिहास', 'सवलत आणि मंजुरी',
+        'ई-वितरण केंद्र', 'कोटेशन विश्लेषण', 'किंमत आणि नफा'].map(t => ['h', side(t), { pad: 3 }])); } },
+    // Specification wizard (four steps; "Next" only changes the page, the draft is never saved)
+    { id: 'o4b', run: async (A, d) => {
+      await steps(A, d, [page('कोटेशन तपशील'), ['h', M('^कोटेशन तपशील निर्माता'), P], ...['^सर्व्हे लिंक$', '^लिफ्ट कॉन्फिगरेशन$', '^सुरक्षा/पॉवर$', '^तपशील पुनरावलोकन$'].map(r => ['h', M(r), P]),
+        ['h', M("^Ramesh Patil's Royal Palace Complex$"), K(250, 150)], ['h', M('^5 stops$'), P], ['h', M('^1600mm x 1600mm$'), P], ['h', M('^15 m$'), P],
+        ['h', M('^Structural Verification$'), K(250, 200)], ['h', M('^Geared / Compact MRL System$'), P]]); } },
+    { id: 'o4c', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Next$'), 1100], ['h', M('^टप्पा २:'), P], ['h', M('^ड्राइव्ह आणि मशीन प्रकार निवडा'), P],
+        ...['^गिअर्ड ट्रॅक्शन', '^गिअरलेस ट्रॅक्शन', '^MRL - मशिन', '^हायड्रॉलिक सिस्टीम'].map(r => ['h', M(r), P]),
+        ['h', M('^वजन क्षमता तपशील'), P], ['h', M('^केबिन अंतर्गत सौंदर्य डिझाईन'), P], ['h', M('^एकूण थांबे / मजले'), P]]); } },
+    { id: 'o4d', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Next$'), 1100], ['h', M('^टप्पा ३:'), P], ['h', M('^स्वयंचलित/मॅन्युअल दरवाजा यंत्रणा'), P], ['h', M('^विद्युत पुरवठा स्त्रोत'), P],
+        ['h', M('^लिफ्टचा वेग \\(मीटर'), P], ['h', M('^आपत्कालीन स्वयंचलित बचाव यंत्रणा'), K(300, 50)], ['h', M('^फेज-II फायरमन'), K(300, 50)],
+        ['t', MB('^Next$'), 1100], ['h', M('^टप्पा ४:'), P], ['h', M('^LINKED BUILDING LEAD$'), K(200, 60)], ['h', M('^DRIVE SYSTEM SELECTED$'), K(200, 60)],
+        ['h', MB('^खर्च संकलित करा'), P]]); } },
+    // Cost and margin (the slider moves, the price is never locked)
+    { id: 'o4e', run: async (A, d) => {
+      await steps(A, d, [page('खर्च आणि नफा'), ['h', M('^खर्च वर्गीकरण आणि नफा मार्गदर्शक'), P], ['h', M('^LOCKED SPECIFICATIONS$'), K(300, 50)],
+        ...['^इक्विपमेंट आणि लिफ्ट पॅकेज$', '^अतिरिक्त मजला डेल्टा खर्च$', '^सिव्हिल खड्डा आणि शाफ्ट कार्य अंदाज$', '^प्रत्यक्ष जागेवरील इन्स्टॉलेशन कामगार खर्च$',
+          '^जड वाहतूक आणि लॉजिस्टिक्स$', '^करपात्र निव्वळ उपएकूण$'].map(r => row(M(r), 520, 900)[0]).map(f => [f])]); } },
+    { id: 'o4f', run: async (A, d) => {
+      await steps(A, d, [['h', M('^PROPOSED TARGET MARGIN$'), P], slide(25, 20), ['h', M('^अंतिम ग्राहक कोटेशन किंमत$'), K(250, 70)],
+        ['h', M('^18% Safe Floor Limit$'), P], ['h', M('^वस्तू आणि सेवा कर'), P], ['h', MB('^किंमत निश्चित करा आणि कोट लॉक करा$'), P]]); } },
+    // Template and branding (only the logo position is changed, nothing is saved)
+    { id: 'o4g', run: async (A, d) => {
+      await steps(A, d, [page('कोट ब्रँडिंग'), ['h', M('^कोटेशन टेम्पलेट आणि ब्रँडिंग'), P],
+        ...['^Residential Standard Layout$', '^Ascension Premium & Luxury Suite$', '^Commercial Bulk & Heavy Freight$'].map(r => ['h', M(r), K(220, 100)]),
+        ['h', M('^COMPANY BRAND LOGO URL$'), P], ['h', M('^लोगो अलाइनमेंट$'), P], ['t', MB('^CENTER$'), 1000], ['h', M('^कंपनीचे घोषवाक्य'), P]]); } },
+    { id: 'o4h', run: async (A, d) => {
+      await steps(A, d, [['h', M('^कोटेशन मुदत मर्यादा'), P], ['h', M('^15 Days$'), P], ['h', M('^राष्ट्रीय नियम आणि अटी$'), P], ['h', M('^राज्य लिफ्ट नियमावली संदर्भ$'), P],
+        ['h', M('^थेट ग्राहक कोटेशन पूर्वावलोकन$'), K(380, 300)], ['h', M('^Expires in: 15 Days$'), P], ['h', MB('^ब्रँडिंग कॉन्फिगरेशन जतन करा$'), P]]); } },
+    // Customer view of the quotation
+    { id: 'o4i', run: async (A, d) => {
+      await steps(A, d, [page('कोट पूर्वावलोकन'), ['h', M('^कोटेशन पोर्टल • ग्राहक कक्ष'), P], ['h', M('^अधिकृत ग्राहक कोटेशन टर्मिनल'), P],
+        ['h', M('^QT-2026-9042$'), P], ['h', M('^Version: v1$'), P], ['h', M('^CLIENT PARTY$'), K(200, 60)], ['h', M('^PROPOSAL EXPIRY$'), K(200, 60)]]); } },
+    { id: 'o4j', run: async (A, d) => {
+      await steps(A, d, [['h', MB('^मुख्य प्रस्ताव$'), P], ['t', MB('^तांत्रिक तपशील$'), 1000], ['t', MB('^अटी आणि शर्ती$'), 1000], ['h', M('^पेमेंट अटी आणि वॉरंटी$'), P],
+        ['h', MB('^मंजूर करा आणि सौदा निश्चित करा$'), P], ['h', MB('^बदलांची विनंती करा$'), P], ['h', M('^ग्राहक ऑडिट क्रियाकलाप लॉग$'), K(280, 150)],
+        ['h', M('^4 views$'), P], ['h', M('^2026-07-11 14:12$'), P]]); } },
+    // Package comparison (a tier is hidden and shown again; no package is selected)
+    { id: 'o4k', run: async (A, d) => {
+      await steps(A, d, [page('पॅकेज तुलना'), ['h', M('^मल्टी-ऑप्शन पॅकेज तुलना'), P], ['h', M('^प्रमाणित मूलभूत लिफ्ट$'), K(280, 300)],
+        ['h', M('^एसेंशन प्रीमियम सुईट$'), K(280, 300)], ['h', M('^सर्वात लोकप्रिय$'), P], ['h', M('^रॉयल व्हिस्टा प्रीमियम लक्झरी$'), K(280, 300)], ['h', MB('^हे पॅकेज निवडा$'), P]]); } },
+    { id: 'o4l', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Feature-by-Feature Comparison Matrix$'), P],
+        ...['^केबिन इंटीरियर डिझाईन$', '^डोअर ऑब्स्टॅकल सेन्सर$', '^लिफ्टचा वेग$', '^आणीबाणी बॅकअप सिस्टीम$', '^वारंटी कालावधी$', '^AMC मेंटेनन्स टियर$'].map(r => [row(TD(r), 500, 800)[0]]),
+        ['h', M('^विक्री सादरीकरण टॉगल$'), K(250, 200)], ['t', M('^Show Luxury Tier$'), 1300], ['t', M('^Show Luxury Tier$'), 1000]]); } },
+    // Version history (version 2 is opened, never made current)
+    { id: 'o4m', run: async (A, d) => {
+      await steps(A, d, [page('आवृत्ती इतिहास'), ['h', M('^कोटेशन आवृत्ती इतिहास आणि ऑडिट'), P], ['h', M('^Revision Chronology$'), P],
+        ...['^VERSION 1$', '^VERSION 2$', '^VERSION 3$', '^VERSION 4$'].map(r => ['h', M(r), K(200, 70)]), ['h', M('^सक्रिय / पाठवले गेले$'), P],
+        ['h', M('^Negotiation Summary$'), K(200, 80)]]); } },
+    { id: 'o4n', run: async (A, d) => {
+      await steps(A, d, [['h', M('^मागील आवृत्तीशी तुलना$'), P], ...['^Price \\(Inclusive GST\\)$', '^Warranty Duration$', '^Quotation Validity$'].map(r => [row(TD(r), 400, 900)[0]]),
+        ['h', M('^फक्त अंतर्गत सेल्स कामासाठी नोंद'), K(400, 60)], ['t', M('^VERSION 2$'), 1300], ['h', M('^Quotation Version V2 Detailed Blueprint$'), P],
+        ['h', M('^ग्राहकाने पाहिले आहे'), P], ['h', MB('^नवीन दुरुस्ती जोडा$'), P]]); } },
+    // Discount approval (nothing submitted, approved, rejected or countered)
+    { id: 'o4o', run: async (A, d) => {
+      await steps(A, d, [page('सवलत आणि मंजुरी'), ['h', M('^सवलत आणि मंजुरी नियंत्रण कक्ष'), P], ['h', M('^सवलत मंजुरीसाठी नवीन अर्ज पाठवा$'), P], ['h', M('^५% मर्यादेपेक्षा'), P],
+        ['h', M('^मागणी केलेली सवलत टक्केवारी$'), P], ['h', M('^EXCEEDS SALES LIMIT'), P], ['h', M('^सवलतीनंतर उरणारा नफा'), K(250, 60)], ['h', M('^सवलत देण्याचे ठोस कारण$'), P],
+        ['h', MB('^मंजुरीसाठी सादर करा$'), P]]); } },
+    { id: 'o4p', run: async (A, d) => {
+      await steps(A, d, [['h', M('^प्रलंबित सवलत अर्ज$'), P], ['h', M('^Karan Malhotra \\(Penthouse\\)$'), P],
+        ...['^BASELINE RATE$', '^DISCOUNT REQUESTED$', '^RESULTING MARGIN$'].map(r => ['h', M(r), K(110, 45)]), ['h', M('^SALES JUSTIFICATION REASON:$'), K(300, 50)],
+        ['h', MB('^सवलत मंजूर करा$'), P], ['h', MB('^विनंती नाकारा$'), P], ['h', MB('^पर्यायी सवलत सुचवा$'), P],
+        ['h', M('^CRITICAL HIGH-VALUE ESCALATION'), P], ['h', M('^चेतावनी:'), P]]); } },
+    { id: 'o4q', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सवलत मंजुरीचा इतिहास आणि नोंदी$'), P], ['h', M('^Dr. Anurag Deshpande$'), P], ['h', M('^Requested discount: 4%'), P], ['h', M('^APPROVED$'), P],
+        ['h', M('^Vikas Co-op Society$'), P], ['h', M('^Requested discount: 15%'), P], ['h', M('^REJECTED$'), P], ['h', M('^Rejection justification'), P]]); } },
+    // E-delivery (nothing sent or scheduled)
+    { id: 'o4r', run: async (A, d) => {
+      await steps(A, d, [page('ई-वितरण केंद्र'), ['h', M('^कोटेशन पाठवा आणि ई-डिलिव्हरी'), P], ['h', M('^व्हॉट्सअ.?ॅप मेसेज प्रिव्ह्यू$'), K(280, 70)],
+        ['h', M('^ब्रँडेड पीडीएफ डॉक्युमेंट ईमेल$'), K(280, 70)], ['h', M('^लक्षात ठेवा:'), P], ['h', M('^वैयक्तिक डिजिटल कव्हर संदेश$'), P], ['h', { sel: 'main textarea' }, P]]); } },
+    { id: 'o4s', run: async (A, d) => {
+      await steps(A, d, [['h', M('^वेळापत्रक नियंत्रण'), P], ['h', M('^त्वरित पाठवा$'), K(200, 50)], ['h', M('^भविष्यासाठी वेळ निश्चित करा$'), K(200, 50)],
+        ['h', MB('^कोटेशन पाठवण्याची खात्री करा$'), P], ['h', M('^Scheduled Dispatch Queue$'), P], ['h', M('^जुने कोटेशन स्वयंचलितपणे रद्द$'), K(280, 60)],
+        ['h', M('^वितरण इतिहास आणि ट्रॅकिंग नोंदी$'), P], ['h', M('^QUOTE VERSION 2$'), K(400, 50)], ['h', M('^Opened via Fallback Email'), P]]); } },
+    // Quotation analytics (the filter is changed and set back)
+    { id: 'o4t', run: async (A, d) => {
+      await steps(A, d, [page('कोटेशन विश्लेषण'), ['h', M('^कोटेशन विश्लेषण आणि यश/अपयश बोर्ड'), P],
+        ...['^एकूण पाठवलेले प्रस्ताव$', '^एकूण यश प्रमाण', '^सरासरी निर्णय कालावधी$', '^अपयशाचे मुख्य कारण$'].map(r => ['h', M(r), K(200, 100)]),
+        ['t', MB('^व्यावसायिक लिफ्ट'), 1400], ['t', MB('^सर्व विभाग$'), 900]]); } },
+    { id: 'o4u', run: async (A, d) => {
+      await steps(A, d, [['h', M('^पॅकेज प्रकारानुसार यश प्रमाण$'), P], ['h', M('^Standard Package Tier$'), K(250, 50)], ['h', M('^कमी नमुन्याची चेतावणी$'), P],
+        ['h', M('^भौगोलिक क्षेत्रानुसार यश प्रमाण$'), P], ['h', M('^Pune Central Region$'), K(250, 50)], ['h', M('^सविस्तर ऑडिट नोंदी$'), P],
+        row(M('^Vikas Co-op Society$'), 800, 1100), ['h', M('^Competitor offered a longer'), P]]); } },
+    // Pricing rules (nothing changed or locked)
+    { id: 'o4v', run: async (A, d) => {
+      await steps(A, d, [page('किंमत आणि नफा'), ['h', M('^किंमत नियम आणि नफा मार्जिन रचना'), P], ['h', M('^लिफ्ट प्रकारानुसार मूळ दर$'), P],
+        ...['^VVVF Geared Traction$', '^VVVF Gearless Roomless \\(MRL\\)$', '^Hydraulic Compact Suite$'].map(r => ['h', M(r), K(250, 120)]),
+        ['h', M('^प्रति जादा मजला वाढ दर'), P], ['h', M('^CONTRACT IMMUTABILITY POLICY ACTIVATED$'), K(400, 60)]]); } },
+    { id: 'o4w', run: async (A, d) => {
+      await steps(A, d, [['h', M('^नफ्याची अंतिम मर्यादा'), P], ['h', M('^Current Floor Limit$'), K(250, 70)], ['h', M('^PORTFOLIO SHIELDED SECURE$'), K(300, 50)],
+        ['h', M('^वार्षिक देखभाल कंत्राट'), P], ['h', M('^Ascension Standard Shield$'), K(250, 120)], ['h', M('^Ascension Golden Armour$'), K(250, 120)],
+        ['h', M('^सरकारी जीएसटी'), P], ['h', MB('^Lock Pricing Rules$'), P]]); } },
+    { id: 'o4x', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['कोटेशन तपशील', 'खर्च आणि नफा', 'पॅकेज तुलना', 'सवलत आणि मंजुरी', 'ई-वितरण केंद्र'].map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
 ];

@@ -31,7 +31,8 @@ const HELPERS = (GOLD) => {
     const PHONE = /(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/g;
     const HIDE = /^(⚡\s*|⚠️\s*|🛠️\s*)?(SIMULATE|SIMULATOR)\b|^PROMPT \d+$|अनुकरण|सिम्युलेट|DEVELOPER OVERRIDE/i;
     const PANEL = /^(🛠️\s*)?सिम्युलेटर|^Toggle simulator|^Admin Logistics Controls|^PUNE CONCRETE URBAN CANYON SIMULATOR/i;
-    // the owner's personal name appears in demo text as "Mr. First Last" or "Last Sir": shown as the role instead
+    // the owner's personal name appears in demo text as "Mr. First Last" or "Last Sir": shown as the role instead.
+    // This general rule is used only until the exact name is learned (below); after that it would also hide customers ("Mr. Ramesh Patil").
     const OWNER = /\b(Mr|Mrs|Ms)\.?\s+[A-Z][a-z]+(\s+[A-Z][a-z]+){1,2}\b|\b[A-Z][a-z]+\s+Sir\b/g;
     // In Marathi and Hindi the name is spelled in Devanagari in several forms (full name, first + last, "…जी", "… सर").
     // Its words are learned at run time from the Master Admin card line "श्री. … (मालक आणि मॉनिटर)" and kept in
@@ -49,7 +50,7 @@ const HELPERS = (GOLD) => {
     let etoks = JSON.parse(localStorage.getItem('__ownTokEn') || '[]'), ENG = null;
     // (full name, first + last with an optional "Jr."/"Sr.", "Mr." + first name, the first name or the surname alone)
     const mkEng = () => { if (etoks.length !== 2) return null; const [F, L] = etoks, T = '(?:(?:Mr|Mrs|Ms)\\.?\\s+)?';
-      return new RegExp(`\\b${T}${F}(?:\\s+[A-Z][a-z]+)?\\s+${L}\\b(?:\\s+(?:Jr|Sr)\\b\\.?)?|\\b${T}${F}\\b|\\b${L}\\b`, 'g'); };
+      return new RegExp(`\\b${T}${F}(?:\\s+[A-Z][a-z]+)?\\s+${L}\\b(?:\\s+(?:Jr|Sr)\\b\\.?)?|\\b${T}${F}\\b|\\b${L}\\b(?:\\s+Sir\\b)?`, 'g'); };
     ENG = mkEng();
     // On pages where the demo data uses the owner as a *customer* (communication pages), seg.ownerAs names that customer instead.
     // The customer form is "First Middle Last" with no title, plus the surname as a building name ("Last Arcade"); office forms
@@ -75,7 +76,7 @@ const HELPERS = (GOLD) => {
       let v = n.nodeValue; if (!v || !v.trim()) return;
       learn(v); learnEn(n, v);
       let o = v.replace(PHONE, '+91 ••••• •••••');
-      if (!window.__showOwner) { o = asCustomer(n, o); o = o.replace(OWNER, 'AIEC office'); if (ENG) o = o.replace(ENG, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
+      if (!window.__showOwner) { o = asCustomer(n, o); if (!ENG) o = o.replace(OWNER, 'AIEC office'); if (ENG) o = o.replace(ENG, 'AIEC office'); if (DEV) o = o.replace(DEV, 'AIEC कार्यालय'); }
       if (o !== v) n.nodeValue = o;
     };
     const maskTree = root => {
