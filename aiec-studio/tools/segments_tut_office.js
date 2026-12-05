@@ -497,7 +497,8 @@ module.exports = () => [
   // says any four digits pass. The closed-won greeting and a footer of the counter page are built around the owner's name:
   // the greeting shows only "अभिनंदन!", the footer leaves the name out (plan issue 11).
   { id: 'o5',
-    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^ग्राहक प्रतिसाद सिम्युलेटर', 900, 700), hideBox('DEVELOPER TESTING SANDBOX', 360, 1000),
+    // the developer build-progress card at the top of each negotiation page ("… (Screen n of 10)", "Overall Platform Build Progress") is hidden
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^Overall Platform Build Progress', 160), hideBox('^ग्राहक प्रतिसाद सिम्युलेटर', 900, 700), hideBox('DEVELOPER TESTING SANDBOX', 360, 1000),
       hideBox('^\\*Enter any 4 digits', 40, 900), retext('^\\s*अभिनंदन,[^!]{1,40}!\\s*$', 'अभिनंदन!'),
       retext('सर्व निर्णय .{1,60}? यांच्या नेतृत्वाखाली ', 'सर्व निर्णय '), A => toTop(A), A => tag(A)], scenes: [
     { id: 'o5a', run: async (A, d) => { await tag(A);
