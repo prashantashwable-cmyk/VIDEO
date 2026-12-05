@@ -36,7 +36,7 @@ system.append({'v': 'Long guide (full)', 'who': 'New staff, surveyors, partners;
 system.append({'v': 'Guide chapters', 'who': 'One role at a time: send a surveyor only chapters 2–3', 'len': '1–3 min each',
                'where': 'WhatsApp (each file under 16 MB)', 'status': 'Ready', 'ok': True})
 system.append({'v': 'Detailed guide, 16:9 (full)', 'who': 'Office staff training, new managers, partners who want every screen explained', 'len': f'{wmin} min',
-               'where': 'YouTube (chapters in the description), a laptop or projector in training', 'status': 'Ready', 'ok': True})
+               'where': 'YouTube (chapters in the description; title, tags, thumbnails and playlist in ads/POSTING.md), a laptop or projector in training', 'status': 'Ready', 'ok': True})
 system.append({'v': 'Detailed guide chapters, 16:9', 'who': 'One topic at a time: leads, quotations, communication, analytics', 'len': '1–6 min each',
                'where': 'YouTube playlist, WhatsApp (each file under 16 MB)', 'status': 'Ready', 'ok': True})
 system.append({'v': 'Technician and customer guides', 'who': 'Technicians and customers', 'len': '—', 'where': '—',

@@ -1,4 +1,4 @@
-# Posting the six AIEC ads
+# Posting the AIEC ads and guides
 
 All files are in `ads/videos/`. Each is vertical 1080×1920, under 60 s (so WhatsApp Status plays it whole), 3–4 MB, and loudness-matched for social apps (−14 LUFS). Captions are burned in, and an `.srt` file sits beside each video for YouTube and Facebook.
 
@@ -19,7 +19,7 @@ The surveyor, technician, supplier and office ads end on a QR code. It opens the
 2. Day 2: customer/builder ad to builder and housing-society contacts.
 3. Day 3: office ad to the team, then guide chapter 4.
 4. Day 4: surveyor ad in local job and community groups; send guide chapters 2–3 to everyone who replies.
-5. Day 5: full guide on YouTube (chapter list in the description), link in the team group.
+5. Day 5: the detailed 16:9 guide on YouTube (see the YouTube section below), link in the team group.
 
 ## Ready-to-paste messages
 
@@ -50,3 +50,39 @@ Add this to every post that has room for a description (YouTube, Facebook, Insta
 ## What to count
 
 For each ad, after 7 days: replies or DMs, people who say they opened the demo, and joining forms started (technician and supplier, once released). Boost the best one with a small paid test (Pune and PCMC first), and drop the weakest.
+
+## YouTube: the detailed 16:9 guide
+
+Everything is in `guide-wide/`. Upload the full video once, then the 13 chapters as a playlist, so people can find one topic (for example quotations) without scrolling through 47 minutes.
+
+**Full video** (`aiec-guide-wide-full.mp4`, thumbnail `youtube/thumb-full.jpg`)
+
+- Title: `AIEC ॲप कसे वापरायचे — संपूर्ण मराठी मार्गदर्शक (प्रत्येक स्क्रीन) | AIEC app guide in Marathi`
+- Description: paste `aiec-guide-wide-full-description.txt` as it is. Its time list becomes YouTube chapters, and it already has the voice credit line the licence requires.
+- Subtitles: upload `aiec-guide-wide-full.srt` as Marathi. Set the video language to Marathi too.
+- Tags: `AIEC, लिफ्ट, elevator, lift installation, Marathi, मराठी, app guide, CRM, quotation, Pune`
+- Audience: not made for kids. Visibility: start as Unlisted, check it plays, then switch to Public.
+- Pinned comment: `डेमो उघडा: https://aiec-200-screen-build.vercel.app — प्रश्न असल्यास इथे विचारा, आम्ही उत्तर देऊ.`
+
+**Chapter playlist** (playlist name: `AIEC ॲप मार्गदर्शक — भागानुसार`). Each file in `chapters/` with its `.srt` and the matching thumbnail in `youtube/`:
+
+| File | Thumbnail | Title | Starts in the full video |
+|---|---|---|---|
+| `aiec-guide-wide-ch00.mp4` | `thumb-ch00.jpg` | `AIEC भाग 0: AIEC ची ओळख · Meet AIEC` | 0:00 |
+| `aiec-guide-wide-ch01.mp4` | `thumb-ch01.jpg` | `AIEC भाग 1: साइन इन आणि डेमो · Sign in and the demo` | 1:25 |
+| `aiec-guide-wide-ch02.mp4` | `thumb-ch02.jpg` | `AIEC भाग 2: संगणकावरचा मेन्यू आणि सेटिंग · The desktop menu and settings` | 3:28 |
+| `aiec-guide-wide-ch03.mp4` | `thumb-ch03.jpg` | `AIEC भाग 3: सर्वेक्षक: होम आणि नवीन लीड · Surveyor: home and capturing a lead` | 4:50 |
+| `aiec-guide-wide-ch04.mp4` | `thumb-ch04.jpg` | `AIEC भाग 4: सर्वेक्षक: लीड, मार्ग, कमाई, कामगिरी · Surveyor: leads, route, earnings, performance` | 10:36 |
+| `aiec-guide-wide-ch05.mp4` | `thumb-ch05.jpg` | `AIEC भाग 5: प्रशासक: होम · Admin: home` | 13:24 |
+| `aiec-guide-wide-ch06.mp4` | `thumb-ch06.jpg` | `AIEC भाग 6: प्रशासक: नकाशा आणि माणसे · Admin: the map and the people` | 14:50 |
+| `aiec-guide-wide-ch07.mp4` | `thumb-ch07.jpg` | `AIEC भाग 7: प्रशासक: लीड · Admin: leads` | 20:40 |
+| `aiec-guide-wide-ch08.mp4` | `thumb-ch08.jpg` | `AIEC भाग 8: प्रशासक: कोटेशन · Admin: quotations` | 27:03 |
+| `aiec-guide-wide-ch09.mp4` | `thumb-ch09.jpg` | `AIEC भाग 9: प्रशासक: संवाद · Admin: communication` | 31:14 |
+| `aiec-guide-wide-ch10.mp4` | `thumb-ch10.jpg` | `AIEC भाग 10: प्रशासक: विश्लेषण आणि अहवाल · Admin: analytics and reports` | 36:55 |
+| `aiec-guide-wide-ch11.mp4` | `thumb-ch11.jpg` | `AIEC भाग 11: सूचना, आणीबाणी आणि साइट तपासणी · Alerts, emergencies and site checks` | 41:30 |
+| `aiec-guide-wide-ch12.mp4` | `thumb-ch12.jpg` | `AIEC भाग 12: AIEC मध्ये सामील व्हा · Join AIEC` | 44:00 |
+
+Who to send which chapter (as a YouTube link or the WhatsApp file):
+
+- New surveyor: chapters 1, 3, 4. Office staff: 2, 5–11. Someone deciding whether to join: 0 and 12.
+- A quotation question from the team: chapter 8 link, not the whole guide.

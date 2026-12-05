@@ -7,8 +7,8 @@ The videos in `../aiec-video/` show the **older** github.io app (AIEC Elevator O
 |---|---|
 | `index.html` | The video plan page: build map, three layers, video system, guide scene by scene, ads with scripts, fixes, decisions, specs. Every ad and guide chapter plays on it (built by `plan/build_plan.py` from `plan/template.html`; posters in `plan/posters/`) |
 | `ads/videos/` | Six vertical Marathi ads (1080×1920, under 60 s, −14 LUFS) + `.srt` |
-| `ads/POSTING.md` | What to post when, ready-to-paste Marathi messages, what to count |
-| `guide-wide/` | The **detailed 16:9 guide** (1920×1080, about 45 min, 13 chapters, 164 scenes): `aiec-guide-wide-full.mp4` (+ `.srt`, YouTube description with chapter times) and `chapters/` (one file per chapter, each under 16 MB). Office chapters in the app's desktop layout, full screen; surveyor and joining chapters show the phone beside a large Marathi caption |
+| `ads/POSTING.md` | What to post when, ready-to-paste Marathi messages, what to count, and the YouTube upload kit for the 16:9 guide (titles, tags, playlist, pinned comment) |
+| `guide-wide/` | The **detailed 16:9 guide** (1920×1080, about 45 min, 13 chapters, 164 scenes): `aiec-guide-wide-full.mp4` (+ `.srt`, YouTube description with chapter times) `chapters/` (one file per chapter, each under 16 MB) and `youtube/` (1280×720 thumbnails for the full video and each chapter, made by `tools/thumbs_wide.js`). Office chapters in the app's desktop layout, full screen; surveyor and joining chapters show the phone beside a large Marathi caption |
 | `guide/` | The vertical phone guide: `aiec-guide-full.mp4` (+ `.srt`, YouTube description with chapter times) and `chapters/` (one file per chapter, for WhatsApp) |
 | `script/ads.json`, `script/guide.json`, `script/guide-wide.json` | Scene-by-scene Marathi narration, key phrase, English summary (`guide-wide.json` also names each chapter's view: `desk` or `phone`) |
 | `tools/record.js` | Drives the live app in demo mode in Marathi; records phone frames (1080×1920) or desktop frames (1920×1080, per segment `view`) with tap ripples, gold highlight rings and a focus log |
