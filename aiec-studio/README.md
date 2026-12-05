@@ -16,6 +16,7 @@ It is a different app from the one in `../aiec-video/`, and `plan/plan.html`, is
 | Office series, episode 3: customer communication, all ten communication pages (WhatsApp, calls, SMS, AI bot, replies, DND), 9:04, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Office series, episode 4: quotations and pricing, all ten quotation pages (specs wizard, margin, branding, packages, versions, discount approval, delivery, analytics, pricing rules), 7:13, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Office series, episode 5: negotiation and closing, all ten pages (negotiation bot, live thread, counter approval, deal terms, contract builder, e-sign, deal closed, objections, battlecards, win celebration), 6:51, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
+| Office series, episode 6: payments and loans, all ten pages (payment schedule, collection, reminder rules, checkout, loan and EMI, loan desk, GST invoices, ledger and receipts, overdue escalations, disputes and refunds), 7:13, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Ad scripts (Marathi narration, key phrases, call to action) | `script/ads.json` |
 | Screen inventory per role (185 screens) | `plan/inventory.json` |
 | Recording and editing tools | `tools/` |

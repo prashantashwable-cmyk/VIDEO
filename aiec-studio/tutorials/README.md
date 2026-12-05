@@ -10,11 +10,12 @@
 | 5 · Office series, episode 3 (16:9) | `videos/aiec-studio-tut-o3-office-03-communication.mp4` (+ `.srt`, `.chapters.txt`) | 9:04 | the ten communication pages: templates, sequences, WhatsApp console, auto-dialer, SMS broadcast, AI bot settings, reply inbox, compliance and DND, stage triggers, analytics |
 | 5 · Office series, episode 4 (16:9) | `videos/aiec-studio-tut-o4-office-04-quotations.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten quotation pages: specification wizard, cost and margin, branding, customer preview, package comparison, version history, discount approval, e-delivery, analytics, pricing rules |
 | 5 · Office series, episode 5 (16:9) | `videos/aiec-studio-tut-o5-office-05-closing.mp4` (+ `.srt`, `.chapters.txt`) | 6:51 | the ten negotiation and closing pages: negotiation bot, live negotiation, counter approval, deal terms, contract builder, e-sign, deal closed, objection library, competitor battlecards, win celebration |
+| 5 · Office series, episode 6 (16:9) | `videos/aiec-studio-tut-o6-office-06-payments.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten payment pages: payment schedule, collection, reminder rules, digital checkout, loan and EMI application, loan desk, invoices and credit notes, ledger and receipts, overdue escalations, disputes and refunds |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 5 are made; episodes 6 to 14 follow the plan's episode list (A6 payments and loans … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 6 are made; episodes 7 to 14 follow the plan's episode list (A7 field operations and SOS … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -184,6 +185,25 @@ Negotiation and closing: the ten negotiation and closing pages of the sidebar, i
 
 Only looked at, filtered and switched: no bot setting, feedback or script was saved, no conversation taken over, no counter-offer approved, rejected or answered, no terms verified or signed, no addendum added, no OTP checked or bypass requested, and no commission approved. The dropdowns changed on screen (the bot's tone, the counter-offer gift) were not saved.
 Hidden as test tools (plan issue 5): the customer-reply simulator of the live page, the contract page's developer sandbox, and the OTP line that says any four digits pass. Two texts are built around the owner's name (plan issue 11): the deal-closed greeting shows only "अभिनंदन!", and the counter page's footer leaves the name out.
+
+## What office episode 6 shows (16:9)
+
+Payments and loans: the ten payment pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 5.
+
+1. the ten pages in the menu;
+2. Payment Schedule: the deal and its agreed value, client and lift type, the four ready-made stage plans (4 stages, 3-stage express, 5 stages for tall buildings, bank guarantee / LC; the 3-stage plan is tried and set back), each stage's share, amount, trigger (contract signing, material on site, erection done, licence and handover) and expected due date, the 100% sum check, the dispatch-delay preview (7 days late: the later due dates move and the customer is not marked overdue), and the customer portal preview of the same schedule;
+3. Payment Collection: collected, outstanding and overdue totals, the status / overdue-age / sales-rep filters, each stage card (amount, due date, owner, received and remaining on a part-paid stage), the actions (mark paid, remind, escalate, dispute, pause), a disputed stage with its reason and a paused one;
+4. Reminder Rules: the five-step cadence (WhatsApp 3 days before, SMS on the day, WhatsApp 3 days after, e-mail at 7 days, a call task at 15 days), the opt-out rule (no SMS or WhatsApp to a customer who refused them: e-mail or a call instead), the sample timeline with the real messages, and the paused reminders flagged for review;
+5. Digital Checkout: the stage to pay, its amount, site and due date, the three methods (UPI, card, net banking, all switched), the secure-payment note with the automatic GST receipt, and the link to apply for a loan;
+6. Loan and EMI Application: the four steps, step 1 (deal, monthly income, amount, tenure set to 24 months, the instant eligibility check) and step 2 (the three lending partners with their approval rate and days to pay out, and the cash-versus-EMI comparison with the extra interest), and the tracker of earlier applications;
+7. Loan Desk: amount paid out, average days to pay out, approval rate, loans in progress, each application with its partner, rate and EMI, the delayed filter (more than 3 days), confirming the bank's payment, escalating, and each partner's contact officer;
+8. Invoices and Credit Notes: each stage's GST invoice (customer GSTIN, taxable value, 18% GST), the type filter, and the new-invoice form whose amount comes only from the payment stage chosen;
+9. Payment Ledger and Receipts: agreed value, paid to date (70%), balance, the method filter, each receipt with its bank reference, linked invoice and official receipt, and below it the customer's instalment page (progress, the stage due now, receipts, the EMI option);
+10. Overdue Escalations: the four tiers (gentle call, formal notice, consider an installation hold, legal), each account's overdue amount, days late and history, the promise and date from the last call, and the notice and hold actions;
+11. Disputes and Refunds: the customer's dispute with its amount, reason, site photos and 24-hour review window, the check whether the money already went to parts or technicians, and the resolution form (full refund, partial refund, rejected, a written reason), closed with Cancel.
+
+Only looked at, switched and filtered: no schedule saved or activated, no payment made or marked paid, no reminder sent, paused, resumed or tested, no rule added or edited, no loan applied for, no disbursement confirmed or escalated, no partner called, no invoice generated or downloaded, no statement exported, no call logged, notice sent or hold flagged, and no dispute settled.
+The dispatch-delay preview is a product feature, so it stays on screen although its heading says "simulator" (the recorder hides test tools by that word). The owner's name in "deal locked by" and as sales owner shows "AIEC office"; where the demo data uses the owner's names for a client firm and a site, they read "Demo Realtors & Developers" and "Demo Platinum Villa" (plan issue 11). The pages' figures do not all agree (plan issue 6), so the narration names only the totals each page shows.
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -468,6 +488,44 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 6 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ६: पेमेंट आणि कर्ज
+ऑफिस, हिशोब विभाग, विक्री समन्वयक आणि व्यवस्थापकांसाठी: करारातले पेमेंट टप्पे आणि त्यांची देय तारीख, उशीर झाल्यास आपोआप बदलणाऱ्या तारखा, पेमेंट संकलन, थकबाकीचे आपोआप जाणारे संदेश, ग्राहकाचं ऑनलाइन पेमेंट, ईएमआय कर्ज आणि बँकेकडून वितरण, जीएसटी बीजक, पावत्या आणि हिशोब, थकबाकी वसुली, आणि वाद व परतावा.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 पेमेंट आणि कर्ज
+0:17 पेमेंटचे टप्पे
+0:38 टप्पा कधी देय
+0:56 उशीर झाला तर
+1:08 ग्राहकाला दिसणारं वेळापत्रक
+1:25 पेमेंट संकलन
+1:44 प्रत्येक हप्ता
+2:06 वाद आणि स्थगिती
+2:17 रिमाइंडर नियम
+2:31 संदेशाचा नमुना
+2:48 ऑनलाइन पेमेंट
+3:05 पैसे भरण्याच्या पद्धती
+3:22 कर्जाची पात्रता
+3:42 रोख की ईएमआय
+4:02 कर्ज डेस्क
+4:18 बँकेकडून उशीर
+4:35 जीएसटी बीजक
+4:59 नवं बीजक
+5:13 पावत्या आणि हिशोब
+5:32 ग्राहकाचे हप्ते
+5:44 थकबाकी डेस्क
+6:01 नातं जपून वसुली
+6:20 वाद आणि परतावा
+6:38 निर्णय
+6:55 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -537,6 +595,12 @@ python3 tools/frames2clips_fs.py $W/rec-o5/o5/ $W/clips-o5
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-05.json $W/clips-o5 $W/layers-o5 $W/voice-o5 $W/bed-500.wav tutorials/videos
 V=tutorials/videos/aiec-studio-tut-o5-office-05-closing.mp4
 ffmpeg -i $V -map 0 -c:v copy -af "alimiter=limit=0.75:attack=3:release=60:level=disabled" -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart $W/o5.mp4 && mv $W/o5.mp4 $V
+# Office series, episode 6. The milestone-shift preview is kept on screen by the segment's `keep` (its heading says "simulator").
+python3 ../aiec-video/tools/voice.py script/tut-office-06.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o6 0.95
+python3 tools/qr_fs.py script/tut-office-06.json $W/layers-o6 && node tools/overlays_fs.js script/tut-office-06.json $W/layers-o6
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o6/durations.json node tools/record_fs.js script/tut-office-06.json $W/rec-o6 o6
+python3 tools/frames2clips_fs.py $W/rec-o6/o6/ $W/clips-o6
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-06.json $W/clips-o6 $W/layers-o6 $W/voice-o6 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 
