@@ -696,4 +696,96 @@ module.exports = () => [
       await steps(A, d, [[toTop], ...['Payment Schedule', 'Reminder Rules', 'Digital Checkout', 'Loan & EMI Application', 'Invoices & Credit Notes', 'Payment Ledger & Receipts']
         .map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
+  // Episode 7 (o7): the nine field-operation pages. Only looked at, switched and filtered: a map layer, the job filter, the feed's
+  // module filter, a site's details, the technician's evidence tab, the territory tabs, the heatmap timeframe, the visit filter.
+  // Never pressed: assign, broadcast, call, acknowledge, escalate, flag, distress ping, create, next, bulk approve or reset.
+  // Hidden as test tools: the GPS drift / link-drop triggers, the "vector sandbox" map mode button, the routing collision switch,
+  // the SOS dispatch simulator, the build-progress card of the audit pages, the routing tie-breaker test box and "Reset Data".
+  // The SOS alert cannot be closed without acknowledging it: after it is shown, it is set aside (and the narration says so).
+  { id: 'o7',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^SIMULATION TRIGGERS$', 120, 420), hideBox('VECTOR SANDBOX$', 44, 200),
+      hideBox('^Simulate Admin Collision', 60, 260), hideBox('^Field SOS Dispatch Simulator', 800), hideBox('^PROJECT PROGRESS MONITOR$', 120),
+      hideBox('Geo-Routing Tie-Breaker Simulator', 320), hideBox('^Reset Data$', 50, 160), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o7a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['थेट ऑपरेशन्स', 'मार्ग जुळणी', 'तात्काळ डेस्क', 'थेट फीड', 'सर्वेक्षक ऑडिट', 'तंत्रज्ञ ऑडिट', 'प्रदेश नियंत्रण', 'लीड हीटमॅप', 'भू-पडताळणी']
+        .map(t => ['h', side(t), { pad: 3 }])); } },
+    // Live operations map
+    { id: 'o7b', run: async (A, d) => {
+      await steps(A, d, [page('थेट ऑपरेशन्स', 2600), ...['^STAFF ON-DUTY$', '^LEADS TODAY$', '^JOBS IN-PROGRESS$', '^ALERTS \\(OFFLINE\\)$'].map(r => ['h', M(r), K(200, 60)]),
+        ['h', MB('^LIVE STREET MAP$'), P], ['h', M('^Amit$'), P], ['h', M('^Kiran$'), P], ['h', M('^SOP HUB$'), P], ['h', M('^LEAD$'), P]]); } },
+    { id: 'o7c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Map Layers$'), K(250, 60)], ...['^Field Surveyors$', '^Installation Techs$', '^Active Lead Pins$', '^Install SOP Hubs$', '^Territory Zones$'].map(r => ['h', M(r), P]),
+        ['t', M('^Demand Heatmap$'), 1300], ['h', M('^Geofences Lock$'), P], ['t', M('^Demand Heatmap$'), 800], ['h', M('^LIVE SECURITY TELEMETRY FEED$'), K(250, 60)]]); } },
+    // Route matching (the job filter is used and set back; nobody is assigned)
+    { id: 'o7d', run: async (A, d) => {
+      await steps(A, d, [page('मार्ग जुळणी', 2400), ['h', M('^Current Dispatch Index$'), K(400, 70)], ['h', M('^Total Fleet Load Balancing Index$'), K(400, 70)],
+        ['h', M('^Dispatch Pending Desk$'), P], ['t', MB('^Installs$'), 1200], ['t', MB('^All \\(6\\)$'), 900],
+        ['h', M('^Site Survey: COMMERCIAL Elevator Shaft$'), K(260, 150)], ['h', M('^Client: Rohan Deshmukh$'), P], ['h', M('^5 Floors$'), P]]); } },
+    { id: 'o7e', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Matching Recommendation for Task'), K(500, 60)], ['h', M('^OPTIMIZED PICK$'), P], ['h', M('^Amit Sharma$'), K(550, 70)],
+        ['h', M('^1.9 km away$'), P], ['h', M('^9 mins ETA$'), P], ['h', M('^1 open tasks$'), P], ['h', M('^91%$'), P],
+        ['h', M('^Leave & Capacity Exclusions:'), K(500, 50)], ['h', MB('^Assign'), P]]); } },
+    // SOS desk: the alert, then set aside to show the desk (nothing acknowledged, called or broadcast)
+    { id: 'o7f', run: async (A, d) => {
+      await steps(A, d, [page('तात्काळ डेस्क', 1800), ['h', M('^CRITICAL: ACTIVE DISTRESS SOS FIRED!$'), P], ['h', M('^This emergency bypass'), P],
+        ['h', M('^Distress Site:$'), K(380, 30)], ['h', M('^Staff Phone:$'), K(380, 30)], ['h', M('^Dispatched:$'), K(380, 30)],
+        ['h', MB('^Call Agent'), P], ['h', MB('^Acknowledge Distress$'), P]]); } },
+    { id: 'o7g', run: async (A, d) => {
+      await steps(A, d, [['h', { rx: 'Backup Escalation', sel: 'body *' }, P], ['h', M('^CRITICAL: ACTIVE DISTRESS SOS FIRED!$'), K(400, 200)],
+        [hideBox('^CRITICAL: ACTIVE DISTRESS SOS FIRED!$', 800)], [A => A.sleep(900)], ['h', M('^Current Dispatch & Acknowledge Index$'), K(400, 70)]]); } },
+    { id: 'o7h', run: async (A, d) => {
+      await steps(A, d, [['h', M('^CRITICAL HAZARD: Multi-SOS Proximity Cluster'), K(700, 60)], ['h', MB('^All Alerts \\(3\\)$'), P], ['h', MB('^Unacknowledged \\(1\\)$'), P],
+        ['h', M('^SITE ACCIDENT$'), K(380, 120)], ['h', M('^AGGRESSIVE CUSTOMER$'), K(380, 120)], ['h', M('^VEHICLE BREAKDOWN$'), K(380, 120)],
+        ['h', M('^Distress Fired \\(Pending Admin Ack\\)$'), P], ['h', M('^Response Forces Mobilized$'), P], ['h', M('^SOP Audit Resolved$'), P]]); } },
+    // Live feed (a module filter is used and set back; the "simulate client action" button is hidden by the recorder)
+    { id: 'o7i', run: async (A, d) => {
+      await steps(A, d, [page('थेट फीड'), ['h', M('^System Activity Timeline$'), P],
+        ...['^New Inbound Lead Captured$', '^Auto-Quotation Dispatched$', '^Site Survey Assigned to Partner$', '^Advance Payment Received$', '^Guide Rail Alignment Approved$',
+          '^Custom Cabin & Motors Dispatched$'].map(r => ['h', M(r), K(600, 70)])]); } },
+    { id: 'o7j', run: async (A, d) => {
+      await steps(A, d, [[toTop], ['h', M('^MODULE:$'), P], ['t', MB('^Payments$'), 1300], ['t', MB('^Installation$'), 1300], ['t', MB('^All$'), 900],
+        ['h', { sel: 'main select' }, P], ['h', M('^\\(System\\)$'), P], ['h', M('^\\(Supplier\\)$'), P]]); } },
+    // Surveyor audit (a site's details are opened; no call, chat, distress ping or flag)
+    { id: 'o7k', run: async (A, d) => {
+      await steps(A, d, [page('सर्वेक्षक ऑडिट'), ['h', M('^Anil Kamble$'), K(400, 80)], ...['^ODOMETER TRACE$', '^AUDITS LOGGED$', '^MEAN AUDIT SLA$', '^DUPLICITY HOLDS$'].map(r => ['h', M(r), K(150, 80)]),
+        ['h', { sel: 'main select' }, P], ['h', { sel: 'main input[type=date]' }, P]]); } },
+    { id: 'o7l', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Site Audits Completed$'), P], ['t', M('^Aditya Horizon Complex$'), 1200], ['h', M('^Excessive Site Duration'), P], ['h', M('^Possible Duplicate Ping'), P],
+        ['h', M('^TRANSIT TRACE TERMINATED'), K(400, 80)], ['h', M('^Geomapped Polyline Path Traveled$'), K(500, 60)], ['h', M('^Device Died Mid-Day$'), P],
+        ['h', MB('^Call Auditor$'), P], ['h', MB('^Signal Distress Ping$'), P]]); } },
+    // Technician audit (the evidence tab is opened; nothing escalated, called or approved)
+    { id: 'o7m', run: async (A, d) => {
+      await steps(A, d, [page('तंत्रज्ञ ऑडिट'), ['h', M('^INSTALLATION JOB RECORD$'), K(400, 60)], ['h', M('^DEPLOYED SHIFT AUDITS$'), P], ['h', M('^Check-in: 08:45 AM$'), P],
+        ['h', M('^GPS SITE OFFSET$'), K(140, 50)], ['h', M('^CHECK-IN ACCURACY$'), K(140, 50)], ['h', M('^GPS Verified within 30m Site Perimeter$'), P]]); } },
+    { id: 'o7n', run: async (A, d) => {
+      await steps(A, d, [['h', M('^SAFETY VIOLATION ALERT$'), K(400, 100)], ['h', MB('^Trigger Emergency Escalation Protocol'), P], ['h', M('^Completed: 3/5 Steps$'), P],
+        ['h', M('^Traction Motor Rigging & Overhead Pulley Anchored$'), K(600, 70)], ['h', M('^Verified at 01:45 PM by Rajesh Patel$'), P],
+        ['h', M('^Over-speed Governor & Brake Pad Integration$'), K(600, 70)], ['h', M('^Incomplete Checkout Alert Active$'), K(500, 60)]]); } },
+    { id: 'o7o', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Evidence Files \\(2\\)$'), 1300], ['h', M('^Uploaded Evidence Audits$'), P], ['h', M('^Guide Rails Level Laser Verification$'), K(500, 60)],
+        ['h', M('^Traction Drive Rigging Point$'), K(500, 60)], ['h', M('^Real-time Device Telemetry Trace$'), K(600, 60)], ['h', M('^GPS Precision Alert'), P], ['t', MB('^SOP Steps Audit$'), 800]]); } },
+    // Territory control (the draw and handover tabs are opened; nothing created or handed over)
+    { id: 'o7p', run: async (A, d) => {
+      await steps(A, d, [page('प्रदेश नियंत्रण', 2400), ...['^TOTAL GEOFENCES$', '^COVERAGE RATE$', '^MONTHLY TARGET$', '^UNASSIGNED LEADS$'].map(r => ['h', M(r), K(200, 60)]),
+        ['h', M('^Pune North \\(Chakan\\)$'), K(350, 150)], ['h', M('^TARGET LEADS$'), K(100, 50)], ['h', M('^CONV. RATE$'), K(100, 50)], ['h', M('^ASSIGNED SURVEYOR\\(S\\)$'), P],
+        ['h', M('^Mid-Route Protection Active:'), K(350, 60)]]); } },
+    { id: 'o7q', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Draw Geofence$'), 1300], ['h', M('^PINCODE CLUSTERS / PREDEFINED PRESETS$'), P], ['h', MB('^PCMC Chakan$'), P], ['h', MB('^CREATE POLYGON GEOFENCE$'), P],
+        ['t', MB('^Split/Handover$'), 1300], ['h', M('^Territory & Surveyor Handover$'), P], ['h', M('^1. OUTGOING/OVERLOADED SURVEYOR$'), K(350, 60)], ['h', M('^2. INCOMING/BACKUP SURVEYOR$'), K(350, 60)],
+        ['t', MB('^List & Stats$'), 800]]); } },
+    // Lead heatmap (the timeframe is switched to five years)
+    { id: 'o7r', run: async (A, d) => {
+      await steps(A, d, [page('लीड हीटमॅप', 2400), ['h', M('^Lead Density & Demand Heatmap$'), P], ['h', MB('^Leads Captured$'), P], ['h', MB('^Deals Closed$'), P],
+        ['t', MB('^5-Year \\(Historic\\)$'), 1500], ['h', M('^NORMALIZED DENSITY$'), K(200, 120)], ['h', M('^ACTIVE TRACKED ZONE$'), K(350, 120)], ['h', M('^DENSITY RATIO$'), K(120, 50)],
+        ['h', M('^Drill Down: Pune Leads$'), K(350, 60)]]); } },
+    // Geo-verification (the visit filter is used and set back; nothing approved)
+    { id: 'o7s', run: async (A, d) => {
+      await steps(A, d, [page('भू-पडताळणी'), ['h', M('^Site Visit Geo-Verification$'), P], ['h', M('^MIN GEO-MATCH CONFIDENCE$'), K(300, 60)], ['h', M('^MAX ACCEPTABLE DEVICE GPS RADIUS$'), K(300, 60)],
+        ['h', M('^Rules:'), P], ['h', M('^VERIFIED MATCH$'), K(250, 350)], ['h', M('^98% Match$'), P], ['h', M('^Gps Accuracy: ±8m$'), P]]); } },
+    { id: 'o7t', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Flagged'), 1300], ['h', M('^FLAGGED MISMATCH$'), K(250, 350)], ['h', M('^11% Match$'), P], ['t', MB('^All Submissions'), 1000],
+        ['h', M('^PENDING VERIFICATION$'), K(250, 350)], ['h', M('^89% Match$'), P], ['h', MB('^Bulk Approve'), P]]); } },
+    { id: 'o7u', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['थेट ऑपरेशन्स', 'मार्ग जुळणी', 'तात्काळ डेस्क', 'तंत्रज्ञ ऑडिट', 'भू-पडताळणी'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
 ];
