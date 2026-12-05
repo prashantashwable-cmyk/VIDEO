@@ -68,9 +68,11 @@ const pick = (q, optRx) => [async A => {
 
 // hide a whole test/sandbox box by its heading (the recorder already hides the heading itself): climb while the parent stays
 // within maxH x maxW, so a card is hidden but never the column or page around it; stays hidden on re-render
+// keep maxH close to the box's real height: while a page is still mounting its parents can be short, and a loose limit
+// climbs to the whole page (the SOS desk went blank with 800)
 const hideBox = (rx, maxH = 400, maxW = 2000) => A => A.page.evaluate(([src, maxH, maxW]) => {
   const r = new RegExp(src, 'i');   // case-insensitive: a heading may be upper case only by its style
-  const run = () => document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main span, main div').forEach(e => {
+  const run = () => document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main span, main div, main button').forEach(e => {
     if (e.dataset.__hb || e.children.length > 3) return;
     const t = (e.textContent || '').trim(); if (t.length > 140 || !r.test(t)) return;
     let tgt = e; for (let x = e.parentElement; x && x.tagName !== 'MAIN'; x = x.parentElement) { if (x.offsetHeight > maxH || x.offsetWidth > maxW) break; tgt = x; }
@@ -704,7 +706,7 @@ module.exports = () => [
   // The SOS alert cannot be closed without acknowledging it: after it is shown, it is set aside (and the narration says so).
   { id: 'o7',
     setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^SIMULATION TRIGGERS$', 120, 420), hideBox('VECTOR SANDBOX$', 44, 200),
-      hideBox('^Simulate Admin Collision', 60, 260), hideBox('^Field SOS Dispatch Simulator', 800), hideBox('^PROJECT PROGRESS MONITOR$', 120),
+      hideBox('^Simulate Admin Collision', 60, 260), hideBox('^Field SOS Dispatch Simulator', 200), hideBox('^PROJECT PROGRESS MONITOR$', 120),
       hideBox('Geo-Routing Tie-Breaker Simulator', 320), hideBox('^Reset Data$', 50, 160), A => toTop(A), A => tag(A)], scenes: [
     { id: 'o7a', run: async (A, d) => { await tag(A);
       await steps(A, d, ['थेट ऑपरेशन्स', 'मार्ग जुळणी', 'तात्काळ डेस्क', 'थेट फीड', 'सर्वेक्षक ऑडिट', 'तंत्रज्ञ ऑडिट', 'प्रदेश नियंत्रण', 'लीड हीटमॅप', 'भू-पडताळणी']
@@ -729,7 +731,7 @@ module.exports = () => [
     { id: 'o7f', run: async (A, d) => {
       await steps(A, d, [page('तात्काळ डेस्क', 1800), ['h', M('^CRITICAL: ACTIVE DISTRESS SOS FIRED!$'), P], ['h', M('^This emergency bypass'), P],
         ['h', M('^Distress Site:$'), K(380, 30)], ['h', M('^Staff Phone:$'), K(380, 30)], ['h', M('^Dispatched:$'), K(380, 30)],
-        ['h', MB('^Call Agent'), P], ['h', MB('^Acknowledge Distress$'), P]]); } },
+        ['h', M('^Call Agent'), P], ['h', MB('^Acknowledge Distress$'), P]]); } },
     { id: 'o7g', run: async (A, d) => {
       await steps(A, d, [['h', { rx: 'Backup Escalation', sel: 'body *' }, P], ['h', M('^CRITICAL: ACTIVE DISTRESS SOS FIRED!$'), K(400, 200)],
         [hideBox('^CRITICAL: ACTIVE DISTRESS SOS FIRED!$', 800)], [A => A.sleep(900)], ['h', M('^Current Dispatch & Acknowledge Index$'), K(400, 70)]]); } },
@@ -752,7 +754,7 @@ module.exports = () => [
     { id: 'o7l', run: async (A, d) => {
       await steps(A, d, [['h', M('^Site Audits Completed$'), P], ['t', M('^Aditya Horizon Complex$'), 1200], ['h', M('^Excessive Site Duration'), P], ['h', M('^Possible Duplicate Ping'), P],
         ['h', M('^TRANSIT TRACE TERMINATED'), K(400, 80)], ['h', M('^Geomapped Polyline Path Traveled$'), K(500, 60)], ['h', M('^Device Died Mid-Day$'), P],
-        ['h', MB('^Call Auditor$'), P], ['h', MB('^Signal Distress Ping$'), P]]); } },
+        ['h', { rx: '^Call Auditor', sel: 'main button, main a' }, P], ['h', MB('^Signal Distress Ping$'), P]]); } },
     // Technician audit (the evidence tab is opened; nothing escalated, called or approved)
     { id: 'o7m', run: async (A, d) => {
       await steps(A, d, [page('तंत्रज्ञ ऑडिट'), ['h', M('^INSTALLATION JOB RECORD$'), K(400, 60)], ['h', M('^DEPLOYED SHIFT AUDITS$'), P], ['h', M('^Check-in: 08:45 AM$'), P],
@@ -787,5 +789,85 @@ module.exports = () => [
         ['h', M('^PENDING VERIFICATION$'), K(250, 350)], ['h', M('^89% Match$'), P], ['h', MB('^Bulk Approve'), P]]); } },
     { id: 'o7u', run: async (A, d) => {
       await steps(A, d, [[toTop], ...['थेट ऑपरेशन्स', 'मार्ग जुळणी', 'तात्काळ डेस्क', 'तंत्रज्ञ ऑडिट', 'भू-पडताळणी'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
+  // Episode 8 (o8): six report pages (Custom Report Builder and Supplier SLA do not open in the app today, plan issue 6).
+  // Only looked at, switched and filtered: the funnel filter, a lost-reason list, the revenue period, the outlier switch, the
+  // aging filter, an exception's details, the leaderboard tabs and weights panel, the matrix swap and sort; all set back.
+  // Never pressed: refresh, sync, snooze, resolve, escalate, reason edit, refund, CSV or report download, reset demo seeds.
+  // The funnel and the conversion matrix make new demo figures on every load, so the narration names none of theirs.
+  // The revenue page writes the owner's name into two sentences; they are rewritten without it (plan issue 11).
+  { id: 'o8',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^पूर्वलक्षी आंशिक परतावा सिम्युलेटर$', 260), hideBox('^डेमो सीड्स रीसेट करा$', 50, 220),
+      hideBox('NANO BANANA POWERED$', 40, 220), retext('संचालक श्री\\.?\\s.{1,40}? यांच्यासाठी ', 'संचालकांसाठी '), retext('संचालक .{1,40}? यांनी सेट', 'संचालकांनी सेट'),
+      A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o8a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['विक्री फनेल', 'महसूल आणि नफा', 'रोख प्रवाह आणि थकीत', 'अलर्ट आणि अपवाद', 'कामगिरी रँकिंग', 'प्रदेश रूपांतरण']
+        .map(t => ['h', side(t), { pad: 3 }])); } },
+    // Sales funnel (the surveyor filter is tried and set back; a lost-reason list is opened and closed)
+    { id: 'o8b', run: async (A, d) => {
+      await steps(A, d, [page('विक्री फनेल', 2000), ['h', M('^सेल्स फनेल ॲनालिटिक्स$'), P], ...['^एकूण फिल्टर लीड्स$', '^एकूण फनेल यश दर$', '^सर्वात मोठा अडथळा टप्पा$'].map(r => ['h', M(r), K(250, 120)]),
+        ['t', MB('^सर्व्हेयर$'), 1000], pickN(0, '^Amit Sharma'), ['t', MB('^प्रदेश$'), 1000], ['t', MB('^लीड स्त्रोत$'), 900], ['t', MB('^सर्व लीड्स$'), 900]]); } },
+    { id: 'o8c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^फनेल प्रगती रेल्वे$'), K(500, 60)], ...['^नोंदणीकृत ग्राहक$', '^पात्र ग्राहक$', '^कोटेशन सादर$', '^वाटाघाटी सुरू$', '^यशस्वी विक्री$'].map(r => ['h', M(r), K(480, 90)]),
+        ['h', M('^अडकलेला टप्पा$'), P]]); } },
+    { id: 'o8d', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सरासरी दिवस विश्लेषण$'), K(500, 200)], ['h', M('Primary Stall Point$'), P], ['h', M('^नाकारलेले ग्राहक विश्लेषण$'), K(350, 60)],
+        [A => A.page.evaluate(() => { const c = [...document.querySelectorAll('main *')].find(e => e.children.length === 0 && /^[1-9]\d* लीड$/.test((e.textContent || '').trim()));
+          let x = c; while (x && !/तपशील पाहण्यासाठी|यादी उघडी/.test(x.innerText || '')) x = x.parentElement; if (x) x.dataset.vh = 'rsn'; })],
+        ['t', sel('rsn'), 1500], ['h', { rx: 'Surveyor ID:', sel: 'main *' }, K(330, 90)], ['t', sel('rsn'), 900]]); } },
+    // Revenue and profit (Q1 is tried and set back; the GST switch and the target sliders are only pointed at)
+    { id: 'o8e', run: async (A, d) => {
+      await steps(A, d, [page('महसूल आणि नफा', 2000), ['h', M('^महसूल आणि नफा विश्लेषण$'), P], ['t', MB('^Q१ \\(एप्रिल-जून\\)$'), 1300], ['t', MB('^पूर्ण FY'), 1100],
+        ['h', M('^बुक केलेला महसूल$'), K(200, 100)], ['h', M('^एकत्रित महसूल$'), K(200, 100)], ['h', M('^आपूर्तिकर्ता खर्च \\(COGS\\)$'), K(200, 100)], ['h', M('^सकल नफा मार्जिन$'), K(200, 100)],
+        ['h', M('^कर दर बदल ध्वज$'), K(300, 40)]]); } },
+    { id: 'o8f', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सकल नफा मार्जिन आणि लक्ष्य श्रेणी$'), K(500, 60)], ['h', M('^अपेक्षित मार्जिन$'), K(250, 50)], ['h', M('^सहिष्णुता श्रेणी$'), K(250, 50)],
+        ['h', M('^नफ्याचे प्रमाण गोळा केलेल्या'), P], ['h', M('^नफा ध्येय प्रगती मार्ग$'), K(250, 300)], ['h', M('ध्येय गाठले$'), P]]); } },
+    { id: 'o8g', run: async (A, d) => {
+      await steps(A, d, [['h', M('^उत्पादन / लिफ्ट प्रकारानुसार नफा$'), K(400, 60)], ...['^Gearless Traction$', '^Hydraulic Lift$', '^Machine-Room-Less \\(MRL\\)$'].map(r => ['h', M(r), K(380, 80)]),
+        ['h', M('^प्रादेशिक नफा गुणोत्तर आणि सतर्कता$'), K(400, 60)], ['h', M('^Nashik$'), K(380, 110)], ['h', M('^💡?\\s*कमी डेटा पातळी'), P], ['h', M('^वित्तीय विवरण निर्यात करा$'), K(500, 60)]]); } },
+    // Cash flow and aging (the outlier switch and the 60-90 day filter are tried and set back)
+    { id: 'o8h', run: async (A, d) => {
+      await steps(A, d, [page('रोख प्रवाह आणि थकीत', 2000), ['h', M('^वित्तीय रोख प्रवाह आणि येणे बाकी$'), P], ['h', M('^चालू महिन्यातील वसुली प्रगती'), K(400, 50)], ['h', M('^एकूण वार्षिक वसुली लक्ष्य प्रगती'), K(400, 50)],
+        ...['^एकूण येणे बाकी$', '^DISPUTED & AUDITED$', '^एकूण जमा रक्कम \\(जाने-जून\\)$', '^सरासरी प्रलंबित रक्कम'].map(r => ['h', M(r), K(200, 100)])]); } },
+    { id: 'o8i', run: async (A, d) => {
+      await steps(A, d, [['h', MB('^सिद्धार्थ एनआरआई विला वगळून'), P], ['t', MB('^सिद्धार्थ एनआरआई विला वगळून'), 1400], ['h', M('^एकूण येणे बाकी$'), K(200, 100)],
+        ['t', MB('^सर्व थकीत बुकिंग समाविष्ट$'), 1100], ['h', M('^NRI परकीय चलन सामान्यीकरण$'), K(700, 50)], ['h', M('^RBI CUSTOM RATE'), P]]); } },
+    { id: 'o8j', run: async (A, d) => {
+      await steps(A, d, [['h', M('^मासिक\\s+आवक\\s+आणि\\s+जावक'), K(800, 250)], ['h', M('^NET LIQUID RUNWAY$'), K(110, 50)], ['h', M('^RECOVERY SPEED$'), K(110, 50)],
+        ['h', M('^थकीत\\s+येणे\\s+रकमेचे'), P], ...['^सध्याचे \\(०-३० दिवस\\)$', '^३०-६० दिवस$', '^६०-९० दिवस$', '^९०\\+ दिवस$'].map(r => ['h', M(r), K(200, 80)]),
+        ['t', MB('^60-90d$'), 1300], ['t', MB('^All Invoices$'), 900]]); } },
+    { id: 'o8k', run: async (A, d) => {
+      await steps(A, d, [['h', M('^REC-901$'), K(500, 90)], ['h', M('^SOP Stage:'), P], ['h', M('^14 Days Overdue$'), P], ['h', M('^REC-903$'), K(500, 90)],
+        ['h', M('^आगामी\\s+नियोजित\\s+देणी'), K(350, 60)], ...['^SUPPLIER$', '^TECHNICIAN$', '^REGULATORY FEE$'].map(r => ['h', M(r), K(330, 70)]), ['h', M('^एकूण नियोजित खर्च:?$'), K(330, 30)]]); } },
+    // Exceptions and alerts (the category filter is tried and set back; one exception's details are opened and closed)
+    { id: 'o8l', run: async (A, d) => {
+      await steps(A, d, [page('अलर्ट आणि अपवाद', 2000), ['h', M('^अलर्ट आणि अपवाद नियंत्रण फलक$'), P], ['h', M('^आज सोडवलेले सक्रिय अपवाद'), K(400, 50)], ['h', M('^एकूण मासिक SLA यश दर'), K(400, 50)],
+        ...['^थकीत अपवाद$', '^गंभीर सुरक्षा / SOS$', '^सरासरी निवारण वेळ$', '^स्वयंचलित दूरस्थ निवारण$'].map(r => ['h', M(r), K(200, 80)])]); } },
+    { id: 'o8m', run: async (A, d) => {
+      await steps(A, d, [sels, ['h', sel('sel0'), P], pickN(0, '^विक्रेता वाद$'), pickN(0, '^सर्व श्रेणी$'), ['h', sel('sel1'), P],
+        ['h', M('^Technician Emergency SOS$'), K(500, 150)], ['h', M('^Record: TECH-702'), P], ['h', M('^वय: 0.2'), P], ['h', M('^Unassigned$'), P], ['h', M('^Duplicate CRM Lead flagged$'), K(500, 150)]]); } },
+    { id: 'o8n', run: async (A, d) => {
+      await steps(A, d, [['t', M('^EXC-102$'), 1500], ['h', M('^DETAILED EXCEPTION OVERVIEW$'), K(350, 80)], ['h', M('^RELATED SYSTEM RECORD$'), K(350, 60)], ['h', M('^SLA TIMELINE'), K(350, 120)],
+        ['h', MB('^टीम प्रमुखाकडे वर्ग करा$'), P], ['h', MB('^Snooze$'), P], ['t', MB('^तपशील लपवा$'), 900]]); } },
+    // Worker leaderboard (tabs and the weights panel are opened and set back; nothing changed or saved)
+    { id: 'o8o', run: async (A, d) => {
+      await steps(A, d, [page('कामगिरी रँकिंग', 2000), ['h', M('^कामगार कामगिरी लीडरबोर्ड$'), P], ['h', MB('^क्षेत्र सर्वेक्षक'), P], ['h', MB('^इन्स्टॉलेशन तंत्रज्ञ'), P],
+        ['h', MB('^या आठवड्यात$'), P], ['h', MB('^या महिन्यात$'), P], ['h', MB('^सर्व-वेळ$'), P], ['h', M('^Priya Patil$'), K(800, 70)], ['h', M('^लीड्स कॅप्चर केले$'), P],
+        ['h', M('^Nitin Kamble$'), K(800, 70)], ['h', M('^पुणे मान्सून धमाका'), K(180, 50)]]); } },
+    { id: 'o8p', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^बदला$'), 1300], ...['^कृतींचे प्रमाण \\(Volume\\)$', '^गुणवत्ता आणि अचूकता$', '^वेग आणि कार्यक्षमता$'].map(r => ['h', M(r), K(250, 70)]),
+        ['h', M('^WPI गुण सूत्र'), P], ['h', M('^समान गुण असल्यास'), P], ['t', MB('^लपवा$'), 900], ['t', MB('^इन्स्टॉलेशन तंत्रज्ञ'), 1300], ['h', M('^काम पूर्ण केले$'), P],
+        ['t', MB('उगवते तारे'), 1300], ['t', MB('सर्वोत्तम कामगिरी'), 900], ['t', MB('^क्षेत्र सर्वेक्षक'), 900]]); } },
+    // Region conversions (swapped and swapped back, sorted and set back; the threshold slider is only pointed at)
+    { id: 'o8q', run: async (A, d) => {
+      await steps(A, d, [page('प्रदेश रूपांतरण', 2000), ['h', M('^सर्वेक्षक आणि प्रादेशिक रूपांतरण मॅट्रिक्स$'), P], ['h', { sel: 'main table' }, P], ['h', M('^Amit Sharma$'), P],
+        ['h', M('^>= 70% \\(HIGH CONVERSION\\)$'), P], ['h', M('^40% - 69% \\(HEALTHY MID\\)$'), P], ['h', M('^< 40% \\(NEEDS IMPROVEMENT\\)$'), P]]); } },
+    { id: 'o8r', run: async (A, d) => {
+      await steps(A, d, [['h', { sel: 'main input[type=range]' }, P], ['h', M('^अपुऱ्या लीड्स असलेल्या'), P], ['h', M('^🍌 अप्रकाशित'), P],
+        ['t', MB('^पंक्ती आणि स्तंभ अदलाबदल करा$'), 1500], ['t', MB('^पंक्ती आणि स्तंभ अदलाबदल करा$'), 1100], ['h', { sel: 'main select' }, P],
+        ['t', MB('^रूपांतरण$'), 1300], ['t', MB('^नाम'), 900]]); } },
+    { id: 'o8s', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['विक्री फनेल', 'महसूल आणि नफा', 'रोख प्रवाह आणि थकीत', 'अलर्ट आणि अपवाद', 'कामगिरी रँकिंग'].map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
 ];

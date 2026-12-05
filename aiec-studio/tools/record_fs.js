@@ -63,7 +63,7 @@ const HELPERS = (GOLD) => {
     };
     // Either name used as a client firm or a site ("Last Realtors & Developers", "First Platinum Villa") is a customer, not the office:
     // it reads "Demo …" on every page (the sidebar account row is never touched here)
-    const PLACE = '(?=\\s+(?:[A-Z][a-z]+\\s+)?(?:Arcade|Heights|Villa|Towers?|Residency|Plaza|Complex|Estates?|Warehouse|Bung[a]?low|Apartments?|Park|Enclave|Society|Realtors|Developers|Builders|Constructions?|Infra|Enterprises|Commercials?|Industries)\\b)';
+    const PLACE = '(?=\\s+(?:[A-Z][a-z]+\\s+)?(?:Arcade|Heights|Villa|Towers?|Residency|Plaza|Complex|Estates?|Warehouse|Bung[a]?low|Apartments?|Park|Enclave|Society|Realtors|Developers|Builders|Constructions?|Infra|Enterprises|Commercials?|Industries)\\b|\\s+&\\s+Sons?\\b|\\s+&\\s+Son’s\\b)';
     const asPlace = (n, s) => {
       if (etoks.length !== 2 || (n.parentElement && n.parentElement.closest('aside'))) return s;
       return s.replace(new RegExp(`(?<!(?:Mr|Mrs|Ms)\\.?\\s{0,3})\\b(?:${etoks[0]}|${etoks[1]})${PLACE}`, 'g'), 'Demo');
