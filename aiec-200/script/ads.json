@@ -1,0 +1,271 @@
+{
+ "title": "AIEC — भूमिकेनुसार जाहिराती",
+ "language": "mr",
+ "tagline": "प्रत्येक मजला, आमची जबाबदारी.",
+ "chapters": [
+  {
+   "id": "b0",
+   "num": 0,
+   "role": "AIEC",
+   "title_en": "Brand film",
+   "code": "brand",
+   "audience": "Everyone: builders, housing societies, partners, staff",
+   "cta": "लिफ्ट हवी? आम्हाला मेसेज करा",
+   "cta_sub": "आमचा सर्वेक्षक तुमच्या साइटवर येईल",
+   "link": "/",
+   "post_now": "yes, as brand awareness (no app sign-up is asked for)",
+   "scenes": [
+    {
+     "id": "b0s1",
+     "key": "प्रत्येक मजला, आमची जबाबदारी.",
+     "en": "Every floor, our responsibility.",
+     "narration": "लिफ्ट बसवणे म्हणजे फक्त एक मशीन बसवणे नाही. ती प्रत्येक मजल्याची जबाबदारी आहे."
+    },
+    {
+     "id": "b0s2",
+     "key": "सगळे एकाच व्यासपीठावर",
+     "en": "Everyone on one platform",
+     "narration": "म्हणून ऑल इंडिया एलिव्हेटर्स कंपनीने सर्वेक्षक, तंत्रज्ञ, पुरवठादार, ग्राहक आणि ऑफिस, सगळ्यांना एकाच ॲपवर आणले आहे."
+    },
+    {
+     "id": "b0s3",
+     "key": "कोण कुठे, आत्ता याक्षणी",
+     "en": "Who is where, right now",
+     "narration": "कोणती साइट कुठपर्यंत आली, आणि कोण कुठे काम करत आहे, हे सगळे एकाच नकाशावर, आत्ता याक्षणी."
+    },
+    {
+     "id": "b0s4",
+     "key": "पुराव्याशिवाय टप्पा पुढे नाही",
+     "en": "No proof, no next step",
+     "narration": "सुरक्षेचा प्रत्येक टप्पा फोटो-पुराव्यासह नोंदवला जातो. पुरावा नसेल, तर तो टप्पा पूर्ण मानला जात नाही."
+    },
+    {
+     "id": "b0s5",
+     "key": "स्पष्ट किंमत, GST सह",
+     "en": "A clear price, GST included",
+     "narration": "आणि कोटेशनमध्ये GST सह एकच स्पष्ट किंमत. AIEC. प्रत्येक मजला, आमची जबाबदारी."
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "num": 1,
+   "role": "ग्राहक / बिल्डर",
+   "title_en": "Customer / builder",
+   "code": "grahak",
+   "audience": "Builders, housing societies, hospitals and hotels planning a lift (revenue)",
+   "cta": "लिफ्टचे कोटेशन हवे? आम्हाला मेसेज करा",
+   "cta_sub": "आमचा सर्वेक्षक तुमच्या साइटवर येईल",
+   "link": "/",
+   "post_now": "yes on WhatsApp (the reply reaches your office); in the app the customer's own screens are not built yet (Module 18)",
+   "scenes": [
+    {
+     "id": "a1s1",
+     "key": "तीन कोटेशन्स, तुलना कशी करायची?",
+     "en": "Three quotes, how do you compare them?",
+     "narration": "लिफ्टसाठी तीन कंपन्यांची तीन कोटेशन्स, आणि तिन्हींची तुलनाच करता येत नाही?"
+    },
+    {
+     "id": "a1s2",
+     "key": "बेसिक, प्रीमियम, लक्झरी",
+     "en": "Basic, Premium, Luxury",
+     "narration": "AIEC तुमच्या इमारतीसाठी बेसिक, प्रीमियम आणि लक्झरी, तिन्ही पर्याय एकाच मापाने दाखवते. वॉरंटी, केबिन आणि वार्षिक देखभाल, शेजारी शेजारी."
+    },
+    {
+     "id": "a1s3",
+     "key": "सुरक्षा प्रत्येक पॅकेजमध्ये",
+     "en": "Safety in every package",
+     "narration": "आणि आपोआप बचाव करणारे ARD, आणि दरवाज्याचा सेन्सर, प्रत्येक पॅकेजमध्ये. सुरक्षेवर तडजोड नाही."
+    },
+    {
+     "id": "a1s4",
+     "key": "प्रत्येक टप्प्याचा फोटो-पुरावा",
+     "en": "Photo proof at every stage",
+     "narration": "बसवणुकीचा प्रत्येक टप्पा फोटो-पुराव्यासह नोंदवला जातो. पुरावा नसेल, तर सुरक्षेची चाचणी पूर्ण मानली जात नाही."
+    },
+    {
+     "id": "a1s5",
+     "key": "कोटेशनसाठी मेसेज करा",
+     "en": "Message us for a quotation",
+     "narration": "तुमच्या इमारतीसाठी लिफ्टचा विचार करताय? आम्हाला मेसेज करा. आमचा सर्वेक्षक तुमच्या साइटवर येईल."
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "num": 2,
+   "role": "सर्वेक्षक",
+   "title_en": "Surveyor",
+   "code": "sarvekshak",
+   "audience": "People who move around the city and see construction sites: recruit, then adoption by your surveyors",
+   "cta": "सर्वेक्षक म्हणून सामील व्हा",
+   "cta_sub": "आधी पाहा: ॲप उघडा → डेमो पहा → सर्वेक्षक",
+   "link": "/login",
+   "post_now": "yes: the surveyor demo is fully built; ask applicants to reply, until sign-in by SMS code works",
+   "scenes": [
+    {
+     "id": "a2s1",
+     "key": "रोज बांधकामे पाहता?",
+     "en": "See building sites every day?",
+     "narration": "रोज शहरात फिरताना नवीन बांधकामे पाहता? आता प्रत्येक साइट तुम्हाला पैसे मिळवून देऊ शकते."
+    },
+    {
+     "id": "a2s2",
+     "key": "ठिकाण आणि तीन फोटो",
+     "en": "Location and three photos",
+     "narration": "साइटवर उभे राहून नवीन लीड नोंदवा. ठिकाण आपोआप, आणि तीन मार्गदर्शित फोटो. पाच छोटे टप्पे, बस."
+    },
+    {
+     "id": "a2s3",
+     "key": "₹500 + व्यवहाराचे 1.5%",
+     "en": "₹500 + 1.5% of the deal",
+     "narration": "लीड स्वीकारला की लगेच पाचशे रुपये. आणि तो सौदा झाला, तर व्यवहार मूल्याच्या दीड टक्के, किमान पाच हजार रुपये."
+    },
+    {
+     "id": "a2s4",
+     "key": "प्रत्येक रुपयाचा हिशेब",
+     "en": "Every rupee accounted for",
+     "narration": "माझी कमाई मध्ये प्रत्येक रुपयाचा हिशेब, आणि पुढचे पेमेंट कधी, तेही. आजचा मार्ग ॲप स्वतः सुचवते."
+    },
+    {
+     "id": "a2s5",
+     "key": "सर्वेक्षक म्हणून सामील व्हा",
+     "en": "Join as a surveyor",
+     "narration": "स्वतःची दुचाकी आहे, आणि शहर ओळखता? AIEC सोबत सर्वेक्षक म्हणून सामील व्हा. आधी डेमो पाहा."
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "num": 3,
+   "role": "तंत्रज्ञ",
+   "title_en": "Technician",
+   "code": "tantradnya",
+   "audience": "Lift mechanics, ITI electricians, installation teams (recruit)",
+   "cta": "तंत्रज्ञ म्हणून सामील व्हा",
+   "cta_sub": "चार टप्पे: माहिती, कौशल्य, विमा, सुरक्षा वचन",
+   "link": "/onboarding/technician",
+   "post_now": "after sign-in by SMS code works; the technician's own job screens are Module 13, not built yet",
+   "scenes": [
+    {
+     "id": "a3s1",
+     "key": "तुमचं कौशल्य, तुमची कामं",
+     "en": "Your skills decide your jobs",
+     "narration": "लिफ्ट तंत्रज्ञ मित्रांनो, AIEC मध्ये तुम्ही जे सिद्ध करू शकता, त्यावरच तुम्हाला कोणती कामे मिळतील हे ठरते."
+    },
+    {
+     "id": "a3s2",
+     "key": "कौशल्य आणि प्रमाणपत्र",
+     "en": "Skills and certificates",
+     "narration": "यांत्रिक, विद्युत, हायड्रॉलिक, गिअरलेस, सुरक्षा आणि बचाव. तुम्ही जे जे करता ते चालू करा, आणि त्याचे प्रमाणपत्र जोडा. कामे याच यादीवरून दिली जातात."
+    },
+    {
+     "id": "a3s3",
+     "key": "विमा संपण्याआधी आठवण",
+     "en": "A reminder before cover lapses",
+     "narration": "तुमच्या विम्याची मुदत संपण्याच्या एक महिना आधी ॲप आठवण करून देते, म्हणजे कामाच्या मध्येच संरक्षण संपत नाही."
+    },
+    {
+     "id": "a3s4",
+     "key": "सुरक्षा वचन",
+     "en": "The safety pledge",
+     "narration": "आणि साइटवर सुरक्षा आधी. वीज लॉक करणे, हार्नेस आणि हेल्मेट, आणि प्रत्येक सुरक्षा-टप्प्यावर खरे फोटो. हे वचन प्रत्येक कामात तपासले जाते."
+    },
+    {
+     "id": "a3s5",
+     "key": "तंत्रज्ञ म्हणून सामील व्हा",
+     "en": "Join as a technician",
+     "narration": "AIEC सोबत काम करायचे आहे? तंत्रज्ञ म्हणून चार टप्प्यांत नोंदणी करा."
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "num": 4,
+   "role": "पुरवठादार",
+   "title_en": "Supplier",
+   "code": "puravthadar",
+   "audience": "Lift parts and steel suppliers (B2B recruit)",
+   "cta": "पुरवठादार म्हणून नोंदणी करा",
+   "cta_sub": "कंपनी, कॅटलॉग, पेमेंट, अटी: चार टप्पे",
+   "link": "/onboarding/supplier",
+   "post_now": "after sign-in works; the supplier's own order screens are not built yet",
+   "scenes": [
+    {
+     "id": "a4s1",
+     "key": "वेळेवर माल, जास्त गुण",
+     "en": "On time, higher score",
+     "narration": "लिफ्टचे साहित्य पुरवता? AIEC मध्ये प्रत्येक पुरवठादाराचे गुण वेळेवर वितरण आणि गुणवत्तेवरून ठरतात."
+    },
+    {
+     "id": "a4s2",
+     "key": "GSTIN ॲपमध्येच पडताळा",
+     "en": "Verify your GSTIN in the app",
+     "narration": "नोंदणी सोपी आहे. कंपनीची माहिती भरा, आणि तुमचा GSTIN ॲपमध्येच पडताळा."
+    },
+    {
+     "id": "a4s3",
+     "key": "कॅटलॉग एकदाच",
+     "en": "Catalogue once",
+     "narration": "तुमच्या उत्पादनांची यादी एकदाच अपलोड करा. पैसे डिलिव्हरीच्या टप्प्यांनुसार, पडताळलेल्या बँक खात्यात."
+    },
+    {
+     "id": "a4s4",
+     "key": "ठरलेली तारीख पाळा",
+     "en": "Keep the date you confirm",
+     "narration": "ठरलेली डिलिव्हरी तारीख पाळा, आणि उशीर होणार असेल तर तो कळताच कळवा. हाच विश्वास तुमचे गुण वाढवतो."
+    },
+    {
+     "id": "a4s5",
+     "key": "पुरवठादार म्हणून नोंदणी",
+     "en": "Register as a supplier",
+     "narration": "AIEC चे पुरवठादार व्हा. कंपनी, कॅटलॉग, पेमेंट आणि अटी, चार टप्प्यांत नोंदणी."
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "num": 5,
+   "role": "ऑफिस / प्रशासक",
+   "title_en": "Office / admin",
+   "code": "office",
+   "audience": "Your office team (adoption), investors and partner companies (trust)",
+   "cta": "आजच डेमो पाहा",
+   "cta_sub": "ॲप उघडा → डेमो पहा → प्रशासक",
+   "link": "/login",
+   "post_now": "yes: the admin demo is fully built",
+   "scenes": [
+    {
+     "id": "a5s1",
+     "key": "संपूर्ण व्यवसाय, एका स्क्रीनवर",
+     "en": "The whole business on one screen",
+     "narration": "आज किती लीड आले, किती पैसे थकले, किती लिफ्टचे काम चालू आहे? हा आहे व्यवसाय, आत्ता याक्षणी, एका स्क्रीनवर."
+    },
+    {
+     "id": "a5s2",
+     "key": "थेट नकाशा",
+     "en": "Live map",
+     "narration": "सर्वेक्षक, तंत्रज्ञ, लीड आणि चालू कामे, सगळे थेट नकाशावर. कोणाचा सिग्नल गेला, तेही लगेच कळते."
+    },
+    {
+     "id": "a5s3",
+     "key": "गंभीर प्रकरण आधी",
+     "en": "Critical first, always",
+     "narration": "ज्याला माणसाचा निर्णय हवा ते सर्व एकाच रांगेत, आणि नेहमी गंभीर प्रकरण आधी. सुरक्षेचा प्रश्न कधीच खाली दबत नाही."
+    },
+    {
+     "id": "a5s4",
+     "key": "कोटेशन नियमांनुसार",
+     "en": "Quotations by the rules",
+     "narration": "कोटेशनचा प्रत्येक खर्च, मार्जिन, आणि सूट, सगळे ठरलेल्या नियमांनुसार. मार्जिन फक्त तुम्हाला दिसते, ग्राहकाला नाही."
+    },
+    {
+     "id": "a5s5",
+     "key": "आजच डेमो पाहा",
+     "en": "See the demo today",
+     "narration": "तुमच्या टीमसोबत आजच पाहा. ॲप उघडा, डेमो पहा, आणि प्रशासक निवडा."
+    }
+   ]
+  }
+ ]
+}
