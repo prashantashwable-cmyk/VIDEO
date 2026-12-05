@@ -184,7 +184,7 @@ Negotiation and closing: the ten negotiation and closing pages of the sidebar, i
 11. Win Celebration: the team's commission, bonus and contest points, the lessons-learned note for the bot, the sales contest progress, and the links to the order and the payment schedule.
 
 Only looked at, filtered and switched: no bot setting, feedback or script was saved, no conversation taken over, no counter-offer approved, rejected or answered, no terms verified or signed, no addendum added, no OTP checked or bypass requested, and no commission approved. The dropdowns changed on screen (the bot's tone, the counter-offer gift) were not saved.
-Hidden as test tools (plan issue 5): the customer-reply simulator of the live page, the contract page's developer sandbox, and the OTP line that says any four digits pass. Two texts are built around the owner's name (plan issue 11): the deal-closed greeting shows only "अभिनंदन!", and the counter page's footer leaves the name out.
+Hidden as test tools (plan issue 5): the build-progress card at the top of the negotiation pages ("Screen 75 of 200"), the customer-reply simulator of the live page, the contract page's developer sandbox, and the OTP line that says any four digits pass. Two texts are built around the owner's name (plan issue 11): the deal-closed greeting shows only "अभिनंदन!", and the counter page's footer leaves the name out.
 
 ## What office episode 6 shows (16:9)
 
@@ -475,14 +475,14 @@ https://all-india-elevators-company-aiec.ai.studio/
 3:50 कराराचा मजकूर
 4:03 ई-स्वाक्षरी
 4:21 सौदा पूर्ण
-4:38 पुढची कामं आपोआप
+4:37 पुढची कामं आपोआप
 4:55 आक्षेपांची उत्तरं
 5:13 विभागानुसार यश
 5:30 स्पर्धकांची तुलना
 5:48 आपले फायदे
-6:03 विजयाचा आनंद
-6:20 शिकवण आणि पुढे
-6:35 थोडक्यात
+6:02 विजयाचा आनंद
+6:19 शिकवण आणि पुढे
+6:34 थोडक्यात
 
 व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
@@ -585,16 +585,14 @@ python3 tools/qr_fs.py script/tut-office-04.json $W/layers-o4 && node tools/over
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o4/durations.json node tools/record_fs.js script/tut-office-04.json $W/rec-o4 o4
 python3 tools/frames2clips_fs.py $W/rec-o4/o4/ $W/clips-o4
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-04.json $W/clips-o4 $W/layers-o4 $W/voice-o4 $W/bed-500.wav tutorials/videos
-# Office series, episode 5. Scenes o5f, o5h, o5o and o5p were taken again after fixes and spliced in: record them alone
-# with a segments file that keeps only those scenes, opening the page before them first, then copy their clips over.
-# The closing chime peaked above 0 dBTP, so the sound goes through a limiter (video copied): -2.0 dBTP, -14.2 LUFS
+# Office series, episode 5. The setup hides the build-progress card and the customer-reply simulator. In the full take the
+# competitor scene (o5s) once scrolled past its heading, so that scene was recorded alone (a segments file that keeps only o5s,
+# opening Objection Library first, the page the scene before ends on) and its clip copied over. Sound: -14.2 LUFS, -2.4 dBTP.
 python3 ../aiec-video/tools/voice.py script/tut-office-05.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o5 0.95
 python3 tools/qr_fs.py script/tut-office-05.json $W/layers-o5 && node tools/overlays_fs.js script/tut-office-05.json $W/layers-o5
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o5/durations.json node tools/record_fs.js script/tut-office-05.json $W/rec-o5 o5
 python3 tools/frames2clips_fs.py $W/rec-o5/o5/ $W/clips-o5
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-05.json $W/clips-o5 $W/layers-o5 $W/voice-o5 $W/bed-500.wav tutorials/videos
-V=tutorials/videos/aiec-studio-tut-o5-office-05-closing.mp4
-ffmpeg -i $V -map 0 -c:v copy -af "alimiter=limit=0.75:attack=3:release=60:level=disabled" -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart $W/o5.mp4 && mv $W/o5.mp4 $V
 # Office series, episode 6. The milestone-shift preview is kept on screen by the segment's `keep` (its heading says "simulator").
 python3 ../aiec-video/tools/voice.py script/tut-office-06.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o6 0.95
 python3 tools/qr_fs.py script/tut-office-06.json $W/layers-o6 && node tools/overlays_fs.js script/tut-office-06.json $W/layers-o6
