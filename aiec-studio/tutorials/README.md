@@ -1,0 +1,607 @@
+# Tutorials: Marathi, app full-screen (phone parts vertical, office series 16:9)
+
+| Part | File | Length | Screens |
+|---|---|---|---|
+| 0 · Start here (everyone) | `videos/aiec-studio-tut-t0-start-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 4:27 | first visit, language, the two ways in, the five demo roles, header, bottom menu, More and its search, settings, switching role |
+| 2 · Field surveyor | `videos/aiec-studio-tut-t2-surveyor-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 7:54 | home, route, the full 5-step lead form, leads history, commission, performance, planner, history, settings |
+| 3 · Installation technician | `videos/aiec-studio-tut-t3-technician-tutorial.mp4` (+ `.srt`, `.chapters.txt`) | 5:48 | all 13 technician screens |
+| 5 · Office series, episode 1 (16:9) | `videos/aiec-studio-tut-o1-office-01-dashboard.mp4` (+ `.srt`, `.chapters.txt`) | 4:53 | Master Admin on a computer: sidebar menu, KPI cockpit (period, six numbers, a ledger, funnel to cash, bottleneck, leads), Customer Portal, Project Status Tracker |
+| 5 · Office series, episode 2 (16:9) | `videos/aiec-studio-tut-o2-office-02-leads-crm.mp4` (+ `.srt`, `.chapters.txt`) | 7:14 | the nine lead pages: inbox, Kanban, assignment, duplicate merge, scoring, follow-ups, sources and campaigns, disqualification, bulk import/export |
+| 5 · Office series, episode 3 (16:9) | `videos/aiec-studio-tut-o3-office-03-communication.mp4` (+ `.srt`, `.chapters.txt`) | 9:04 | the ten communication pages: templates, sequences, WhatsApp console, auto-dialer, SMS broadcast, AI bot settings, reply inbox, compliance and DND, stage triggers, analytics |
+| 5 · Office series, episode 4 (16:9) | `videos/aiec-studio-tut-o4-office-04-quotations.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten quotation pages: specification wizard, cost and margin, branding, customer preview, package comparison, version history, discount approval, e-delivery, analytics, pricing rules |
+| 5 · Office series, episode 5 (16:9) | `videos/aiec-studio-tut-o5-office-05-closing.mp4` (+ `.srt`, `.chapters.txt`) | 6:51 | the ten negotiation and closing pages: negotiation bot, live negotiation, counter approval, deal terms, contract builder, e-sign, deal closed, objection library, competitor battlecards, win celebration |
+| 5 · Office series, episode 6 (16:9) | `videos/aiec-studio-tut-o6-office-06-payments.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten payment pages: payment schedule, collection, reminder rules, digital checkout, loan and EMI application, loan desk, invoices and credit notes, ledger and receipts, overdue escalations, disputes and refunds |
+
+The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
+
+* Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 6 are made; episodes 7 to 14 follow the plan's episode list (A7 field operations and SOS … A14 settings).
+
+## What the start tutorial shows (Part 0)
+
+It starts as a brand-new visitor sees the app, with nothing saved on the phone:
+
+1. the link opens in the phone's browser (nothing to install; tip: "Add to Home screen" in the browser menu);
+2. the three welcome steps and the "What's New" sheet (English only in the app, plan issue 7);
+3. the start screen opens in English: tapping मराठी switches it;
+4. the two ways in: Demo mode and secure login (pointed at, not opened);
+5. the five demo roles, and the "Demo Protection" note (no real money or records in demo mode);
+6. the technician as the example: the header (app name and role, language buttons, red log-out button);
+7. the bottom menu: four shortcuts, then the first button back to home;
+8. More: "All Screens (13)", and the search box (it types "Safety" and opens the safety checklist);
+9. settings (Control Unit): language and theme (Dark, then back to Alabaster), and the log-out button there;
+10. log out, open the customer: same layout, a different menu ("All Screens (17)").
+
+Left out on purpose, to add once the app is fixed:
+
+* real sign-in (mobile OTP, email and password): plan issue 1;
+* the help desk: its SOS and helpline numbers are placeholders (plan issue 2).
+
+In the two search scenes the caption sits at the top of the frame: as you type, the app's screen list shrinks to the bottom of the screen, where the caption usually sits.
+On the start screen the Master Admin card carries the owner's name, shown as "AIEC office" in English and "AIEC कार्यालय" in Marathi (plan issue 11).
+
+## What the surveyor tutorial shows
+
+It follows a surveyor's day as Amit Sharma (demo mode):
+
+1. picking the role in demo mode;
+2. the home screen: today's numbers (leads today, follow-ups, commission won, leaderboard rank);
+3. assigned follow-ups, with "check in and verify" on one of them;
+4. My Route: reordering stops, skipping one and adding it back;
+5. a new lead, all five steps of the form:
+   * step 1, customer: name, society, phone, designation, landmark and the consent tick;
+   * step 2, shaft: construction stage, shaft width and depth, capacity, and a quick sketch;
+   * step 3, GPS: lock and geotag;
+   * step 4, photos: the gallery is blocked on purpose, so it switches to the live camera and takes the three required photos, each stamped with time and place;
+   * step 5, review: the summary and the commission this lead will earn;
+6. leads history, with the CRM filters;
+7. my commission: the month's totals and every entry in the ledger;
+8. performance and rewards: the live contest and the zone leaderboard;
+9. the follow-up planner (week and agenda views);
+10. History;
+11. settings: language and theme.
+
+The lead is never sent: the video stops on the review screen and only points at "Transmit" and "Save to draft".
+The photos in step 4 come from a sample picture fed to the browser as a camera, labelled "नमुना फोटो · डेमो" (sample photo · demo). Nobody's real site is shown.
+As in the other videos, phone numbers are masked and simulator panels are hidden. The developer override on the photo step, which lets a surveyor bypass the live-camera rule, is hidden as well (plan issue 5).
+The owner's personal name, which the app prints in a few surveyor screens, is shown as "AIEC office" (plan issue 11).
+
+## What the technician tutorial shows
+
+It follows a technician's day:
+
+1. home screen;
+2. site specifications;
+3. GPS check-in;
+4. the installation checklist (SOP);
+5. photo and video proof;
+6. safety tests;
+7. reporting a problem (it types an example issue and picks "Blocking");
+8. material used, with serial numbers;
+9. tracking the delivery truck;
+10. unboxing check;
+11. material receipt sign-off;
+12. damaged or missing parts;
+13. language and theme.
+
+As in the ads, phone numbers are masked, developer controls are hidden and a broken stock photo is hidden. The admin-only buttons on the damaged-parts screen ("Hold Payment Milestone", "Approve Replacement Claim") are hidden too, because a technician should not see them (plan issue 4).
+The technician screens are still in English even in Marathi mode (plan issue 7). The Marathi voice and captions carry the explanation.
+
+## What office episode 1 shows (16:9)
+
+Recorded on a desktop screen (1280×720 at 1.5×, so exactly 1920×1080). A mouse pointer glides to each button before it is clicked, and the caption runs along the bottom, right of the app's sidebar.
+
+1. who the office series is for, and that there are 14 episodes, one per job;
+2. the start screen on a computer: Marathi, Demo mode, the Master Admin card;
+3. the sidebar: every office page in work order (it scrolls through all of them, more than 125);
+4. the language buttons, the account and the log-out button;
+5. the KPI cockpit: last refresh time, the period buttons (it switches to "today" and back to "this month");
+6. the six numbers: leads captured, SOP success rate, revenue collected, gross margin, active installations, overdue payments;
+7. "Ledger →" opens the list behind a number (the three leads of the month), then closes;
+8. funnel to cash: eight stages from lead to full revenue, and the bottleneck (contracts signed);
+9. the captured leads with their status (Quoted, Captured, Closed Won);
+10. Customer Portal: the customer's own screen, seen from the office (stage, 65%, next milestone, next instalment);
+11. Project Status Tracker: overall progress, the seven SOP stages, the technician who did the current stage, site photos with GPS and time, and the stages still to come.
+
+Left alone on purpose: the Gemini "Grounded Location Search" box, the "+ लीड्स" button, the "Call …" buttons, "Pay Now Online", and stage 1's "View Highlights" (its photo is a broken link).
+The sidebar shows the account as "AIEC office" with a plain AIEC icon in place of the portrait, and the Master Admin card on the start screen says "AIEC कार्यालय" (plan issue 11).
+
+## What office episode 2 shows (16:9)
+
+Leads and CRM: the nine lead pages of the sidebar, in menu order. Same desktop recording as episode 1.
+
+1. the nine lead pages in the menu;
+2. Lead Inbox: the master list (name, floors, address, sales area, account owner, stage), the red "days without progress" marks and the "stale leads first" sorting;
+3. search and the four filters: typing a name narrows the list, "reset filters" brings it back;
+4. a lead's side panel: the stage line, contact, where the lead came from, and the call and WhatsApp buttons;
+5. Lead Kanban: one column per stage with its total value, the target bar, what a card shows, and "drag a card to change its stage";
+6. Lead Assignment: the ownership rate, the unassigned queue (empty here), all leads with their owner, and the log of every hand-over with its reason;
+7. Merge Studio: a duplicate pair found by GPS distance (12 m, two surveyors), the side-by-side comparison, the field-by-field choice and the three commission options;
+8. Lead Scoring: the four weights, a lead's score out of 100 and its plain-language explanation;
+9. Follow-ups: overdue, today's and finished tasks with their buttons, the week view and the field staff's load;
+10. Source & Campaigns: leads, revenue, cost per lead and return by channel, and each running campaign;
+11. Disqualify Lead: choosing a lead and the reason it was lost, its journey, the automatic revisit, and the bulk clean-up of leads idle for 30 days;
+12. Bulk Import/Export: the four import steps with the app's practice sheet (one column mapped by hand, the check before import), then cancelled; the export tab with its "mask phone numbers" option.
+
+Only looked at, filtered and opened: nothing was moved to another stage, re-assigned, merged, disqualified, imported or downloaded. The Kanban page's "sync conflict test" button (a developer test) is hidden.
+The app's practice import sheet has a row named after the owner; it is shown as "AIEC office", like the sidebar account (plan issue 11). The recorder learns the English name from the sidebar while recording, so it is not written in this repository either.
+
+## What office episode 3 shows (16:9)
+
+Customer communication: the ten communication pages of the sidebar, in menu order. Same desktop recording as episodes 1 and 2.
+
+1. the ten communication pages in the menu;
+2. Comm Templates: the four ready messages (welcome, quotation, payment due, handover call), the channel and stage filters;
+3. the editor: merge tokens (customer name, building, amount, floors, surveyor), the English / Hindi / Marathi versions of one message, the WhatsApp brochure PDF and its two reply buttons, the fallback words used when a detail is missing;
+4. the live preview of the message on the customer's phone, and the version history (who changed it, going back to an older version);
+5. Comm Sequences: the two sequences (one live, one paused) and the five wizard steps: trigger stage, priority and message cap; waits and templates; what to send when the customer replies or not; the sample run; the final check (not deployed);
+6. WhatsApp Console: today's message count and reply-time compliance, the chat list (building, last message, bot on or paused), a chat where staff took over from the bot, and a chat where the bot is still answering, with the template buttons;
+7. Auto-Dialer & Logs: the call queue with its three tabs, the customer's consent per number, the call panel and the four call outcomes that move the lead's stage;
+8. SMS Broadcast: choosing recipients by stage, area and lead source (DND and opted-out numbers left out), the message and its 160-character unit, reach and cost before sending, the TRAI 9 pm to 9 am rule, and the log of sent and scheduled campaigns;
+9. AI Bot Config: the bot's tone, its maximum discount, the cases always handed to a person (safety, legal, quotes over 20 lakh, angry customers), and how many chats it solved on its own;
+10. Reply Inbox: the three tabs (needs a person, handled by the bot, resolved), the channel filters, a reply with its stage and amount, assignment, quick replies and "mark resolved";
+11. Compliance & DND: customers who opted out or are on the DND list, the reason, the date and which channels are blocked, and the difference between promotional and service messages;
+12. Stage Trigger Rules: which message goes out how long after a stage change, rules on and off, and their order;
+13. Comm Analytics: reply-time compliance, WhatsApp cost, SMS volume, call connects, the 7-day message chart (with the WhatsApp outage of 10 July), cost per channel, and the best and weakest templates.
+
+Only looked at, filtered and opened: no template, sequence, rule or bot setting was saved or deployed, no message, broadcast or call was sent or started, and no chat was taken over, assigned or resolved.
+Hidden as test tools (plan issue 5): the box that fakes a customer's reply on the WhatsApp page, the bot's live test chat, the trigger simulator, the "simulate missing data" switches of the template preview, "Manual Bypass Log" and the dialer's "Switch Mode".
+The demo data uses the owner as a customer on these pages (the first WhatsApp chat, the first call in the queue, the template preview), and their surname as a building name. There the recorder shows "Demo Client" and "Demo Arcade"; where the text means the office ("Modified by", "Assign to Owner", the bot's hand-over rule, trigger rule 4, the seminar invitation), it shows "AIEC office" (plan issue 11). The segment turns this on with `ownerAs: 'Demo Client'`.
+
+## What office episode 4 shows (16:9)
+
+Quotations and pricing: the ten quotation pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 3.
+
+1. the ten quotation pages in the menu;
+2. Quote Specs, the four-step wizard: the surveyed building (stops, shaft size, travel) and the machine the shaft suits; drive type, persons, cabin finish (stops and height come from the survey); doors, power supply, speed, the rescue device (ARD) and the fireman switch; the final check;
+3. Cost and Margin: each cost line (lift package, extra floors, pit and shaft work, installation labour, transport), the taxable subtotal, the margin slider moved from 25% to 20% and the customer price falling with it, the 18% safe floor and the 18% GST;
+4. Quote Branding: the three templates, logo, logo position (moved to the centre), footer slogan, validity in days, terms and the state lift act, and the live preview of the customer's quotation;
+5. Quote Preview, the customer's room: number, version, customer and expiry (no cost or margin is shown), the three tabs (proposal, technical, terms with the 50 / 40 / 10 payment stages), approve or request changes, and how often the customer opened it;
+6. Package Comparison: the three tiers (basic, premium as the most popular, luxury), the feature-by-feature table (cabin, door sensor, speed, backup, warranty, AMC), and hiding a tier the customer should not see;
+7. Version History: the four versions and why each changed, the active one, what changed from the version before (price, warranty, validity), the office-only note, and an older version opened;
+8. Discount and Approval: a new request (the 5% sales limit, the margin left after the discount, the reason), the pending requests (base price, discount asked, margin left, the reason, approve / reject / counter, the urgent and repeated-request warnings), and the record of past decisions;
+9. E-Delivery: WhatsApp and PDF e-mail, the note that a service message may still go to a customer who refused marketing SMS, the cover message, send now or schedule, the older version's dispatch cancelled automatically, and the delivery log (opened or not);
+10. Quotation Analytics: quotes sent, win rate, days to decide, the main reason for losses, the residential / commercial filter, win rate by package and by region with the small-sample warning, and the quote list with loss reasons;
+11. Pricing Rules: base price per lift type and the rise per extra floor, changes applying only to new quotes, the 15% margin floor that blocks a quote, the AMC plans and the GST rate.
+
+Only looked at, stepped through and filtered: no draft, branding, price, rule or AMC plan was saved or locked, no package was selected, no revision added, no discount submitted, approved, rejected or countered, and no quotation sent or scheduled.
+Hidden as test tools (plan issue 5): "Simulate Sales Revision Edit" on the preview, the price playground under the package table, the "Admin Offline Fallback" switch of the discount page and the "Failover & Fallback Diagnostics" box of the delivery page. The office name in "Approved by" shows "AIEC office" (plan issue 11).
+
+## What office episode 5 shows (16:9)
+
+Negotiation and closing: the ten negotiation and closing pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 4.
+
+1. the ten pages in the menu;
+2. Auto-Negotiation Bot: the bot is tied to the pricing rules and never offers below the profit floor (18%), the maximum rounds (4) before a person takes over, the bot's tone (three styles), whether it may close a deal on its own, the three live negotiations (bot talking, rounds used up and a person needed, deal won) and the bot's approved answers to common objections;
+3. Live Negotiation: the whole thread between customer and bot, the base price, current price and the profit floor (shown only to staff), each offer locked as a new quotation version, taking over from the bot, and the quick-reply buttons;
+4. Counter Approval: offers beyond the bot's limit with the time left to decide, base price and the customer's offer, the urgent and bundle filters, the margin left (15.8%, below the bot's 16.5%), adding a gift instead of a price cut (AMC, drive upgrade, cabin finish), and approve / reject / new offer;
+5. Deal Terms: the final specification, the five payment stages (booking 10%, production 40%, material on site 30%, erection 15%, handover 5%), the office's check and then the customer's signature, and the staff / customer views;
+6. Contract Builder: the agreed price, the customer's state (Maharashtra, Karnataka, Delhi, other) and its lift law in the contract, the plain-language summary (price lock, state rules, responsibility split between company, installer and customer), the locked contract text, the addendum, and the way to e-sign;
+7. E-Sign: the three steps (customer OTP, customer signature, company countersign) and the manual verification request when the OTP does not arrive;
+8. Deal Closed: what the customer sees next (factory order, site visit, installation, their project lead), the commission worked out on its own (surveyor 1.5%, sales 2.5%) and the work started on its own (payment schedule and advance link, factory order, lead moved to Closed Won);
+9. Objection Library: the approved answers to four common objections with their success rate, success by region, and the category filter;
+10. Competitor Battlecards: internal only; the three kinds of competitor, their price range and market share, strengths, weaknesses, our advantages, and when each card was last checked;
+11. Win Celebration: the team's commission, bonus and contest points, the lessons-learned note for the bot, the sales contest progress, and the links to the order and the payment schedule.
+
+Only looked at, filtered and switched: no bot setting, feedback or script was saved, no conversation taken over, no counter-offer approved, rejected or answered, no terms verified or signed, no addendum added, no OTP checked or bypass requested, and no commission approved. The dropdowns changed on screen (the bot's tone, the counter-offer gift) were not saved.
+Hidden as test tools (plan issue 5): the customer-reply simulator of the live page, the contract page's developer sandbox, and the OTP line that says any four digits pass. Two texts are built around the owner's name (plan issue 11): the deal-closed greeting shows only "अभिनंदन!", and the counter page's footer leaves the name out.
+
+## What office episode 6 shows (16:9)
+
+Payments and loans: the ten payment pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 5.
+
+1. the ten pages in the menu;
+2. Payment Schedule: the deal and its agreed value, client and lift type, the four ready-made stage plans (4 stages, 3-stage express, 5 stages for tall buildings, bank guarantee / LC; the 3-stage plan is tried and set back), each stage's share, amount, trigger (contract signing, material on site, erection done, licence and handover) and expected due date, the 100% sum check, the dispatch-delay preview (7 days late: the later due dates move and the customer is not marked overdue), and the customer portal preview of the same schedule;
+3. Payment Collection: collected, outstanding and overdue totals, the status / overdue-age / sales-rep filters, each stage card (amount, due date, owner, received and remaining on a part-paid stage), the actions (mark paid, remind, escalate, dispute, pause), a disputed stage with its reason and a paused one;
+4. Reminder Rules: the five-step cadence (WhatsApp 3 days before, SMS on the day, WhatsApp 3 days after, e-mail at 7 days, a call task at 15 days), the opt-out rule (no SMS or WhatsApp to a customer who refused them: e-mail or a call instead), the sample timeline with the real messages, and the paused reminders flagged for review;
+5. Digital Checkout: the stage to pay, its amount, site and due date, the three methods (UPI, card, net banking, all switched), the secure-payment note with the automatic GST receipt, and the link to apply for a loan;
+6. Loan and EMI Application: the four steps, step 1 (deal, monthly income, amount, tenure set to 24 months, the instant eligibility check) and step 2 (the three lending partners with their approval rate and days to pay out, and the cash-versus-EMI comparison with the extra interest), and the tracker of earlier applications;
+7. Loan Desk: amount paid out, average days to pay out, approval rate, loans in progress, each application with its partner, rate and EMI, the delayed filter (more than 3 days), confirming the bank's payment, escalating, and each partner's contact officer;
+8. Invoices and Credit Notes: each stage's GST invoice (customer GSTIN, taxable value, 18% GST), the type filter, and the new-invoice form whose amount comes only from the payment stage chosen;
+9. Payment Ledger and Receipts: agreed value, paid to date (70%), balance, the method filter, each receipt with its bank reference, linked invoice and official receipt, and below it the customer's instalment page (progress, the stage due now, receipts, the EMI option);
+10. Overdue Escalations: the four tiers (gentle call, formal notice, consider an installation hold, legal), each account's overdue amount, days late and history, the promise and date from the last call, and the notice and hold actions;
+11. Disputes and Refunds: the customer's dispute with its amount, reason, site photos and 24-hour review window, the check whether the money already went to parts or technicians, and the resolution form (full refund, partial refund, rejected, a written reason), closed with Cancel.
+
+Only looked at, switched and filtered: no schedule saved or activated, no payment made or marked paid, no reminder sent, paused, resumed or tested, no rule added or edited, no loan applied for, no disbursement confirmed or escalated, no partner called, no invoice generated or downloaded, no statement exported, no call logged, notice sent or hold flagged, and no dispute settled.
+The dispatch-delay preview is a product feature, so it stays on screen although its heading says "simulator" (the recorder hides test tools by that word). The owner's name in "deal locked by" and as sales owner shows "AIEC office"; where the demo data uses the owner's names for a client firm and a site, they read "Demo Realtors & Developers" and "Demo Platinum Villa" (plan issue 11). The pages' figures do not all agree (plan issue 6), so the narration names only the totals each page shows.
+
+## YouTube / WhatsApp description, Part 0 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, भाग ०: सुरुवात इथून (सर्वांसाठी)
+ॲप पहिल्यांदा उघडणं, मराठी भाषा, डेमो मोड आणि पाच भूमिका, खालचा मेनू, सगळी पानं आणि शोध, सेटिंग्ज, आणि भूमिका बदलणं.
+स्वतः करून पाहा: लिंक उघडा → मराठी → डेमो मोड
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 सुरुवात इथून
+0:20 लिंक उघडा
+0:36 तीन स्वागत पानं
+1:00 नवीन काय आहे
+1:17 भाषा निवडा
+1:33 आत जाण्याचे दोन मार्ग
+1:52 पाच डेमो भूमिका
+2:14 डेमो सुरक्षित आहे
+2:30 वरची पट्टी
+2:47 खालचा मेनू
+3:03 सगळी पानं एका ठिकाणी
+3:18 पान शोधा
+3:31 भाषा आणि थीम
+3:48 भूमिका बदला
+4:06 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube / WhatsApp description, Part 2 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, भाग २: फील्ड सर्वेक्षक
+आजचा मार्ग, नवीन लीडची पाच पायऱ्यांची नोंद, जीपीएस आणि लाईव्ह फोटो पुरावा, लीड्स इतिहास, कमिशन, स्पर्धा आणि फॉलो-अप नियोजक.
+स्वतः करून पाहा: लिंक उघडा → डेमो मोड → Amit Sharma
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 सर्वेक्षकांसाठी मार्गदर्शक
+0:19 मुख्य पान
+0:38 आजचे आकडे
+0:52 सोपवलेले फॉलो-अप्स
+1:15 माझा मार्ग
+1:36 थांबे बदला
+1:56 नवीन लीड नोंदवा
+2:15 पायरी एक · ग्राहक
+2:34 खूण आणि संमती
+2:56 पायरी दोन · शाफ्ट
+3:16 क्षमता आणि रेखाचित्र
+3:36 पायरी तीन · जीपीएस
+3:56 पायरी चार · फोटो
+4:18 वेळ आणि ठिकाणाचा शिक्का
+4:38 पायरी पाच · तपासणी
+4:55 या लीडचं कमिशन
+5:18 लीड्स इतिहास
+5:36 प्रत्येक लीड
+5:47 माझे कमिशन
+5:58 प्रत्येक रकमेची नोंद
+6:16 कामगिरी आणि पुरस्कार
+6:29 स्पर्धा आणि क्रमवारी
+6:43 फॉलो-अप नियोजक
+7:08 कमिशनचा इतिहास
+7:25 भाषा आणि थीम
+7:36 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत. फोटो हा नमुना फोटो आहे.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube / WhatsApp description, Part 3 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, भाग ३: इन्स्टॉलेशन तंत्रज्ञ
+साइटवर चेक-इन, एसओपी चेकलिस्ट, फोटो पुरावा, सुरक्षा चाचण्या, अडचण रिपोर्ट, साहित्याचा हिशोब, डिलिव्हरी तपासणी.
+स्वतः करून पाहा: लिंक उघडा → डेमो मोड → Rajesh Patel
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 तंत्रज्ञांसाठी मार्गदर्शक
+0:19 मुख्य पान
+0:39 काम सुरू करा
+0:59 साइटची पूर्ण माहिती
+1:21 साहित्य, टीम, नोंदी
+1:32 साइटवर चेक-इन
+1:50 इन्स्टॉलेशन एसओपी
+2:13 प्रत्येक टप्पा
+2:28 फोटो आणि व्हिडिओ पुरावा
+2:48 सुरक्षा चाचण्या
+3:07 अडचण नोंदवा
+3:23 किती गंभीर?
+3:43 साहित्याचा हिशोब
+4:03 साहित्याचा ट्रक
+4:19 साहित्य तपासा
+4:38 साहित्य मिळाल्याची पावती
+4:56 खराब किंवा कमी भाग
+5:14 भाषा आणि थीम
+5:25 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube description, office episode 1 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग १: डॅशबोर्ड आणि प्रकल्पांचा मागोवा
+ऑफिस कर्मचारी आणि व्यवस्थापकांसाठी: संगणकावर मास्टर ॲडमिन, डावीकडचा मेनू, केपीआय कॉकपिट, कालावधी, लेजर, फनेल आणि बॉटलनेक, कस्टमर पोर्टल, आणि प्रोजेक्ट स्टेटस ट्रॅकर.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 ऑफिस मालिका
+0:17 संगणकावर उघडा
+0:34 डावीकडचा मेनू
+0:52 भाषा आणि लॉग आउट
+1:08 केपीआय कॉकपिट
+1:22 कालावधी निवडा
+1:40 सहा मुख्य आकडे
+1:56 लेजर, म्हणजे तपशील
+2:14 फनेल ते रोख
+2:36 अडथळा कुठे आहे
+2:55 नोंदवलेल्या लीड्स
+3:12 ग्राहक काय पाहतो
+3:27 प्रकल्पाची स्थिती
+3:43 प्रकल्प प्रगती
+3:57 फोटो पुरावा
+4:14 पुढचे टप्पे
+4:30 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube description, office episode 2 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग २: लीड्स आणि सीआरएम
+ऑफिस कर्मचारी, विक्री समन्वयक आणि व्यवस्थापकांसाठी: लीड इनबॉक्स, कानबान बोर्ड, लीड वाटप, डुप्लिकेट लीड्स एकत्र करणं आणि कमिशन, लीड स्कोअरिंग, फॉलो-अप नियोजक, स्त्रोत आणि मोहिमा, हरवलेली लीड, आणि जुन्या याद्यांची आयात-निर्यात.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 लीड्स आणि सीआरएम
+0:17 लीड इनबॉक्स
+0:34 शिळ्या लीड्स आधी
+0:48 शोध आणि फिल्टर
+1:07 लीडचा तपशील
+1:25 कानबान बोर्ड
+1:44 कार्ड आणि उद्दिष्ट
+2:03 लीड वाटप
+2:22 मालकी आणि नोंद
+2:38 डुप्लिकेट लीड्स
+2:57 शेजारी शेजारी तुलना
+3:17 कमिशनचा निर्णय
+3:34 लीड स्कोअरिंग
+3:52 गुण कसे मिळाले
+4:06 फॉलो-अप नियोजक
+4:26 आठवड्याचं नियोजन
+4:40 लीड्स कुठून येतात
+5:01 मोहिमांचा हिशोब
+5:13 हरवलेली लीड
+5:32 पुन्हा संधी
+5:48 जुनी यादी आयात
+6:03 कॉलम जुळवा
+6:18 आयातीपूर्वी तपासणी
+6:35 यादी निर्यात
+6:50 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube description, office episode 3 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ३: ग्राहक संवाद
+ऑफिस कर्मचारी, ग्राहक सेवा आणि व्यवस्थापकांसाठी: संदेश टेम्पलेट्स आणि मर्ज टोकन्स, आपोआप जाणारे संदेश अनुक्रम, व्हॉट्सॲप कन्सोल, ऑटो-डायल आणि कॉलची नोंद, एसएमएस ब्रॉडकास्ट, एआय बोटचे नियम, उत्तर इनबॉक्स, डीएनडी आणि अनुपालन, टप्प्यानुसार नियम, आणि संवादाचा हिशोब.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 ग्राहक संवाद
+0:16 संदेश टेम्पलेट्स
+0:34 मर्ज टोकन्स
+0:51 तीन भाषा
+1:07 पीडीएफ आणि बटणं
+1:29 ग्राहकाला कसा दिसतो
+1:43 आवृत्ती इतिहास
+1:55 स्वयंचलित अनुक्रम
+2:14 पहिली पायरी, ट्रिगर
+2:30 संदेशांची वेळ
+2:47 उत्तर आलं तर
+3:10 व्हॉट्सॲप कन्सोल
+3:30 बॉट आणि कर्मचारी
+3:50 संभाषण ताब्यात घ्या
+4:10 ऑटो-डायल रांग
+4:29 कॉलनंतरची नोंद
+4:51 एसएमएस ब्रॉडकास्ट
+5:08 संदेश आणि खर्च
+5:29 पाठवलेल्या मोहिमा
+5:42 एआय बोट
+6:02 माणसाकडे केव्हा
+6:17 बोटची कामगिरी
+6:31 उत्तर इनबॉक्स
+6:51 उत्तर आणि सोपवणी
+7:10 अनुपालन आणि डीएनडी
+7:33 टप्प्यानुसार नियम
+7:54 नियम चालू किंवा बंद
+8:07 संवादाचा हिशोब
+8:27 कोणते संदेश चालतात
+8:41 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube description, office episode 4 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ४: कोटेशन आणि किंमत
+ऑफिस कर्मचारी, विक्री समन्वयक, अंदाजपत्रक करणारे आणि व्यवस्थापकांसाठी: सर्वेक्षणावरून कोटेशन, खर्च आणि नफा, कोटेशनचं रूप आणि अटी, ग्राहकाला दिसणारं कोटेशन, तीन पॅकेजची तुलना, आवृत्ती इतिहास, सवलतीची मंजुरी, व्हॉट्सॲप आणि ईमेलने कोटेशन पाठवणं, यश-अपयशाचा हिशोब, आणि किमतीचे नियम.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 कोटेशन आणि किंमत
+0:18 सर्वेक्षणातून कोटेशन
+0:38 लिफ्टची रचना
+0:59 सुरक्षा आणि वीज
+1:20 खर्चाचा तपशील
+1:37 नफा ठरवा
+1:53 कोटेशनचं रूप
+2:10 मुदत आणि अटी
+2:27 ग्राहकाला दिसणारं कोटेशन
+2:44 ग्राहकाचा प्रतिसाद
+3:01 तीन पर्याय
+3:19 सुविधांची तुलना
+3:38 आवृत्ती इतिहास
+3:55 काय बदललं
+4:16 सवलतीचा अर्ज
+4:34 मंजूर की नामंजूर
+4:52 निर्णयांची नोंद
+5:07 कोटेशन पाठवा
+5:24 वेळ आणि मागोवा
+5:42 यश आणि अपयश
+6:01 कुठे जिंकतो
+6:15 मूळ दर
+6:33 नफ्याची किमान मर्यादा
+6:50 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे आहेत.
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube description, office episode 5 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ५: वाटाघाटी आणि सौदा निश्चिती
+ऑफिस कर्मचारी, विक्री समन्वयक आणि व्यवस्थापकांसाठी: नफ्याची मर्यादा सांभाळून बोलणारा वाटाघाटी बॉट, ग्राहकाशी थेट संभाषण, मर्यादेबाहेरच्या ऑफरची मंजुरी, पेमेंट टप्पे आणि करार अटी, राज्याच्या लिफ्ट कायद्यासह करारनामा, ओटीपीने ई-स्वाक्षरी, सौदा पूर्ण झाल्यावर आपोआप होणारी कामं, आक्षेपांची मान्य उत्तरं, स्पर्धकांची तुलना, आणि टीमचं कौतुक.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 वाटाघाटी आणि सौदा निश्चिती
+0:19 वाटाघाटी करणारा बॉट
+0:39 बॉटचा स्वभाव
+0:56 चालू चर्चा
+1:16 थेट संभाषण
+1:32 प्रत्येक ऑफर, नवी आवृत्ती
+1:51 काउंटर ऑफर मंजुरी
+2:10 नफ्यावर परिणाम
+2:34 करार अटी निश्चिती
+2:57 दोघांची मंजुरी
+3:12 डिजिटल करारनामा
+3:33 सोप्या भाषेत
+3:50 कराराचा मजकूर
+4:03 ई-स्वाक्षरी
+4:21 सौदा पूर्ण
+4:38 पुढची कामं आपोआप
+4:55 आक्षेपांची उत्तरं
+5:13 विभागानुसार यश
+5:30 स्पर्धकांची तुलना
+5:48 आपले फायदे
+6:03 विजयाचा आनंद
+6:20 शिकवण आणि पुढे
+6:35 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## YouTube description, office episode 6 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ६: पेमेंट आणि कर्ज
+ऑफिस, हिशोब विभाग, विक्री समन्वयक आणि व्यवस्थापकांसाठी: करारातले पेमेंट टप्पे आणि त्यांची देय तारीख, उशीर झाल्यास आपोआप बदलणाऱ्या तारखा, पेमेंट संकलन, थकबाकीचे आपोआप जाणारे संदेश, ग्राहकाचं ऑनलाइन पेमेंट, ईएमआय कर्ज आणि बँकेकडून वितरण, जीएसटी बीजक, पावत्या आणि हिशोब, थकबाकी वसुली, आणि वाद व परतावा.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 पेमेंट आणि कर्ज
+0:17 पेमेंटचे टप्पे
+0:38 टप्पा कधी देय
+0:56 उशीर झाला तर
+1:08 ग्राहकाला दिसणारं वेळापत्रक
+1:25 पेमेंट संकलन
+1:44 प्रत्येक हप्ता
+2:06 वाद आणि स्थगिती
+2:17 रिमाइंडर नियम
+2:31 संदेशाचा नमुना
+2:48 ऑनलाइन पेमेंट
+3:05 पैसे भरण्याच्या पद्धती
+3:22 कर्जाची पात्रता
+3:42 रोख की ईएमआय
+4:02 कर्ज डेस्क
+4:18 बँकेकडून उशीर
+4:35 जीएसटी बीजक
+4:59 नवं बीजक
+5:13 पावत्या आणि हिशोब
+5:32 ग्राहकाचे हप्ते
+5:44 थकबाकी डेस्क
+6:01 नातं जपून वसुली
+6:20 वाद आणि परतावा
+6:38 निर्णय
+6:55 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
+## Re-make after the app changes
+
+```bash
+cd aiec-studio; W=/tmp/aiec-work
+python3 ../aiec-video/tools/voice.py script/tut-technician.json <modelDir> mr_female_vits_30hrs.pt $W/voice-t3 0.95
+python3 tools/qr_fs.py script/tut-technician.json $W/layers-t3 && node tools/overlays_fs.js script/tut-technician.json $W/layers-t3
+SEGMENTS=tools/segments_tut_technician.js DURATIONS=$W/voice-t3/durations.json node tools/record_fs.js script/tut-technician.json $W/rec-t3
+for s in t3z t3; do python3 tools/frames2clips_fs.py $W/rec-t3/$s/ $W/clips-t3; done
+python3 ../aiec-video/tools/music.py $W/bed-long.wav 420 11
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-technician.json $W/clips-t3 $W/layers-t3 $W/voice-t3 $W/bed-long.wav tutorials/videos
+
+# Part 0 (start). One take from a first visit (the segment sets firstLaunch, so nothing is saved in the browser).
+python3 ../aiec-video/tools/voice.py script/tut-start.json <modelDir> mr_female_vits_30hrs.pt $W/voice-t0 0.95
+python3 tools/qr_fs.py script/tut-start.json $W/layers-t0 && node tools/overlays_fs.js script/tut-start.json $W/layers-t0
+SEGMENTS=tools/segments_tut_start.js DURATIONS=$W/voice-t0/durations.json node tools/record_fs.js script/tut-start.json $W/rec-t0
+python3 tools/frames2clips_fs.py $W/rec-t0/t0/ $W/clips-t0
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-start.json $W/clips-t0 $W/layers-t0 $W/voice-t0 $W/bed-500.wav tutorials/videos
+
+# Part 2 (surveyor). The browser gets a fake camera that shows the labelled sample photo.
+python3 ../aiec-video/tools/voice.py script/tut-surveyor.json <modelDir> mr_female_vits_30hrs.pt $W/voice-t2 0.95
+python3 tools/qr_fs.py script/tut-surveyor.json $W/layers-t2 && node tools/overlays_fs.js script/tut-surveyor.json $W/layers-t2
+python3 tools/sample_photo.py $W/cam/sample.y4m
+FAKE_CAM=$W/cam/sample.y4m SEGMENTS=tools/segments_tut_surveyor.js DURATIONS=$W/voice-t2/durations.json node tools/record_fs.js script/tut-surveyor.json $W/rec-t2
+for s in t2-start t2-lead t2-more; do python3 tools/frames2clips_fs.py $W/rec-t2/$s/ $W/clips-t2; done
+python3 ../aiec-video/tools/music.py $W/bed-500.wav 500 11
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-surveyor.json $W/clips-t2 $W/layers-t2 $W/voice-t2 $W/bed-500.wav tutorials/videos
+
+# Office series, episode 1 (16:9). FRAME=desk switches every tool to 1920x1080: desktop viewport, pointer, captions, end card.
+export FRAME=desk
+python3 ../aiec-video/tools/voice.py script/tut-office-01.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o1 0.95
+python3 tools/qr_fs.py script/tut-office-01.json $W/layers-o1 && node tools/overlays_fs.js script/tut-office-01.json $W/layers-o1
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o1/durations.json node tools/record_fs.js script/tut-office-01.json $W/rec-o1 o1
+python3 tools/frames2clips_fs.py $W/rec-o1/o1/ $W/clips-o1
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-01.json $W/clips-o1 $W/layers-o1 $W/voice-o1 $W/bed-500.wav tutorials/videos
+
+# Office series, episode 2 (same steps; the segments file holds every episode, so name the one to record)
+python3 ../aiec-video/tools/voice.py script/tut-office-02.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o2 0.95
+python3 tools/qr_fs.py script/tut-office-02.json $W/layers-o2 && node tools/overlays_fs.js script/tut-office-02.json $W/layers-o2
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o2/durations.json node tools/record_fs.js script/tut-office-02.json $W/rec-o2 o2
+python3 tools/frames2clips_fs.py $W/rec-o2/o2/ $W/clips-o2
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-02.json $W/clips-o2 $W/layers-o2 $W/voice-o2 $W/bed-500.wav tutorials/videos
+
+# Office series, episode 3 (9:04, so it needs a longer music bed)
+python3 ../aiec-video/tools/voice.py script/tut-office-03.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o3 0.95
+python3 tools/qr_fs.py script/tut-office-03.json $W/layers-o3 && node tools/overlays_fs.js script/tut-office-03.json $W/layers-o3
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o3/durations.json node tools/record_fs.js script/tut-office-03.json $W/rec-o3 o3
+python3 tools/frames2clips_fs.py $W/rec-o3/o3/ $W/clips-o3
+python3 ../aiec-video/tools/music.py $W/bed-620.wav 620 11
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-03.json $W/clips-o3 $W/layers-o3 $W/voice-o3 $W/bed-620.wav tutorials/videos
+# its true peak came out at -1.0 dBTP, so the sound is lowered 0.5 dB (video copied): -1.5 dBTP, -14.7 LUFS
+V=tutorials/videos/aiec-studio-tut-o3-office-03-communication.mp4
+ffmpeg -i $V -map 0 -c:v copy -af volume=-0.5dB -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart $W/o3.mp4 && mv $W/o3.mp4 $V
+# Office series, episode 4. Scenes o4k and o4l were taken again after a fix and spliced in (any scenes can be,
+# from the full take's clips folder: record them alone with a segments file that keeps only those scenes)
+python3 ../aiec-video/tools/voice.py script/tut-office-04.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o4 0.95
+python3 tools/qr_fs.py script/tut-office-04.json $W/layers-o4 && node tools/overlays_fs.js script/tut-office-04.json $W/layers-o4
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o4/durations.json node tools/record_fs.js script/tut-office-04.json $W/rec-o4 o4
+python3 tools/frames2clips_fs.py $W/rec-o4/o4/ $W/clips-o4
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-04.json $W/clips-o4 $W/layers-o4 $W/voice-o4 $W/bed-500.wav tutorials/videos
+# Office series, episode 5. Scenes o5f, o5h, o5o and o5p were taken again after fixes and spliced in: record them alone
+# with a segments file that keeps only those scenes, opening the page before them first, then copy their clips over.
+# The closing chime peaked above 0 dBTP, so the sound goes through a limiter (video copied): -2.0 dBTP, -14.2 LUFS
+python3 ../aiec-video/tools/voice.py script/tut-office-05.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o5 0.95
+python3 tools/qr_fs.py script/tut-office-05.json $W/layers-o5 && node tools/overlays_fs.js script/tut-office-05.json $W/layers-o5
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o5/durations.json node tools/record_fs.js script/tut-office-05.json $W/rec-o5 o5
+python3 tools/frames2clips_fs.py $W/rec-o5/o5/ $W/clips-o5
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-05.json $W/clips-o5 $W/layers-o5 $W/voice-o5 $W/bed-500.wav tutorials/videos
+V=tutorials/videos/aiec-studio-tut-o5-office-05-closing.mp4
+ffmpeg -i $V -map 0 -c:v copy -af "alimiter=limit=0.75:attack=3:release=60:level=disabled" -c:a aac -b:a 160k -ar 48000 -ac 2 -movflags +faststart $W/o5.mp4 && mv $W/o5.mp4 $V
+# Office series, episode 6. The milestone-shift preview is kept on screen by the segment's `keep` (its heading says "simulator").
+python3 ../aiec-video/tools/voice.py script/tut-office-06.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o6 0.95
+python3 tools/qr_fs.py script/tut-office-06.json $W/layers-o6 && node tools/overlays_fs.js script/tut-office-06.json $W/layers-o6
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o6/durations.json node tools/record_fs.js script/tut-office-06.json $W/rec-o6 o6
+python3 tools/frames2clips_fs.py $W/rec-o6/o6/ $W/clips-o6
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-06.json $W/clips-o6 $W/layers-o6 $W/voice-o6 $W/bed-500.wav tutorials/videos
+unset FRAME
+```
+
+Check the frames before assembling: the lead form is longer than a phone screen, so a change in the app's layout can move a button off screen and the take will stop on that step.
