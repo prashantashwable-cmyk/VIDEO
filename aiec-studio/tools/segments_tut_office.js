@@ -870,4 +870,111 @@ module.exports = () => [
     { id: 'o8s', run: async (A, d) => {
       await steps(A, d, [[toTop], ...['विक्री फनेल', 'महसूल आणि नफा', 'रोख प्रवाह आणि थकीत', 'अलर्ट आणि अपवाद', 'कामगिरी रँकिंग'].map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
+  // Episode 9 (o9): the ten supplier and purchase-order pages (their labels are English in the app). Looked at, filtered and set back only:
+  // no supplier onboarded, merged, suspended or reactivated, no price approved or rejected, no PO drafted, transmitted, edited or split,
+  // no rule saved or simulation run, no status or stage updated, no agreement extended or amended, no thread message, no override added.
+  { id: 'o9',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^Prompt \\d+ Implementation$', 30, 200), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o9a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['Supplier Directory', 'Supplier Catalog', 'PO Generator', 'Auto-PO Rules', 'PO Tracking', 'Production Status', 'Supplier Scorecards',
+        'Contract & SLA', 'Supplier Threads', 'Payment Terms Config'].map(t => ['h', side(t), { pad: 3 }])); } },
+    // Supplier directory (the KYC filter is set to suspended and back)
+    { id: 'o9b', run: async (A, d) => {
+      await steps(A, d, [page('Supplier Directory', 2000), ['h', M('^Supplier Directory & Onboarding$'), P], ['h', M('^KYC: VERIFIED$'), P], ['h', M('Rajesh Varma'), P],
+        ['h', M('^•?\\s*GST:'), P], ['h', M('^PERFORMANCE SCORE$'), K(110, 60)], ['h', M('^SPECIALTIES:$'), K(600, 30)], ['h', M('^Region Served:'), P],
+        ['h', M('^Component Catalog \\(4 items\\)$'), K(600, 100)]]); } },
+    { id: 'o9c', run: async (A, d) => {
+      await steps(A, d, [sels, ['h', { sel: 'main input[type=text]' }, P], ['h', sel('sel0'), P], ['h', sel('sel1'), P], ['h', sel('sel2'), P],
+        ['h', MB('^Onboard New Supplier$'), P], ['h', MB('^Merge Duplicates$'), P], pickN(2, '^Suspended$')]); } },
+    { id: 'o9d', run: async (A, d) => {
+      await steps(A, d, [['h', M('^KYC: SUSPENDED$'), P], ['h', M('^NO NEW POS ALLOWED$'), P], ['h', M('^SUSPENSION ORDER LOG:$'), K(600, 50)],
+        ['h', M('^Orders: 12 Delivered'), P], ['h', MB('^Reactivate & Restore KYC$'), P], pickN(2, '^All KYC Statuses$')]); } },
+    // Supplier catalog (another supplier is chosen to show a pending price rise, and set back; nothing approved or rejected)
+    { id: 'o9e', run: async (A, d) => {
+      await steps(A, d, [page('Supplier Catalog', 2000), ['h', M('^Supplier Catalog & Parts Pricing Engine$'), P], sels, ['h', sel('sel0'), P],
+        ['h', M('^TOTAL ACTIVE MODELS$'), K(200, 80)], ['h', M('^Traction Machine \\(Gearless 1m/s, 400kg\\)$'), K(800, 80)], ['h', M('^SPEC:'), P],
+        ['h', M('^Lead Time$'), P], ['h', M('^Published Unit Price$'), P], ['h', M('^DISCONTINUED / LEGACY$'), K(200, 80)], ['h', M('^Show Discontinued Items$'), P]]); } },
+    { id: 'o9f', run: async (A, d) => {
+      await steps(A, d, [pickN(0, '^Apex Cabin'), ['h', M('^PENDING PRICE REVIEWS$'), K(200, 80)], ['h', M('^Price Approval Pending$'), P],
+        ['h', M('^Heavy Duty Hydraulic Power Pack Unit'), K(800, 120)], ['h', M('^Requested:'), P], ['h', M('^Supplier Reason:'), P], ['h', M('^Delta:'), P],
+        ['h', MB('^Approve$'), P], ['h', MB('^Reject$'), P], pickN(0, '^Sun Elevators')]); } },
+    // PO generator (the status filter is set to draft and back; nothing drafted, transmitted, edited or split)
+    { id: 'o9g', run: async (A, d) => {
+      await steps(A, d, [page('PO Generator', 2000), ['h', M('^Purchase Order Generator & Desk$'), P], ['h', MB('^Auto-Draft PO from Closed Deal$'), P],
+        ['h', M('^PO-2026-SUN-101$'), P], ['h', M('^STATUS: ACKNOWLEDGED$'), P], ['h', M('^Supplier: Sun Elevators'), P], ['h', M('^Originating Deal:'), P],
+        ['h', M('^PO TOTAL AMOUNT'), K(200, 60)], ['h', M('Expected Delivery:'), P]]); } },
+    { id: 'o9h', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Line Items \\(3\\)$'), K(600, 120)], ['h', M('^Catalog ₹2,50,000$'), P], ['h', M('^Agreed ₹2,50,000$'), P],
+        ['h', M('^Price Discrepancy Flag$'), P], ['h', M('^QUOTATION MARGIN DISCREPANCY NOTICE:$'), K(600, 50)], ['h', M('^Agreed ₹98,000$'), P],
+        ['h', M('^Communication Thread Attached: TH-SUP-APEX-102$'), K(600, 30)]]); } },
+    { id: 'o9i', run: async (A, d) => {
+      await steps(A, d, [pickN(0, '^Draft$'), ['h', M('^STATUS: DRAFT$'), P], ['h', M('^Originating Deal:'), P], ['h', MB('^Transmit PO to Supplier$'), P],
+        ['h', MB('^Edit Quantities & Prices$'), P], ['h', MB('^Split into Multiple POs$'), P], pickN(0, '^All PO Statuses$')]); } },
+    // Auto-PO rules (only pointed at: no option changed, nothing saved, the simulation not run)
+    { id: 'o9j', run: async (A, d) => {
+      await steps(A, d, [page('Auto-PO Rules', 2000), ['h', M('^Auto-PO Trigger & Routing Rules$'), P], sels, ['h', sel('sel0'), P],
+        ['h', M('^1\\. Deal Closure Trigger Conditions$'), P], ...['^Immediate Countersign$', '^Post Payment Clear$', '^Site Readiness Cleared$'].map(r => ['h', M(r), K(250, 80)])]); } },
+    { id: 'o9k', run: async (A, d) => {
+      await steps(A, d, [['h', M('^2\\. Supplier Auto-Routing Preference Weights$'), P],
+        ...['^Unit Catalog Price Weight$', '^Delivery Speed / Lead Time Weight$', '^Past SLA & Quality Score Weight$', '^Regional Logistics Proximity$'].map(r => ['h', M(r), K(300, 80)]),
+        ['h', M('^Total Weight:'), P], ['h', M('^Mandatory Admin Approval Financial Threshold'), K(300, 70)], ['h', M('^Require Approval on Price Discrepancies$'), K(300, 60)]]); } },
+    { id: 'o9l', run: async (A, d) => {
+      await steps(A, d, [['h', M('^4\\. Supplier Auto-Routing Simulation Tool$'), P], ['h', sel('sel1'), P], ['h', M('^Simulated Selected Sourcing Partner:$'), K(600, 100)],
+        ['h', M('^Composite Score:'), P], ['h', M('^Runner-Up Vendor:$'), P], ['h', M('^Concentration Risk Alert:$'), K(500, 40)], ['h', MB('^Save Rule Settings$'), P]]); } },
+    // PO tracking board (only pointed at: no status updated)
+    { id: 'o9m', run: async (A, d) => {
+      await steps(A, d, [page('PO Tracking', 2000), ['h', M('^Supplier Order Status Tracking Board$'), P],
+        ...['^Sent to Vendor$', '^Acknowledged$', '^In Production$', '^Ready to Ship$', '^In Transit$', '^Delivered at Site$'].map(r => ['h', M(r), K(100, 50)]),
+        ['h', M('^Delay Risk$'), P], ['h', M('^Deshmukh Arcade$'), K(180, 250)], ['h', M('^Expected Date$'), P], ['h', MB('^Update Status$'), P]]); } },
+    // Production status (the stalled-only box is ticked and cleared; no stage or evidence updated)
+    { id: 'o9n', run: async (A, d) => {
+      await steps(A, d, [page('Production Status', 2000), ['h', M('^Manufacturer Production Status$'), P],
+        ...['^Active Production Runs$', '^Avg Completion$', '^Stalled / Escalated$', '^Shared Batches$'].map(r => ['h', M(r), K(200, 70)]),
+        ['h', M('^Batch: BATCH-2026-08-A$'), P], ['h', M('^Fabrication Completion$'), P], ['h', M('^FABRICATION ASCENSION LINE STAGES:$'), K(300, 150)],
+        ['h', M('^MILESTONE QUALITY DOCUMENTS \\(2\\):$'), K(300, 80)]]); } },
+    { id: 'o9o', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Stalled \\(3d\\)$'), P], ['h', M('^Production Exception / Exception Flagged:$'), K(300, 60)],
+        ['t', M('^Stalled Only \\(1\\)$'), 1300], ['t', M('^Stalled Only \\(1\\)$'), 1000], ['h', MB('^Update Stage & Evidence$'), P]]); } },
+    // Supplier scorecards (only looked at: the note not edited)
+    { id: 'o9p', run: async (A, d) => {
+      await steps(A, d, [page('Supplier Scorecards', 2000), ['h', M('^Supplier Rating & Quality Scorecard$'), P], ['h', { sel: 'main select' }, P],
+        ['h', M('^Composite Performance Score$'), K(150, 60)], ['h', M('^Improving Trend$'), P],
+        ...['^Delivery SLA Timeliness$', '^Material Quality & Defect Rate$', '^Commercial Price Lock$', '^Communication Speed$'].map(r => ['h', M(r), K(150, 70)]),
+        ['h', M('^OPERATIONAL CONTEXT NOTE'), K(600, 50)]]); } },
+    { id: 'o9q', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Historical Order Ratings & Quality Audit Trail$'), P], ['h', M('^PO-2026-0840$'), K(600, 90)],
+        ...['^Timeliness Variance:$', '^Quality / Defect Report:$', '^Attributed Liability:$'].map(r => ['h', M(r), K(200, 40)]),
+        ['h', M('^Dispute Upheld \\(Corrected\\)$'), P], ['h', M('^Supplier Dispute Claim:$'), K(600, 40)], ['h', M('^Admin Review Decision:$'), K(600, 30)]]); } },
+    // Contract and SLA (the second supplier's agreement is opened and set back; nothing extended, amended or created)
+    { id: 'o9r', run: async (A, d) => {
+      await steps(A, d, [page('Contract & SLA', 2000), ['h', M('^Supplier Contract & SLA Management$'), P], ['h', M('^Master Traction Drive OEM Supply & SLA Agreement 2026$'), P],
+        ...['^Delivery SLA Window$', '^Payment Terms Credit$', '^Agreement Validity$'].map(r => ['h', M(r), K(200, 70)]),
+        ['h', M('^BINDING COMMERCIAL PAYMENT TERMS:$'), K(600, 50)], ['h', M('^MANDATORY TECHNICAL & QUALITY STANDARDS EXPECTED:$'), K(600, 80)],
+        ['h', M('^AIEC NO-LIABILITY OEM WARRANTY CLAUSE:$'), K(600, 50)]]); } },
+    { id: 'o9s', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Contract Amendment & Renegotiation Audit Log$'), P], ['h', M('^Lead Time Reduction Amendment'), K(600, 60)], ['h', M('^Logged by:'), P],
+        pickN(0, '^Apex Cabin'), ['h', M('^Renewal Due Soon$'), P], ['h', M('^Agreement Validity$'), K(200, 70)], ['h', MB('^Extend Agreement \\(\\+1 Year\\)$'), P],
+        pickN(0, '^Sun Elevators')]); } },
+    // Supplier threads (the second thread is opened; nothing typed, logged, tagged or resolved)
+    { id: 'o9t', run: async (A, d) => {
+      await steps(A, d, [page('Supplier Threads', 2000), ['h', M('^Supplier Communication Threads$'), P], ['h', M('^THREADS \\(2\\)$'), K(300, 300)],
+        ['h', M('^Please confirm dispatch readiness'), K(300, 60)], ['h', M('^System Note:'), K(300, 40)],
+        ['h', M('^Raw material mill test certificate uploaded\\. Laser alignment of stator frame completed today\\. Proceeding'), K(300, 60)],
+        ['h', M('^Stator_Laser_Alignment_Report_Aug11\\.pdf$'), P], ['h', MB('^Log Call / Email$'), P]]); } },
+    { id: 'o9u', run: async (A, d) => {
+      await steps(A, d, [['t', M('^PO-2026-0892 Replacement Glass Mirror Panel Exception$'), 1400], ['h', M('^SLA Response Stalled \\(>24h\\)$'), P],
+        ['h', M('^Apex team: Please update'), K(300, 50)], ['h', M('Unresponsive Flag Triggered'), K(300, 50)], ['h', MB('^Scorecard Exception$'), P], ['h', MB('^Mark Resolved$'), P]]); } },
+    // Payment terms (the overrides tab is opened and set back; nothing edited or added)
+    { id: 'o9v', run: async (A, d) => {
+      await steps(A, d, [page('Payment Terms Config', 2000), ['h', M('^Supplier Payment Terms Configuration$'), P], ['h', M('^Tier 1 Preferred$'), P],
+        ['h', M('^Standard preferred tier terms'), P], ['h', M('^Net 30 Term Policy$'), P], ['h', M('^Advance Payment Mandate$'), P],
+        ['h', M('^Tier 2 Approved$'), K(250, 350)], ['h', M('^Tier 3 Probationary$'), K(250, 350)], ['h', M('^Required Upfront$'), P]]); } },
+    { id: 'o9w', run: async (A, d) => {
+      await steps(A, d, [...['^Milestone Split \\(Adv / Dispatch / Ret\\)$', '^QC Installation Retention Hold$', '^Auto-Release Retention$', '^Max Open Credit Limit$',
+        '^Graduation Score Threshold$'].map(r => ['h', M(r), P]), ['t', MB('^Custom Supplier Overrides'), 1400], ['h', { sel: 'main table' }, P],
+        ['t', MB('^System Tier Defaults'), 900]]); } },
+    { id: 'o9x', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['Supplier Directory', 'Supplier Catalog', 'PO Generator', 'PO Tracking', 'Production Status', 'Supplier Scorecards', 'Contract & SLA',
+        'Payment Terms Config'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
 ];
