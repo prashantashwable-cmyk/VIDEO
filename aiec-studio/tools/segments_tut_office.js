@@ -116,6 +116,9 @@ const pickN = (n, optRx) => [async A => {
   await A.page.evaluate(n => { const s = [...document.querySelectorAll('main select')][n]; if (s) s.dataset.vh = 'sel' + n; }, n);
   await pick(sel('sel' + n), optRx)[0](A);
 }];
+// tag the nth page button whose text matches (the same button repeats on each card), to ring the right card's copy
+const tagN = (rx, n, name) => [A => A.page.evaluate(([rx, n, name]) => { const r = new RegExp(rx);
+  const b = [...document.querySelectorAll('main button')].filter(x => r.test((x.innerText || '').trim()))[n]; if (b) b.dataset.vh = name; }, [rx, n, name])];
 module.exports = () => [
   { id: 'o1', scenes: [
     // start screen on a computer (Marathi already chosen)
@@ -881,7 +884,7 @@ module.exports = () => [
     // Supplier directory (the KYC filter is set to suspended and back)
     { id: 'o9b', run: async (A, d) => {
       await steps(A, d, [page('Supplier Directory', 2000), ['h', M('^Supplier Directory & Onboarding$'), P], ['h', M('^KYC: VERIFIED$'), P], ['h', M('Rajesh Varma'), P],
-        ['h', M('^•?\\s*GST:'), P], ['h', M('^PERFORMANCE SCORE$'), K(110, 60)], ['h', M('^SPECIALTIES:$'), K(600, 30)], ['h', M('^Region Served:'), P],
+        ['h', M('^•?\\s*GST:'), P], ['h', M('^PERFORMANCE SCORE$'), K(110, 60)], row(M('^SPECIALTIES:$'), 600, 1300), ['h', M('^Region Served:'), P],
         ['h', M('^Component Catalog \\(4 items\\)$'), K(600, 100)]]); } },
     { id: 'o9c', run: async (A, d) => {
       await steps(A, d, [sels, ['h', { sel: 'main input[type=text]' }, P], ['h', sel('sel0'), P], ['h', sel('sel1'), P], ['h', sel('sel2'), P],
@@ -892,7 +895,7 @@ module.exports = () => [
     // Supplier catalog (another supplier is chosen to show a pending price rise, and set back; nothing approved or rejected)
     { id: 'o9e', run: async (A, d) => {
       await steps(A, d, [page('Supplier Catalog', 2000), ['h', M('^Supplier Catalog & Parts Pricing Engine$'), P], sels, ['h', sel('sel0'), P],
-        ['h', M('^TOTAL ACTIVE MODELS$'), K(200, 80)], ['h', M('^Traction Machine \\(Gearless 1m/s, 400kg\\)$'), K(800, 80)], ['h', M('^SPEC:'), P],
+        ['h', M('^TOTAL ACTIVE MODELS$'), K(200, 80)], ['h', M('^Traction Machine \\(Gearless 1m/s, 400kg\\)'), K(800, 80)], ['h', M('^SPEC:'), P],
         ['h', M('^Lead Time$'), P], ['h', M('^Published Unit Price$'), P], ['h', M('^DISCONTINUED / LEGACY$'), K(200, 80)], ['h', M('^Show Discontinued Items$'), P]]); } },
     { id: 'o9f', run: async (A, d) => {
       await steps(A, d, [pickN(0, '^Apex Cabin'), ['h', M('^PENDING PRICE REVIEWS$'), K(200, 80)], ['h', M('^Price Approval Pending$'), P],
@@ -976,5 +979,116 @@ module.exports = () => [
     { id: 'o9x', run: async (A, d) => {
       await steps(A, d, [[toTop], ...['Supplier Directory', 'Supplier Catalog', 'PO Generator', 'PO Tracking', 'Production Status', 'Supplier Scorecards', 'Contract & SLA',
         'Payment Terms Config'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
+  // Episode 10 (o10): the ten material-delivery pages (their labels are English in the app). Looked at, filtered, switched and set back only:
+  // no date locked, technician dispatched, delivery rescheduled or marked failed, no checklist count, condition or photo changed, nothing signed
+  // or checked out, no driver called, no milestone set, no customer notified or broadcast, nothing escalated, resolved, rerouted or published,
+  // no payment held, no claim approved, no partner onboarded and no delivery leg booked.
+  { id: 'o10',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o10a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['Delivery Scheduling', 'Shipment GPS Tracking', 'Delivery Checklist', 'Material Receipt Sign-off', 'Delivery Delay Alerts', 'Stock in Transit',
+        'Delivery SOP Config', 'Damaged/Missing Parts', 'Delivery Partners', 'Delivery Analytics'].map(t => ['h', side(t), { pad: 3 }])); } },
+    // Delivery scheduling (the status filter is set to unready sites and back, the week calendar opened and back to the agenda)
+    { id: 'o10b', run: async (A, d) => {
+      await steps(A, d, [page('Delivery Scheduling', 2000), ['h', M('^Delivery Scheduling & Site Readiness$'), P], ['h', M('^PO-2026-0891$'), K(800, 200)],
+        ['h', M('^PO-2026-0891: Gearless Traction Motor'), P], ['h', M('^Plot 42, Karve Road'), P], ['h', M('^Assigned Tech: Sanjay Kumar'), P],
+        ['h', M('^2026-08-15$'), P], ['h', M('^Site Ready Cleared$'), P], ['h', M('^TECHNICIAN ASSIGNED$'), P], ['h', M('^IN TRANSIT$'), P]]); } },
+    { id: 'o10c', run: async (A, d) => {
+      await steps(A, d, [tagN('^Lock Date & Dispatch Tech$', 1, 'lock2'), tagN('^Reschedule Date$', 1, 'resch2'), tagN('^Attempt Failed$', 1, 'fail2'),
+        ['h', M('^PO-2026-0892$'), K(800, 200)], ['h', M('^Checklist Unconfirmed$'), P], ['h', M('^PENDING SITE READINESS$'), P], ['h', MB('^Confirm Site Checklist Gate$'), P],
+        ['h', M('^Prereq PO: PO-2026-0891'), P], ['h', sel('lock2'), P], ['h', sel('resch2'), P], ['h', sel('fail2'), P]]); } },
+    { id: 'o10d', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Reschedule Log \\(1\\):'), K(500, 40)], ['h', M('^Shifted from 2026-08-13 to 2026-08-14'), P], ['h', M('^FILTER STATUS:$'), P],
+        ['t', MB('Site Unready Gate$'), 1300], ['h', M('^PO-2026-0892$'), K(800, 200)], ['t', MB('^All Deliveries$'), 900], ['t', MB('^Week Calendar$'), 1500],
+        ['h', M('^Weekly Logistics Dispatch Board$'), P], ['h', M('^PO-2026-0870: Delta$'), P], ['h', M('^PO-2026-0891: Sun$'), P], ['h', M('^PO-2026-0892: Apex$'), P],
+        ['t', MB('^Agenda View$'), 900]]); } },
+    // Shipment GPS (the details card is folded to show the map and opened again; the second leg is shown and back; no driver called)
+    { id: 'o10e', run: async (A, d) => {
+      await steps(A, d, [page('Shipment GPS Tracking', 2500), ['h', M('^LIVE VEHICLE DISPATCH GPS$'), P], ['t', M('^Collapse Details$'), 1500],
+        ['h', M('^MH \\(42 km/h\\)$'), P], ['h', M('^Site Gate: Pratibha$'), P], ['h', M('^MH 12 QX 4821'), P], ['h', M('^ESTIMATED ARRIVAL$'), K(200, 50)],
+        ['h', M('^DISTANCE LEFT$'), K(80, 50)], ['t', M('^Expand Details$'), 1200],
+        ...['^Dispatched$', '^In Transit$', '^Nearby \\(2km\\)$', '^Arrived$'].map(r => ['h', M(r), P])]); } },
+    { id: 'o10f', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Ramesh Pawar$'), K(300, 50)], ['h', MB('Call Driver$'), P], ['h', M('^AUTOMATED SENT$'), P],
+        ['h', M('^Automated Customer Communication Log \\(WhatsApp\\):$'), K(800, 60)], ['t', MB('^Leg 2'), 1500], ['h', M('^MILESTONE-ONLY CARRIER TELEMATICS$'), P],
+        ['h', M('^Regional supplier logistics vehicle'), P], ['h', M('^MH 14 HG 1102'), P], ['t', MB('^Leg 1'), 1000]]); } },
+    // Delivery checklist (only looked at: no count, condition, photo or officer detail changed, nothing saved or filed)
+    { id: 'o10g', run: async (A, d) => {
+      await steps(A, d, [page('Delivery Checklist', 2000), ['h', M('^Site Delivery Inspection Checklist$'), P], sels, ['h', sel('sel0'), P], ['h', MB('^Full Shipment$'), P],
+        ['h', MB('^Partial Delivery$'), P], ['h', M('^Customer Site & Location$'), K(250, 60)], ['h', M('^On-Site Receiving Officer$'), K(250, 60)],
+        ['h', M('^Inspection Progress'), K(600, 50)], ['h', M('^Discrepancies Detected on Site:'), K(600, 40)]]); } },
+    { id: 'o10h', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Line Item Physical Inspection$'), P], ['h', M('^Gearless PMSM Traction Motor \\(8KW\\)$'), K(800, 150)], ['h', M('^\\[SE-MOT-800\\]$'), P],
+        ['h', M('^MANDATORY QC$'), P], ['h', M('^High-Tensile Steel Guide Rails & Bracket Hardware$'), K(800, 150)], ['h', M('^9 / 10 units$'), P],
+        ['h', M('^Receiving Officer Verification Details$'), K(600, 100)], ['h', MB('^Save Progress Draft$'), P], ['h', MB('^File Discrepancy & Proceed to Signatures$'), P]]); } },
+    // Material receipt sign-off (only looked at: the attendance switch not changed, nothing signed, no receipt opened, no checkout)
+    { id: 'o10i', run: async (A, d) => {
+      await steps(A, d, [page('Material Receipt Sign-off', 2000), ['h', M('^Material Received Confirmation \\(MDR\\)$'), P],
+        ['h', M('^OFFICIAL RECEIPT REF: AIEC-MDR-2026-870$'), P], ['h', M('^LOCKED & TIMESTAMPED$'), P], ['h', M('^Inspected Items Count$'), K(150, 50)],
+        ['h', M('^Discrepancy Status$'), K(150, 50)], ['h', M('^Linked Discrepancy Note \\(Transparent Record\\)$'), K(600, 60)], ['h', M('^Resolution Status:'), P]]); } },
+    { id: 'o10j', run: async (A, d) => {
+      await steps(A, d, [['h', M('^PAYMENT STAGE TRIGGER$'), K(600, 60)], ['h', M('^₹3,45,000$'), P], ['h', M('^Customer On-Site Attendance$'), K(400, 60)],
+        ['h', MB('^Tech-Only \\(Absent\\)$'), P], ['h', M('^AIEC Lead Technician Sign-Off$'), K(250, 60)], ['h', M('^Customer / Site Rep Sign-Off$'), K(250, 60)],
+        ['h', M('^Signatories & Audit Trail$'), K(600, 100)], ['h', MB('View Full PDF Receipt$'), P], ['h', MB('Proceed to Digital Checkout'), P]]); } },
+    // Delay alerts (the severity filter is set to critical and back; nobody contacted, notified or escalated, nothing resolved or broadcast)
+    { id: 'o10k', run: async (A, d) => {
+      await steps(A, d, [page('Delivery Delay Alerts', 2000), ['h', M('^Delivery Delay Alerts & Escalation Queue$'), P],
+        ...['^Critical Installation Risks$', '^Customer Proactively Notified$', '^Average Transit Gap$'].map(r => ['h', M(r), K(200, 80)]),
+        ['h', MB('^Batch Proactive Broadcast$'), P], sels, ['h', sel('sel0'), P], ['h', sel('sel1'), P], pickN(0, '^Critical$')]); } },
+    { id: 'o10l', run: async (A, d) => {
+      await steps(A, d, [['h', M('^CRITICAL SEVERITY$'), P], ['h', M('^Timeline Gap Analysis$'), K(300, 80)], ['h', M('^Committed Install: 2026-08-20$'), P],
+        ['h', M('^\\+6 Days Gap$'), P], ['h', M('^Root Cause Attribution$'), K(200, 50)], pickN(0, '^All Severities$'), ['h', M('^PO-2026-0872$'), P],
+        ['h', M('^\\* External Factor'), P], ['h', M('^Proactive Notification History:$'), K(600, 50)]]); } },
+    // Stock in transit (the status filter is set to delayed and back; nothing rerouted)
+    { id: 'o10m', run: async (A, d) => {
+      await steps(A, d, [page('Stock in Transit', 2000), ['h', M('^Inventory / Stock-in-Transit Dashboard$'), P], ['h', M('^TOTAL IN-TRANSIT CAPITAL$'), K(200, 70)],
+        ['h', M('^Macro Pattern Alert:'), P], ['h', M('^Active Shipments$'), K(150, 70)], ['h', M('^Upcoming Installation Slot Capacity'), K(400, 80)]]); } },
+    { id: 'o10n', run: async (A, d) => {
+      await steps(A, d, [['h', M('^10HP Gearless PMSM Traction Motor & Drive Assembly$'), K(800, 150)], ['h', M('^₹4,85,000$'), P], ['h', M('^AWB: TCI-8849-2026$'), P],
+        ['h', M('^Aug 15 - Aug 17, 2026$'), P], ['h', M('^Orphaned Shipment Alert'), K(600, 50)], ['h', M('^Ex-Green Valley Project \\(Cancelled\\)$'), K(800, 150)],
+        ['h', MB('^Reroute Shipment$'), P], sels, ['h', sel('sel0'), P], ['h', sel('sel1'), P], pickN(1, '^Delayed$'),
+        ['h', M('^32-Bit Microprocessor VVVF Control Panel & Cabinet$'), K(800, 150)], pickN(1, '^All Statuses$')]); } },
+    // Delivery SOP config (the motor tab is opened and back to cabins; no step added, no version released or published)
+    { id: 'o10o', run: async (A, d) => {
+      await steps(A, d, [page('Delivery SOP Config', 2000), ['h', M('^Master Delivery SOP Checklist Configuration$'), P],
+        ...['^Cabin Panels & SS Shells$', '^Traction Motors & Drives$', '^Microprocessor Control Panels$', '^Guide Rails & Brackets$', '^Auto Door Headers$'].map(r => ['h', MB(r), P]),
+        ['h', M('^Outer Wooden Crate Seal & Tag Audit$'), K(600, 60)], ['h', M('^FRAGILE$'), P], ['h', M('^SAFETY CRITICAL$'), P], ['h', M('^Mandatory Step$'), P],
+        ['h', M('^Photo Evidence Required$'), P]]); } },
+    { id: 'o10p', run: async (A, d) => {
+      await steps(A, d, [['h', M('^ACTIVE v2\\.4$'), P], ['h', M('^Effective: 2026-07-01$'), P], ['h', M('^SOP Version Audit History$'), K(600, 100)],
+        ['h', M('^Added mandatory surface photo requirement'), P], ['t', MB('^Traction Motors & Drives$'), 1500], ['h', M('^Mandated encoder seal photo check'), P],
+        ['h', MB('^Publish Updated Version to Field Techs$'), P], ['t', MB('^Cabin Panels & SS Shells$'), 1000]]); } },
+    // Damaged or missing parts (only looked at: no payment held, no claim approved, no report filed)
+    { id: 'o10q', run: async (A, d) => {
+      await steps(A, d, [page('Damaged/Missing Parts', 2000), ['h', M('^Damaged / Missing Parts Report$'), P], ['h', M('^PO-2026-0870$'), P],
+        ['h', M('^High-Tensile Steel Guide Rails T89/B$'), K(600, 100)], ['h', M('^MISSING$'), P],
+        ...['^Fault Attribution$', '^Est\\. Project Delay Impact$', '^Reported By Technician$'].map(r => ['h', M(r), K(150, 40)]),
+        ['h', M('^routed_to_supplier_thread$'), P], ['h', MB('Hold Payment Milestone$'), P], ['h', MB('Approve Replacement Claim$'), P]]); } },
+    // Delivery partners (a second rate card is opened and closed; no partner onboarded, no leg booked)
+    { id: 'o10r', run: async (A, d) => {
+      await steps(A, d, [page('Delivery Partners', 2000), ['h', M('^Delivery Partner Management$'), P],
+        ...['^Active Freight Partners$', '^Average On-Time Transit$', '^Live GPS Telemetry$'].map(r => ['h', M(r), K(200, 80)]),
+        ['h', MB('Onboard Freight Partner$'), P], ['h', M('^VRL Logistics Ltd$'), K(800, 200)],
+        ...['^On-Time Rate$', '^Damaged Trip Rate$', '^Average Delay$', '^Completed Trips$'].map(r => ['h', M(r), K(100, 50)]), ['h', M('^Service Coverage:$'), K(400, 30)]]); } },
+    { id: 'o10s', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Standard Delivery Lane Rate Card$'), K(600, 120)], ['h', M('^Mumbai -> Pune Corridor$'), K(500, 40)], ['h', MB('^Book Delivery Leg for PO$'), P],
+        ['t', MB('^View Rate Card \\(2 Lanes\\)$'), 1300], tagN('^Hide Rate Card Lanes$', 1, 'hide2'), ['t', sel('hide2'), 900],
+        ['h', M('^GPS Degraded • Milestone Fallback$'), P], ['h', M('^Carrier GPS API currently undergoing maintenance'), P], ['h', M('^UNPROVEN NEW PARTNER$'), P],
+        ['h', M('^100\\.0%$'), P]]); } },
+    // Delivery analytics (the tabs are opened in turn and back to the first)
+    { id: 'o10t', run: async (A, d) => {
+      await steps(A, d, [page('Delivery Analytics', 2000), ['h', M('^Delivery Analytics & Risk Intelligence$'), P], sels, ['h', sel('sel0'), P],
+        ...['^On-Time Delivery SLA$', '^Avg Regional Transit$', '^Damage / Discrepancy Rate$', '^Logistics Issue Cost$'].map(r => ['h', M(r), K(200, 80)]),
+        ['h', M('^Regional Transit Time Matrix$'), P], ['h', M('^Pune Metro & PCMC Hub$'), K(600, 60)], ['h', M('^Recommended Quote Buffer$'), P],
+        ['h', M('^EMERGING LANE \\(Low Sample Size\\)$'), P]]); } },
+    { id: 'o10u', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Supplier vs Partner SLA$'), 1500], ['h', M('^COMPONENT SUPPLIERS FACTORY SLA$'), K(400, 150)], ['h', M('^3RD-PARTY FREIGHT COURIERS SLA$'), K(400, 150)],
+        ['t', MB('^Cost of Issues Impact$'), 1300], ...['^Transit Damage Part Replacements$', '^Rush Expedited Courier Charges$', '^Site Tech Idle Compensation$'].map(r => ['h', M(r), K(400, 50)]),
+        ['h', M('^Supplier Retention Offset Coverage$'), K(400, 40)], ['t', MB('^Macro Force Majeure'), 1300], ['h', M('^Heavy Monsoon Flooding'), K(600, 80)],
+        ['h', M('^\\+2\\.5 Days SLA Waiver$'), P], ['t', MB('^Regional Sales Benchmarks'), 900]]); } },
+    { id: 'o10v', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['Delivery Scheduling', 'Shipment GPS Tracking', 'Delivery Checklist', 'Material Receipt Sign-off', 'Delivery Delay Alerts',
+        'Damaged/Missing Parts', 'Delivery Analytics'].map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
 ];

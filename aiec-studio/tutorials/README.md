@@ -13,11 +13,12 @@
 | 5 · Office series, episode 6 (16:9) | `videos/aiec-studio-tut-o6-office-06-payments.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten payment pages: payment schedule, collection, reminder rules, digital checkout, loan and EMI application, loan desk, invoices and credit notes, ledger and receipts, overdue escalations, disputes and refunds |
 | 5 · Office series, episode 7 (16:9) | `videos/aiec-studio-tut-o7-office-07-field-ops.mp4` (+ `.srt`, `.chapters.txt`) | 6:18 | the nine field-operation pages: live operations map, route matching, emergency (SOS) desk, live feed, surveyor audit, technician audit, territory control, lead heatmap, geo-verification |
 | 5 · Office series, episode 8 (16:9) | `videos/aiec-studio-tut-o8-office-08-reports.mp4` (+ `.srt`, `.chapters.txt`) | 6:10 | six report pages: sales funnel, revenue and profit, cash flow and aging, exceptions and alerts, worker leaderboard, region conversions (report builder and supplier SLA do not open yet) |
+| 5 · Office series, episode 9 (16:9) | `videos/aiec-studio-tut-o9-office-09-suppliers.mp4` (+ `.srt`, `.chapters.txt`) | 7:58 | ten supplier pages: directory, catalog and price approvals, purchase order generator, auto-PO rules, order tracking, factory production, scorecards, contracts, supplier threads, payment terms |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 8 are made; episodes 9 to 14 follow the plan's episode list (A9 suppliers and purchase orders … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 9 are made; episodes 10 to 14 follow the plan's episode list (A10 delivery … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -253,6 +254,37 @@ Reports and analytics: six of the eight report pages of the sidebar, in menu ord
 
 Only looked at, switched and filtered: nothing refreshed or synced, no reason list edited, no refund applied, nothing downloaded or exported, no exception snoozed, resolved or escalated, no weight saved, and no demo data reset.
 Hidden as test tools (plan issue 5): the retroactive refund simulator on the revenue page, "reset demo seeds" and the "Nano Banana powered" label on the conversions page. The revenue page writes the owner's name into two sentences; they read "for the directors" and "set by the directors" instead (plan issue 11). Where the demo data uses the owner's names for firms and a site, they read "Demo Realtors & Developers", "Demo & Son's Heavy Castings" and "Demo Platinum Villa". The funnel and the conversion table make new demo figures every time they open, so the narration names none of their numbers. Some worker photos in the demo data do not load; their places are left empty.
+
+## What office episode 9 shows (16:9)
+
+Suppliers and purchase orders: the ten supplier pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 8. These pages stay in English when Marathi is chosen (plan issue 7); the narration says so and names each page in Marathi.
+
+1. the ten pages in the menu;
+2. Supplier Directory: each supplier's KYC check, contact person, phone, GST number, performance score out of 100, specialties, region served, and its parts with prices;
+3. the search box, the category, region and KYC filters, the onboard and merge-duplicates buttons (only pointed at), and the KYC filter set to suspended;
+4. the suspended supplier: no new purchase orders, the suspension log, orders delivered and active, the reactivate button (only pointed at), and the filter set back;
+5. Supplier Catalog: the chosen supplier, its active models, each part's specification, lead time and published price, and discontinued parts kept out of future orders;
+6. a price rise waiting for approval (a second supplier chosen: the hydraulic power pack, ₹2,10,000 asked up to ₹2,25,000, the supplier's reason, 7.1%), approve and reject only pointed at, the supplier set back;
+7. PO Generator: purchase orders drafted from closed deals, each with its status, supplier, originating deal, total with 18% GST and expected delivery;
+8. each line's catalog and agreed price, the price-discrepancy notice and who approved it, and the supplier thread attached to the order;
+9. the status filter set to draft (transmit, edit and split only pointed at) and back;
+10. Auto-PO Rules: the rule policy and when an order is drafted (on countersign, once the advance clears, or once the site is ready);
+11. the supplier routing weights (price 40%, lead time 30%, past quality 20%, proximity 10%), the ₹5,00,000 approval threshold and the hold on price differences;
+12. the routing test on a sample lift (the result already in the demo data: the chosen supplier, its score, the runner-up and the concentration-risk alert; not run again), and Save only pointed at;
+13. PO Tracking: the six columns from sent to delivered at site, the delay-risk flag, each order's site, parts, expected date and amount, and update status (only pointed at);
+14. Production Status: active runs, average completion, stalled runs and shared batches, and one run's batch, completion, four stages and quality documents;
+15. the stalled run and its reason, the stalled-only box ticked and cleared, and update stage (only pointed at);
+16. Supplier Scorecards: the composite score and trend, the four parts with their weights, and the office's context note;
+17. each order's rating (timeliness, quality, liability) and a supplier dispute upheld after inspection;
+18. Contract & SLA: the delivery window, payment credit, validity with the 30-day reminder, payment terms, standards and the warranty passed through from the maker;
+19. the amendment log, and the second supplier's agreement that is due for renewal (extend only pointed at), set back;
+20. Supplier Threads: one thread per purchase order, the office message, the automatic note, the factory update with its file, and log call (only pointed at);
+21. the second thread, unanswered for over 24 hours and escalated, with scorecard exception and mark resolved (only pointed at);
+22. Payment Terms Config: three tiers by score (net 30 and no advance, net 15, 40% advance);
+23. each tier's payment split, retention hold and its automatic release, credit limit and graduation score, and the custom overrides tab, opened and set back.
+
+Only looked at, filtered and switched: no supplier onboarded, merged, suspended or reactivated, no price approved or rejected, no purchase order drafted, transmitted, edited or split, no rule saved and the routing test not run, no status or stage updated, no agreement extended or amended, no message sent or call logged, and no override added.
+Hidden as developer leftovers: the "Prompt 099 Implementation" and "Prompt 100 Implementation" labels beside two page titles (plan issue 5). The demo data puts the owner's name on a price approval, a contract amendment and a thread message; they read "AIEC office" (plan issue 11), and the firm named after the owner on the draft order reads "Demo Realtors & Developers".
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -641,6 +673,43 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 9 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ९: पुरवठादार आणि खरेदी ऑर्डर
+मालक, खरेदी आणि पुरवठा विभाग, आणि हिशोबासाठी: पुरवठादारांची केवायसी पडताळणी, भागांच्या किमती आणि किंमतवाढीची मंजुरी, विक्री पक्की होताच आपोआप तयार होणारी खरेदी ऑर्डर, ऑर्डर कधी आणि कोणाकडे जावी याचे नियम, कारखान्यापासून साइटपर्यंत ऑर्डरचा मागोवा, पुरवठादारांचे गुण, करार आणि नूतनीकरण, पुरवठादाराशी संवाद, आणि पैसे देण्याच्या अटी.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 पुरवठादार आणि खरेदी
+0:20 पुरवठादार यादी
+0:41 शोध आणि फिल्टर
+1:02 निलंबित पुरवठादार
+1:20 भागांची किंमत
+1:43 किंमतवाढीची विनंती
+2:03 खरेदी ऑर्डर
+2:21 ठरलेली किंमत
+2:39 ड्राफ्ट ऑर्डर
+2:57 ऑर्डर कधी तयार व्हावी
+3:16 पुरवठादार कसा निवडला जातो
+3:36 नियम आधी तपासा
+3:56 ऑर्डर कुठे आहे
+4:19 कारखान्यातलं काम
+4:41 अडकलेलं काम
+5:01 पुरवठादाराचे गुण
+5:24 प्रत्येक ऑर्डरचं रेटिंग
+5:43 करार आणि अटी
+6:09 नूतनीकरण
+6:25 पुरवठादाराशी संवाद
+6:44 उत्तर आलं नाही तर
+6:57 पैसे देण्याच्या अटी
+7:19 प्रत्येक गटात
+7:42 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -728,6 +797,14 @@ python3 tools/qr_fs.py script/tut-office-08.json $W/layers-o8 && node tools/over
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o8/durations.json node tools/record_fs.js script/tut-office-08.json $W/rec-o8 o8
 python3 tools/frames2clips_fs.py $W/rec-o8/o8/ $W/clips-o8
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-08.json $W/clips-o8 $W/layers-o8 $W/voice-o8 $W/bed-500.wav tutorials/videos
+# Office series, episode 9. The setup hides the two "Prompt NNN Implementation" labels.
+# In the full take two rings missed (o9b specialties, o9e part card), so those scenes were recorded alone (a segments file that keeps only that scene;
+# o9e opens Supplier Directory first) and their clips copied over. Sound: -14.2 LUFS, -1.9 dBTP, no limiter needed.
+python3 ../aiec-video/tools/voice.py script/tut-office-09.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o9 0.95
+python3 tools/qr_fs.py script/tut-office-09.json $W/layers-o9 && node tools/overlays_fs.js script/tut-office-09.json $W/layers-o9
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o9/durations.json node tools/record_fs.js script/tut-office-09.json $W/rec-o9 o9
+python3 tools/frames2clips_fs.py $W/rec-o9/o9/ $W/clips-o9
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-09.json $W/clips-o9 $W/layers-o9 $W/voice-o9 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 
