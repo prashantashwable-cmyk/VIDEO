@@ -6,6 +6,7 @@
 # Then each person's new tasks are cut from the one recording into their own videos: part 2, and part 3… when they run past ~5 minutes.
 # Usage: tools/relay.sh <workDir>                 ROUNDS=6 by default (stops after two rounds with nothing new)
 #        SKIPWALK=1 tools/relay.sh <workDir>      rebuild the videos from the existing relay recording
+#        SKIPWALK=1 KEEP=1 tools/relay.sh <workDir>  go on cutting: parts already built are kept
 #        RESUME=1 tools/relay.sh <workDir>        the machine restarted: go on recording from the last checkpoint
 #                                                 (saved after every logged task and every person's turn)
 W=$1; shift
@@ -52,8 +53,11 @@ PY
   p=2
   for rng in $parts; do
     echo "=== $r part $p: $name (tasks $rng)"
+    # KEEP=1 (cutting was stopped by a restart): a part already built from the same tasks is kept
+    if [ -n "$KEEP" ] && [ -s $R/$r-$p/out/aiec-tasks-$r-$p.mp4 ] && [ "$(cat $R/$r-$p/range 2>/dev/null)" = "$rng" ]; then echo "kept"; p=$((p+1)); continue; fi
     ( set -e; D=$R/$r-$p; rm -rf $D; mkdir -p $D/rec/walk
       for f in frames frames.json focus.json walk.json; do ln -s $R/rec/walk/$f $D/rec/walk/$f; done
+      echo "$rng" > $D/range
       WHO="$name" TASKS=$rng PART_TITLE="आणखी कामे, भाग $p" python3 $T/walk2script.py $D/rec/walk/walk.json "${MR[$r]}" ${r}$p $D/script.json "${EN[$r]} · part $p"
       $PY $T/voice.py $D/script.json $W/models/syspin-f mr_female_vits_30hrs.pt $D/voice > $D/voice.log 2>&1
       python3 $T/frames2clips.py $D/rec/walk $D/clips > /dev/null
