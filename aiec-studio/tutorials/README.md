@@ -11,11 +11,12 @@
 | 5 · Office series, episode 4 (16:9) | `videos/aiec-studio-tut-o4-office-04-quotations.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten quotation pages: specification wizard, cost and margin, branding, customer preview, package comparison, version history, discount approval, e-delivery, analytics, pricing rules |
 | 5 · Office series, episode 5 (16:9) | `videos/aiec-studio-tut-o5-office-05-closing.mp4` (+ `.srt`, `.chapters.txt`) | 6:51 | the ten negotiation and closing pages: negotiation bot, live negotiation, counter approval, deal terms, contract builder, e-sign, deal closed, objection library, competitor battlecards, win celebration |
 | 5 · Office series, episode 6 (16:9) | `videos/aiec-studio-tut-o6-office-06-payments.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten payment pages: payment schedule, collection, reminder rules, digital checkout, loan and EMI application, loan desk, invoices and credit notes, ledger and receipts, overdue escalations, disputes and refunds |
+| 5 · Office series, episode 7 (16:9) | `videos/aiec-studio-tut-o7-office-07-field-ops.mp4` (+ `.srt`, `.chapters.txt`) | 6:18 | the nine field-operation pages: live operations map, route matching, emergency (SOS) desk, live feed, surveyor audit, technician audit, territory control, lead heatmap, geo-verification |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 6 are made; episodes 7 to 14 follow the plan's episode list (A7 field operations and SOS … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 7 are made; episodes 8 to 14 follow the plan's episode list (A8 reports and analytics … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -204,6 +205,27 @@ Payments and loans: the ten payment pages of the sidebar, in menu order. Same de
 
 Only looked at, switched and filtered: no schedule saved or activated, no payment made or marked paid, no reminder sent, paused, resumed or tested, no rule added or edited, no loan applied for, no disbursement confirmed or escalated, no partner called, no invoice generated or downloaded, no statement exported, no call logged, notice sent or hold flagged, and no dispute settled.
 The dispatch-delay preview is a product feature, so it stays on screen although its heading says "simulator" (the recorder hides test tools by that word). The owner's name in "deal locked by" and as sales owner shows "AIEC office"; where the demo data uses the owner's names for a client firm and a site, they read "Demo Realtors & Developers" and "Demo Platinum Villa" (plan issue 11). The pages' figures do not all agree (plan issue 6), so the narration names only the totals each page shows.
+
+## What office episode 7 shows (16:9)
+
+Field operations and SOS: the nine field-operation pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 6.
+
+1. the nine pages in the menu;
+2. Live Operations: staff on duty, today's leads, jobs in progress and the offline alert count, the live street map of Pune with surveyors, technicians, SOP hubs and lead pins;
+3. the map layers (surveyors, technicians, lead pins, SOP hubs, territory zones, the demand heatmap, switched on and back off, geofences) and the live GPS security feed;
+4. Route Matching: the dispatch index and the load-balancing index, the jobs waiting to be assigned (the job filter is switched to installs and set back), each job's site, client and floors;
+5. the recommended person for a job: distance, time to reach, open tasks and match score, with staff on leave left out automatically (Assign is only pointed at);
+6. Emergency Desk: the full-screen SOS alert (who, where, phone, time, call and acknowledge, both only pointed at), the automatic SMS to a backup officer when nobody acknowledges in time, and the alert set aside in this video only to show the desk behind it (the narration says so);
+7. the multi-SOS cluster warning, every alert (site accident, aggressive customer, vehicle breakdown) with its status;
+8. Live Feed: every business event in time order (new lead, automatic quotation, survey assigned, advance received, installation stage approved, material dispatched), the module filter (payments and installation tried, set back to all) and the actor filter (staff, supplier, system);
+9. Surveyor Audit: a surveyor's day (kilometres, sites, average time per site, held duplicates), the surveyor and date pickers, a site's details, the long-stay and duplicate flags, and the last known place when the phone died (call and distress ping only pointed at);
+10. Technician Audit: who reached which site and when, the GPS distance from the site and the 30-metre rule, the safety alert when a technician leaves during risky work, each safety step with who checked it and when, the incomplete-checkout block, and the evidence tab with the site photos and phone log;
+11. Territory Control: the four Pune zones drawn on the map, each zone's target, leads, conversion rate and surveyor, the rule that a boundary change applies after midnight, the draw tab (ready pincode groups) and the handover tab (outgoing and incoming surveyor), with nothing created or handed over;
+12. Lead Heatmap: leads or closed deals, the timeframe switched to five years (the default 30-day view of the demo data is empty), density per zone and the Pune drill-down;
+13. Geo-Verification: the rules (at least 85% match, at most 30 metres), each visit's photo, match and accuracy, the flagged filter (an 11% match) and back to all, and the bulk-approve button only for visits within the rules (only pointed at).
+
+Only looked at, switched and filtered: nobody assigned, called or messaged, no SOS acknowledged or escalated, no distress ping, no geofence created, no territory handed over, no visit approved, and no data reset.
+Hidden as test tools: the GPS-drift and link-drop triggers, the "vector sandbox" map mode, the routing collision switch, the SOS dispatch simulator, the build-progress card of the audit pages, the routing tie-breaker test box and "Reset Data" (plan issue 5). The maps use OpenStreetMap tiles. One geo-verification photo in the demo data does not load, so its empty frame is hidden. Where the demo data uses the owner's name for a site in the surveyor audit, it reads "Demo Landmark Villa" (plan issue 11).
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -526,6 +548,40 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 7 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ७: फील्ड ऑपरेशन्स आणि तातडीची मदत
+ऑफिस, ऑपरेशन्स आणि डिस्पॅच समन्वयक, सुरक्षा अधिकारी आणि व्यवस्थापकांसाठी: बाहेरचे सर्वेक्षक आणि तंत्रज्ञ थेट नकाशावर, कामाचं गुणांवरून वाटप, एसओएस इशारा आणि पोच न दिल्यास बॅकअप अधिकाऱ्याला एसएमएस, व्यवसायातली प्रत्येक घडामोड, सर्वेक्षकाचा दिवस आणि तंत्रज्ञाची जीपीएस हजेरी, सुरक्षा टप्पे, विभागांची आखणी आणि हस्तांतर, लीड हीटमॅप, आणि साइट भेटीची जीपीएस खात्री.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 फील्ड ऑपरेशन्स
+0:18 थेट नकाशा
+0:42 नकाशाचे थर
+1:01 कामाचं वाटप
+1:21 योग्य माणूस
+1:40 एसओएस इशारा
+1:59 पोच नाही, तर पुढे
+2:13 सगळे इशारे
+2:33 सगळ्या घडामोडी
+2:48 विभाग आणि व्यक्ती
+3:03 सर्वेक्षकाचा दिवस
+3:20 साइटनुसार नोंद
+3:37 तंत्रज्ञाची हजेरी
+3:51 सुरक्षेचा पहारा
+4:10 फोटोंचे पुरावे
+4:24 विभागांची आखणी
+4:47 नवा विभाग, हस्तांतर
+5:04 मागणीचा नकाशा
+5:23 भेटीची खात्री
+5:44 संशयित भेट
+6:00 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -599,6 +655,13 @@ python3 tools/qr_fs.py script/tut-office-06.json $W/layers-o6 && node tools/over
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o6/durations.json node tools/record_fs.js script/tut-office-06.json $W/rec-o6 o6
 python3 tools/frames2clips_fs.py $W/rec-o6/o6/ $W/clips-o6
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-06.json $W/clips-o6 $W/layers-o6 $W/voice-o6 $W/bed-500.wav tutorials/videos
+# Office series, episode 7. The setup hides the test tools by their headings; the SOS alert is hidden by a step after it is shown.
+# Sound: -14.1 LUFS, -1.9 dBTP, no limiter needed.
+python3 ../aiec-video/tools/voice.py script/tut-office-07.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o7 0.95
+python3 tools/qr_fs.py script/tut-office-07.json $W/layers-o7 && node tools/overlays_fs.js script/tut-office-07.json $W/layers-o7
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o7/durations.json node tools/record_fs.js script/tut-office-07.json $W/rec-o7 o7
+python3 tools/frames2clips_fs.py $W/rec-o7/o7/ $W/clips-o7
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-07.json $W/clips-o7 $W/layers-o7 $W/voice-o7 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 
