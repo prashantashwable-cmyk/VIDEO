@@ -139,7 +139,9 @@ const HELPERS = (GOLD) => {
     // broken images (e.g. a stock photo that no longer exists) are hidden with their small card, not shown as black boxes
     const fixImg = () => document.querySelectorAll('img').forEach(i => {
       if (i.dataset.__h || !i.complete || i.naturalWidth > 0 || !/^http/.test(i.src)) return;
-      let t = i; for (let x = i.parentElement; x && x !== document.body; x = x.parentElement) { if (x.offsetHeight > 320) break; t = x; }
+      // a small one (an avatar) leaves only an empty space; a photo goes with its card, never with a table row or more
+      if (i.offsetWidth <= 72 && i.offsetHeight <= 72) { i.style.setProperty('visibility', 'hidden', 'important'); i.dataset.__h = 1; return; }
+      let t = i; for (let x = i.parentElement; x && x !== document.body; x = x.parentElement) { if (x.offsetHeight > 320 || /^(TR|TBODY|TABLE)$/.test(x.tagName)) break; t = x; }
       t.style.setProperty('display', 'none', 'important'); i.dataset.__h = 1;
     });
     document.addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG') setTimeout(fixImg, 30); }, true);

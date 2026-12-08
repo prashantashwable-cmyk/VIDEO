@@ -798,7 +798,7 @@ module.exports = () => [
   // The revenue page writes the owner's name into two sentences; they are rewritten without it (plan issue 11).
   { id: 'o8',
     setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), hideBox('^पूर्वलक्षी आंशिक परतावा सिम्युलेटर$', 260), hideBox('^डेमो सीड्स रीसेट करा$', 50, 220),
-      hideBox('NANO BANANA POWERED$', 40, 220), retext('संचालक श्री\\.?\\s.{1,40}? यांच्यासाठी ', 'संचालकांसाठी '), retext('संचालक .{1,40}? यांनी सेट', 'संचालकांनी सेट'),
+      hideBox('^.{0,4}NANO BANANA POWERED$', 40, 220), retext('संचालक श्री\\.?\\s.{1,40}? यांच्यासाठी ', 'संचालकांसाठी '), retext('संचालक .{1,40}? यांनी सेट', 'संचालकांनी सेट'),
       A => toTop(A), A => tag(A)], scenes: [
     { id: 'o8a', run: async (A, d) => { await tag(A);
       await steps(A, d, ['विक्री फनेल', 'महसूल आणि नफा', 'रोख प्रवाह आणि थकीत', 'अलर्ट आणि अपवाद', 'कामगिरी रँकिंग', 'प्रदेश रूपांतरण']
