@@ -439,3 +439,10 @@ section { padding: 96px 0; }
 .compare tbody th { color: var(--muted); font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; background: var(--sand); }
 .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
 a.city:hover { border-color: #e2cf93; box-shadow: var(--shadow); }
+
+/* host badge (Netlify free plan) sits bottom-right, 201 × 64 px: keep our fixed buttons above it */
+.has-badge .wa-float { bottom: 92px; }
+@media (max-width: 640px) {
+  body.has-badge { padding-bottom: 120px; }
+  .has-badge .mobile-bar { padding-bottom: 66px; }
+}

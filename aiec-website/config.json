@@ -1,6 +1,6 @@
 {
   "_note": "Edit these values, then run: python3 build.py  (output goes to site/). Values marked TODO are placeholders.",
-  "site_url": "https://www.example.in",
+  "site_url": "https://all-india-elevator-company.netlify.app",
   "company": {
     "name": "All India Elevator Company",
     "short": "AIEC",

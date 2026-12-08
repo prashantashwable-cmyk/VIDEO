@@ -264,6 +264,11 @@ def build():
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
         encoding="utf-8",
     )
+    (OUT / "netlify.toml").write_text(
+        '[build]\n  publish = "."\n  command = "echo \'prebuilt static site\'"\n\n'
+        '[[headers]]\n  for = "/assets/*"\n  [headers.values]\n    Cache-Control = "public, max-age=604800"\n',
+        encoding="utf-8",
+    )
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print(f"Done: {len(pages)} pages in {OUT.relative_to(ROOT)}/")
 

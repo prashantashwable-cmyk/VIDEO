@@ -223,6 +223,17 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) close(); });
   }
 
+  /* ---------- keep our buttons clear of a host badge (e.g. Netlify free plan, bottom-right 64px) */
+  function checkBadge() {
+    if (document.getElementById("nl-badge-frame")) { document.body.classList.add("has-badge"); return true; }
+    return false;
+  }
+  if (!checkBadge() && "MutationObserver" in window) {
+    var mo = new MutationObserver(function () { if (checkBadge()) mo.disconnect(); });
+    mo.observe(document.body, { childList: true });
+    setTimeout(function () { mo.disconnect(); }, 15000);
+  }
+
   /* ---------- prefill role from career "Apply" buttons */
   $$("[data-role]").forEach(function (a) {
     a.addEventListener("click", function () {

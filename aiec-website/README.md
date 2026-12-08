@@ -69,7 +69,20 @@ your workshop (About page) and your team (Career page).
 
 Always run `python3 build.py` after editing. It only needs Python 3, with no other installs.
 
-## Hosting
+## Live site
+
+**https://all-india-elevator-company.netlify.app** (Netlify project `all-india-elevator-company`).
+It is separate from the `allindiaelevatorscompany` project, which keeps serving the AIEC Elevator OS app.
+
+To publish changes: run `python3 build.py`, then upload the `site/` folder to that Netlify project
+(drag it onto the project's **Deploys** page in the Netlify dashboard, or ask Claude to deploy).
+`site/netlify.toml` tells Netlify to publish the files as they are, with no build step.
+
+Netlify's free plan shows a "Powered by Netlify" badge in the bottom-right corner. The site detects it and moves
+the WhatsApp button and the phone bottom bar above it. With a custom domain or paid plan the badge goes away
+and the layout returns to normal by itself.
+
+## Hosting elsewhere
 
 * **GitHub Pages / Netlify / Cloudflare Pages:** publish the `aiec-website/site` folder.
 * **cPanel / Hostinger:** upload the contents of `site/` into `public_html/`.
