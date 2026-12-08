@@ -14,11 +14,12 @@
 | 5 · Office series, episode 7 (16:9) | `videos/aiec-studio-tut-o7-office-07-field-ops.mp4` (+ `.srt`, `.chapters.txt`) | 6:18 | the nine field-operation pages: live operations map, route matching, emergency (SOS) desk, live feed, surveyor audit, technician audit, territory control, lead heatmap, geo-verification |
 | 5 · Office series, episode 8 (16:9) | `videos/aiec-studio-tut-o8-office-08-reports.mp4` (+ `.srt`, `.chapters.txt`) | 6:10 | six report pages: sales funnel, revenue and profit, cash flow and aging, exceptions and alerts, worker leaderboard, region conversions (report builder and supplier SLA do not open yet) |
 | 5 · Office series, episode 9 (16:9) | `videos/aiec-studio-tut-o9-office-09-suppliers.mp4` (+ `.srt`, `.chapters.txt`) | 7:58 | ten supplier pages: directory, catalog and price approvals, purchase order generator, auto-PO rules, order tracking, factory production, scorecards, contracts, supplier threads, payment terms |
+| 5 · Office series, episode 10 (16:9) | `videos/aiec-studio-tut-o10-office-10-delivery.mp4` (+ `.srt`, `.chapters.txt`) | 8:27 | ten delivery pages: scheduling and site readiness, live shipment GPS, unboxing checklist, material receipt sign-off, delay alerts, stock in transit, unboxing SOPs, damaged or missing parts, freight partners, delivery analytics |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 9 are made; episodes 10 to 14 follow the plan's episode list (A10 delivery … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 10 are made; episodes 11 to 14 follow the plan's episode list (A11 supplier payments and GST … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -285,6 +286,35 @@ Suppliers and purchase orders: the ten supplier pages of the sidebar, in menu or
 
 Only looked at, filtered and switched: no supplier onboarded, merged, suspended or reactivated, no price approved or rejected, no purchase order drafted, transmitted, edited or split, no rule saved and the routing test not run, no status or stage updated, no agreement extended or amended, no message sent or call logged, and no override added.
 Hidden as developer leftovers: the "Prompt 099 Implementation" and "Prompt 100 Implementation" labels beside two page titles (plan issue 5). The demo data puts the owner's name on a price approval, a contract amendment and a thread message; they read "AIEC office" (plan issue 11), and the firm named after the owner on the draft order reads "Demo Realtors & Developers".
+
+## What office episode 10 shows (16:9)
+
+Material delivery: the ten delivery pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 9. Like the supplier pages, these pages are in English in the app even when Marathi is chosen (plan issue 7); the narration says so.
+
+1. the ten pages in the menu;
+2. Delivery Scheduling: one strip per purchase order (site, supplier, part, address, assigned technician, delivery date and time window) and its status marks (site ready, technician assigned, in transit);
+3. the site-readiness gate (a delivery held because the site checklist is not confirmed, so parts do not lie at an unready site), the prerequisite order that must arrive first, and the lock-date, reschedule and attempt-failed buttons (only pointed at);
+4. the reschedule log (old date, new date, reason, who changed it), the status filter (unready sites tried, set back to all) and the week calendar, back to the agenda;
+5. Shipment GPS Tracking: the details card folded to show the route map with the truck and the site gate, the vehicle number and type, arrival time and distance left, opened again, and the four milestones (dispatched, in transit, 2 km away, arrived);
+6. the driver (nobody called), the automatic WhatsApp updates to the customer at each milestone, and the second leg of the same order on a carrier without live GPS (shown and back to the first leg);
+7. Delivery Checklist: the order picker, full or partial delivery, the site, the receiving officer, items verified (4 of 5) and the discrepancy warning;
+8. each line item (part code, mandatory quality check, quantity, condition, photos; guide rails 9 of 10), the receiving officer's details, and the save and file buttons (only pointed at);
+9. Material Receipt Sign-off: the receipt locked and timestamped, items and units inspected, the open discrepancy written into the receipt itself, and the supplier's courier for the missing part;
+10. the payment trigger (30%, ₹3,45,000 falls due when the receipt is signed), the technician signing for the company when the customer is absent, both signatures and the audit trail, and the receipt and checkout buttons (only pointed at);
+11. Delivery Delay Alerts: install dates at risk, customers told in advance, the average transit gap, the broadcast button (only pointed at), and the severity filter (critical tried);
+12. each alert's original, revised and committed install dates, the 6-day supplier-factory delay, back to all, the rain delay marked as an outside cause and kept out of the supplier's penalty, and the message sent to the customer;
+13. Stock in Transit: the value on the road (₹11,65,000), the chip-shortage market alert, shipments in motion and delayed, and the installation slots the arriving stock allows in the next two weeks;
+14. each shipment's value, site, carrier, tracking number and arrival window, the shipment heading for a cancelled project with the reroute button (only pointed at), and the status filter (delayed tried, set back);
+15. Delivery SOP Config: the unboxing rules set by the office for each part type (cabins, motors, control panels, guide rails, door headers), each step marked fragile or safety-critical, mandatory, with a photo;
+16. the active version and its start date, the version history with the reason for each change (a cabin-scratch dispute, a motor seal photo to protect the warranty; the motor tab opened and back), and the publish button (only pointed at);
+17. Damaged/Missing Parts: the order, the missing part (10 expected, 9 received), fault, delay impact, reporting technician, the report sent to the supplier's thread, and the hold-payment and approve-claim buttons (only pointed at);
+18. Delivery Partners: four freight partners, on-time average and live-GPS coverage, and each partner's rating, on-time rate, damage rate, average delay, trips and regions;
+19. the lane rate cards (vehicle, hours, fare; a second card opened and closed), a partner on milestone fallback while its GPS is down, and a new partner at 100% on time from only two trips, so marked unproven; booking only pointed at;
+20. Delivery Analytics: on-time rate (91.4%), average transit (2.4 days), damage rate and issue cost, and the regional transit table with the buffer to add when promising an install date;
+21. the tabs in turn: factory delays and courier delays kept apart so a penalty falls on the right party, the issue costs (replacement parts, rush courier, idle technicians) recovered from supplier retention, and the force-majeure log (monsoon flooding, a 2.5-day waiver), back to the first tab.
+
+Only looked at, filtered and switched: no date locked, technician dispatched, delivery rescheduled or marked failed, no checklist count, condition or photo changed, nothing signed or checked out, no driver called, no milestone set, no customer notified or broadcast, nothing escalated, resolved, rerouted or published, no payment held, no claim approved, no partner onboarded and no delivery leg booked.
+Hidden as test tools (plan issue 5): the "Admin Logistics Controls" box on the GPS page, which moves a shipment's milestone by hand. The SOP history writes the owner's name as the author of each version; it reads "AIEC office" (plan issue 11). Phone numbers in the demo data are masked. The app draws some selected buttons on these pages white on white (the first shipment leg, the “All Deliveries” filter, “Call Driver”), so they look empty (plan issue 6).
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -710,6 +740,41 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 10 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग १०: मालाची डिलिव्हरी
+मालक, वाहतूक आणि साइट समन्वयक, खरेदी विभाग, इन्स्टॉलेशन प्रमुख, आणि हिशोबासाठी: साइट तयार असेल तेव्हाच डिलिव्हरी, रस्त्यातल्या गाडीचा थेट जीपीएस आणि ग्राहकाला आपोआप व्हॉट्सॲप, माल उतरवताना प्रत्येक भागाची तपासणी, माल मिळाल्याची पावती आणि त्याला जोडलेलं पेमेंट, उशिराचे इशारे आणि दोष कोणाचा, रस्त्यातल्या मालाची किंमत, तपासणीचे नियम, खराब किंवा कमी भाग, वाहतूक भागीदार आणि दरपत्रक, आणि डिलिव्हरीचे आकडे.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 मालाची डिलिव्हरी
+0:21 डिलिव्हरीचं वेळापत्रक
+0:44 साइट तयार आहे का
+1:06 बदललेली तारीख
+1:28 थेट जीपीएस
+1:54 ग्राहकाला आपोआप कळतं
+2:17 डिलिव्हरी तपासणी
+2:41 प्रत्येक भाग
+3:01 माल मिळाल्याची पावती
+3:21 सही, आणि पेमेंट
+3:42 उशिराचे इशारे
+4:03 उशिराचं गणित
+4:27 रस्त्यातला माल
+4:53 रद्द प्रकल्पाचा माल
+5:16 तपासणीचे नियम
+5:42 प्रत्येक बदलाचं कारण
+6:04 खराब, किंवा कमी भाग
+6:31 वाहतूक भागीदार
+6:53 दरपत्रक
+7:16 डिलिव्हरी विश्लेषण
+7:42 दोष कोणाचा
+8:08 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -805,6 +870,14 @@ python3 tools/qr_fs.py script/tut-office-09.json $W/layers-o9 && node tools/over
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o9/durations.json node tools/record_fs.js script/tut-office-09.json $W/rec-o9 o9
 python3 tools/frames2clips_fs.py $W/rec-o9/o9/ $W/clips-o9
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-09.json $W/clips-o9 $W/layers-o9 $W/voice-o9 $W/bed-500.wav tutorials/videos
+# Office series, episode 10. The recorder already hides the GPS page's "Admin Logistics Controls" box.
+# In the full take the GPS details card was hidden along with the test row inside it, and the second rate card's close button did not exist (one card
+# opens at a time); after both fixes o10e-o10f and o10r-o10s were recorded alone and their clips copied over. Sound: -14.2 LUFS, -2.8 dBTP, no limiter needed.
+python3 ../aiec-video/tools/voice.py script/tut-office-10.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o10 0.95
+python3 tools/qr_fs.py script/tut-office-10.json $W/layers-o10 && node tools/overlays_fs.js script/tut-office-10.json $W/layers-o10
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o10/durations.json node tools/record_fs.js script/tut-office-10.json $W/rec-o10 o10
+python3 tools/frames2clips_fs.py $W/rec-o10/o10/ $W/clips-o10
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-10.json $W/clips-o10 $W/layers-o10 $W/voice-o10 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 

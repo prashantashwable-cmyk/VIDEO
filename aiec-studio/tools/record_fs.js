@@ -131,7 +131,10 @@ const HELPERS = (GOLD) => {
         if (!t || t.length > 140 || !PANEL.test(t)) return;
         let tgt = e;
         for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) {
-          if (x.offsetHeight > 320 || (x.innerText || '').length > 600) break; tgt = x;
+          if (x.offsetHeight > 320 || (x.innerText || '').length > 600) break;
+          // the GPS page's manual milestone row sits inside the shipment details card, which is short while it opens: stop below it
+          if (/^Admin Logistics Controls/i.test(t) && /DELIVERY MILESTONES/i.test(x.innerText || '')) break;
+          tgt = x;
         }
         tgt.style.setProperty('display', 'none', 'important'); tgt.dataset.__h = 1; e.dataset.__h = 1;
       });

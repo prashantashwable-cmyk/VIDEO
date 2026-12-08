@@ -1065,7 +1065,7 @@ module.exports = () => [
         ['h', M('^High-Tensile Steel Guide Rails T89/B$'), K(600, 100)], ['h', M('^MISSING$'), P],
         ...['^Fault Attribution$', '^Est\\. Project Delay Impact$', '^Reported By Technician$'].map(r => ['h', M(r), K(150, 40)]),
         ['h', M('^routed_to_supplier_thread$'), P], ['h', MB('Hold Payment Milestone$'), P], ['h', MB('Approve Replacement Claim$'), P]]); } },
-    // Delivery partners (a second rate card is opened and closed; no partner onboarded, no leg booked)
+    // Delivery partners (one rate card opens at a time: a second one is opened and closed; no partner onboarded, no leg booked)
     { id: 'o10r', run: async (A, d) => {
       await steps(A, d, [page('Delivery Partners', 2000), ['h', M('^Delivery Partner Management$'), P],
         ...['^Active Freight Partners$', '^Average On-Time Transit$', '^Live GPS Telemetry$'].map(r => ['h', M(r), K(200, 80)]),
@@ -1073,7 +1073,7 @@ module.exports = () => [
         ...['^On-Time Rate$', '^Damaged Trip Rate$', '^Average Delay$', '^Completed Trips$'].map(r => ['h', M(r), K(100, 50)]), ['h', M('^Service Coverage:$'), K(400, 30)]]); } },
     { id: 'o10s', run: async (A, d) => {
       await steps(A, d, [['h', M('^Standard Delivery Lane Rate Card$'), K(600, 120)], ['h', M('^Mumbai -> Pune Corridor$'), K(500, 40)], ['h', MB('^Book Delivery Leg for PO$'), P],
-        ['t', MB('^View Rate Card \\(2 Lanes\\)$'), 1300], tagN('^Hide Rate Card Lanes$', 1, 'hide2'), ['t', sel('hide2'), 900],
+        ['t', MB('^View Rate Card \\(2 Lanes\\)$'), 1300], tagN('^Hide Rate Card Lanes$', 0, 'hide2'), ['t', sel('hide2'), 900],
         ['h', M('^GPS Degraded • Milestone Fallback$'), P], ['h', M('^Carrier GPS API currently undergoing maintenance'), P], ['h', M('^UNPROVEN NEW PARTNER$'), P],
         ['h', M('^100\\.0%$'), P]]); } },
     // Delivery analytics (the tabs are opened in turn and back to the first)
@@ -1090,5 +1090,109 @@ module.exports = () => [
     { id: 'o10v', run: async (A, d) => {
       await steps(A, d, [[toTop], ...['Delivery Scheduling', 'Shipment GPS Tracking', 'Delivery Checklist', 'Material Receipt Sign-off', 'Delivery Delay Alerts',
         'Damaged/Missing Parts', 'Delivery Analytics'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },
+  // Episode 11 (o11): the ten supplier-payment and GST pages (their labels are English in the app). Looked at, switched and set back only:
+  // no transfer approved, held or undone, no retention held or released, no invoice uploaded, no ledger exported or voucher downloaded,
+  // no WhatsApp notice sent, no GST summary handed over, no dispute decided or reopened, no data refreshed and no reconciliation run or marked.
+  // The demo bank account numbers are shown with their last four digits only.
+  { id: 'o11',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), retext('A/C: \\d{4,}(\\d{4})', 'A/C: ••••••$1'), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o11a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['Supplier Payment Queue', 'Milestone Release Chain', '3-Way Invoice Matching', 'Outflow Payment Schedule', 'Supplier Payment Ledger',
+        'Tax/GST Reconciliation', 'Supplier Dispute Desk', 'Advances & Retentions', 'Payment Analytics', 'Bank Auto-Reconciliation'].map(t => ['h', side(t), { pad: 3 }])); } },
+    // Payment approval queue (the on-hold tab is opened and back to the ready queue; nothing approved or held)
+    { id: 'o11b', run: async (A, d) => {
+      await steps(A, d, [page('Supplier Payment Queue', 2000), ['h', M('^Supplier Payment Approval Queue$'), P],
+        ...['^Ready for Approval$', '^Discrepancy / Admin Holds$', '^Approved / Pending Bank Transfer$'].map(r => ['h', M(r), K(250, 70)]), ['h', M('^15-Min Undo Active$'), P]]); } },
+    { id: 'o11c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^PO-2026-8801$'), K(800, 200)], ['h', M('A/C:'), P], ['h', M('^Milestone Release Amount$'), K(150, 60)], ['h', M('^of Total ₹8,50,000 PO$'), P],
+        ['h', M('^Triggering Milestone:'), P], ['h', M('^Trigger Evidence:'), K(600, 40)], ['h', M('^Verified SOP$'), P], ['h', MB('^Place Hold$'), P], ['h', MB('Approve Transfer$'), P]]); } },
+    { id: 'o11d', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^On Hold \\(1\\)$'), 1300], ['h', M('^PO-2026-8802$'), K(800, 200)], ['h', M('^Payment Held$'), P],
+        ['h', M('^Open Discrepancy / Quality Risk Flag$'), K(600, 50)], ['h', M('^Active Hold Note:'), K(600, 40)], ['t', MB('^Ready Queue \\(3\\)$'), 900]]); } },
+    // Milestone release chain (only looked at: no retention held, no step edited)
+    { id: 'o11e', run: async (A, d) => {
+      await steps(A, d, [page('Milestone Release Chain', 2000), ['h', M('^Milestone Release Detail: Sun Elevators Mfg Co$'), P], ['h', M('^Total PO Value$'), K(120, 50)],
+        ['h', M('^PO Issued & Order Confirmed \\(50% Advance\\)$'), K(800, 80)], ['h', M('^Released$'), P], ['h', M('^Site Delivery Sign-off \\(40% Split\\)$'), K(800, 80)],
+        ['h', M('^Milestone Fired \\(Due Now\\)$'), P], ['h', M('^Installation QC & Handover'), K(800, 80)], ['h', M('14-Day Auto Timer After Site Handover'), P]]); } },
+    { id: 'o11f', run: async (A, d) => {
+      await steps(A, d, [['h', M('PO Counter-Signed by Sun Elevators'), P], ['h', M('PO-2026-8801-SIGNED\\.pdf'), P], ['h', M('Technician Ramesh Sign-off & 6 QC Photos Verified'), P],
+        ['h', MB('^Hold Retention Portion Specifically \\(10%\\)$'), P], ['h', M('^Admin Exception & Override Log$'), K(600, 60)], ['h', M('^No manual overrides'), P]]); } },
+    // 3-way invoice matching (the mismatched and the missing invoice are opened, then the first one again; nothing uploaded)
+    { id: 'o11g', run: async (A, d) => {
+      await steps(A, d, [page('3-Way Invoice Matching', 2000), ['h', M('^Supplier Invoice Matching Screen$'), P],
+        ...['^Verified 3-Way Matches$', '^Flagged Discrepancies$', '^Missing Invoices$'].map(r => ['h', M(r), K(250, 70)]), ['h', MB('^Upload Tax Invoice$'), P],
+        ['h', M('^INVOICES QUEUE \\(4\\)$'), P]]); } },
+    { id: 'o11h', run: async (A, d) => {
+      await steps(A, d, [['h', M('^INV-SUN-2026-901$'), K(300, 80)], ...['^1\\. Purchase Order$', '^2\\. Site Delivery Sign-off$', '^3\\. Submitted Invoice$'].map(r => ['h', M(r), K(200, 100)]),
+        ['h', M('^GST Tax Portion:$'), P], ['h', M('^Line Item Price & Quantity Comparison$'), K(600, 80)], ['h', M('^Matching Audit Summary:'), K(600, 40)]]); } },
+    { id: 'o11i', run: async (A, d) => {
+      await steps(A, d, [['t', M('^INV-DELTA-2026-044$'), 1500], ['h', M('^Agreed PO Total:$'), K(150, 30)], ['h', M('^Invoiced Amount:$'), K(150, 30)], ['h', M('^\\+₹16,950 Variance$'), P],
+        ['h', M('^Matching Audit Summary:'), K(600, 40)], ['t', M('^MISSING_INVOICE_PENDING$'), 1500], ['h', M('^Supplier Invoice Missing Documentation$'), K(600, 60)],
+        ['t', M('^INV-SUN-2026-901$'), 900]]); } },
+    // Outflow schedule (the calendar is opened and back to the agenda; its week button shows the same month calendar)
+    { id: 'o11j', run: async (A, d) => {
+      await steps(A, d, [page('Outflow Payment Schedule', 2000), ['h', M('^Supplier Payment Schedule Screen$'), P],
+        ...['^Total Forward Commitment$', '^7-Day Outflow Target$', '^Risk Concentration Alert$'].map(r => ['h', M(r), K(250, 70)]), sels, ['h', sel('sel0'), P], ['h', sel('sel1'), P]]); } },
+    { id: 'o11k', run: async (A, d) => {
+      await steps(A, d, [['h', M('^2026-08-12$'), K(800, 100)], ['h', M('Greenfield Heights Villa Lift Installation'), P], ['h', M('^Scheduled Commitment$'), K(120, 50)],
+        ['h', M('^Heavy Outflow Week Concentration$'), P], ['h', M('^Trajectory Delayed$'), P], ['h', M('^Transit Delay Impact:'), K(600, 30)],
+        ['t', MB('^Month Calendar$'), 1300], ['h', M('^August 2026 Outflow Calendar$'), K(400, 250)], ['h', M('^Date Inspector$'), K(250, 100)],
+        ['t', MB('^Agenda List$'), 900]]); } },
+    // Payment ledger (a second payment is opened and back to the first; nothing exported or downloaded)
+    { id: 'o11l', run: async (A, d) => {
+      await steps(A, d, [page('Supplier Payment Ledger', 2000), ['h', M('^Supplier Payment History Screen$'), P],
+        ...['^Total Historical Payouts$', '^Bank Transfers Executed$', '^Primary Payment Methods$'].map(r => ['h', M(r), K(250, 70)]), ['h', M('^COMPLETED PAYMENTS \\(4\\)$'), P],
+        ['h', M('^UTR: HDFCR5202608010928301$'), P], ['h', M('^RTGS$'), P], ['h', M('^Invoice: INV-SUN-2026-901$'), P], ['h', MB('Export Ledger \\(CSV\\)$'), P]]); } },
+    { id: 'o11m', run: async (A, d) => {
+      await steps(A, d, [['t', M('^Delta Control Systems$'), 1300], ['h', M('^PAYMENT RECEIPT VOUCHER$'), K(400, 300)], ['h', M('^Transferred Amount$'), K(300, 60)],
+        ...['^Bank UTR Reference Number:$', '^Milestone Stage:$', '^Reconciliation Audit Status:$'].map(r => ['h', M(r), K(300, 30)]), ['h', MB('Download Bank Transfer Voucher'), P],
+        ['t', M('^Sun Elevators Mfg Co$'), 900]]); } },
+    // Tax and GST (the at-risk filter is tried and back to all vendors; no notice sent, nothing handed over, nothing refreshed)
+    { id: 'o11n', run: async (A, d) => {
+      await steps(A, d, [page('Tax/GST Reconciliation', 2000), ['h', M('^Tax & GST Compliance Reconciliation$'), P],
+        ...['^AVAILABLE INPUT CREDIT \\(ITC\\)$', '^OUTPUT GST CHARGED$', '^NET TAX LIABILITY$'].map(r => ['h', M(r), K(200, 100)])]); } },
+    { id: 'o11o', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Vendor Compliance Risk:'), K(800, 60)], ['h', M('^SUPPLIER GSTIN HEALTH$'), K(200, 100)], ['t', MB('^At-Risk \\(1\\)$'), 1300],
+        ['h', M('^GSTIN: 27AAACD4029K1ZA$'), P], ['h', M('^Lapsed Filing$'), P], ['h', M('^Last Return: GSTR-3B Jun 2026'), P], ['h', M('^JEOPARDIZED ITC$'), K(120, 50)],
+        ['h', MB('^Send WhatsApp Notice$'), P], ['t', MB('^All Vendors \\(4\\)$'), 900]]); } },
+    { id: 'o11p', run: async (A, d) => {
+      await steps(A, d, [['h', M('^State: Maharashtra'), P], ['h', M('^State: Gujarat'), P], ['h', M('^Statutory Audit Rules & Tax Treatment Note$'), K(600, 100)],
+        ['h', M('^1\\. Intra-State Purchases'), K(400, 60)], ['h', M('^2\\. Inter-State Purchases'), K(400, 60)], ['h', MB('Handover GST Summary to Accountant'), P]]); } },
+    // Dispute desk (the resolved dispute is opened; no decision taken, nothing reopened)
+    { id: 'o11q', run: async (A, d) => {
+      await steps(A, d, [page('Supplier Dispute Desk', 2000), ['h', M('^Supplier Dispute Resolution Desk$'), P], ['h', M('^High Relationship Risk'), P], ['h', M('^DISPUTE #DISP_101$'), P],
+        ['h', M('^Invoiced Price Variance ₹20,000 & Damaged Microprocessor Board Holdback$'), P],
+        ...['^Disputed Value$', '^Performance Scorecard$', '^SLA Resolution Due$'].map(r => ['h', M(r), K(150, 50)])]); } },
+    { id: 'o11r', run: async (A, d) => {
+      await steps(A, d, [['h', M("^SUPPLIER'S STATED POSITION$"), K(350, 120)], ['h', M('^AIEC EVIDENCE & SOP CLAUSE$'), K(350, 120)], ['h', M('^Admin Resolution Decision Desk$'), K(600, 80)],
+        ['h', MB('^Adjust in Supplier Favor'), P], ['h', MB('^Uphold AIEC Original Position$'), P], ['h', MB('^Partial Adjustment$'), P], ['h', M('^IMMUTABLE AUDIT LOG \\(2\\)$'), K(600, 80)],
+        ['t', M('^Disputed 14-Day Retention Release Countdown Start Date$'), 1500], ['h', M('^Dispute Resolved$'), K(400, 60)]]); } },
+    // Advances and retentions (the advances tab is opened and back; nothing released or selected)
+    { id: 'o11s', run: async (A, d) => {
+      await steps(A, d, [page('Advances & Retentions', 2000), ['h', M('^Advances & Retentions Risk Exposure$'), P],
+        ...['^TOTAL OUTSTANDING ADVANCES$', '^TOTAL HELD RETENTION RESERVE$', '^QC-PASSED READY TO RELEASE$'].map(r => ['h', M(r), K(250, 90)])]); } },
+    { id: 'o11t', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Quality & Handover Linked Retentions$'), K(600, 50)], ['h', M('^Expected Release: 2026-08-15$'), P], ['h', MB('^Release Hold$'), P],
+        ['h', M('^QC Failed / Rework$'), P], ['h', M('^Retention On Hold: Open Supplier Dispute in progress\\.$'), P], ['t', MB('^Advance Capital Exposures'), 1300],
+        ['h', M('^Overdue \\(35 Days Exposure\\)$'), P], ['h', M('^Expected Site Delivery: 2026-07-28$'), P], ['t', MB('^10% Retention Reserves'), 900]]); } },
+    // Payment analytics (only looked at: the context note not dismissed, nothing refreshed or exported)
+    { id: 'o11u', run: async (A, d) => {
+      await steps(A, d, [page('Payment Analytics', 2000), ['h', M('^Outflow & Vendor Intelligence$'), P], ['h', M('^TOTAL SUPPLIER OUTFLOW$'), K(250, 90)],
+        ['h', M('^Spend Spike Context:'), K(800, 50)], ...['^AVG DAYS TO PAY$', '^RETENTION CAPITAL HELD$', '^VENDOR DISPUTE RATE$'].map(r => ['h', M(r), K(250, 90)])]); } },
+    { id: 'o11v', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Supplier Spend & Dispute Performance$'), P], ['h', M('^Bharat Traction Motors Ltd$'), K(600, 80)], ['h', M('^Delta Control Systems$'), K(600, 80)],
+        ['h', M('^Operational Guidance:'), K(600, 40)], ['h', M('^Retention Fund Dynamics \\(6 Month Trend\\)$'), K(600, 100)], ['h', M('^Category Spend Breakdown$'), K(300, 100)]]); } },
+    // Bank reconciliation (the previous day's run is opened and back; nothing refreshed, run or marked)
+    { id: 'o11w', run: async (A, d) => {
+      await steps(A, d, [page('Bank Auto-Reconciliation', 2000), ['h', M('^Automated Daily Bank Reconciliation$'), P],
+        ...['^RECONCILIATION RUN STATUS$', '^BANK TRANSACTIONS CHECKED$', '^UNMATCHED EXCEPTIONS$'].map(r => ['h', M(r), K(200, 80)]), ['h', M('^Reconciliation Log$'), K(250, 150)],
+        ['t', MB('^REC_2026_0811'), 1500], ['h', M('^100% Financial Reconciliation Verified$'), K(500, 60)], ['t', MB('^REC_2026_0812'), 900]]); } },
+    { id: 'o11x', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Unmatched Bank Statement Entries \\(3\\)$'), P], ['h', M('^AMOUNT VARIANCE$'), P], ['h', M('Recorded as ₹1,80,000'), P], ['h', M('^UNRECORDED BANK FEE$'), P],
+        ['h', M('^Duplicate Risk Alert$'), P], ['h', M('^DUPLICATE PAYOUT RISK$'), P], ['h', MB('^View Payment Ledger$'), P], ['h', MB('^Mark Manually Reconciled$'), P]]); } },
+    { id: 'o11y', run: async (A, d) => {
+      await steps(A, d, [[toTop], ...['Supplier Payment Queue', 'Milestone Release Chain', '3-Way Invoice Matching', 'Tax/GST Reconciliation', 'Supplier Dispute Desk',
+        'Bank Auto-Reconciliation'].map(t => ['h', side(t), { pad: 3 }])]); } },
   ] },
 ];
