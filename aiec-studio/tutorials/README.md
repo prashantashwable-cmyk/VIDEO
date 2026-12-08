@@ -12,11 +12,12 @@
 | 5 · Office series, episode 5 (16:9) | `videos/aiec-studio-tut-o5-office-05-closing.mp4` (+ `.srt`, `.chapters.txt`) | 6:51 | the ten negotiation and closing pages: negotiation bot, live negotiation, counter approval, deal terms, contract builder, e-sign, deal closed, objection library, competitor battlecards, win celebration |
 | 5 · Office series, episode 6 (16:9) | `videos/aiec-studio-tut-o6-office-06-payments.mp4` (+ `.srt`, `.chapters.txt`) | 7:13 | the ten payment pages: payment schedule, collection, reminder rules, digital checkout, loan and EMI application, loan desk, invoices and credit notes, ledger and receipts, overdue escalations, disputes and refunds |
 | 5 · Office series, episode 7 (16:9) | `videos/aiec-studio-tut-o7-office-07-field-ops.mp4` (+ `.srt`, `.chapters.txt`) | 6:18 | the nine field-operation pages: live operations map, route matching, emergency (SOS) desk, live feed, surveyor audit, technician audit, territory control, lead heatmap, geo-verification |
+| 5 · Office series, episode 8 (16:9) | `videos/aiec-studio-tut-o8-office-08-reports.mp4` (+ `.srt`, `.chapters.txt`) | 6:10 | six report pages: sales funnel, revenue and profit, cash flow and aging, exceptions and alerts, worker leaderboard, region conversions (report builder and supplier SLA do not open yet) |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 7 are made; episodes 8 to 14 follow the plan's episode list (A8 reports and analytics … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 8 are made; episodes 9 to 14 follow the plan's episode list (A9 suppliers and purchase orders … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -226,6 +227,32 @@ Field operations and SOS: the nine field-operation pages of the sidebar, in menu
 
 Only looked at, switched and filtered: nobody assigned, called or messaged, no SOS acknowledged or escalated, no distress ping, no geofence created, no territory handed over, no visit approved, and no data reset.
 Hidden as test tools: the GPS-drift and link-drop triggers, the "vector sandbox" map mode, the routing collision switch, the SOS dispatch simulator, the build-progress card of the audit pages, the routing tie-breaker test box and "Reset Data" (plan issue 5). The maps use OpenStreetMap tiles. One geo-verification photo in the demo data does not load, so its empty frame is hidden. Where the demo data uses the owner's name for a site in the surveyor audit, it reads "Demo Landmark Villa" (plan issue 11).
+
+## What office episode 8 shows (16:9)
+
+Reports and analytics: six of the eight report pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 7. Custom Report Builder and Supplier SLA are left out: in the app today the first opens empty and the second blanks the whole app with a script error, in every language (plan issue 6).
+
+1. the six pages in the menu;
+2. Sales Funnel: filtered leads, the funnel success rate and the stage where most customers stall, the filter by surveyor (one surveyor tried), region and lead source, set back to all leads;
+3. the five stages (registered, qualified, quotation, negotiation, won) with how many customers remain and what share moved on from the stage before, and the stalled-stage mark;
+4. the average days spent in each stage, the reasons deals were lost, and one reason's list of customers (address, floors, lead source, surveyor), opened and closed;
+5. Revenue and Profit: the full year or a quarter (Q1 tried and set back), booked revenue (₹88.30 lakh from 7 contracts), collected revenue, supplier cost and the gross margin (47.6% against a 35% target), and the GST rate-change switch (only pointed at);
+6. the monthly margin chart with the target and tolerance sliders (only pointed at), the rule that profit is counted on money collected, not on contracts signed, and the goal tracker;
+7. profit by lift type (gearless, hydraulic, machine-room-less) and by city with the low-data warning, and the export box for the auditor (not pressed);
+8. Cash Flow and Aging: the monthly and yearly collection targets, receivables (₹22.50 lakh), the disputed amount, six months' collections and the median pending amount;
+9. the outlier switch (one large NRI contract set aside: receivables drop to ₹10.50 lakh, then set back) and the dollar payment converted at the RBI rate;
+10. the monthly money in and out (customers, suppliers, technicians), the liquid runway and recovery days, the aging buckets (0-30, 30-60, 60-90 and over 90 days; the 60-90 filter tried and set back);
+11. each overdue receivable (customer, site, stage, days late) and the payments due in the next month (suppliers, a technician, a regulatory fee);
+12. Exceptions and Alerts: the issues that need a person's decision, today's and the month's resolution rates (within 24 hours), pending, critical safety / SOS, average resolution time;
+13. the category and priority filters (supplier dispute tried, set back to all) and each exception with its record, age and owner;
+14. one exception's details (overview, related record, timeline), the escalate, resolve and snooze buttons (only pointed at), closed with "hide details";
+15. Worker Leaderboard: surveyors and technicians, week, month or all time, each worker's rank, zone, leads and performance score, a flagged worker's ranking stopped, the running contest;
+16. the score weights panel (volume, quality, speed; the formula and the tie-breaker by customer rating), opened and closed, the technicians' list (jobs completed) and the rising stars, set back;
+17. Region Conversions: each surveyor's lead-to-deal rate in each zone in one table, and the colour bands (70% and above, 40 to 69%, below 40%);
+18. the minimum-leads threshold that fades cells with too few leads (only pointed at), the table swapped by zone and back, the zone picker, and the sort by conversion, set back to name.
+
+Only looked at, switched and filtered: nothing refreshed or synced, no reason list edited, no refund applied, nothing downloaded or exported, no exception snoozed, resolved or escalated, no weight saved, and no demo data reset.
+Hidden as test tools (plan issue 5): the retroactive refund simulator on the revenue page, "reset demo seeds" and the "Nano Banana powered" label on the conversions page. The revenue page writes the owner's name into two sentences; they read "for the directors" and "set by the directors" instead (plan issue 11). Where the demo data uses the owner's names for firms and a site, they read "Demo Realtors & Developers", "Demo & Son's Heavy Castings" and "Demo Platinum Villa". The funnel and the conversion table make new demo figures every time they open, so the narration names none of their numbers. Some worker photos in the demo data do not load; their places are left empty.
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -582,6 +609,38 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 8 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ८: अहवाल आणि विश्लेषण
+मालक, व्यवस्थापक, हिशोब, विक्री आणि ऑपरेशन्स प्रमुखांसाठी: विक्री फनेल आणि विक्री न होण्याची कारणं, महसूल, खर्च आणि खरा नफा, लिफ्ट आणि शहरानुसार नफा, रोख प्रवाह आणि थकबाकीचं वय, येणी आणि देणी, माणसाच्या निर्णयाची वाट पाहणाऱ्या अडचणी, कर्मचाऱ्यांचं कामगिरी रँकिंग आणि गुणांचं सूत्र, आणि सर्वेक्षक व विभागानुसार रूपांतरण.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 अहवाल आणि विश्लेषण
+0:17 विक्री फनेल
+0:37 पाच टप्पे
+0:55 किती दिवस, आणि का नाही
+1:14 महसूल आणि नफा
+1:36 नफ्याचं लक्ष्य
+1:55 लिफ्ट आणि शहरानुसार
+2:17 रोख प्रवाह
+2:38 मोठा आकडा वगळा
+2:57 आवक, जावक, आणि वय
+3:18 येणी आणि देणी
+3:33 अपवाद डेस्क
+3:53 प्रकार आणि प्राधान्य
+4:11 अडचणीचा तपशील
+4:27 कामगिरी रँकिंग
+4:50 गुणांचं सूत्र
+5:13 प्रदेश रूपांतरण
+5:34 थोड्या लीडवर निष्कर्ष नको
+5:54 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -662,6 +721,13 @@ python3 tools/qr_fs.py script/tut-office-07.json $W/layers-o7 && node tools/over
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o7/durations.json node tools/record_fs.js script/tut-office-07.json $W/rec-o7 o7
 python3 tools/frames2clips_fs.py $W/rec-o7/o7/ $W/clips-o7
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-07.json $W/clips-o7 $W/layers-o7 $W/voice-o7 $W/bed-500.wav tutorials/videos
+# Office series, episode 8. The setup hides the test tools and rewrites the two revenue sentences that carry the owner's name.
+# Sound: -14.2 LUFS, -2.5 dBTP, no limiter needed.
+python3 ../aiec-video/tools/voice.py script/tut-office-08.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o8 0.95
+python3 tools/qr_fs.py script/tut-office-08.json $W/layers-o8 && node tools/overlays_fs.js script/tut-office-08.json $W/layers-o8
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o8/durations.json node tools/record_fs.js script/tut-office-08.json $W/rec-o8 o8
+python3 tools/frames2clips_fs.py $W/rec-o8/o8/ $W/clips-o8
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-08.json $W/clips-o8 $W/layers-o8 $W/voice-o8 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 
