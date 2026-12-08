@@ -40,12 +40,15 @@ for r in $ORDER; do
   parts=$(python3 - $R/rec/walk/walk.json "$name" <<'PY'
 import json, sys
 ts = [t for t in json.load(open(sys.argv[1]))['tasks'] if t.get('who') in sys.argv[2].split('|') and t['steps'] and t.get('result') != 'stuck']
-out, a, acc = [], 0, 0.0
+out, a, acc, acc_prev = [], 0, 0.0, 0.0
 for i, t in enumerate(ts):
     d = (t['steps'][-1].get('t1', t['steps'][-1]['t0']) - t['steps'][0]['t0']) + 8   # + title card
-    if acc and acc + d > 240: out.append(f'{a}:{i}'); a, acc = i, 0.0   # the voice runs ~8% past the recording: ~4.3 min videos
+    if acc and acc + d > 240: out.append(f'{a}:{i}'); a, acc_prev, acc = i, acc, 0.0   # the voice runs ~8% past the recording: ~4.3 min videos
     acc += d
-if ts: out.append(f'{a}:{len(ts)}')
+if ts:
+    tail = sum((t['steps'][-1].get('t1', t['steps'][-1]['t0']) - t['steps'][0]['t0']) + 8 for t in ts[a:])
+    if out and tail < 60 and acc_prev + tail <= 290: a = int(out.pop().split(':')[0])   # a one-short-task last part joins the one before
+    out.append(f'{a}:{len(ts)}')
 print(' '.join(out))
 PY
 )

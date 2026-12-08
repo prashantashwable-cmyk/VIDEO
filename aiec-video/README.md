@@ -129,6 +129,48 @@ tools/tasks.sh $W            # all roles; or e.g.  tools/tasks.sh $W tec qc
 Per role: `walk.js` (record) → `walk2script.py` (script + scene markers) → `voice.py` → `frames2clips.py` →
 `overlays_full.js` → `assemble_full.py`. Output: `$W/tasks/<role>/out/aiec-tasks-<role>.mp4` + `.srt`.
 
+## Part 2+: the later project stages — "आणखी कामे, भाग N" (`videos/tasks/aiec-tasks-<role>-<N>.mp4`)
+
+Part 1 shows the tasks each role has on day one. Most real work only appears once a project moves on: quotation,
+agreement, site preparation, material lots, final inspection, handover, marketplace jobs. `tools/relay.sh` records them
+as **one relay**: in Practice mode it signs in as each person in turn, round after round (9 rounds here), so what one
+person finishes becomes the next person's task. Task types already shown in part 1 are still done so the project moves
+on, but quickly and off-camera; only **new** task types are held, narrated and kept. The relay stops after two rounds
+with nothing new. Each person's new tasks are then cut into parts of ~4 minutes (under 16 MB each).
+
+| Role | Part | Tasks shown | Length |
+|---|---|---|---|
+| Sales | `aiec-tasks-sal-2` | answer a customer's chat question · call the customer · write the lift requirement (9 steps) | 3.5 min |
+| Sales | `aiec-tasks-sal-3` | make the quotation · send it (WhatsApp) · record the customer's decision and payment plan · prepare the agreement | 4.2 min |
+| Sales | `aiec-tasks-sal-4` | shaft and power readiness · sign the layout and civil commitments · sign the agreement · call for site inspection | 3.5 min |
+| Sales | `aiec-tasks-sal-5` | measure the shaft before quoting (new lead) · share the customer's contact with the chosen company | 2.9 min |
+| Admin | `aiec-tasks-adm-2` | resolve a blocker · approve a hold (customer's family function) · end the hold · record the erection permit · choose who gets a job · check a new staff member's documents | 3.8 min |
+| Admin | `aiec-tasks-adm-3` | verify a fixed problem · issue drawings and pick the team · review a far-from-site check-in · capacity check · post a job for a team lead · review a safety issue | 4.7 min |
+| QC inspector | `aiec-tasks-qc-2` | complete the handover and start the AMC · final inspection (8 steps) · check a marketplace lift before handover | 3.9 min |
+| Technician | `aiec-tasks-tec-2` | check a colleague's step · put an unlicensed lift in inspection mode · fix a reported problem · rate your team | 2.5 min |
+| Technician | `aiec-tasks-tec-3` | hand over material on site (signature) · installation-steps training · licence received: back to normal service | 4.7 min |
+| Supplier | `aiec-tasks-sup-2` | send the next material lot · lot arrived at site: check and record | 2.9 min |
+| Partner company | `aiec-tasks-prt-2` | review today's safety photos · confirm a marketplace job · ask AIEC to inspect the finished lift · record the handover after all payments | 1.7 min |
+| Finance | `aiec-tasks-fin-2` | pay a technician · confirm a payment made to a partner company | 0.9 min |
+| Customer | `aiec-tasks-cus-2` | rate the finished work | 0.6 min |
+| New technician | `aiec-tasks-tnw-2` | training: working with customers | 2.0 min |
+
+The owner (HEAD QUARTER) and field staff had no new task types beyond part 1. Each video has a `-description.txt`
+with the start time of every task (YouTube chapters) and the voice credit.
+
+```bash
+tools/relay.sh $W                      # record the relay, then cut every role's parts
+RESUME=1 tools/relay.sh $W             # the machine restarted: go on from the last checkpoint (ROUNDS=10 for more rounds)
+SKIPWALK=1 KEEP=1 tools/relay.sh $W    # cut again; parts already built from the same tasks are kept
+```
+
+What makes the relay reliable: a step's button that opens another page (the quotation PDF) is used only when nothing
+else is on the step; a task whose final button is not there yet (handover before the lift licence) is "not ready" and
+retried later, never given up; a task that recorded nothing in the app is "stuck" and left out of the videos. The
+Practice data (the app's own store and the phone's id) is checkpointed after every task, so a restart loses at most one
+task. Captions sit just above the button the step ends on, never over it. Narration speaks practice names and
+project codes as words ("मिस्टर पवार", "या प्रकल्पात") and skips price-table headings.
+
 ## Coverage audit — `coverage/coverage.md`
 
 `tools/coverage.py` lists every role's menu tabs and "Me" items (collected from the live app) and every task type in

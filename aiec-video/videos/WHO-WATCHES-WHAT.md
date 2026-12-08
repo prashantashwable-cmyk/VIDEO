@@ -25,6 +25,26 @@ app's own on-screen Marathi instructions)
 | भागीदार कंपनी (partner company) | 0–3 | 4 · 8 काम मार्केटप्लेस · 11 | `aiec-tasks-prt` (profile, app training, licence renewal) |
 | ग्राहक / बिल्डर (customer) | 0–1 | 6 थेट चौकशी, 4 प्रश्नांत अंदाजे किंमत · 7 करार, पेमेंट · 9 हस्तांतरण, सेवा, QR स्टिकर | `aiec-tasks-cus` (report a problem, sign the handover) |
 
+## Part 2+ — "आणखी कामे" (the later stages of a project)
+
+Send these **when the person first meets that stage**, not on day 1: a salesperson needs `sal-3` (quotation → agreement)
+the day their first lead is ready for a quote, a QC inspector needs `qc-2` the week of their first final inspection.
+
+| Who | Part 2+ videos (in order) |
+|---|---|
+| विक्री (sales) | `aiec-tasks-sal-2` (chat answer, call, lift requirement) → `sal-3` (quotation, decision, agreement) → `sal-4` (site readiness, signatures, call for inspection) → `sal-5` (shaft before quote, marketplace contact) |
+| प्रशासक (admin) | `aiec-tasks-adm-2` (blocker, hold, permit, who gets the job, documents) → `adm-3` (fixed problem, drawings, far check-in, capacity, job post, safety issue) |
+| QC तपासणीस | `aiec-tasks-qc-2` (handover + AMC, final inspection, marketplace lift check) |
+| तंत्रज्ञ / बसवणारे | `aiec-tasks-tec-2` (colleague's step, inspection mode, fix a problem, rate team) → `tec-3` (material handover, installation training, back to normal service) |
+| साहित्य पुरवठादार | `aiec-tasks-sup-2` (next material lot, lot arrival check) |
+| भागीदार कंपनी | `aiec-tasks-prt-2` (safety photos, confirm job, ask for inspection, record handover) |
+| वित्त / अकाउंट्स | `aiec-tasks-fin-2` (pay a technician, confirm a partner payment) |
+| ग्राहक / बिल्डर | `aiec-tasks-cus-2` (rate the work) |
+| नवीन तंत्रज्ञ | `aiec-tasks-tnw-2` (training: working with customers) |
+
+Each video has a `-description.txt` with every task's start time: paste it as the YouTube description and each task
+becomes a chapter, so "how do I send the quotation?" is answered with one link to `sal-3` at 1:16.
+
 ## Order that works
 
 1. Day 1: chapters 0–3 to everyone, with one line: "सराव मोडमध्ये प्रत्येक PIN 1111 आहे — काहीही बिघडत नाही, बिनधास्त दाबा."
