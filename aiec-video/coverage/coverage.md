@@ -1,15 +1,16 @@
 # Coverage audit — what the videos teach
 
-**Screens and menu items:** 147/215 covered · **Task types:** 44/163 covered
+**Screens and menu items:** 147/215 covered · **Task types:** 75/163 covered
 
-Sources: training chapters 0–11 (scripts + recorded actions) and the 11 task videos (scripts + what the walker actually
-did in the app). Before the task videos: 140/215 screens, 22/163 task types.
+Sources: training chapters 0–11 (scripts + recorded actions), the 11 part-1 task videos and the 14 part-2+ task videos
+(scripts + what the walker actually did in the app). Before any task videos: 140/215 screens, 22/163 task types; after
+part 1: 147/215 and 44/163.
 
-Why task types stay uncovered: a task video can only do the work the Practice data puts in front of that role today.
-Most remaining types belong to later or rarer project states (refunds, supplier invoices, agreement signing, far-away
-check-ins, security alerts). The chapters explain many of them in words, but the audit counts a type only when its exact
-app label is narrated or done, so the figure is a floor, not an estimate.
-
+Why task types stay uncovered: a task video can only do the work the Practice data puts in front of a role. The relay
+ran until two full rounds produced no new task type, so most remaining types need states the Practice data never
+reaches on its own (refunds, supplier invoice disputes, far-away check-ins, security alerts). The chapters explain many
+of them in words, but the audit counts a type only when its exact app label is narrated or done, so the figure is a
+floor, not an estimate.
 
 ## owner: 24/32 screens and menu items covered
 Not yet covered: माझी प्रोफाइल, चांगल्या कामाची यादी, व्हॉट्सॲप संदेश, नाकारलेल्या नोंदी, मी काय करू, लिफ्ट कागदपत्रे सर्व, छोटी माहिती पुन्हा, गोपनीयता आणि मर्यादा
@@ -49,26 +50,17 @@ Not yet covered: मी काय करू, छोटी माहिती प
 | Link technician to a company | तंत्रज्ञाला कंपनीशी जोडा |
 | Put your team on this job | या कामावर तुमची टीम लावा |
 | Follow-up call due | फॉलो-अप कॉल करायचा आहे |
-| Make quotation | कोटेशन बनवा |
-| Get customer decision | ग्राहकाचा निर्णय घ्या |
-| Prepare agreement | करार तयार करा |
-| Sign agreement | करारावर सही करा |
-| Ask for site inspection | साइट तपासणीसाठी बोलवा |
 | Fix site problems | साइटमधील त्रुटी दुरुस्त करा |
-| Hand over material | साहित्य सुपूर्द करा |
 | Sign for the material received | मिळालेल्या साहित्यावर सही करा |
 | Customer has not signed for the material | ग्राहकाने साहित्यावर सही केली नाही |
 | Ask for final inspection | अंतिम तपासणीसाठी बोलवा |
 | Fix installation problems | इन्स्टॉलेशनमधील त्रुटी दुरुस्त करा |
-| Check security problem | सुरक्षा समस्या तपासा |
-| Answer a question | प्रश्नाचे उत्तर द्या |
 | Waiting for the cabin payment before fitting the cabin | केबिन बसवण्यापूर्वी केबिन पैशांची प्रतीक्षा |
 | Work out the refund | परतावा काढा |
 | Approve the refund | परतावा मंजूर करा |
 | Pay the refund | परतावा द्या |
 | Check a supplier invoice | पुरवठादार बिल तपासा |
 | Pay a supplier invoice | पुरवठादार बिल भरा |
-| Look at a check-in far from the site | साइटपासून दूरचे चेक-इन पाहा |
 | End my day at this site | या साइटवर माझा दिवस संपवा |
 | Nobody else can approve this price: withdraw it and make a new quotation | ही किंमत दुसरे कोणी मंजूर करू शकत नाही: मागे घेऊन नवीन कोटेशन करा |
 | Pay the next amount | पुढील रक्कम भरा |
@@ -83,27 +75,21 @@ Not yet covered: मी काय करू, छोटी माहिती प
 | Quotation expired — make a new one | कोटेशन संपले — नवीन बनवा |
 | Make a variation quote | बदल कोटेशन बनवा |
 | Sign the variation quote | बदल कोटेशनवर सही करा |
-| Check a co-worker\'s step | सहकाऱ्याची पायरी तपासा |
 | Waiting for a co-worker to check your step | सहकारी तुमची पायरी तपासेपर्यंत थांबा |
 | Surprise inspection today | आज अचानक तपासणी |
-| Decide: put this job on hold? | निर्णय: हे काम होल्डवर ठेवायचे? |
-| Job on hold — end when work can restart | काम होल्डवर — काम सुरू होईल तेव्हा संपवा |
 | Settle the dispute with the customer | ग्राहकाशी वाद मिटवा |
 | Unusual looking at data | डेटा असामान्यपणे पाहणे |
-| Look at today\'s safety photos | आजचे सुरक्षा फोटो पहा |
 | SOS — check the person is safe | SOS — व्यक्ती सुरक्षित आहे का ते तपासा |
 | Call a new enquiry | नवीन चौकशीला कॉल करा |
 | Help the new person get started | नव्या व्यक्तीला सुरुवात करायला मदत करा |
 | Wait: permission to erect not recorded yet | थांबा: परवानगी अजून नोंदलेली नाही |
 | Re-check a passed lift (random check) | पास झालेली लिफ्ट पुन्हा तपासा (अचानक तपासणी) |
 | Second QC did not agree: review | दुसऱ्या QC ने सहमती दिली नाही: पाहा |
-| Serial numbers do not match — check the parts | सिरियल क्रमांक जुळत नाहीत — भाग तपासा |
 | Wait: office is checking a serial mismatch | थांबा: ऑफिस सिरियल न जुळणे तपासत आहे |
 | Government inspection failed — fix the points | सरकारी तपासणी नापास — मुद्दे दुरुस्त करा |
 | Give the referral thank-you | रेफरलचे आभार द्या |
 | Collect committee approvals | समितीच्या मंजुऱ्या घ्या |
 | Pay the final settlement (reserve balance) | अंतिम हिशोब द्या (राखीव शिल्लक) |
-| Read and accept the contractor agreement | कंत्राटदार करार वाचा आणि स्वीकारा |
 | Decide a rating appeal | रेटिंग अपीलवर निर्णय घ्या |
 | Lift cannot be fitted as sold: decide | विकलेली लिफ्ट इथे बसू शकत नाही: ठरवा |
 | Approve the new drawing | नवीन ड्रॉइंग मंजूर करा |
@@ -116,30 +102,18 @@ Not yet covered: मी काय करू, छोटी माहिती प
 | New lead not called in time | नवीन लीडला वेळेत फोन नाही |
 | Enquiry has not moved: keep it or close it | चौकशी पुढे गेली नाही: ठेवा किंवा बंद करा |
 | Daily report | रोजचा अहवाल |
-| Measure the shaft before the quotation | कोटेशनआधी शाफ्ट मोजा |
 | Choose one of the three options | तीनपैकी एक पर्याय निवडा |
 | Decide who pays for site damage | साइट नुकसान कोण भरणार ते ठरवा |
 | Settle a site damage charge | साइट नुकसानाची रक्कम मिटवा |
 | Pay the site damage charge | साइट नुकसानाची रक्कम भरा |
-| No licence: keep the lift in inspection mode | परवाना नाही: लिफ्ट इन्स्पेक्शन मोडमध्ये ठेवा |
-| Licence received: switch to normal service | परवाना मिळाला: सामान्य सेवेत करा |
 | Several wrong PIN tries: check with the person | अनेक चुकीचे PIN प्रयत्न: व्यक्तीला विचारा |
 | One login used on two phones: check with the person | एक लॉगिन दोन फोनवर: व्यक्तीला विचारा |
-| Send the next material lot | पुढचा साहित्य लॉट पाठवा |
-| Material lot reached the site: check and record | साहित्य लॉट साइटवर पोहोचला: तपासा आणि नोंदवा |
 | Waiting for the next material lot (payment or delivery) | पुढच्या साहित्य लॉटची वाट (पेमेंट किंवा डिलिव्हरी) |
 | Report the accident to the Lift Inspector and police (24 hours) | अपघाताची माहिती लिफ्ट इन्स्पेक्टर आणि पोलिसांना द्या (24 तास) |
 | Lift insurance ending: renew it | लिफ्ट विमा संपत आहे: नूतनीकरण करा |
 | Company suspended: plan who finishes this job | कंपनी निलंबित: हे काम कोण पूर्ण करेल ते ठरवा |
-| Live job limit reached: record a capacity check | चालू काम मर्यादा पूर्ण: क्षमता तपासणी नोंदवा |
 | Ask 2-3 partner companies to quote | 2-3 भागीदार कंपन्यांकडून कोटेशन मागवा |
-| Customer picked you: confirm the job | ग्राहकाने तुम्हाला निवडले: कामाची पुष्टी करा |
-| Confirm a payment made to the company | कंपनीला केलेल्या पेमेंटची पुष्टी करा |
-| All paid: record the handover | सर्व पेमेंट झाले: हस्तांतरण नोंदवा |
-| Lift ready: ask for the AIEC inspection | लिफ्ट तयार: AIEC तपासणी मागा |
 | Fix the inspection points, then ask again | तपासणीचे मुद्दे दुरुस्त करा, मग पुन्हा मागा |
-| Inspect a Marketplace lift before handover | हस्तांतरणापूर्वी मार्केटप्लेस लिफ्ट तपासा |
-| Share the customer\'s contact with the company | ग्राहकाचा संपर्क कंपनीला द्या |
 | The picked company cannot take jobs now: hold the pick | निवडलेली कंपनी आता काम घेऊ शकत नाही: निवड थांबवा |
 | Marketplace job is quiet: call the customer and the companies | मार्केटप्लेस काम थांबले आहे: ग्राहक आणि कंपन्यांना फोन करा |
 | Work is stuck: help | काम अडले आहे: मदत करा |
@@ -154,13 +128,9 @@ Not yet covered: मी काय करू, छोटी माहिती प
 | Answer pay question | पैशांच्या प्रश्नाचे उत्तर द्या |
 | Finish your training | तुमचे प्रशिक्षण पूर्ण करा |
 | Fill in your profile | तुमची प्रोफाइल भरा |
-| Check new worker\'s documents | नवीन कर्मचाऱ्याची कागदपत्रे तपासा |
 | Finish onboarding | ऑनबोर्डिंग पूर्ण करा |
-| Rate the work | कामाला रेटिंग द्या |
-| Rate your crew | तुमच्या टीमला रेटिंग द्या |
 | Promotion ready | बढती तयार |
 | Meet the worker (3 strikes) | कर्मचाऱ्याला भेटा (3 स्ट्राइक) |
 | Decide on suspension (4 strikes) | निलंबनावर निर्णय (4 स्ट्राइक) |
 | New job for you | तुमच्यासाठी नवीन काम |
 | Nobody applied for a job | कोणीही अर्ज केला नाही |
-| Find a team lead (post the job) | टीम प्रमुख शोधा (काम पोस्ट करा) |

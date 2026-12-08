@@ -1360,7 +1360,7 @@
   "tk_make_quote": {
    "en": "Make quotation",
    "mr": "कोटेशन बनवा",
-   "covered": false
+   "covered": true
   },
   "tk_approve_quote": {
    "en": "Approve quotation",
@@ -1375,17 +1375,17 @@
   "tk_get_decision": {
    "en": "Get customer decision",
    "mr": "ग्राहकाचा निर्णय घ्या",
-   "covered": false
+   "covered": true
   },
   "tk_prepare_agreement": {
    "en": "Prepare agreement",
    "mr": "करार तयार करा",
-   "covered": false
+   "covered": true
   },
   "tk_sign_agreement": {
    "en": "Sign agreement",
    "mr": "करारावर सही करा",
-   "covered": false
+   "covered": true
   },
   "tk_record_payment": {
    "en": "Record customer payment",
@@ -1405,7 +1405,7 @@
   "tk_request_qc": {
    "en": "Ask for site inspection",
    "mr": "साइट तपासणीसाठी बोलवा",
-   "covered": false
+   "covered": true
   },
   "tk_inspect_site": {
    "en": "Inspect the site",
@@ -1435,7 +1435,7 @@
   "tk_material_handover": {
    "en": "Hand over material",
    "mr": "साहित्य सुपूर्द करा",
-   "covered": false
+   "covered": true
   },
   "tk_mhand_cust_sign": {
    "en": "Sign for the material received",
@@ -1485,12 +1485,12 @@
   "tk_resolve_incident": {
    "en": "Check security problem",
    "mr": "सुरक्षा समस्या तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_answer": {
    "en": "Answer a question",
    "mr": "प्रश्नाचे उत्तर द्या",
-   "covered": false
+   "covered": true
   },
   "tk_wait_cabin_pay": {
    "en": "Waiting for the cabin payment before fitting the cabin",
@@ -1530,7 +1530,7 @@
   "tk_review_checkin": {
    "en": "Look at a check-in far from the site",
    "mr": "साइटपासून दूरचे चेक-इन पाहा",
-   "covered": false
+   "covered": true
   },
   "tk_end_day": {
    "en": "End my day at this site",
@@ -1610,7 +1610,7 @@
   "tk_peer_check": {
    "en": "Check a co-worker\\'s step",
    "mr": "सहकाऱ्याची पायरी तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_wait_peer": {
    "en": "Waiting for a co-worker to check your step",
@@ -1640,12 +1640,12 @@
   "tk_hold_request": {
    "en": "Decide: put this job on hold?",
    "mr": "निर्णय: हे काम होल्डवर ठेवायचे?",
-   "covered": false
+   "covered": true
   },
   "tk_hold_end": {
    "en": "Job on hold — end when work can restart",
    "mr": "काम होल्डवर — काम सुरू होईल तेव्हा संपवा",
-   "covered": false
+   "covered": true
   },
   "tk_dispute_open": {
    "en": "Settle the dispute with the customer",
@@ -1665,7 +1665,7 @@
   "tk_review_safety": {
    "en": "Look at today\\'s safety photos",
    "mr": "आजचे सुरक्षा फोटो पहा",
-   "covered": false
+   "covered": true
   },
   "tk_sos": {
    "en": "SOS — check the person is safe",
@@ -1700,7 +1700,7 @@
   "tk_serial_mismatch": {
    "en": "Serial numbers do not match — check the parts",
    "mr": "सिरियल क्रमांक जुळत नाहीत — भाग तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_wait_serial": {
    "en": "Wait: office is checking a serial mismatch",
@@ -1740,7 +1740,7 @@
   "tk_sign_contract": {
    "en": "Read and accept the contractor agreement",
    "mr": "कंत्राटदार करार वाचा आणि स्वीकारा",
-   "covered": false
+   "covered": true
   },
   "tk_rating_appeal": {
    "en": "Decide a rating appeal",
@@ -1810,7 +1810,7 @@
   "tk_pre_survey": {
    "en": "Measure the shaft before the quotation",
    "mr": "कोटेशनआधी शाफ्ट मोजा",
-   "covered": false
+   "covered": true
   },
   "tk_pick_option": {
    "en": "Choose one of the three options",
@@ -1840,12 +1840,12 @@
   "tk_set_insp_mode": {
    "en": "No licence: keep the lift in inspection mode",
    "mr": "परवाना नाही: लिफ्ट इन्स्पेक्शन मोडमध्ये ठेवा",
-   "covered": false
+   "covered": true
   },
   "tk_set_normal_mode": {
    "en": "Licence received: switch to normal service",
    "mr": "परवाना मिळाला: सामान्य सेवेत करा",
-   "covered": false
+   "covered": true
   },
   "tk_pin_alert": {
    "en": "Several wrong PIN tries: check with the person",
@@ -1860,12 +1860,12 @@
   "tk_dispatch_lot": {
    "en": "Send the next material lot",
    "mr": "पुढचा साहित्य लॉट पाठवा",
-   "covered": false
+   "covered": true
   },
   "tk_lot_arrival": {
    "en": "Material lot reached the site: check and record",
    "mr": "साहित्य लॉट साइटवर पोहोचला: तपासा आणि नोंदवा",
-   "covered": false
+   "covered": true
   },
   "tk_wait_lot": {
    "en": "Waiting for the next material lot (payment or delivery)",
@@ -1890,7 +1890,7 @@
   "tk_capacity_check": {
    "en": "Live job limit reached: record a capacity check",
    "mr": "चालू काम मर्यादा पूर्ण: क्षमता तपासणी नोंदवा",
-   "covered": false
+   "covered": true
   },
   "tk_mkt_send_rfq": {
    "en": "Ask 2-3 partner companies to quote",
@@ -1910,7 +1910,7 @@
   "tk_mkt_confirm": {
    "en": "Customer picked you: confirm the job",
    "mr": "ग्राहकाने तुम्हाला निवडले: कामाची पुष्टी करा",
-   "covered": false
+   "covered": true
   },
   "tk_mkt_record_pay": {
    "en": "Record the customer\\'s payment",
@@ -1920,17 +1920,17 @@
   "tk_mkt_verify_pay": {
    "en": "Confirm a payment made to the company",
    "mr": "कंपनीला केलेल्या पेमेंटची पुष्टी करा",
-   "covered": false
+   "covered": true
   },
   "tk_mkt_handover": {
    "en": "All paid: record the handover",
    "mr": "सर्व पेमेंट झाले: हस्तांतरण नोंदवा",
-   "covered": false
+   "covered": true
   },
   "tk_mkt_ready": {
    "en": "Lift ready: ask for the AIEC inspection",
    "mr": "लिफ्ट तयार: AIEC तपासणी मागा",
-   "covered": false
+   "covered": true
   },
   "tk_mkt_fix": {
    "en": "Fix the inspection points, then ask again",
@@ -1940,12 +1940,12 @@
   "tk_mkt_inspect": {
    "en": "Inspect a Marketplace lift before handover",
    "mr": "हस्तांतरणापूर्वी मार्केटप्लेस लिफ्ट तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_mkt_introduce": {
    "en": "Share the customer\\'s contact with the company",
    "mr": "ग्राहकाचा संपर्क कंपनीला द्या",
-   "covered": false
+   "covered": true
   },
   "tk_mkt_hold": {
    "en": "The picked company cannot take jobs now: hold the pick",
@@ -2060,7 +2060,7 @@
   "tk_check_docs": {
    "en": "Check new worker\\'s documents",
    "mr": "नवीन कर्मचाऱ्याची कागदपत्रे तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_onboarding": {
    "en": "Finish onboarding",
@@ -2075,12 +2075,12 @@
   "tk_rate_work": {
    "en": "Rate the work",
    "mr": "कामाला रेटिंग द्या",
-   "covered": false
+   "covered": true
   },
   "tk_rate_crew": {
    "en": "Rate your crew",
    "mr": "तुमच्या टीमला रेटिंग द्या",
-   "covered": false
+   "covered": true
   },
   "tk_promotion_ready": {
    "en": "Promotion ready",
@@ -2125,7 +2125,7 @@
   "tk_post_job": {
    "en": "Find a team lead (post the job)",
    "mr": "टीम प्रमुख शोधा (काम पोस्ट करा)",
-   "covered": false
+   "covered": true
   }
  }
 }
