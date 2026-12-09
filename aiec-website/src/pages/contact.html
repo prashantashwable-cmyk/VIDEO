@@ -1,0 +1,52 @@
+<!--meta {"title": "Contact Us | All India Elevator Company", "description": "Contact All India Elevator Company for new lift installation, modernisation, AMC and breakdown service. Call, WhatsApp, email or visit our office.", "nav": "contact"} -->
+<section class="page-hero">
+  <div class="container">
+    <span class="pill">Contact</span>
+    <h1>Talk to Our Lift Engineers</h1>
+    <p class="lead">Questions about a new lift, modernisation or maintenance? Send a message, call, or visit our office.</p>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-bottom:96px">
+  <div class="container contact-grid">
+    <div class="form-card reveal">
+      <form data-wa="Website enquiry." novalidate>
+        <h3>Send Us a Message</h3>
+        <p>Ask for a free site survey, a quote or technical advice.</p>
+        <div class="form-grid">
+          <div class="field"><label for="m-name">Your name *</label><input id="m-name" name="name" autocomplete="name" required><span class="err">Please enter your name</span></div>
+          <div class="field"><label for="m-phone">Mobile number *</label><input id="m-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="err">Enter a 10-digit mobile number</span></div>
+          <div class="field"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="m-city">City *</label><input id="m-city" name="city" autocomplete="address-level2" required><span class="err">Please enter your city</span></div>
+          <div class="field full"><label for="m-need">I need help with</label><select id="m-need" name="service"><option>New lift installation</option><option>External structure lift</option><option>Modernisation of old lift</option><option>AMC / maintenance</option><option>Breakdown / repair</option><option>Something else</option></select></div>
+          <div class="field full"><label for="m-msg">Message *</label><textarea id="m-msg" name="message" required placeholder="Floors, building type, timeline…"></textarea><span class="err">Please add a short message</span></div>
+        </div>
+        <button class="btn btn-dark" type="submit">Send Message on WhatsApp <span class="arr">→</span></button>
+      </form>
+      <div class="form-ok"><h3>Thank you!</h3><p>WhatsApp has opened with your message — press send and we will reply soon.</p></div>
+    </div>
+
+    <div class="info-stack reveal">
+      <div class="info-item"><span class="ico ico-dark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><div><small>Phone &amp; WhatsApp</small><a href="tel:{{contact.phone_tel}}">{{contact.phone_display}}</a></div></div>
+      <div class="info-item"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>General enquiries</small><a href="mailto:{{contact.email_info}}">{{contact.email_info}}</a></div></div>
+      <div class="info-item"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v4H3zM5 7v13h14V7M9 11h6"/></svg></span><div><small>Sales &amp; quotations</small><a href="mailto:{{contact.email_sales}}">{{contact.email_sales}}</a></div></div>
+      <div class="info-item"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/></svg></span><div><small>Service &amp; AMC support</small><a href="mailto:{{contact.email_support}}">{{contact.email_support}}</a></div></div>
+      <div class="info-item"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.6-6-11a6 6 0 1112 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><div><small>Office</small><span>{{contact.address}}</span></div></div>
+      <div class="info-item"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Office hours</small><span>{{contact.hours}}</span><br><span style="font-weight:500;color:var(--muted);font-size:.9rem">{{contact.helpline_note}}</span></div></div>
+    </div>
+  </div>
+  <div class="container">
+{{block:map}}
+  </div>
+</section>
+
+<!--if:cities-->
+<section class="section-sand">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Service network</span><h2>Where We Work</h2></div>
+    <div class="cities">
+{{block:cities_grid}}
+    </div>
+  </div>
+</section>
+<!--endif:cities-->

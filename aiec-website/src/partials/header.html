@@ -1,0 +1,13 @@
+<header class="site-header" id="top">
+  <div class="container header-row">
+    <a class="logo" href="index.html" aria-label="{{company.name}} – home">{{> logo}}</a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+{{block:nav}}
+      </ul>
+      <a class="btn btn-dark btn-sm nav-cta-mobile" href="enquiry.html">Book Site Visit</a>
+    </nav>
+    <a class="btn btn-dark btn-sm header-cta" href="enquiry.html">Book Site Visit <span class="arr">→</span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+  </div>
+</header>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://all-india-elevator-company.netlify.app/sitemap.xml

@@ -1,0 +1,141 @@
+{
+  "_note": "Edit these values, then run: python3 build.py  (output goes to site/). Values marked TODO are placeholders.",
+  "site_url": "https://all-india-elevator-company.netlify.app",
+  "company": {
+    "name": "All India Elevator Company",
+    "short": "AIEC",
+    "tagline": "Every floor, within reach.",
+    "established": "",
+    "logo_line1": "ALL INDIA",
+    "logo_line2": "ELEVATOR COMPANY"
+  },
+  "contact": {
+    "phone_display": "+91 00000 00000",
+    "phone_tel": "+910000000000",
+    "whatsapp": "910000000000",
+    "email_info": "info@example.in",
+    "email_sales": "sales@example.in",
+    "email_support": "support@example.in",
+    "email_careers": "careers@example.in",
+    "address": "Office address, City, State – PIN",
+    "map_query": "",
+    "hours": "Mon – Sat, 9:30 am – 7:00 pm",
+    "helpline_note": "Breakdown helpline open 24 × 7 for AMC customers"
+  },
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "linkedin": ""
+  },
+  "stats": [
+    {
+      "value": "24",
+      "suffix": "/7",
+      "label": "Breakdown helpline"
+    },
+    {
+      "value": "1",
+      "suffix": " yr",
+      "label": "Warranty on every new lift"
+    },
+    {
+      "value": "2",
+      "suffix": " hr",
+      "label": "Emergency response (Comprehensive AMC)"
+    },
+    {
+      "value": "100",
+      "suffix": "%",
+      "label": "Lifts with ARD rescue as standard"
+    }
+  ],
+  "cities": [],
+  "leader": {
+    "name": "",
+    "title": "",
+    "quote": ""
+  },
+  "testimonials": [],
+  "calculator": {
+    "show_price": true,
+    "currency": "₹",
+    "unit": "lakh",
+    "disclaimer": "Indicative range for budgeting only. Your final price is confirmed in writing after a free site survey.",
+    "base": {
+      "mrl": [
+        7.5,
+        9.5
+      ],
+      "hydraulic": [
+        6.5,
+        8.5
+      ],
+      "external": [
+        9.5,
+        13
+      ]
+    },
+    "per_extra_floor": {
+      "mrl": [
+        0.9,
+        1.2
+      ],
+      "hydraulic": [
+        1.1,
+        1.5
+      ],
+      "external": [
+        1.6,
+        2.2
+      ]
+    },
+    "finish_add": {
+      "hairline": [
+        0,
+        0
+      ],
+      "gold": [
+        0.6,
+        1.0
+      ],
+      "glass": [
+        1.5,
+        2.5
+      ],
+      "wood": [
+        0.4,
+        0.8
+      ]
+    },
+    "property_add": {
+      "bungalow": [
+        0,
+        0
+      ],
+      "new": [
+        0,
+        0
+      ],
+      "duplex": [
+        0,
+        0
+      ],
+      "apartment": [
+        0.5,
+        1.0
+      ],
+      "commercial": [
+        1.0,
+        2.0
+      ],
+      "industrial": [
+        0,
+        0
+      ]
+    },
+    "survey_only": [
+      "industrial"
+    ]
+  }
+}
