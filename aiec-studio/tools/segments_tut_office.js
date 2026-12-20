@@ -119,6 +119,14 @@ const pickN = (n, optRx) => [async A => {
 // tag the nth page button whose text matches (the same button repeats on each card), to ring the right card's copy
 const tagN = (rx, n, name) => [A => A.page.evaluate(([rx, n, name]) => { const r = new RegExp(rx);
   const b = [...document.querySelectorAll('main button')].filter(x => r.test((x.innerText || '').trim()))[n]; if (b) b.dataset.vh = name; }, [rx, n, name])];
+// mask long account numbers inside their own text node (keeps the neighbouring text where it is): "A/C: 50200039481102" -> "A/C: ••••••1102"
+const maskAc = A => A.page.evaluate(() => {
+  const run = () => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const v = n.nodeValue; if (/A\/C:\s*\d{6,}/.test(v)) n.nodeValue = v.replace(/(A\/C:\s*)\d*(\d{4})/g, '$1••••••$2');
+      else if (/^\d{9,}$/.test(v.trim()) && n.previousSibling && n.previousSibling.nodeType === 3 && /A\/C:\s*$/.test(n.previousSibling.nodeValue)) n.nodeValue = '••••••' + v.trim().slice(-4); } };
+  let q = 0; const sch = () => { if (!q) { q = 1; requestAnimationFrame(() => { q = 0; run(); }); } };
+  run(); const o = new MutationObserver(sch); o.observe(document.body, { childList: true, subtree: true, characterData: true }); (window.__hideObs = window.__hideObs || []).push(o);
+});
 module.exports = () => [
   { id: 'o1', scenes: [
     // start screen on a computer (Marathi already chosen)
@@ -1096,7 +1104,7 @@ module.exports = () => [
   // no WhatsApp notice sent, no GST summary handed over, no dispute decided or reopened, no data refreshed and no reconciliation run or marked.
   // The demo bank account numbers are shown with their last four digits only.
   { id: 'o11',
-    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), retext('A/C: \\d{4,}(\\d{4})', 'A/C: ••••••$1'), A => toTop(A), A => tag(A)], scenes: [
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), maskAc, A => toTop(A), A => tag(A)], scenes: [
     { id: 'o11a', run: async (A, d) => { await tag(A);
       await steps(A, d, ['Supplier Payment Queue', 'Milestone Release Chain', '3-Way Invoice Matching', 'Outflow Payment Schedule', 'Supplier Payment Ledger',
         'Tax/GST Reconciliation', 'Supplier Dispute Desk', 'Advances & Retentions', 'Payment Analytics', 'Bank Auto-Reconciliation'].map(t => ['h', side(t), { pad: 3 }])); } },
@@ -1174,7 +1182,7 @@ module.exports = () => [
         ...['^TOTAL OUTSTANDING ADVANCES$', '^TOTAL HELD RETENTION RESERVE$', '^QC-PASSED READY TO RELEASE$'].map(r => ['h', M(r), K(250, 90)])]); } },
     { id: 'o11t', run: async (A, d) => {
       await steps(A, d, [['h', M('^Quality & Handover Linked Retentions$'), K(600, 50)], ['h', M('^Expected Release: 2026-08-15$'), P], ['h', MB('^Release Hold$'), P],
-        ['h', M('^QC Failed / Rework$'), P], ['h', M('^Retention On Hold: Open Supplier Dispute in progress\\.$'), P], ['t', MB('^Advance Capital Exposures'), 1300],
+        ['h', M('^QC Failed / Rework$'), P], ['h', M('Retention On Hold: Open Supplier Dispute'), P], ['t', MB('^Advance Capital Exposures'), 1300],
         ['h', M('^Overdue \\(35 Days Exposure\\)$'), P], ['h', M('^Expected Site Delivery: 2026-07-28$'), P], ['t', MB('^10% Retention Reserves'), 900]]); } },
     // Payment analytics (only looked at: the context note not dismissed, nothing refreshed or exported)
     { id: 'o11u', run: async (A, d) => {

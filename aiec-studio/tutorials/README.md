@@ -15,11 +15,12 @@
 | 5 · Office series, episode 8 (16:9) | `videos/aiec-studio-tut-o8-office-08-reports.mp4` (+ `.srt`, `.chapters.txt`) | 6:10 | six report pages: sales funnel, revenue and profit, cash flow and aging, exceptions and alerts, worker leaderboard, region conversions (report builder and supplier SLA do not open yet) |
 | 5 · Office series, episode 9 (16:9) | `videos/aiec-studio-tut-o9-office-09-suppliers.mp4` (+ `.srt`, `.chapters.txt`) | 7:58 | ten supplier pages: directory, catalog and price approvals, purchase order generator, auto-PO rules, order tracking, factory production, scorecards, contracts, supplier threads, payment terms |
 | 5 · Office series, episode 10 (16:9) | `videos/aiec-studio-tut-o10-office-10-delivery.mp4` (+ `.srt`, `.chapters.txt`) | 8:27 | ten delivery pages: scheduling and site readiness, live shipment GPS, unboxing checklist, material receipt sign-off, delay alerts, stock in transit, unboxing SOPs, damaged or missing parts, freight partners, delivery analytics |
+| 5 · Office series, episode 11 (16:9) | `videos/aiec-studio-tut-o11-office-11-supplier-payments.mp4` (+ `.srt`, `.chapters.txt`) | 8:27 | ten supplier-payment pages: approval queue, milestone release chain, 3-way invoice matching, outflow schedule, payment ledger, GST reconciliation, dispute desk, advances and retentions, payment analytics, bank reconciliation |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 10 are made; episodes 11 to 14 follow the plan's episode list (A11 supplier payments and GST … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 11 are made; episodes 12 to 14 follow the plan's episode list (A12 installation oversight … A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -315,6 +316,38 @@ Material delivery: the ten delivery pages of the sidebar, in menu order. Same de
 
 Only looked at, filtered and switched: no date locked, technician dispatched, delivery rescheduled or marked failed, no checklist count, condition or photo changed, nothing signed or checked out, no driver called, no milestone set, no customer notified or broadcast, nothing escalated, resolved, rerouted or published, no payment held, no claim approved, no partner onboarded and no delivery leg booked.
 Hidden as test tools (plan issue 5): the "Admin Logistics Controls" box on the GPS page, which moves a shipment's milestone by hand. The SOP history writes the owner's name as the author of each version; it reads "AIEC office" (plan issue 11). Phone numbers in the demo data are masked. The app draws some selected buttons on these pages white on white (the first shipment leg, the “All Deliveries” filter, “Call Driver”), so they look empty (plan issue 6).
+
+## What office episode 11 shows (16:9)
+
+Supplier payments and GST: the ten supplier-payment pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 10. These pages are in English in the app even when Marathi is chosen (plan issue 7); the narration says so.
+
+1. the ten pages in the menu;
+2. Supplier Payment Queue: payments ready for approval (3, ₹6,75,000), the one held for quality, and approved payments that can be taken back within 15 minutes before they reach the bank;
+3. each payment's order, supplier and bank account (last four digits shown), the amount due now out of the order total, the milestone that triggered it (delivery confirmed, 40%), its evidence (the technician's sign-off and six photos), and hold and approve (only pointed at);
+4. the on-hold tab: the held payment and its reason (a damaged control board with an open report; held until the replacement arrives), back to the ready queue;
+5. Milestone Release Chain: one ₹8,50,000 order in three steps: 50% advance (released when the order was countersigned), 40% on delivery (due now), and the 10% retention released 14 days after handover;
+6. each step's trigger, time and evidence, the button that holds only the retention (only pointed at), and the override log (no manual change on this order);
+7. 3-Way Invoice Matching: purchase order, site delivery receipt and supplier invoice side by side, payment released only when all three agree, and the counts of matched, mismatched and missing invoices; upload only pointed at;
+8. a matched invoice: order total, units received and invoice amount equal, the GST portion, the line-by-line price check and the audit summary;
+9. the mismatched invoice (₹20,000 over the order because of an unagreed freight charge; the line variance in red) and the missing invoice that blocks a payment, then back to the first;
+10. Outflow Payment Schedule: the forward commitment (₹9,28,000), this week's outflow (₹6,75,000), the heavy-outflow warning for 12 to 14 August, and the supplier and milestone filters;
+11. each payment due by date (supplier, site, amount, milestone), a delivery milestone pushed back 8 days by a transit delay, and the calendar view with the amount per day, back to the list;
+12. Supplier Payment Ledger: payouts so far (₹11,75,000, all matched with the bank), four transfers with their bank UTR numbers, RTGS or NEFT, each tied to its order and invoice; export only pointed at;
+13. a second payment's voucher (amount, method, date, UTR, order, invoice, milestone, matched in the bank statement), download only pointed at, back to the first;
+14. Tax/GST Reconciliation: input tax credit from supplier invoices (₹3,68,304), GST charged to customers (₹4,86,000), and the net amount payable to the government (₹1,17,696);
+15. the credit at risk because one supplier has not filed its July GSTR-3B (₹67,118), the GSTIN health count, the at-risk filter (that supplier's GSTIN, state, last return and the WhatsApp notice, only pointed at), back to all vendors;
+16. intra-state purchases (CGST + SGST) and inter-state purchases (IGST), the tax note, and the hand-over to the CA (only pointed at);
+17. Supplier Dispute Desk: an open dispute (₹35,000: a ₹20,000 price rise and a ₹15,000 damage deduction the supplier rejects), the relationship-risk flag, the supplier's score and the decision deadline;
+18. the supplier's position against the company's evidence and contract clause, the three decisions (in the supplier's favour, keep the company's position, partial; only pointed at), the audit log, and a resolved dispute opened to show how one ends;
+19. Advances & Retentions: advances paid before delivery (₹6,25,000), retention held (₹1,87,000) and the part ready to release after inspection (₹1,45,000);
+20. retention released only after handover with no open dispute, a job held because inspection failed and a dispute is open, release only pointed at, and the advances tab (an order 35 days late with its advance already paid), back;
+21. Payment Analytics: total paid to suppliers (₹184.50 lakh, 13.88% up, explained on the page as three planned large projects), average days to pay (4.2), retention held and the dispute rate;
+22. each supplier's spend, share, days to pay and dispute rate (one supplier near 13% with a late GST return, flagged in red), the six-month retention trend and spend by part type;
+23. Bank Auto-Reconciliation: the daily match of the bank statement with the app's records (48 transactions, 45 matched automatically, 3 not), the run log, the previous day's fully matched run opened and back;
+24. each unmatched entry and its reason (₹5,000 extra for rush freight, a bank fee not recorded in the app, a possible duplicate payout of ₹42,000), with open-ledger and mark-reconciled (only pointed at).
+
+Only looked at, switched and set back: no transfer approved, held or undone, no retention held or released, no invoice uploaded, no ledger exported or voucher downloaded, no WhatsApp notice sent, no GST summary handed over, no dispute decided or reopened, no data refreshed, and no reconciliation run or marked.
+The demo bank account numbers are shown with their last four digits only. The resolved dispute names the owner as the person who resolved it; it reads "AIEC office" (plan issue 11). On the outflow page the week button shows the same month calendar as the month button, so the video opens the calendar once. Changing the GST page's period does not change its figures in the demo, so it is not used.
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -775,6 +808,44 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 11 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग ११: पुरवठादारांचे पेमेंट आणि जीएसटी
+मालक, हिशोब आणि वित्त विभाग, खरेदी विभाग, आणि कंपनीच्या सीएसाठी: पुराव्यावर आधारित पुरवठादार पेमेंट आणि मंजुरी, आगाऊ, डिलिव्हरी आणि राखीव टप्प्यांची साखळी, ऑर्डर, डिलिव्हरी पावती आणि बिल यांची थ्री-वे जुळणी, पुढच्या खर्चांचं वेळापत्रक, बँक यूटीआरसह पेमेंट लेजर, जीएसटी इनपुट क्रेडिट आणि रिटर्न न भरणारे पुरवठादार, पुरवठादाराशी वाद, आगाऊ आणि राखीव रक्कम, पेमेंटचे आकडे, आणि रोजची बँक जुळणी.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 पुरवठादारांचे पेमेंट
+0:22 पेमेंटची रांग
+0:42 पुराव्यावर पेमेंट
+1:05 थांबवलेलं पेमेंट
+1:20 टप्प्यांची साखळी
+1:42 हाताने बदल नाही
+2:02 तीन कागदांची जुळणी
+2:22 बिल जुळलं
+2:39 वीस हजार जास्त
+2:57 पुढचे खर्च
+3:18 तारखेनुसार
+3:40 दिलेल्या पैशांची वही
+4:01 पावती
+4:19 जीएसटी
+4:42 रिटर्न भरला नाही तर
+5:03 राज्यातलं, आणि बाहेरचं
+5:21 पुरवठादाराशी वाद
+5:42 दोन्ही बाजू
+6:05 आगाऊ आणि राखीव
+6:22 राखीव केव्हा सुटतं
+6:43 पेमेंट विश्लेषण
+7:07 पुरवठादारानुसार
+7:27 बँकेशी जुळणी
+7:49 न जुळलेल्या नोंदी
+8:10 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -878,6 +949,14 @@ python3 tools/qr_fs.py script/tut-office-10.json $W/layers-o10 && node tools/ove
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o10/durations.json node tools/record_fs.js script/tut-office-10.json $W/rec-o10 o10
 python3 tools/frames2clips_fs.py $W/rec-o10/o10/ $W/clips-o10
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-10.json $W/clips-o10 $W/layers-o10 $W/voice-o10 $W/bed-500.wav tutorials/videos
+# Office series, episode 11. The setup shows the demo bank account numbers with their last four digits only.
+# The demo bank account numbers are masked to their last four digits by a node-by-node rewrite in the setup (a plain text replace reorders the neighbouring words).
+# Sound: -14.2 LUFS, -2.8 dBTP, no limiter needed.
+python3 ../aiec-video/tools/voice.py script/tut-office-11.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o11 0.95
+python3 tools/qr_fs.py script/tut-office-11.json $W/layers-o11 && node tools/overlays_fs.js script/tut-office-11.json $W/layers-o11
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o11/durations.json node tools/record_fs.js script/tut-office-11.json $W/rec-o11 o11
+python3 tools/frames2clips_fs.py $W/rec-o11/o11/ $W/clips-o11
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-11.json $W/clips-o11 $W/layers-o11 $W/voice-o11 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 

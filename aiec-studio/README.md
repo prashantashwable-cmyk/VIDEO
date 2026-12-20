@@ -21,6 +21,7 @@ It is a different app from the one in `../aiec-video/`, and `plan/plan.html`, is
 | Office series, episode 8: reports and analytics, six pages (sales funnel, revenue and profit, cash flow and aging, exceptions and alerts, worker leaderboard, region conversions), 6:10, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Office series, episode 9: suppliers and purchase orders, ten pages (directory, catalog, PO generator, auto-PO rules, tracking, production, scorecards, contracts, threads, payment terms), 7:58, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Office series, episode 10: material delivery, ten pages (scheduling, GPS tracking, checklist, receipt sign-off, delay alerts, stock in transit, SOP config, damaged or missing parts, partners, analytics), 8:27, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
+| Office series, episode 11: supplier payments and GST, ten pages (approval queue, release chain, 3-way matching, outflow schedule, ledger, GST reconciliation, dispute desk, advances and retentions, analytics, bank reconciliation), 8:27, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Ad scripts (Marathi narration, key phrases, call to action) | `script/ads.json` |
 | Screen inventory per role (185 screens) | `plan/inventory.json` |
 | Recording and editing tools | `tools/` |
