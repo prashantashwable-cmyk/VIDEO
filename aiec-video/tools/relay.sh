@@ -19,7 +19,7 @@ ORDER="fld sal own adm cus fin qc sup tec prt tnw"   # the order work flows thro
 WHO[tec]="${WHO[tec]}|Raju Pawar"; WHO[prt]="${WHO[prt]}|Shree Lift Works"
 R=$W/${RDIR:-relay}
 # part 3 (special situations): RDIR=special INITKV=<seeded kv.json> PTITLE="खास प्रसंग" ADDWHO="tnw=Akash Lokhande" NOTRAIN=1
-for a in $ADDWHO; do WHO[${a%%=*}]="${WHO[${a%%=*}]}|${a#*=}"; done
+IFS=';' read -ra AW <<< "$ADDWHO"; for a in "${AW[@]}"; do [ -n "$a" ] && WHO[${a%%=*}]="${WHO[${a%%=*}]}|${a#*=}"; done   # "role=Full Name;role=Name"
 COVK=mkt_pick,record_licence,onb_profile
 [ -n "$INITKV" ] && COVK=$(python3 -c "import json;print(','.join(k[3:] for k,v in json.load(open('$T/../coverage/coverage.json'))['tasks'].items() if v['covered']))")   # every type a video already teaches
 if [ -z "$SKIPWALK" ]; then

@@ -13,9 +13,12 @@
   await chat('office asks sales to follow up today', 'AIEC-P007', 'PADMIN', 'followup', 'PSALES', 'शेवटच्या हप्त्याबद्दल ग्राहकाशी आज बोला', { due: today });
   await chat('customer asks for a visit appointment', 'AIEC-P002', 'PCUST', 'appt', 'PTECH', 'लिफ्टचा आवाज येतो, उद्या सकाळी येऊ शकाल का?', { due: addDays(1), time: '11:00' });
   await chat('office plans today’s work for the technician', 'AIEC-P011', 'PADMIN', 'plan', 'PTECH', 'आज रेल्वे अलाइनमेंट पूर्ण करा', { due: today });
-  await go('office sets a surprise inspection for today', 'SURPRISE_SET', 'AIEC-P011', { date: today }, 'PADMIN');
+  // projects move on between runs: the surprise inspection goes to a job being installed, the referral to an open job past ordering
+  const inst = Object.values(S.projects).find(P => ['arrived', 'installing', 'install_fix'].includes(P.stage) && !(P.surprise && !P.surprise.done));
+  if (inst && !Object.values(S.projects).some(P => P.surprise && !P.surprise.done)) await go('office sets a surprise inspection for today', 'SURPRISE_SET', inst.id, { date: today }, 'PADMIN');
   const done = Object.values(S.projects).find(P => P.done && P.lift && P.lift.code);
-  if (done) await go('sales records a referral from a happy customer', 'REFERRAL_SET', 'AIEC-P010', { code: done.lift.code }, 'PSALES');
+  const open = Object.values(S.projects).find(P => OPEN_STAGES.includes(P.stage) && stageIdx(P.stage) >= stageIdx('material_order') && !P.referral && P.id !== (done && done.id));
+  if (done && open && !Object.values(S.projects).some(P => P.referral && !P.referral.paid)) await go('sales records a referral from a happy customer', 'REFERRAL_SET', open.id, { code: done.lift.code }, 'PSALES');
   await go('office logs a breakdown 3 days ago', 'TICKET_OPENED', 'AIEC-P003', { tid: 'T-' + R(5), kind: 'breakdown', sev: 'unsafe', text: 'दरवाजा पूर्ण बंद न होता लिफ्ट चालते' }, 'PADMIN', ago(72));
   // a new lead from the field worker yesterday, accepted by sales but not called: copied from a practice lead's photos and details
   const L = EVENTS.find(e => e.type === 'LEAD_CREATED' && e.data.safe === true && (e.data.ev || []).length >= 2);
