@@ -17,7 +17,11 @@ ORDER="fld sal own adm cus fin qc sup tec prt tnw"   # the order work flows thro
 # the lead installer on most practice jobs (handover signature, material arrival and handover) and the partner company
 # whose team installs: their later-stage tasks belong to the technician's and the partner's part-2+ videos
 WHO[tec]="${WHO[tec]}|Raju Pawar"; WHO[prt]="${WHO[prt]}|Shree Lift Works"
-R=$W/relay
+R=$W/${RDIR:-relay}
+# part 3 (special situations): RDIR=special INITKV=<seeded kv.json> PTITLE="खास प्रसंग" ADDWHO="tnw=Akash Lokhande" NOTRAIN=1
+for a in $ADDWHO; do WHO[${a%%=*}]="${WHO[${a%%=*}]}|${a#*=}"; done
+COVK=mkt_pick,record_licence,onb_profile
+[ -n "$INITKV" ] && COVK=$(python3 -c "import json;print(','.join(k[3:] for k,v in json.load(open('$T/../coverage/coverage.json'))['tasks'].items() if v['covered']))")   # every type a video already teaches
 if [ -z "$SKIPWALK" ]; then
   python3 - "$W" > $W/seen-titles.json <<'PY'
 import json, glob, sys
@@ -32,7 +36,7 @@ PY
   PEOPLE=$(for r in $ORDER; do printf '%s|' "${WHO[$r]}"; done)   # A|B roles add both people
   if [ -n "$RESUME" ] && [ -f $R/rec/walk/ckpt.json ]; then echo "resuming the relay recording"; else rm -rf $R; mkdir -p $R/rec; fi
   # part-1 tasks whose screen title was not the app's task name: compare quotations, the statutory page, the profile
-  PICK=1 COVK=mkt_pick,record_licence,onb_profile SEEN=$W/seen-titles.json ROUNDS=${ROUNDS:-6} RESUME=$RESUME node $T/walk.js "${PEOPLE%|}" $R/rec/walk 6 1 2>&1 | tee -a $R/walk.log | grep -E "^task|^--- round|nothing new" || true
+  PICK=1 COVK=$COVK INITKV=$INITKV NOTRAIN=$NOTRAIN SEEN=$W/seen-titles.json ROUNDS=${ROUNDS:-6} RESUME=$RESUME node $T/walk.js "${PEOPLE%|}" $R/rec/walk 6 1 2>&1 | tee -a $R/walk.log | grep -E "^task|^--- round|nothing new" || true
 fi
 for r in $ORDER; do
   name=${WHO[$r]}
@@ -53,7 +57,7 @@ print(' '.join(out))
 PY
 )
   [ -z "$parts" ] && continue
-  p=2
+  p=2; [ -n "$INITKV" ] && while [ -e $T/../videos/tasks/aiec-tasks-$r-$p.mp4 ]; do p=$((p+1)); done   # part 3 goes on from the last part number
   for rng in $parts; do
     echo "=== $r part $p: $name (tasks $rng)"
     # KEEP=1 (cutting was stopped by a restart): a part already built from the same tasks is kept
@@ -61,7 +65,7 @@ PY
     ( set -e; D=$R/$r-$p; rm -rf $D; mkdir -p $D/rec/walk
       for f in frames frames.json focus.json walk.json; do ln -s $R/rec/walk/$f $D/rec/walk/$f; done
       echo "$rng" > $D/range
-      WHO="$name" TASKS=$rng PART_TITLE="आणखी कामे, भाग $p" python3 $T/walk2script.py $D/rec/walk/walk.json "${MR[$r]}" ${r}$p $D/script.json "${EN[$r]} · part $p"
+      WHO="$name" TASKS=$rng PART_TITLE="${PTITLE:-आणखी कामे}, भाग $p" python3 $T/walk2script.py $D/rec/walk/walk.json "${MR[$r]}" ${r}$p $D/script.json "${EN[$r]} · part $p"
       $PY $T/voice.py $D/script.json $W/models/syspin-f mr_female_vits_30hrs.pt $D/voice > $D/voice.log 2>&1
       python3 $T/frames2clips.py $D/rec/walk $D/clips > /dev/null
       node $T/overlays_full.js $D/script.json $D/layers > /dev/null

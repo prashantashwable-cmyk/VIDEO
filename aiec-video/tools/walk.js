@@ -38,13 +38,15 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   page.on('dialog', d => d.accept().catch(() => {}));
   await page.goto(APP, { waitUntil: 'networkidle', timeout: 60000 });
   await page.getByText('सराव मोड').first().waitFor({ timeout: 20000 }); await sleep(900);
-  if (RES) {   // put the saved Practice data back, then open Practice mode as usual: it is not seeded again
-    const kv = JSON.parse(fs.readFileSync(KVF, 'utf8'));
+  // INITKV=kv.json: start from saved Practice data (e.g. where the part-2 relay ended, plus the part-3 situations)
+  const INITKV = !RES && process.env.INITKV;
+  if (RES || INITKV) {   // put the saved Practice data back, then open Practice mode as usual: it is not seeded again
+    const kv = JSON.parse(fs.readFileSync(RES ? KVF : INITKV, 'utf8'));
     // the settings come back with the start screen's mode, so Practice mode is opened the usual way
     await page.evaluate(async kv => { for (const [k, v] of kv) await KV.set(k, k === 'settings' && v ? Object.assign({}, v, { mode: 'real' }) : v); }, kv);
     await page.reload({ waitUntil: 'networkidle', timeout: 60000 });
     await page.getByText('सराव मोड').first().waitFor({ timeout: 20000 }); await sleep(900);
-    console.log(`resumed: round ${RES.r + 1}, person ${RES.k + 1}, ${RES.n} tasks so far, ${kv.length} saved keys`); }
+    console.log(RES ? `resumed: round ${RES.r + 1}, person ${RES.k + 1}, ${RES.n} tasks so far, ${kv.length} saved keys` : `started from ${INITKV}: ${kv.length} saved keys`); }
   await page.getByText('सराव मोड').first().click(); await sleep(900);
   // relay: who="A|B|C" signs in as each person in turn (Practice data is seeded once, so every step one person does
   // moves the project on for the next); ROUNDS=n repeats the circle
@@ -301,7 +303,7 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
     console.log('covered keys: ' + [...covK].join(' '));
   }
   // a training is one task key with several modules: its module (read after opening) decides, as before
-  const isNewK = x => x.k === 'training' || (!covK.has(x.k) && !doneK.has(x.k));
+  const isNewK = x => (x.k === 'training' && !process.env.NOTRAIN) || (!covK.has(x.k) && !doneK.has(x.k));   // NOTRAIN=1: the trainings already have videos
   async function runPerson(person) {
   let idle = 0, reps = 0, lastRep = ''; const extras = (process.env.EXTRA || '').split('|').filter(Boolean); const tried = new Set(), cnt = new Map();
   for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 6; tries++) {
