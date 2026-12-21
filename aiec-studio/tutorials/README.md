@@ -17,11 +17,12 @@
 | 5 · Office series, episode 10 (16:9) | `videos/aiec-studio-tut-o10-office-10-delivery.mp4` (+ `.srt`, `.chapters.txt`) | 8:27 | ten delivery pages: scheduling and site readiness, live shipment GPS, unboxing checklist, material receipt sign-off, delay alerts, stock in transit, unboxing SOPs, damaged or missing parts, freight partners, delivery analytics |
 | 5 · Office series, episode 11 (16:9) | `videos/aiec-studio-tut-o11-office-11-supplier-payments.mp4` (+ `.srt`, `.chapters.txt`) | 8:27 | ten supplier-payment pages: approval queue, milestone release chain, 3-way invoice matching, outflow schedule, payment ledger, GST reconciliation, dispute desk, advances and retentions, payment analytics, bank reconciliation |
 | 5 · Office series, episode 12 (16:9) | `videos/aiec-studio-tut-o12-office-12-installation.mp4` (+ `.srt`, `.chapters.txt`) | 7:05 | eight installation pages: technician jobs hub, site specs, SOP checklist, photo evidence gallery, GPS check-in, safety compliance, issue reports, material usage |
+| 5 · Office series, episode 13 (16:9) | `videos/aiec-studio-tut-o13-office-13-automation.mp4` (+ `.srt`, `.chapters.txt`) | 7:55 | nine automation pages: health panel, master rules, trigger builder, notification channels, escalation matrix, SLA timers, system health, audit log, manual override |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 12 are made; episodes 13 to 14 follow the plan's episode list (A13 automation and alerts, A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 13 are made; episode 14 follows the plan's episode list (A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -375,6 +376,34 @@ Installation oversight: the eight installation pages of the sidebar, in menu ord
 
 Only looked at, switched and set back: no job started, no step signed off, no photo or video captured, no check-in, no test passed or failed, no issue submitted, no material edited or signed off.
 The Jobs Hub greeting names the owner; it reads "AIEC office" (plan issue 11). The first gallery photo is a dead image in the demo data and is shown as an empty frame with its caption (plan issue 6).
+
+## What office episode 13 shows (16:9)
+
+Automation, alerts and escalation: the nine automation pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 12. The first page is in Marathi in the app, the others mostly in English (plan issue 7); the narration says so.
+
+1. the nine pages in the menu;
+2. the automation control panel: overall health index (96%) and 30-day success rate (99%), and the Pune connectivity note (WhatsApp slow, backup channel working);
+3. the five automation pipelines (quotation engine, negotiation chat robot, WhatsApp and SMS sequences, payment reminders, payout engine) with their 30-day efficiency, success rate and run count; the WhatsApp sequence shown as partly broken (94.2%);
+4. the three exceptions needing action (a rate-limited WhatsApp broadcast, a quotation missing a cost input, a stuck retry loop from a wrongly formatted phone number), with retry and manual-run buttons (only pointed at) and the override audit log;
+5. Master Automation Rules: 41 active rules, 409 runs today, 99.1% health, all safety switches active;
+6. the six rule categories with today's runs, success rate and last trigger, and each category's emergency-pause button (only pointed at);
+7. the list of other screens and the recent automation activity log with its category filters;
+8. Workflow Trigger Builder: rule name and trigger event, the if-conditions, and the then-actions;
+9. the dry-run, save-as-draft and activate buttons (only pointed at) and the rule library: three active rules with their run counts and pause buttons (only pointed at);
+10. Notification Channels: the rule that staff alerts are kept apart from customer marketing, the category filter, and the technician emergency-alert template;
+11. each alert's channels (in-app, SMS, email, WhatsApp), how often it fires each month, and test-send (only pointed at);
+12. Escalation Matrix: the emergency chain (primary admin at once, field safety manager after 5 minutes, regional director after 10) and the fallback contact;
+13. the other two chains (unresolved quality failure, partner payout dispute) and the drill results: two passed, one with a gap found; run-drill and edit-chain only pointed at;
+14. SLA Timers & Breaches: overall compliance (60%), two breaches, one warning and one paused clock;
+15. the five live timers with elapsed against target, the breached tab opened and back, and a clock paused while waiting for the customer's bank statement;
+16. the 30-day trend per category (94.2%, 88.5%, 82.1% pass);
+17. System Health & Bots: API uptime (99.94%), four of five services operational, 142 ms latency, one incident;
+18. each service's provider uptime against the error rate AIEC measured itself; WhatsApp reported fine by its provider but 4.85% errors in the app's own telemetry, and the 14 queued messages with the reprocess button (only pointed at);
+19. Automation Audit Log: the append-only ledger, a drafted purchase order, a WhatsApp renewal notice, a manual override, the manual-override filter opened and back; payload and export only pointed at;
+20. Manual Override Console: the guardrail note (safety checks cannot be overridden), the form with a mandatory reason, execute only pointed at, and the two overrides already logged.
+
+Only looked at, switched and set back: no rule built, saved, activated or paused, no category paused, no retry or manual run, no API ping or queue reprocess, no test alert sent, no drill run, no chain edited, no audit export, no override executed.
+The audio of this episode peaked above the usual ceiling, so its mix passes through a limiter (peak -1.5 dBTP). The names of the owner in the chain and the history read "AIEC office" (plan issue 11). The escalation and audit pages show demo contact details of staff; phone numbers are masked.
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -906,6 +935,40 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 13 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग १३: ऑटोमेशन, इशारे आणि वाढीव सूचना
+मालक, ऑपरेशन्स आणि प्रशासन विभागासाठी: ऑटोमेशनचं आरोग्य, मुख्य नियम आणि आपत्कालीन थांबवण्याची सोय, स्वतःचे नियम बनवणं आणि चाचणी, अंतर्गत सूचनांचे चॅनेल, वाढीव सूचनांची साखळी आणि तालीम, वेळेच्या मर्यादा, तांत्रिक आरोग्य, न बदलता येणारा ऑडिट लॉग, आणि हाताने हस्तक्षेप.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 ऑटोमेशन आणि इशारे
+0:21 ऑटोमेशनचं आरोग्य
+0:42 पाच पाइपलाइन
+1:06 अपवाद आणि अडकलेली कामं
+1:25 मुख्य ऑटोमेशन पान
+1:45 सहा विभाग
+2:07 अलीकडच्या कृती
+2:24 नियम बनवणं
+2:51 चाचणी आणि सुरू करणं
+3:09 अंतर्गत सूचना
+3:30 चॅनेल आणि वारंवारता
+3:56 वाढीव सूचनांची साखळी
+4:19 तालीम आणि त्रुटी
+4:39 वेळेची मर्यादा
+4:59 प्रत्येक टायमर
+5:28 तीस दिवसांचा कल
+5:48 तांत्रिक आरोग्य
+6:06 स्वतःचं मोजमाप
+6:28 ऑडिट नोंद
+6:56 हस्तक्षेपाचा कक्ष
+7:23 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -1023,6 +1086,12 @@ python3 tools/qr_fs.py script/tut-office-12.json $W/layers-o12 && node tools/ove
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o12/durations.json node tools/record_fs.js script/tut-office-12.json $W/rec-o12 o12
 python3 tools/frames2clips_fs.py $W/rec-o12/o12/ $W/clips-o12
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-12.json $W/clips-o12 $W/layers-o12 $W/voice-o12 $W/bed-500.wav tutorials/videos
+# Office series, episode 13. View only: no rule built or activated, nothing paused, retried, reprocessed, tested or overridden. The audio passes through a limiter (alimiter=limit=0.7, peak -1.5 dBTP).
+python3 ../aiec-video/tools/voice.py script/tut-office-13.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o13 0.95
+python3 tools/qr_fs.py script/tut-office-13.json $W/layers-o13 && node tools/overlays_fs.js script/tut-office-13.json $W/layers-o13
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o13/durations.json node tools/record_fs.js script/tut-office-13.json $W/rec-o13 o13
+python3 tools/frames2clips_fs.py $W/rec-o13/o13/ $W/clips-o13
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-13.json $W/clips-o13 $W/layers-o13 $W/voice-o13 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 

@@ -1264,5 +1264,70 @@ module.exports = () => [
       await steps(A, d, [['h', M('^BOM Quantity Deviation:'), K(500, 40)], ['h', M('site custom bracket added'), P], ['h', M('NOT_LEGIBLE'), P], ['h', M('Returned to Tech Stock'), P],
         ['h', MB('^Sign-Off Installed Material BOM$'), P]]); } },
     { id: 'o12y', run: async (A, d) => { await steps(A, d, [['h', side('Technician Jobs Hub'), { pad: 3 }]]); } },
+  ] },  // Episode 13 (o13): the nine automation pages (view only: no rule built, saved or activated, nothing paused, retried, reprocessed, tested, exported or overridden)
+  { id: 'o13',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o13a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['स्वयंचलित प्रणाली', 'Master Automation Rules', 'Workflow Trigger Builder', 'Notification Channels', 'Escalation Matrix', 'SLA Timers & Breaches',
+        'System Health & Bots', 'Automation Audit Log', 'Manual Override Console'].map(t => ['h', side(t), { pad: 3 }])); } },
+    { id: 'o13b', run: async (A, d) => {
+      await steps(A, d, [page('स्वयंचलित प्रणाली', 2000), ['h', M('^एकूण प्रणाली आरोग्य निर्देशांक$'), K(250, 100)], ['h', M('^यशस्वी लक्ष्यांची प्रगती'), K(250, 80)],
+        ['h', M('^पुणे कनेक्टिव्हिटी समस्या$'), K(400, 60)]]); } },
+    { id: 'o13c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^सक्रिय सिस्टम पाइपलाइन्स$'), P], ['h', M('^स्वयंचलित कोटेशन इंजिन$'), K(300, 150)], ['h', M('^एआई चर्चा रोबोट$'), K(300, 150)],
+        ['h', M('^व्हाट्सएप/एसएमएस प्रसार शृंखला$'), K(300, 150)], ['h', M('^अंशत: खंडित$'), P], ['h', M('^स्वयंचलित पेमेंट स्मरणपत्र$'), K(300, 150)],
+        ['h', M('^स्वयंचलित वेतन आणि पेआउट इंजिन$'), K(300, 150)]]); } },
+    { id: 'o13d', run: async (A, d) => {
+      await steps(A, d, [['h', M('^कार्रवाई आवश्यक आणि अपवाद लॉग$'), P], ['h', M('^FL-2026-904$'), K(600, 100)], ['h', M('^FL-2026-905$'), K(600, 100)], ['h', M('^FL-2026-906$'), K(600, 100)],
+        ['h', MB('^API पुन्हा प्रयत्न करा$'), P], ['h', MB('^मॅन्युअल प्रक्रिया चालवा$'), P], ['h', M('^प्रशासकीय ओव्हरराइड ऑडिट लॉग$'), P]]); } },
+    { id: 'o13e', run: async (A, d) => {
+      await steps(A, d, [page('Master Automation Rules', 2000), ['h', M('^SYSTEM AUTOMATION HEALTH$'), K(200, 80)], ['h', M('^ACTIVE TRIGGER RULES$'), K(200, 80)], ['h', M('^EXECUTIONS TODAY$'), K(200, 80)],
+        ['h', M('^GLOBAL SAFETY OVERRIDES$'), K(200, 80)]]); } },
+    { id: 'o13f', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Cross-Module Automation Health & Emergency Pause Controls$'), P], ...['^Communication Sequences$', '^Payment Reminders & Escalations$', '^Auto-PO & Procurement Triggers$',
+        '^Training & Refresher SOPs$', '^Sales Contest & Leaderboards$', '^Custom Workflow Triggers$'].map(r => ['h', M(r), K(300, 150)]), ['h', MB('^Emergency Pause Category$'), P]]); } },
+    { id: 'o13g', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Module 19 Sub-Systems & Governance Tools$'), P], ['h', MB('^SCREEN 2'), P], ['h', M('^Recent System Automation Activity Log$'), P], ['h', MB('^All Logs$'), P],
+        ['h', M('^10-Day Stale High-Value Lead Alert$'), K(600, 60)]]); } },
+    { id: 'o13h', run: async (A, d) => {
+      await steps(A, d, [page('Workflow Trigger Builder', 2000), ['h', M('Rule Identity & Trigger Event'), P], sels, ['h', sel('sel0'), P], ['h', M('IF Conditions \\(Filter Scenarios\\)'), P],
+        ['h', sel('sel1'), P], ['h', M('THEN Automated Actions'), P], ['h', sel('sel3'), P]]); } },
+    { id: 'o13i', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Rule Simulation & Dry-Run Verification$'), K(600, 60)], ['h', MB('^Run Dry Simulation$'), P], ['h', MB('^Save as Draft$'), P], ['h', MB('^Activate Rule System-Wide$'), P],
+        ['t', MB('^Rule Library'), 1400], ['h', M('^10-Day Stale High-Value Lead Alert$'), K(600, 80)], ['h', MB('^Pause Rule$'), P], ['h', M('^Executions: 42 times$'), P]]); } },
+    { id: 'o13j', run: async (A, d) => {
+      await steps(A, d, [page('Notification Channels', 2000), ['h', M('^Strict Governance Boundary$'), K(600, 60)], ['h', M('^Category Filter:'), P], ['h', MB('^SOS ALERT$'), P],
+        ['h', M('^Technician Emergency SOS Alert$'), K(800, 150)], ['h', M('^\\[CRITICAL SOS\\]'), P]]); } },
+    { id: 'o13k', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Dispatched Via:$'), K(500, 40)], ['h', MB('^WhatsApp$'), P], ['h', M('^Trigger Frequency:'), P], ['h', M('^Automated Commission Payout Disbursement Failure$'), K(800, 150)],
+        ['h', M('^Supplier Material Shipment Delay Warning$'), K(800, 150)], ['h', M('^High-Value Enterprise Lead Inflow$'), K(800, 150)], ['h', MB('^Test Send$'), P]]); } },
+    { id: 'o13l', run: async (A, d) => {
+      await steps(A, d, [page('Escalation Matrix', 2000), ['h', M('^Multi-Tier Emergency Fallback Architecture$'), K(600, 60)], ['h', M('^Unacknowledged Safety SOS Emergency$'), P], ['h', M('^Drill Status: PASSED$'), P],
+        ['h', M('^Tier 1: Primary Admin'), K(700, 50)], ['h', M('^Tier 2: Field Safety Operations Manager$'), K(700, 50)], ['h', M('^Tier 3: Regional MD Backup Hotline'), K(700, 50)], ['h', M('^Emergency Fallback Backup:'), K(700, 50)]]); } },
+    { id: 'o13m', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Unresolved Critical Exception & Quality Failure$'), P], ['h', M('^Tier 1: Lead Installation Inspector$'), K(700, 50)], ['h', M('^Unresolved Partner Payout Dispute$'), P],
+        ['h', M('^Drill Status: FAILED_GAP_DETECTED$'), P], ['h', MB('^Run Drill Test$'), P], ['h', MB('^Edit Chain$'), P]]); } },
+    { id: 'o13n', run: async (A, d) => {
+      await steps(A, d, [page('SLA Timers & Breaches', 2000), ['h', M('^OVERALL SLA COMPLIANCE$'), K(200, 80)], ['h', M('^ACTIVE BREACHES$'), K(200, 80)], ['h', M('^BREACH RISK WARNINGS$'), K(200, 80)],
+        ['h', M('^FAIRLY PAUSED SLA CLOCKS$'), K(200, 80)], ['h', MB('^Sync Timers$'), P]]); } },
+    { id: 'o13o', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Live SLA Process Timers \\(5\\)$'), P], ['h', M('^Customer Inquiry Response Time$'), K(800, 100)], ['h', M('^Supplier Dispatch Acknowledgment$'), K(800, 100)],
+        ['h', M('^Fair Pause:'), P], ['t', MB('^BREACHED$'), 1500], ['t', MB('^All Timers$'), 1000]]); } },
+    { id: 'o13p', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Category-Wise SLA Compliance Trends \\(30 Days\\)$'), P], ['h', M('^94\\.2% Pass$'), K(220, 50)], ['h', M('^88\\.5% Pass$'), K(220, 50)], ['h', M('^82\\.1% Pass$'), K(220, 50)]]); } },
+    { id: 'o13q', run: async (A, d) => {
+      await steps(A, d, [page('System Health & Bots', 2000), ['h', M('^SYSTEM API UPTIME$'), K(200, 80)], ['h', M('^INTEGRATIONS OPERATIONAL$'), K(200, 80)], ['h', M('^MEAN API LATENCY$'), K(200, 80)],
+        ['h', M('^ACTIVE INCIDENTS$'), K(200, 80)], ['h', MB('^Ping APIs$'), P]]); } },
+    { id: 'o13r', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Razorpay / HDFC Payment Gateway$'), K(500, 100)], ['h', M('^WhatsApp Business API'), K(600, 120)], ['h', M('^Observed Error Discrepancy!$'), P],
+        ['h', M('^Recent Technical Incident Logs & Queue Recovery$'), P], ['h', MB('^Reprocess Queued Items$'), P]]); } },
+    { id: 'o13s', run: async (A, d) => {
+      await steps(A, d, [page('Automation Audit Log', 2000), ['h', M('^Append-Only Ledger Active$'), P], ['h', M('^Auto-Draft Shaft Material PO$'), K(800, 150)], ['h', M('^Send AMC Renewal Notice on WhatsApp$'), K(800, 150)],
+        ['h', M('^Manual Force Payout Override$'), K(800, 150)], ['h', MB('^View Payload JSON$'), P], ['h', MB('^Export Audit Ledger$'), P],
+        ['t', MB('^MANUAL OVERRIDE$'), 1500], ['t', MB('^All Log Entries$'), 1000]]); } },
+    { id: 'o13t', run: async (A, d) => {
+      await steps(A, d, [page('Manual Override Console', 2000), ['h', M('^High-Risk Action Protocol'), K(600, 60)], sels, ['h', sel('sel0'), P], ['h', M('^Mandatory Overriding Justification'), P],
+        ['h', MB('^Review & Execute Override$'), P], ['h', M('^Recent Manual Override History \\(2\\)$'), P], ['h', M('^Override ID: ovr_902'), K(800, 100)], ['h', M('^Executed by:'), P]]); } },
+    { id: 'o13y', run: async (A, d) => { await steps(A, d, [['h', side('स्वयंचलित प्रणाली'), { pad: 3 }]]); } },
   ] },
 ];
