@@ -4,7 +4,7 @@
   const out = [], R = n => rid(n), ago = d => new Date(Date.now() - d * 864e5).toISOString();
   const photo = () => { const e = EVENTS.find(e => (e.data.ev || []).some(x => x.kind === 'photo')).data.ev.find(x => x.kind === 'photo'); return [Object.assign({}, e, { id: 'E' + R(10), t: nowISO() })]; };
   const go = async (label, type, pid, data, as, t) => { const r = await perform(type, pid, data, { as, quiet: true, noSave: true, t }); out.push(`${r.ok ? 'OK ' : 'ERR'} ${label}${r.ok ? '' : ' ' + JSON.stringify(r.err)}`); return r; };
-  await go('office takes a phone enquiry', 'ENQUIRY_ADDED', null, { eid: 'R' + R(8).toUpperCase(), name: 'Mr. Deshmukh', phone: '9822012345', address: 'Kothrud, Pune', gps: null, floors: 6, who: 'secretary', note: 'सोसायटीसाठी नवीन लिफ्ट' }, 'PADMIN');
+  await go('office takes a phone enquiry', 'ENQUIRY_ADDED', null, { eid: 'R' + R(8).toUpperCase(), name: 'Mr. Deshmukh', phone: '9822012345', address: 'Kothrud, Pune', gps: null, floors: 6, who: 'owner', note: 'सोसायटीसाठी नवीन लिफ्ट' }, 'PADMIN');
   await go('helper presses SOS on site', 'SOS_RAISED', 'AIEC-P011', { sid: 'S-' + R(6), pid: 'AIEC-P011' }, 'PHELP');
   await go('trainee mistypes PIN', 'PIN_ALERT', null, { n: 3 }, 'PTRAIN');
   await go('customer cancels after material arrived', 'PROJECT_CANCELLED', 'AIEC-2612-GTS', { reason: 'ग्राहकाने इमारतीचे काम थांबवले, लिफ्ट रद्द' }, 'POWNER');
