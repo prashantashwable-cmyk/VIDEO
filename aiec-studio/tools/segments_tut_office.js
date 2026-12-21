@@ -1329,5 +1329,73 @@ module.exports = () => [
       await steps(A, d, [page('Manual Override Console', 2000), ['h', M('^High-Risk Action Protocol'), K(600, 60)], sels, ['h', sel('sel0'), P], ['h', M('^Mandatory Overriding Justification'), P],
         ['h', MB('^Review & Execute Override$'), P], ['h', M('^Recent Manual Override History \\(2\\)$'), P], ['h', M('^Override ID: ovr_902'), K(800, 100)], ['h', M('^Executed by:'), P]]); } },
     { id: 'o13y', run: async (A, d) => { await steps(A, d, [['h', side('स्वयंचलित प्रणाली'), { pad: 3 }]]); } },
+  ] },  // Episode 14 (o14): the ten settings pages (view only: nothing saved, committed, revoked, cleared, retried, exported, paid, submitted or sent)
+  { id: 'o14',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o14a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['Company Profile & Branding', 'User Roles & Permissions', 'Single-Person Monitor', 'Data Privacy & Consent', 'Security & Active Sessions', 'Backup & Data Export',
+        'SaaS Ops & Billing', 'Legal Templates Repository', 'Help & Support Desk', 'App Version & Changelog'].map(t => ['h', side(t), { pad: 3 }])); } },
+    { id: 'o14b', run: async (A, d) => {
+      await steps(A, d, [page('Company Profile & Branding', 2000), ['h', M('Legal Compliance & Document Immutability Standard'), K(600, 60)], ['h', MB('Save & Commit'), P]]); } },
+    { id: 'o14c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Core Identity & Legal Details$'), P], ['h', M('^Company Registered Name$'), P], ['h', M('^Founder / Owner Name$'), P], ['h', M('^GSTIN Number$'), P],
+        ['h', M('^Registered MIDC Factory / Office Address$'), P], ['h', M('^Support Phone$'), P], ['h', M('^Logo Asset URL$'), P], ['h', M('^Change Reason / Audit Note$'), P]]); } },
+    { id: 'o14d', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Touchpoint Live Preview$'), P], ['t', MB('^Quotation$'), 1200], ['t', MB('^Portal$'), 1200], ['t', MB('^Tax Invoice$'), 1000],
+        ['h', M('^Brand Asset & GSTIN Version Ledger$'), P], ['h', M('^v1\\.0\\.0'), K(300, 50)]]); } },
+    { id: 'o14e', run: async (A, d) => {
+      await steps(A, d, [page('User Roles & Permissions', 2000), ['h', MB('^System Admin'), P], ['h', MB('^Site Surveyor'), P], ['h', MB('^Field Elevator Technician'), P], ['h', MB('^QC Safety Inspector'), P],
+        ['h', MB('^Elevator Owner'), P], ['h', M('^PROTECTED$'), P]]); } },
+    { id: 'o14f', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Field Elevator Technician'), 1500], ['h', M('^MODULE$'), P], ['h', M('^OVERRIDE$'), P], ['h', M('^Settings & Security Governance$'), K(500, 40)],
+        ['t', MB('^System Admin'), 1300], ['h', M('Self-Lockout Protection Guard active'), P]]); } },
+    { id: 'o14g', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Account Overrides'), 1400], ['h', M('^ACTIVE EXCEPTION$'), P], ['h', M('Mandatory Justification'), K(600, 50)], ['h', MB('^Revoke Override$'), P], ['h', M('^Expires:'), P],
+        ['t', MB('^Security Change Ledger'), 1400], ['h', M('^Prev: canApprove = false'), P], ['h', M('^New: canApprove = true'), P], ['t', MB('^Role Access Matrix'), 900]]); } },
+    { id: 'o14h', run: async (A, d) => {
+      await steps(A, d, [page('Single-Person Monitor', 2000), ['h', M('^SYSTEM OPERATIONAL WITH MONITORED WARNINGS$'), P], ['h', M('^3 Healthy$'), P], ['h', M('^2 Warning$'), P], ['h', M('^0 Critical$'), P],
+        ...['Active High-Priority Pipeline Deals', 'Automated Bot Execution Health', 'Customer Payment Collection Runway', 'Field Safety & QC Compliance', 'Supplier Shaft Material SLA Delays'].map(t => ['h', M('^' + t + '$'), K(250, 150)])]); } },
+    { id: 'o14i', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Daily Master Check Acknowledgment$'), K(600, 60)], ['h', MB('^Log All Clear$'), P], ['h', M('^Historical All-Clear Check Logs$'), P],
+        ['t', MB('^Configure Active Signals'), 1400], ['h', M('^Configure Monitored Signals'), P], ['t', MB('^Emergency Backup Monitor'), 1400], ['h', M('^Emergency Backup Monitor Delegation$'), P],
+        ['h', MB('^Grant Emergency View$'), P]]); } },
+    { id: 'o14j', run: async (A, d) => {
+      await steps(A, d, [page('Data Privacy & Consent', 2000), ['h', M('^DATA ERASURE DELETION$'), P], ['h', M('^Requesting full deletion'), K(600, 50)], ['h', M('^Received: 2026-08-10'), P],
+        ['h', M('^SLA Due: 2026-09-09$'), P], ['h', M('^DATA ACCESS$'), P], ['h', M('^Requested copy of stored'), K(600, 50)], ['h', MB('^Process Request'), P]]); } },
+    { id: 'o14k', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Consent Registry'), 1400], ['h', M('^Centralized Data Subject Consent Registry$'), P], ['t', MB('^Data Retention Rules'), 1400], ['h', M('^Tax Invoices & Financial Transactions$'), K(700, 80)],
+        ['h', M('^Technician GPS Tracking Trails$'), K(700, 80)], ['h', M('^Auto-Purge Enabled$'), P], ['t', MB('^Privacy Policy Versions'), 1400], ['h', M('^DPDP 2023 Compliant v2\\.1$'), K(600, 80)]]); } },
+    { id: 'o14l', run: async (A, d) => {
+      await steps(A, d, [page('Security & Active Sessions', 2000), ['h', MB('^Active Sessions'), P], ['h', M('^This Device$'), P], ['h', M('^Vikram Salunkhe$'), K(700, 80)], ['h', M('^Amit Kulkarni$'), K(700, 80)],
+        ['h', M('^Flagged: Foreign VPN'), P], ['h', MB('^Revoke$'), P]]); } },
+    { id: 'o14m', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^2FA Policy'), 1400], ['h', M('^Two-Factor Authentication Enforcement Rules$'), P], ['h', M('Enforcement: MANDATORY'), P], ['h', M('Enforcement: OPTIONAL'), P],
+        ['t', MB('^Security Threat Events'), 1400], ['h', M('Login attempt from suspicious foreign IP'), K(600, 50)], ['h', MB('^Mark Investigated & Cleared$'), P],
+        ['t', MB('^Password Rules'), 1400], ['h', M('^Password Complexity & Lockout Rules$'), P], ['h', MB('^Save Password Policy$'), P]]); } },
+    { id: 'o14n', run: async (A, d) => {
+      await steps(A, d, [page('Backup & Data Export', 2000), ['h', M('^DISASTER RECOVERY READY$'), P], ['h', M('Latest Viable|शेवटचा सुरक्षित रिस्टोर पॉइंट'), K(600, 60)], ['h', M('^15 Mins$'), K(150, 60)],
+        ['h', M('^45 Mins$'), K(150, 60)], ['h', M('Daily at 03:00 IST'), K(150, 60)], ['h', M('^2026-07-15 IST$'), K(150, 60)], ['h', MB('Trigger Immediate|त्वरित मॅन्युअल स्नॅपशॉट'), P]]); } },
+    { id: 'o14o', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Backup Exception Detected$'), K(600, 60)], ['h', MB('^Retry Backup Now$'), P], ['h', M('^bk_20260812_1830$'), K(800, 100)], ['h', M('^bk_20260814_0300$'), K(800, 100)],
+        ['h', M('^Retained Backups: 90 Days$'), P], ['h', MB('एक्सपोर्ट डाउनलोड्स'), P]]); } },
+    { id: 'o14p', run: async (A, d) => {
+      await steps(A, d, [page('SaaS Ops & Billing', 2000), ['h', M('^₹72,600 / mo$'), K(250, 100)], ['h', M('^5 Services Active$'), K(250, 100)], ['h', M('^94% Efficient$'), K(250, 100)],
+        ['h', M('महत्त्वाची बिलिंग सूचना|Critical Billing Alert'), K(700, 60)], ['h', MB('पेमेंट पद्धत अपडेट करा|Update Payment Method'), P]]); } },
+    { id: 'o14q', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Google Cloud Run & Firestore DB$'), K(800, 150)], ['t', MB('^Messaging & OTP'), 1300], ['h', M('^WhatsApp Business API'), K(800, 150)], ['h', M('^SMS OTP & Safety Alert Gateway'), K(800, 150)],
+        ['t', MB('^All Billed Services'), 1000], ['h', M('^Razorpay Payment Gateway'), K(800, 150)], ['h', M('^Google AI Studio & Gemini'), K(800, 150)]]); } },
+    { id: 'o14r', run: async (A, d) => {
+      await steps(A, d, [page('Legal Templates Repository', 2000), sels, ['h', sel('sel0'), P], ['h', sel('sel1'), P], ['h', M('^Customer Elevator Supply & Installation Agreement$'), K(800, 150)],
+        ['h', M('^Comprehensive & Non-Comprehensive AMC Service Contract$'), K(800, 150)], ['h', M('^Supplier Parts Quality & Delivery SLA'), K(800, 150)], ['h', M('^Partner Technician Onboarding & Safety'), K(800, 150)]]); } },
+    { id: 'o14s', run: async (A, d) => {
+      await steps(A, d, [['t', MB('राज्य लिफ्ट कायदा कलमे'), 1500], ['h', M('^State Lift Act Mandates & Inspection Rules$'), P], ['h', M('^Maharashtra Lift Act 1939'), K(700, 100)],
+        ['t', MB('वकील ऑडिट लॉग'), 1500], ['h', M('^Legal Counsel Review & Compliance Audit Trail$'), P], ['h', M('^Approved Unconditional$'), P], ['t', MB('मुख्य कायदेशीर टेम्पलेट्स'), 900]]); } },
+    { id: 'o14t', run: async (A, d) => {
+      await steps(A, d, [page('Help & Support Desk', 2000), ['h', M('^SOS Hotline'), P], ['h', M('^Filter Content by Role$'), P], sels, ['h', sel('sel0'), P], ['h', sel('sel1'), P],
+        ['h', M('^How do Surveyors capture elevator dimensions'), K(700, 80)], ['h', M('^Was this article helpful\\?$'), P], ['h', MB('^Escalate Emergency Ticket$'), P]]); } },
+    { id: 'o14u', run: async (A, d) => {
+      await steps(A, d, [page('App Version & Changelog', 2000), ['h', M('^v20\\.0\\.0-final$'), P], ['h', M('^SCREENS BUILT & VERIFIED$'), K(200, 80)], ['h', MB('^Check for System Updates$'), P],
+        ['h', M('^v20\\.0\\.0$'), P], ['h', M('^v19\\.2\\.0$'), P], ['t', MB('^Product Feedback'), 1500], ['h', M('^Submit Product Idea or Feedback$'), P], ['h', M('^Community Feedback Log'), P]]); } },
+    { id: 'o14y', run: async (A, d) => { await steps(A, d, [['h', side('Company Profile & Branding'), { pad: 3 }]]); } },
   ] },
 ];

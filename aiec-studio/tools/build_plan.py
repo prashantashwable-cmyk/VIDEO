@@ -240,7 +240,8 @@ MADE_OFFICE = {'A1': '../tutorials/videos/aiec-studio-tut-o1-office-01-dashboard
                'A10': '../tutorials/videos/aiec-studio-tut-o10-office-10-delivery.mp4',
                'A11': '../tutorials/videos/aiec-studio-tut-o11-office-11-supplier-payments.mp4',
                'A12': '../tutorials/videos/aiec-studio-tut-o12-office-12-installation.mp4',
-               'A13': '../tutorials/videos/aiec-studio-tut-o13-office-13-automation.mp4'}   # episode code -> made video
+               'A13': '../tutorials/videos/aiec-studio-tut-o13-office-13-automation.mp4',
+               'A14': '../tutorials/videos/aiec-studio-tut-o14-office-14-settings.mp4'}   # episode code -> made video
 for ep in inv['admin']:
     n = len(ep['screens'])
     mo = MADE_OFFICE.get(ep['episode'].split(' ')[0])

@@ -24,6 +24,7 @@ It is a different app from the one in `../aiec-video/`, and `plan/plan.html`, is
 | Office series, episode 11: supplier payments and GST, ten pages (approval queue, release chain, 3-way matching, outflow schedule, ledger, GST reconciliation, dispute desk, advances and retentions, analytics, bank reconciliation), 8:27, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Office series, episode 12: installation oversight, eight pages (jobs hub, site specs, SOP checklist, evidence gallery, GPS check-in, safety compliance, issue reports, material usage), 7:05, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Office series, episode 13: automation, alerts and escalation, nine pages (health panel, master rules, trigger builder, notification channels, escalation matrix, SLA timers, system health, audit log, manual override), 7:55, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
+| Office series, episode 14: company settings, users and security, ten pages (company profile, roles, single-person monitor, data privacy, security sessions, backup, software billing, legal templates, help desk, app version), 8:13, Marathi, 16:9 desktop, app full-screen | `tutorials/videos/` |
 | Ad scripts (Marathi narration, key phrases, call to action) | `script/ads.json` |
 | Screen inventory per role (185 screens) | `plan/inventory.json` |
 | Recording and editing tools | `tools/` |

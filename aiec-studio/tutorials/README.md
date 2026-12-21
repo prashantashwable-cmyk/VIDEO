@@ -18,11 +18,12 @@
 | 5 · Office series, episode 11 (16:9) | `videos/aiec-studio-tut-o11-office-11-supplier-payments.mp4` (+ `.srt`, `.chapters.txt`) | 8:27 | ten supplier-payment pages: approval queue, milestone release chain, 3-way invoice matching, outflow schedule, payment ledger, GST reconciliation, dispute desk, advances and retentions, payment analytics, bank reconciliation |
 | 5 · Office series, episode 12 (16:9) | `videos/aiec-studio-tut-o12-office-12-installation.mp4` (+ `.srt`, `.chapters.txt`) | 7:05 | eight installation pages: technician jobs hub, site specs, SOP checklist, photo evidence gallery, GPS check-in, safety compliance, issue reports, material usage |
 | 5 · Office series, episode 13 (16:9) | `videos/aiec-studio-tut-o13-office-13-automation.mp4` (+ `.srt`, `.chapters.txt`) | 7:55 | nine automation pages: health panel, master rules, trigger builder, notification channels, escalation matrix, SLA timers, system health, audit log, manual override |
+| 5 · Office series, episode 14 (16:9) | `videos/aiec-studio-tut-o14-office-14-settings.mp4` (+ `.srt`, `.chapters.txt`) | 8:13 | ten settings pages: company profile, roles and permissions, single-person monitor, data privacy, security sessions, backup, software billing, legal templates, help desk, app version |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 13 are made; episode 14 follows the plan's episode list (A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 14 are made: the office series is complete.
 
 ## What the start tutorial shows (Part 0)
 
@@ -404,6 +405,36 @@ Automation, alerts and escalation: the nine automation pages of the sidebar, in 
 
 Only looked at, switched and set back: no rule built, saved, activated or paused, no category paused, no retry or manual run, no API ping or queue reprocess, no test alert sent, no drill run, no chain edited, no audit export, no override executed.
 The audio of this episode peaked above the usual ceiling, so its mix passes through a limiter (peak -1.5 dBTP). The names of the owner in the chain and the history read "AIEC office" (plan issue 11). The escalation and audit pages show demo contact details of staff; phone numbers are masked.
+
+## What office episode 14 shows (16:9)
+
+Company settings, users and security: the ten settings pages of the sidebar, in menu order. This is the last office episode. Same desktop recording as episodes 1 to 13. Page titles are in Marathi in the app, much of the text is in English (plan issue 7); the narration says so.
+
+1. the ten pages in the menu;
+2. Company Profile & Branding: the single source for the company's legal identity; GSTIN and address changes flow into future invoices, quotations and contracts, while documents already issued stay locked; save-and-commit only pointed at;
+3. the fields (company name, owner name, GSTIN, address, support contact, logo, change reason);
+4. the live preview as tax invoice, quotation and portal, and the version ledger;
+5. User Roles & Permissions: the five roles with user counts (1, 8, 24, 5, 142) and the protected roles;
+6. the permission matrix per role (eight modules, five rights) shown for the technician role and back to the admin, and the self-lockout guard;
+7. the account exceptions (a temporary approval right, with reason and end date; revoke only pointed at) and the immutable security change ledger;
+8. Single-Person Monitor: three healthy, two warnings, no critical, and the five signals with their target;
+9. the daily all-clear acknowledgement (only pointed at) and its history, the configure-signals tab and the emergency-backup tab (grant-view only pointed at);
+10. Data Privacy & Consent: the two data-subject requests (erasure, access) with received and due dates; process only pointed at;
+11. the consent registry, the retention rules (invoices 8 years, rejected applicants 6 months, GPS trails 12 months, auto-purge) and the privacy policy version;
+12. Security & Active Sessions: three sessions, this device, the technician's phone and a flagged foreign VPN login; revoke only pointed at;
+13. the two-factor policy per role, the threat events (mark-investigated only pointed at) and the password rules (save only pointed at);
+14. Backup & Data Export: disaster-recovery readiness, restore point, 15-minute recovery point objective, 45-minute recovery time objective, daily schedule and last drill;
+15. the failed manual snapshot (retry only pointed at), the backup ledger (90 days retention) and the export tab (only pointed at);
+16. SaaS Ops & Billing: monthly software cost (₹72,600) across five services, the efficiency index and the card-expiry warning (update only pointed at);
+17. each service's tier, cost, next bill and quota use, with the messaging filter opened and back;
+18. Legal Templates Repository: filters, and the four master agreements with version, reviewing counsel and states;
+19. the state lift-act clause library and the counsel audit log, back to the templates;
+20. Help & Support Desk: emergency hotline, role and category filters, an opened article with its helpful votes, and the emergency-ticket button (only pointed at); the tickets tab is not opened;
+21. App Version & Changelog: version and screen count, the update check (only pointed at), the plain-language changelog, and the feedback tab (nothing submitted); the credits tab is not opened;
+22. closing: the whole app can now be run by the viewer.
+
+Only looked at, switched and set back: nothing saved or committed, no override revoked or role changed, no all-clear logged, no privacy request processed, no session revoked, no threat cleared, no password policy saved, no backup, retry or export run, no payment card updated, no feedback or ticket sent.
+The owner's name (founder field, signatory, history, session row, version page) reads "AIEC office" (plan issue 11).
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -969,6 +1000,41 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 14 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग १४: कंपनी सेटिंग्ज, वापरकर्ते आणि सुरक्षा
+मालक, प्रशासन विभाग, कंपनीचे सीए आणि कायदा सल्लागारांसाठी: कंपनीची प्रोफाइल, भूमिका आणि परवानग्या, रोजची तपासणी, डेटा गोपनीयता, सुरक्षा आणि सत्रं, बॅकअप, सॉफ्टवेअरचा खर्च, कायदेशीर टेम्पलेट, मदत केंद्र, आणि ॲपची आवृत्ती.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 सेटिंग्ज आणि सुरक्षा
+0:24 कंपनीची ओळख
+0:46 माहितीचे रकाने
+1:04 थेट पूर्वावलोकन
+1:21 भूमिका आणि वापरकर्ते
+1:46 परवानग्यांचा तक्ता
+2:05 अपवाद आणि बदलांची नोंद
+2:27 एकट्याची रोजची तपासणी
+2:52 सकाळची नोंद
+3:11 डेटा गोपनीयता
+3:34 संमती आणि साठवण
+3:58 सुरक्षा आणि सत्रं
+4:20 दोन टप्प्यांची खात्री
+4:42 बॅकअप
+5:05 अपयश आणि नोंदी
+5:25 सॉफ्टवेअरचा खर्च
+5:45 सेवा आणि मर्यादा
+6:09 कायदेशीर टेम्पलेट
+6:31 कलमं आणि वकिलांची नोंद
+6:47 मदत केंद्र
+7:16 ॲपची आवृत्ती
+7:42 मालिकेचा शेवट
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -1092,6 +1158,12 @@ python3 tools/qr_fs.py script/tut-office-13.json $W/layers-o13 && node tools/ove
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o13/durations.json node tools/record_fs.js script/tut-office-13.json $W/rec-o13 o13
 python3 tools/frames2clips_fs.py $W/rec-o13/o13/ $W/clips-o13
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-13.json $W/clips-o13 $W/layers-o13 $W/voice-o13 $W/bed-500.wav tutorials/videos
+# Office series, episode 14. View only: nothing saved, revoked, cleared, retried, exported, paid or submitted.
+python3 ../aiec-video/tools/voice.py script/tut-office-14.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o14 0.95
+python3 tools/qr_fs.py script/tut-office-14.json $W/layers-o14 && node tools/overlays_fs.js script/tut-office-14.json $W/layers-o14
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o14/durations.json node tools/record_fs.js script/tut-office-14.json $W/rec-o14 o14
+python3 tools/frames2clips_fs.py $W/rec-o14/o14/ $W/clips-o14
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-14.json $W/clips-o14 $W/layers-o14 $W/voice-o14 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 
