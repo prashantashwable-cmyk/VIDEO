@@ -16,11 +16,12 @@
 | 5 · Office series, episode 9 (16:9) | `videos/aiec-studio-tut-o9-office-09-suppliers.mp4` (+ `.srt`, `.chapters.txt`) | 7:58 | ten supplier pages: directory, catalog and price approvals, purchase order generator, auto-PO rules, order tracking, factory production, scorecards, contracts, supplier threads, payment terms |
 | 5 · Office series, episode 10 (16:9) | `videos/aiec-studio-tut-o10-office-10-delivery.mp4` (+ `.srt`, `.chapters.txt`) | 8:27 | ten delivery pages: scheduling and site readiness, live shipment GPS, unboxing checklist, material receipt sign-off, delay alerts, stock in transit, unboxing SOPs, damaged or missing parts, freight partners, delivery analytics |
 | 5 · Office series, episode 11 (16:9) | `videos/aiec-studio-tut-o11-office-11-supplier-payments.mp4` (+ `.srt`, `.chapters.txt`) | 8:27 | ten supplier-payment pages: approval queue, milestone release chain, 3-way invoice matching, outflow schedule, payment ledger, GST reconciliation, dispute desk, advances and retentions, payment analytics, bank reconciliation |
+| 5 · Office series, episode 12 (16:9) | `videos/aiec-studio-tut-o12-office-12-installation.mp4` (+ `.srt`, `.chapters.txt`) | 7:05 | eight installation pages: technician jobs hub, site specs, SOP checklist, photo evidence gallery, GPS check-in, safety compliance, issue reports, material usage |
 
 The remaining parts are planned scene by scene in `../plan/plan.html`, section 4:
 
 * Part 1 (customer) and Part 4 (supplier) should wait until the demo customer has data and each role sees only its own records (plan issues 4 and 6).
-* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 11 are made; episodes 12 to 14 follow the plan's episode list (A12 installation oversight … A14 settings).
+* The office series is 14 episodes, recorded 16:9 on a desktop screen. Episodes 1 to 12 are made; episodes 13 to 14 follow the plan's episode list (A13 automation and alerts, A14 settings).
 
 ## What the start tutorial shows (Part 0)
 
@@ -348,6 +349,32 @@ Supplier payments and GST: the ten supplier-payment pages of the sidebar, in men
 
 Only looked at, switched and set back: no transfer approved, held or undone, no retention held or released, no invoice uploaded, no ledger exported or voucher downloaded, no WhatsApp notice sent, no GST summary handed over, no dispute decided or reopened, no data refreshed, and no reconciliation run or marked.
 The demo bank account numbers are shown with their last four digits only. The resolved dispute names the owner as the person who resolved it; it reads "AIEC office" (plan issue 11). On the outflow page the week button shows the same month calendar as the month button, so the video opens the calendar once. Changing the GST page's period does not change its figures in the demo, so it is not used.
+
+## What office episode 12 shows (16:9)
+
+Installation oversight: the eight installation pages of the sidebar, in menu order. Same desktop recording as episodes 1 to 11. These pages are in English in the app even when Marathi is chosen (plan issue 7); the narration says so.
+
+1. the eight pages in the menu;
+2. Technician Jobs Hub: six lifts completed this month, the quality score (98.4%, verified by the quality audit) and the pending payout (₹42.5k);
+3. today's first job: order, technician role, time, site address, estimated payout (₹18,500) and the current installation stage (35%, guide rail alignment and bracket fixing);
+4. the second job (10%), the job scheduled later this week with its site-specs button, and the start-job and call-site buttons (only pointed at);
+5. Job Site Specs: job number, order, site, the navigation button, installation progress (35%) and the estimated 40 hours;
+6. the contract specifications tab (locked and verified against the quotation): capacity, stops and speed, pit depth and overhead height; verify-fresh-spec only pointed at;
+7. the site materials tab (five of five delivered, each confirmed on site), the assigned team tab (lead technician and assistant) and the survey and sales notes (narrow gate, crane position, customer quiet hours);
+8. Installation SOP Checklist: two of nine steps done (22%), and the note that five safety-critical steps need photo or video proof before final sign-off;
+9. the six phase tabs, the safety-devices phase opened and back to all phases;
+10. the step badges (safety-critical, photo or video required) and an opened step with capture, mark-not-applicable and sign-off buttons (only pointed at);
+11. Media Evidence Gallery: the step selector, the capture and record buttons (only pointed at) and the two uploaded photos with their notes (plumb line within 1.2 mm; bracket torque 85 Nm);
+12. Technician Site GPS Check-In: verified position, the check-in button (only pointed at) and the time log (who, when, still on site);
+13. Safety Compliance Checklist: IS 14665 and state lift-inspectorate items, two of six passed (33%), add-state-rule and licence-summary buttons (only pointed at);
+14. the passed and pending tests, each with pass and fail buttons (only pointed at);
+15. Issue & Blocker Reports: the form (title, category, severity, description, photo, submit; only pointed at) and the three severity levels;
+16. the recorded issue (honeycombing in the shaft wall at floor 3, resolved and resumed after epoxy grouting);
+17. Material Usage Logging: planned against used quantities per item, with serial or batch numbers kept as the warranty record, and two deviations flagged;
+18. the deviation reasons (two extra bracket sets; eight fasteners returned to the technician's stock with an unreadable serial) and the sign-off button (only pointed at).
+
+Only looked at, switched and set back: no job started, no step signed off, no photo or video captured, no check-in, no test passed or failed, no issue submitted, no material edited or signed off.
+The Jobs Hub greeting names the owner; it reads "AIEC office" (plan issue 11). The first gallery photo is a dead image in the demo data and is shown as an empty frame with its caption (plan issue 6).
 
 ## YouTube / WhatsApp description, Part 0 (paste as is)
 
@@ -846,6 +873,39 @@ https://all-india-elevators-company-aiec.ai.studio/
 Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
 ```
 
+## YouTube description, office episode 12 (paste as is)
+
+```
+AIEC ॲप मार्गदर्शक, ऑफिस मालिका, भाग १२: इन्स्टॉलेशनवर देखरेख
+मालक, इन्स्टॉलेशन प्रमुख, आणि गुणवत्ता व सुरक्षा विभागासाठी: तंत्रज्ञांचं कामाचं पान, साइटची माहिती आणि कराराची वैशिष्ट्यं, नऊ पायऱ्यांची इन्स्टॉलेशन यादी आणि पुराव्याचे फोटो, जागेवरची हजेरी, सुरक्षा तपासणी, अडचणींचे अहवाल, आणि वापरलेल्या मालाची सिरीयल क्रमांकासह नोंद.
+स्वतः करून पाहा (संगणकावर): लिंक उघडा → डेमो मोड → मास्टर ॲडमिन कंट्रोल
+https://all-india-elevators-company-aiec.ai.studio/
+
+0:00 तंत्रज्ञांचं काम
+0:17 आजचा आढावा
+0:36 आजची कामं
+0:57 पुढची कामं
+1:16 साइटची माहिती
+1:33 कराराची वैशिष्ट्यं
+1:59 साइटवरचा माल
+2:18 टीम आणि नोंदी
+2:40 कामाची यादी
+2:58 टप्प्यांचे टॅब
+3:18 पायरी उघडा
+3:43 पुराव्यांची गॅलरी
+4:09 जागेवर हजेरी
+4:30 सुरक्षा तपासणी
+4:50 प्रत्येक चाचणी
+5:11 समस्येचा अहवाल
+5:32 गंभीरता
+5:54 वापरलेला माल
+6:13 फरकाची कारणं
+6:37 थोडक्यात
+
+व्हिडिओतील नावे, रक्कम आणि आकडे डेमो मोडमधील उदाहरणे
+Marathi AI voice: SYSPIN project, IISc Bangalore (CC BY 4.0).
+```
+
 ## Re-make after the app changes
 
 ```bash
@@ -957,6 +1017,12 @@ python3 tools/qr_fs.py script/tut-office-11.json $W/layers-o11 && node tools/ove
 SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o11/durations.json node tools/record_fs.js script/tut-office-11.json $W/rec-o11 o11
 python3 tools/frames2clips_fs.py $W/rec-o11/o11/ $W/clips-o11
 PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-11.json $W/clips-o11 $W/layers-o11 $W/voice-o11 $W/bed-500.wav tutorials/videos
+# Office series, episode 12. View only: nothing started, signed, captured, checked in, passed or submitted.
+python3 ../aiec-video/tools/voice.py script/tut-office-12.json <modelDir> mr_female_vits_30hrs.pt $W/voice-o12 0.95
+python3 tools/qr_fs.py script/tut-office-12.json $W/layers-o12 && node tools/overlays_fs.js script/tut-office-12.json $W/layers-o12
+SEGMENTS=tools/segments_tut_office.js DURATIONS=$W/voice-o12/durations.json node tools/record_fs.js script/tut-office-12.json $W/rec-o12 o12
+python3 tools/frames2clips_fs.py $W/rec-o12/o12/ $W/clips-o12
+PREFIX=aiec-studio-tut python3 tools/assemble_fs.py script/tut-office-12.json $W/clips-o12 $W/layers-o12 $W/voice-o12 $W/bed-500.wav tutorials/videos
 unset FRAME
 ```
 

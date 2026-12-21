@@ -1202,5 +1202,67 @@ module.exports = () => [
     { id: 'o11y', run: async (A, d) => {
       await steps(A, d, [[toTop], ...['Supplier Payment Queue', 'Milestone Release Chain', '3-Way Invoice Matching', 'Tax/GST Reconciliation', 'Supplier Dispute Desk',
         'Bank Auto-Reconciliation'].map(t => ['h', side(t), { pad: 3 }])]); } },
+  ] },  // Episode 12 (o12): the eight installation pages (view only: no job started, nothing signed, no photo, check-in or test result, nothing submitted)
+  { id: 'o12',
+    setup: [A => A.login('मास्टर ॲडमिन कंट्रोल'), A => toTop(A), A => tag(A)], scenes: [
+    { id: 'o12a', run: async (A, d) => { await tag(A);
+      await steps(A, d, ['Technician Jobs Hub', 'Job Site Specs', 'Installation SOP Checklist', 'Media Evidence Gallery', 'Technician Site GPS Check-In',
+        'Safety Compliance Checklist', 'Issue & Blocker Reports', 'Material Usage Logging'].map(t => ['h', side(t), { pad: 3 }])); } },
+    { id: 'o12b', run: async (A, d) => {
+      await steps(A, d, [page('Technician Jobs Hub', 2000), ['h', M('^Installation Schedule'), P], ['h', M('^COMPLETED \\(AUG\\)$'), K(200, 80)], ['h', M('^QUALITY SCORE$'), K(200, 80)],
+        ['h', M('^PENDING PAYOUT$'), K(200, 80)]]); } },
+    { id: 'o12c', run: async (A, d) => {
+      await steps(A, d, [['h', M('^PO-2026-8801$'), K(800, 200)], ['h', M('^Lead Technician$'), P], ['h', M('^Est\\. Payout$'), K(100, 40)],
+        ['h', M('^Current SOP Installation Stage:'), K(600, 40)], ['h', M('^35% Complete$'), P]]); } },
+    { id: 'o12d', run: async (A, d) => {
+      await steps(A, d, [['h', M('^PO-2026-8815$'), K(800, 200)], ['h', M('^10% Complete$'), P], ['h', M('^Scheduled Later This Week'), K(600, 60)], ['h', MB('^View Site Specs$'), P],
+        ['h', MB('Start / Continue Job SOP'), P], ['h', M('^Call Site'), P]]); } },
+    { id: 'o12e', run: async (A, d) => {
+      await steps(A, d, [page('Job Site Specs', 2000), ['h', M('JOB_2026_101'), P], ['h', M('^Shri Vikramaditya Housing Society$'), P], ['h', M('Launch GPS Navigation'), P],
+        ['h', M('^Installation Progression:'), K(500, 40)], ['h', M('^Est\\. Time: 40 Hours$'), P]]); } },
+    { id: 'o12f', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Contract Engineering Specifications$'), P], ['h', M('QUO-2026-9912'), P], ['h', M('^Capacity & Passengers:$'), K(200, 60)], ['h', M('^Stops & Speed:$'), K(200, 60)],
+        ['h', M('^Pit Depth:$'), K(200, 60)], ['h', M('^Overhead Height:$'), K(200, 60)], ['h', MB('^Verify Fresh Spec$'), P]]); } },
+    { id: 'o12g', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Site Materials'), 1300], ['h', M('^Site Materials & Verification Checklist$'), P], ['h', M('^5 of 5 Delivered$'), P], ['h', M('^Traction Machine$'), K(500, 60)],
+        ['h', M('^Safety Gear$'), K(500, 60)], ['h', M('^Confirmed On Site$'), P]]); } },
+    { id: 'o12h', run: async (A, d) => {
+      await steps(A, d, [['t', MB('^Assigned Team'), 1300], ['h', M('^Assigned Installation Crew$'), P], ['h', M('^LEAD$'), P], ['h', M('^Suresh Deshmukh$'), K(500, 50)],
+        ['t', MB('^Survey & Sales'), 1300], ['h', M('^Pre-Installation Site Notes$'), P], ['h', M('Narrow entry gate'), K(500, 50)], ['h', M('Customer requested quiet'), K(500, 50)]]); } },
+    { id: 'o12i', run: async (A, d) => {
+      await steps(A, d, [page('Installation SOP Checklist', 2000), ['h', M('^22% SOP DONE$'), P], ['h', M('^Completed Steps$'), K(150, 60)], ['h', M('^22% Verified$'), P],
+        ['h', M('^5 Safety-Critical Steps'), K(600, 30)]]); } },
+    { id: 'o12j', run: async (A, d) => {
+      await steps(A, d, [['h', MB('^All Phases \\(9\\)$'), P], ['h', MB('^Site & Shaft Prep$'), P], ['h', MB('^Guide Rails & Brackets$'), P], ['h', MB('^Car Frame & Cabin$'), P],
+        ['h', MB('^Wiring & Control Panel$'), P], ['h', MB('^Safety Devices'), P], ['h', MB('^Final Adjustment & Testing$'), P],
+        ['t', MB('^Safety Devices'), 1500], ['h', M('^7\\. Overspeed Governor'), K(800, 50)], ['t', MB('^All Phases'), 1000]]); } },
+    { id: 'o12k', run: async (A, d) => {
+      await steps(A, d, [['h', M('^2\\. Mechanical Guiderail Alignment'), K(800, 50)], ['h', M('^Safety Critical$'), P], ['h', M('^Photo Required$'), P],
+        ['h', M('^3\\. Counterweight Frame'), K(800, 50)], ['h', MB('^Capture Photo / Video$'), P], ['h', MB('^Mark N/A$'), P], ['h', MB('^Sign-off Step$'), P]]); } },
+    { id: 'o12l', run: async (A, d) => {
+      await steps(A, d, [page('Media Evidence Gallery', 2000), ['h', M('^Photo & Video Evidence Capture$'), P], ['h', M('^Auto-tagged with GPS'), P], sels, ['h', sel('sel0'), P],
+        ['h', M('^Job Evidence Gallery \\(2\\)$'), P], ['h', M('Laser vertical plumb line'), K(250, 200)], ['h', M('T75 guide rail brackets torque'), K(250, 200)]]); } },
+    { id: 'o12m', run: async (A, d) => {
+      await steps(A, d, [page('Technician Site GPS Check-In', 2000), ['h', M('^GPS GEO-VERIFIED$'), P], ['h', M('^Verified GPS Position:'), P], ['h', MB('CONFIRM & CHECK-IN'), P],
+        ['h', M('^Site Time Log History'), P], ['h', M('^Ramesh Patil$'), K(500, 50)], ['h', M('^Active Now$'), P]]); } },
+    { id: 'o12n', run: async (A, d) => {
+      await steps(A, d, [page('Safety Compliance Checklist', 2000), ['h', M('^IS 14665 & STATE'), P], ['h', M('^Safety Audit Status$'), K(150, 50)], ['h', M('^33% Clear$'), P],
+        ['h', MB('^Add State Rule$'), P], ['h', MB('^Lift License Summary$'), P]]); } },
+    { id: 'o12o', run: async (A, d) => {
+      await steps(A, d, [['h', M('^1\\. Centrifugal Governor'), K(800, 100)], ['h', M('^PASSED$'), P], ['h', M('^3\\. Automatic Rescue Device'), K(800, 100)], ['h', MB('^Pass$'), P], ['h', MB('^Fail$'), P],
+        ['h', M('^6\\. State Lift Inspectorate'), K(800, 100)]]); } },
+    { id: 'o12p', run: async (A, d) => {
+      await steps(A, d, [page('Issue & Blocker Reports', 2000), ['h', M('^Issue & Blocker Reporting$'), P], ['h', M('^Log New Field Issue or Delay$'), P], sels, ['h', sel('sel0'), P],
+        ['h', M('^Detailed Field Description:'), P], ['h', MB('^\\+ Add Photo$'), P], ['h', MB('SUBMIT ISSUE REPORT'), P]]); } },
+    { id: 'o12q', run: async (A, d) => {
+      await steps(A, d, [['h', M('^Minor Issue$'), K(150, 50)], ['h', M('^Blocking Problem$'), K(150, 50)], ['h', M('^Critical Safety Hazard$'), K(150, 50)],
+        ['h', M('^Recorded Job Issues \\(1\\)$'), P], ['h', M('^Shaft Wall Concrete Honeycombing'), K(600, 100)], ['h', M('^RESOLVED & RESUMED$'), P], ['h', M('^Resolution Note:'), K(600, 40)]]); } },
+    { id: 'o12r', run: async (A, d) => {
+      await steps(A, d, [page('Material Usage Logging', 2000), ['h', M('^Material Usage Logging & Reconciliation$'), P], ['h', M('^BOM Deviations$'), K(150, 50)], ['h', M('Serial/Batch:'), P],
+        ['h', M('^T75/B Machined Guide Rails'), K(800, 100)]]); } },
+    { id: 'o12s', run: async (A, d) => {
+      await steps(A, d, [['h', M('^BOM Quantity Deviation:'), K(500, 40)], ['h', M('site custom bracket added'), P], ['h', M('NOT_LEGIBLE'), P], ['h', M('Returned to Tech Stock'), P],
+        ['h', MB('^Sign-Off Installed Material BOM$'), P]]); } },
+    { id: 'o12y', run: async (A, d) => { await steps(A, d, [['h', side('Technician Jobs Hub'), { pad: 3 }]]); } },
   ] },
 ];
