@@ -655,7 +655,7 @@
     "kind": "me",
     "label": "माझा स्तर आणि",
     "raw": "🪜 माझा स्तर आणि रेटिंग",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "me",
@@ -911,7 +911,7 @@
     "kind": "me",
     "label": "माझा स्तर आणि",
     "raw": "🪜 माझा स्तर आणि रेटिंग",
-    "covered": false
+    "covered": true
    },
    {
     "kind": "me",
@@ -1315,7 +1315,7 @@
   "tk_approve_member": {
    "en": "Approve a company\\'s technician",
    "mr": "कंपनीच्या तंत्रज्ञाला मंजूर करा",
-   "covered": false
+   "covered": true
   },
   "tk_link_company": {
    "en": "Link technician to a company",
@@ -1500,27 +1500,27 @@
   "tk_refund_calc": {
    "en": "Work out the refund",
    "mr": "परतावा काढा",
-   "covered": false
+   "covered": true
   },
   "tk_refund_decide": {
    "en": "Approve the refund",
    "mr": "परतावा मंजूर करा",
-   "covered": false
+   "covered": true
   },
   "tk_refund_pay": {
    "en": "Pay the refund",
    "mr": "परतावा द्या",
-   "covered": false
+   "covered": true
   },
   "tk_approve_invoice": {
    "en": "Check a supplier invoice",
    "mr": "पुरवठादार बिल तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_pay_invoice": {
    "en": "Pay a supplier invoice",
    "mr": "पुरवठादार बिल भरा",
-   "covered": false
+   "covered": true
   },
   "tk_site_checkin": {
    "en": "Check in at the site",
@@ -1550,7 +1550,7 @@
   "tk_clock_gap": {
    "en": "Check records with a wrong phone clock",
    "mr": "चुकीच्या फोन घड्याळाच्या नोंदी तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_day_close": {
    "en": "Close the day",
@@ -1560,7 +1560,7 @@
   "tk_sla_breach": {
    "en": "A ticket passed its time limit",
    "mr": "तिकिटाने वेळमर्यादा ओलांडली",
-   "covered": false
+   "covered": true
   },
   "tk_accept_po": {
    "en": "Accept the purchase order",
@@ -1580,17 +1580,17 @@
   "tk_decide_claim": {
    "en": "Decide a part claim",
    "mr": "भागाच्या दाव्यावर निर्णय घ्या",
-   "covered": false
+   "covered": true
   },
   "tk_send_claim": {
    "en": "Send the replacement part",
    "mr": "बदली भाग पाठवा",
-   "covered": false
+   "covered": true
   },
   "tk_receive_claim": {
    "en": "Receive the replacement part",
    "mr": "बदली भाग घ्या",
-   "covered": false
+   "covered": true
   },
   "tk_requote": {
    "en": "Quotation expired — make a new one",
@@ -1620,7 +1620,7 @@
   "tk_surprise_qc": {
    "en": "Surprise inspection today",
    "mr": "आज अचानक तपासणी",
-   "covered": false
+   "covered": true
   },
   "tk_record_permit": {
    "en": "Record the erection permit",
@@ -1670,12 +1670,12 @@
   "tk_sos": {
    "en": "SOS — check the person is safe",
    "mr": "SOS — व्यक्ती सुरक्षित आहे का ते तपासा",
-   "covered": false
+   "covered": true
   },
   "tk_new_enquiry": {
    "en": "Call a new enquiry",
    "mr": "नवीन चौकशीला कॉल करा",
-   "covered": false
+   "covered": true
   },
   "tk_help_newbie": {
    "en": "Help the new person get started",
@@ -1725,7 +1725,7 @@
   "tk_referral_reward": {
    "en": "Give the referral thank-you",
    "mr": "रेफरलचे आभार द्या",
-   "covered": false
+   "covered": true
   },
   "tk_soc_approvals": {
    "en": "Collect committee approvals",
@@ -1745,7 +1745,7 @@
   "tk_rating_appeal": {
    "en": "Decide a rating appeal",
    "mr": "रेटिंग अपीलवर निर्णय घ्या",
-   "covered": false
+   "covered": true
   },
   "tk_decide_infeasible": {
    "en": "Lift cannot be fitted as sold: decide",
@@ -1760,7 +1760,7 @@
   "tk_accept_ticket": {
    "en": "Accept the breakdown",
    "mr": "ब्रेकडाउन स्वीकारा",
-   "covered": false
+   "covered": true
   },
   "tk_ticket_not_accepted": {
    "en": "Breakdown not accepted: give it to someone else",
@@ -1785,12 +1785,12 @@
   "tk_decide_expense": {
    "en": "Approve a site expense",
    "mr": "साइट खर्च मंजूर करा",
-   "covered": false
+   "covered": true
   },
   "tk_stock_low": {
    "en": "Stock below reorder level",
    "mr": "साठा पुन्हा मागवण्याच्या पातळीखाली",
-   "covered": false
+   "covered": true
   },
   "tk_first_contact_late": {
    "en": "New lead not called in time",
@@ -1825,17 +1825,17 @@
   "tk_decide_damage": {
    "en": "Decide who pays for site damage",
    "mr": "साइट नुकसान कोण भरणार ते ठरवा",
-   "covered": false
+   "covered": true
   },
   "tk_charge_due": {
    "en": "Settle a site damage charge",
    "mr": "साइट नुकसानाची रक्कम मिटवा",
-   "covered": false
+   "covered": true
   },
   "tk_pay_charge": {
    "en": "Pay the site damage charge",
    "mr": "साइट नुकसानाची रक्कम भरा",
-   "covered": false
+   "covered": true
   },
   "tk_set_insp_mode": {
    "en": "No licence: keep the lift in inspection mode",
@@ -1850,7 +1850,7 @@
   "tk_pin_alert": {
    "en": "Several wrong PIN tries: check with the person",
    "mr": "अनेक चुकीचे PIN प्रयत्न: व्यक्तीला विचारा",
-   "covered": false
+   "covered": true
   },
   "tk_dev_alert": {
    "en": "One login used on two phones: check with the person",
@@ -1875,7 +1875,7 @@
   "tk_report_accident": {
    "en": "Report the accident to the Lift Inspector and police (24 hours)",
    "mr": "अपघाताची माहिती लिफ्ट इन्स्पेक्टर आणि पोलिसांना द्या (24 तास)",
-   "covered": false
+   "covered": true
   },
   "tk_insurance_due": {
    "en": "Lift insurance ending: renew it",
@@ -1960,7 +1960,7 @@
   "tk_chat_obstacle": {
    "en": "Work is stuck: help",
    "mr": "काम अडले आहे: मदत करा",
-   "covered": false
+   "covered": true
   },
   "tk_chat_obstacle_late": {
    "en": "Work stuck for over a day",
@@ -1975,7 +1975,7 @@
   "tk_chat_appt": {
    "en": "Answer an appointment",
    "mr": "भेटीला उत्तर द्या",
-   "covered": false
+   "covered": true
   },
   "tk_appt_today": {
    "en": "Appointment today",
@@ -1985,7 +1985,7 @@
   "tk_plan_today": {
    "en": "Work planned for today",
    "mr": "आजचे नियोजित काम",
-   "covered": false
+   "covered": true
   },
   "tk_backup_due": {
    "en": "Save a backup of company data",
@@ -2055,7 +2055,7 @@
   "tk_onb_profile": {
    "en": "Fill in your profile",
    "mr": "तुमची प्रोफाइल भरा",
-   "covered": false
+   "covered": true
   },
   "tk_check_docs": {
    "en": "Check new worker\\'s documents",
@@ -2085,7 +2085,7 @@
   "tk_promotion_ready": {
    "en": "Promotion ready",
    "mr": "बढती तयार",
-   "covered": false
+   "covered": true
   },
   "tk_strike_appeal": {
    "en": "Decide a strike appeal",
@@ -2120,7 +2120,7 @@
   "tk_post_nobody": {
    "en": "Nobody applied for a job",
    "mr": "कोणीही अर्ज केला नाही",
-   "covered": false
+   "covered": true
   },
   "tk_post_job": {
    "en": "Find a team lead (post the job)",

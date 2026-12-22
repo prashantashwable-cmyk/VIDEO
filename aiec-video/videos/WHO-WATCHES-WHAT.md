@@ -45,6 +45,21 @@ the day their first lead is ready for a quote, a QC inspector needs `qc-2` the w
 Each video has a `-description.txt` with every task's start time: paste it as the YouTube description and each task
 becomes a chapter, so "how do I send the quotation?" is answered with one link to `sal-3` at 1:16.
 
+## Part 3 — "खास प्रसंग" (special situations)
+
+Send these **before the situation happens**, so the first refund, SOS or breakdown is not learned under pressure.
+
+| Who | Part 3 videos |
+|---|---|
+| मालक (owner) | `aiec-tasks-own-2` (accident report within 24 h, SOS) |
+| प्रशासक (admin) | `aiec-tasks-adm-4` (wrong PIN tries, part claim, supplier invoice, low stock, approve a technician, rating appeal) → `adm-5` (refund approval, promotion, job nobody applied for, work stuck, site damage) → `adm-6` (late ticket, referral thank-you, wrong phone clock) |
+| वित्त / अकाउंट्स | `aiec-tasks-fin-3` (refund worked out and paid, site expense, supplier invoice payment) |
+| विक्री (sales) | `aiec-tasks-sal-6` (a new enquiry becomes a site visit) |
+| QC तपासणीस | `aiec-tasks-qc-3` (surprise inspection) |
+| साहित्य पुरवठादार | `aiec-tasks-sup-3` (send a replacement part) |
+| तंत्रज्ञ / बसवणारे | `aiec-tasks-tec-4` (breakdown, replacement part, customer appointment, today's plan) |
+| नवीन तंत्रज्ञ | `aiec-tasks-tnw-3` (profile, installation-steps training) → `tnw-4` (working with customers) |
+
 ## Order that works
 
 1. Day 1: chapters 0–3 to everyone, with one line: "सराव मोडमध्ये प्रत्येक PIN 1111 आहे — काहीही बिघडत नाही, बिनधास्त दाबा."

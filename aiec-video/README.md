@@ -171,6 +171,47 @@ Practice data (the app's own store and the phone's id) is checkpointed after eve
 task. Captions sit just above the button the step ends on, never over it. Narration speaks practice names and
 project codes as words ("मिस्टर पवार", "या प्रकल्पात") and skips price-table headings.
 
+## Part 3: special situations — "खास प्रसंग, भाग N" (same file names, next part numbers)
+
+Part 2 stopped when ordinary project work ran out: the remaining task types only appear when something unusual
+happens (a cancellation and refund, a damaged part, an SOS, wrong PIN tries, a breakdown left too long, a new helper
+joining). Part 3 makes those things happen in the Practice data and records them with the same relay.
+
+- `tools/seedkv.js` loads saved Practice data, runs a seed file inside the app and lists every task the app now shows
+  (`NEW` = no video teaches it yet). The seed uses the app's own action function with the right Practice person, so
+  every record is checked exactly like a tap in the app — no hand-made data.
+- `tools/special-seed.js` (first batch): a phone enquiry, an SOS on site, wrong PIN tries, a customer cancelling after
+  material arrived (refund), a supplier invoice, a breakdown, a damaged part claim, site damage, a site expense, a rating
+  appeal, a new helper added by the partner company, a stock reorder level, an injury on site, a customer's dispute over the last payment.
+- `tools/special-seed2.js` (second batch, applied where the first run ended): a technician's "work is stuck" (one a day
+  old), a follow-up, a customer's appointment, today's work plan, a surprise inspection, a referral, a breakdown past its
+  time limit, a new lead not called in time.
+
+| Role | Part | Tasks shown | Length |
+|---|---|---|---|
+| Owner (HEAD QUARTER) | `aiec-tasks-own-2` | report an accident to the Lift Inspector and police (24 h) · SOS: check the person is safe | 1.6 min |
+| Admin | `aiec-tasks-adm-4` | wrong PIN tries · decide a part claim · check a supplier invoice · stock below reorder level · approve a company's technician · decide a rating appeal | 3.7 min |
+| Admin | `aiec-tasks-adm-5` | approve the refund · promotion ready · nobody applied for a job · work is stuck: help · who pays for site damage · settle the damage charge | 4.4 min |
+| Admin | `aiec-tasks-adm-6` | a ticket passed its time limit · referral thank-you · records with a wrong phone clock | 2.6 min |
+| Finance | `aiec-tasks-fin-3` | work out the refund · approve a site expense · pay a supplier invoice · pay the refund | 2.6 min |
+| Sales | `aiec-tasks-sal-6` | call a new enquiry and turn it into a site visit (new lead, 8 steps) | 3.4 min |
+| QC inspector | `aiec-tasks-qc-3` | surprise inspection today | 0.7 min |
+| Supplier | `aiec-tasks-sup-3` | send the replacement part | 0.6 min |
+| Technician | `aiec-tasks-tec-4` | accept a breakdown · receive the replacement part · answer an appointment · today's planned work | 2.4 min |
+| New technician | `aiec-tasks-tnw-3` | fill in your profile · training: installation steps | 2.4 min |
+| New technician | `aiec-tasks-tnw-4` | training: working with customers (full module) | 2.0 min |
+
+```bash
+node tools/seedkv.js $W/relay/rec/walk/kv.json tools/special-seed.js $W/kv-special.json   # make the situations
+RDIR=special INITKV=$W/kv-special.json PTITLE="खास प्रसंग" ADDWHO="tnw=Akash" NOTRAIN=1 tools/relay.sh $W
+```
+
+The first run left three screens unfinished (the enquiry, the post nobody applied to, who pays for damage); the walker
+now knows their right answer (turn the enquiry into a site visit, close the post, our team broke the tile), the second
+batch was applied to the first run's saved data and the relay went on (`RESUME=1`), so each role's part 3 is cut from
+both batches together. Known flaw: the first batch's enquiry was saved with a caller type the app does not know; it was
+closed and taken again, but in `sal-6` the closed one shows "enq_secretary" in the closed list for a few seconds.
+
 ## Coverage audit — `coverage/coverage.md`
 
 `tools/coverage.py` lists every role's menu tabs and "Me" items (collected from the live app) and every task type in
