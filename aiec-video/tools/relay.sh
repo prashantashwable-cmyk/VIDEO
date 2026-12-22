@@ -57,21 +57,22 @@ print(' '.join(out))
 PY
 )
   [ -z "$parts" ] && continue
+  nm() { [ -n "$PNAME" ] && echo "$PNAME-$r" || echo "aiec-tasks-$r-$p"; }   # PNAME=aiec-me: one video per role, no part number
   p=2; [ -n "$INITKV" ] && while [ -e $T/../videos/tasks/aiec-tasks-$r-$p.mp4 ]; do p=$((p+1)); done   # part 3 goes on from the last part number
   for rng in $parts; do
     echo "=== $r part $p: $name (tasks $rng)"
     # KEEP=1 (cutting was stopped by a restart): a part already built from the same tasks is kept
-    if [ -n "$KEEP" ] && [ -s $R/$r-$p/out/aiec-tasks-$r-$p.mp4 ] && [ "$(cat $R/$r-$p/range 2>/dev/null)" = "$rng" ]; then echo "kept"; p=$((p+1)); continue; fi
+    if [ -n "$KEEP" ] && [ -s $R/$r-$p/out/$(nm).mp4 ] && [ "$(cat $R/$r-$p/range 2>/dev/null)" = "$rng" ]; then echo "kept"; p=$((p+1)); continue; fi
     ( set -e; D=$R/$r-$p; rm -rf $D; mkdir -p $D/rec/walk
       for f in frames frames.json focus.json walk.json; do ln -s $R/rec/walk/$f $D/rec/walk/$f; done
       echo "$rng" > $D/range
-      WHO="$name" TASKS=$rng PART_TITLE="${PTITLE:-आणखी कामे}, भाग $p" python3 $T/walk2script.py $D/rec/walk/walk.json "${MR[$r]}" ${r}$p $D/script.json "${EN[$r]} · part $p"
+      WHO="$name" TASKS=$rng PART_TITLE="${PTITLE:-आणखी कामे}$([ -z "$PNAME" ] && echo ", भाग $p")" python3 $T/walk2script.py $D/rec/walk/walk.json "${MR[$r]}" ${r}$p $D/script.json "${EN[$r]} · part $p"
       $PY $T/voice.py $D/script.json $W/models/syspin-f mr_female_vits_30hrs.pt $D/voice > $D/voice.log 2>&1
       python3 $T/frames2clips.py $D/rec/walk $D/clips > /dev/null
       node $T/overlays_full.js $D/script.json $D/layers > /dev/null
-      FOCUS_AHEAD=1 FOCUS_TTL=1.2 python3 $T/assemble_full.py $D/script.json $D/rec $D/clips $D/layers $D/voice $D/out aiec-tasks-$r-$p | tail -1
+      FOCUS_AHEAD=1 FOCUS_TTL=1.2 python3 $T/assemble_full.py $D/script.json $D/rec $D/clips $D/layers $D/voice $D/out $(nm) | tail -1
       # WhatsApp sends up to 16 MB as a playable video: a busy screen that came out larger is encoded again, a little softer
-      f=$D/out/aiec-tasks-$r-$p.mp4
+      f=$D/out/$(nm).mp4
       for crf in 22 25 28; do [ $(stat -c %s $f) -le 15500000 ] && break
         ffmpeg -y -loglevel error -i $f -c:v libx264 -preset medium -crf $crf -pix_fmt yuv420p -c:a copy -movflags +faststart $f.tmp.mp4 && mv $f.tmp.mp4 $f
         echo "re-encoded at crf $crf: $(( $(stat -c %s $f) / 1000000 )) MB"; done

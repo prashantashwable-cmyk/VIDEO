@@ -306,7 +306,38 @@ const BAD = /❌|⛔|करता येत नाही|गहाळ|खरा�
   }
   // a training is one task key with several modules: its module (read after opening) decides, as before
   const isNewK = x => (x.k === 'training' && !process.env.NOTRAIN) || (!covK.has(x.k) && !doneK.has(x.k));   // NOTRAIN=1: the trainings already have videos
+  // TOUR={"person":["Me item", ...]}: a guided look at the Me menu (no task): open each item, read its own explanation
+  // aloud while the page scrolls slowly, go back. Items in the folded "ॲप" group are found by opening the fold first.
+  const TOUR = process.env.TOUR ? JSON.parse(process.env.TOUR) : null;
+  async function tourItem(person, label, said) {   // said: own words for a page whose text does not explain it
+    await goHome();
+    const nav = page.locator('nav.nav button:visible').filter({ hasText: label });
+    const onNav = await vis(nav);
+    const task = { title: '← ' + label, who: person, k: 'tour', steps: [], result: 'open' };
+    const hold = async (text, go) => { const step = { n: null, text, key: keyOf(text), actions: [], t0: Date.now() / 1000 };
+      if (REC) { await sleep(Math.max(2.5, say(text) + 0.4) * 1000); step.ta = Date.now() / 1000; }
+      const ok = go ? await go() : true; step.t1 = Date.now() / 1000; task.steps.push(step); return ok; };
+    let item = null;
+    if (!onNav) { await page.locator('nav.nav button[data-v="me"]').click({ timeout: 2500 }).catch(() => {}); await sleep(900);
+      item = page.locator('main button:visible, main a:visible').filter({ hasText: label }).first();
+      if (!(await vis(item))) { const f = page.locator('main details.fold[data-fold="me_app"] summary'); if (await vis(f)) { await click(f, 700); }
+        item = page.locator('main button:visible, main a:visible').filter({ hasText: label }).first(); }
+      if (!(await vis(item))) { console.log('no Me item: ' + label); return null; } }
+    const ok = await hold(onNav ? `खालच्या पट्टीत ${label} दाबा.` : `मी टॅब उघडा आणि ${label} दाबा.` + (onNav ? '' : (await item.evaluate(e => !!e.closest('details.fold')).catch(() => false)) ? ' हे बटण ॲप या गटात आहे; गट उघडला की दिसते.' : ''), () => click(onNav ? nav : item, 1400));
+    if (!ok) { task.result = 'stuck'; return task; }
+    // the page's own explanation: its note box, else its first lines
+    const expl = norm(await page.evaluate(() => { const sh = [...document.querySelectorAll('#ov .sheet')].find(e => e.offsetParent); const m = sh || document.querySelector('main'); if (!m) return '';
+      const n = [...m.querySelectorAll('.note, p, .hero')].find(e => e.innerText.trim().length > 30); const raw = (n && n.innerText.trim().length > 30 ? n.innerText : m.innerText);
+      return raw.replace(/\{[a-z]+\}/g, ' ').replace(/[{}]/g, ' ').split('\n').map(x => x.trim()).filter(x => /[\u0900-\u097F]{3}/.test(x)).join('. ').slice(0, 330); }).catch(() => ''));
+    const text = expl.replace(/\.[^.]*$/, (m) => expl.length >= 330 ? '.' : m);
+    await hold(said || text || `${label} येथे दिसते.`, async () => { if (REC) for (let y = 0; y < 3; y++) { await page.mouse.wheel(0, 500); await sleep(900); } await page.evaluate(() => window.scrollTo(0, 0)); await sleep(500); return true; });
+    // the short guide opens over the whole app: close it the way a person would
+    await page.locator('[data-a=introSkip]:visible').first().click({ timeout: 900 }).catch(() => {}); await sleep(500);
+    task.result = 'done'; return task; }
   async function runPerson(person) {
+  if (TOUR) { for (const item of TOUR[person] || []) { const [label, said] = item.split('::'); const task = await tourItem(person, label, said); if (!task) continue;
+      log.tasks.push(task); await checkpoint(); console.log(`task ${log.tasks.length}: ${person} · ${task.title} — ${task.steps.length} steps, ${task.result}`); }
+    return; }
   let idle = 0, reps = 0, lastRep = ''; const extras = (process.env.EXTRA || '').split('|').filter(Boolean); const tried = new Set(), cnt = new Map();
   for (let ti = 0, tries = 0; ti < MAX && tries < MAX * 6; tries++) {
     await goHome();
