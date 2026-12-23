@@ -105,7 +105,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <main>
 <section class="band" id="downloads"><div class="wrap">
   <h2>Every video, at __SPEED__ speed, ready to download</h2>
-  <p>All the videos on this page now play at __SPEED__ speed: the picture and the Marathi voice are both faster, and the voice keeps its natural pitch. The subtitle files (.srt) are retimed to match. Each video has a <b>Download</b> button, and a <b>Normal speed</b> copy where you still want one. If a download does not start inside the Claude app, use <b>Open</b> and save it from the browser (on a phone, long-press the video, or use the ⋮ menu → Download).</p>
+  <p>All the videos on this page now play at __SPEED__ speed: the picture and the Marathi voice are both faster, and the voice keeps its natural pitch. The subtitle files (.srt) are retimed to match. Each video has a <b>Download</b> button and its <b>Subtitles</b> (they save as <code>.srt.txt</code>; remove the <code>.txt</code> before uploading them to YouTube). The normal-speed files are still in the repository (<code>guide-wide/</code>, <code>guide/</code>, <code>ads/videos/</code>) if you want them for first-time viewers. Claude asks you to confirm each download. If a button does nothing (for example when you are not signed in), use <b>Open</b> and save the video from the browser: on a phone, long-press it or use the ⋮ menu → Download.</p>
   <div id="dlList"></div>
 </div></section>
 <section class="band" id="layers"><div class="wrap">
@@ -187,7 +187,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 const DATA = __DATA__;
 const VB = '__VBASE__';
 const SP = DATA.speed; const fast = p => SP ? `${SP}/${p.replace(/\.mp4$/, `-${SP}.mp4`)}` : p;
-const dlBtns = (src, label) => `<div class="dl"><a class="btn main" href="${VB}${src}" download="${esc(src.split('/').pop())}" aria-label="Download ${esc(label)}">↓ Download</a><a class="btn" href="${VB}${src}" target="_blank" rel="noopener">Open</a></div>`;
+const dlBtns = (src, label) => `<div class="dl"><a class="btn main save" href="${VB}${src}" download="${esc(src.split('/').pop())}" aria-label="Download ${esc(label)}">↓ Download</a><a class="btn" href="${VB}${src}" target="_blank" rel="noopener">Open</a></div>`;
 const player = (src0, poster, label) => { const src = fast(src0); return `<div class="vbox"><video class="vid" controls preload="none" playsinline poster="${VB}${poster}" src="${VB}${src}" aria-label="${esc(label)}"></video><div class="vcap">${esc(src.split('/').pop())}${SP ? `<span class="speed">${SP}</span>` : ''}</div>${dlBtns(src, label)}</div>`; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lamps = document.getElementById('lamps');
@@ -206,8 +206,24 @@ document.getElementById('adList').innerHTML = DATA.ads.map(a => `<article class=
 document.addEventListener('play', e => { for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause(); }, true);
 { const groups = [...new Set(DATA.downloads.map(d => d.g))];
   document.getElementById('dlList').innerHTML = groups.map(g => `<h3>${esc(g)}</h3><table class="stack dlt"><thead><tr><th>Video</th><th>Length</th><th>Size</th><th>Get it</th></tr></thead><tbody>${DATA.downloads.filter(d => d.g === g).map(d => `<tr><td lang="mr"><b>${esc(d.label)}</b></td><td class="n">${esc(d.len)}</td><td class="n">${d.mb} MB</td><td><div class="acts">${d.web
-    ? `<a class="btn main" href="${VB}${d.file}" download="${esc(d.file.split('/').pop())}">↓ Download</a><a class="btn" href="${VB}${d.file}" target="_blank" rel="noopener">Open</a>${d.srt ? `<a class="btn" href="${VB}${d.srt}" download="${esc(d.srt.split('/').pop())}">Subtitles</a>` : ''}${d.nweb ? `<a class="btn" href="${VB}${d.normal}" download="${esc(d.normal.split('/').pop())}">Normal speed</a>` : ''}`
-    : `<span class="small">Too large for this page (limit 32 MB). It is <code>${esc(d.file)}</code> in the repository; the chapters above it add up to the same video.</span>`}</div></td></tr>`).join('')}</tbody></table>`).join(''); }
+    ? `<a class="btn main save" href="${VB}${d.file}" download="${esc(d.file.split('/').pop())}">↓ Download</a><a class="btn" href="${VB}${d.file}" target="_blank" rel="noopener">Open</a>${d.srt ? `<a class="btn save" href="${VB}${d.srt}" download="${esc(d.srt.split('/').pop())}">Subtitles</a>` : ''}${d.nweb ? `<a class="btn" href="${VB}${d.normal}" download="${esc(d.normal.split('/').pop())}">Normal speed</a>` : ''}`
+    : `<span class="small">Too large for this page (limit 32 MB). It is <code>${esc(d.file)}</code> in the repository; the chapters listed below add up to the same video.</span>`}</div></td></tr>`).join('')}</tbody></table>`).join(''); }
+// downloads: inside the Claude viewer a plain download link does nothing, so a click hands the file to the viewer's own save
+let SAVE = null;
+try { window.claude?.use?.('downloads').then(n => { SAVE = n; }, () => {}); } catch (e) {}
+document.addEventListener('click', async e => {
+  const a = e.target.closest('a.save'); if (!a || !SAVE) return;      // no save capability here: the link's own download runs
+  e.preventDefault(); if (a.dataset.busy) return;
+  const label = a.textContent; a.dataset.busy = '1'; a.textContent = 'Preparing…';
+  try {
+    const blob = await (await fetch(a.getAttribute('href'))).blob();
+    let name = a.getAttribute('download'); if (name.endsWith('.srt')) name += '.txt';
+    await SAVE.save({ filename: name, data: blob });
+    a.textContent = '✓ Saved';
+  } catch (err) {
+    a.textContent = err?.code === 'declined' ? label : err?.code === 'host_unavailable' ? 'Open in a browser to save' : 'Use Open';
+  } finally { delete a.dataset.busy; setTimeout(() => { if (a.textContent === '✓ Saved') a.textContent = label; }, 4000); }
+});
 document.getElementById('fixList').innerHTML = DATA.fix.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('');
 document.getElementById('decideList').innerHTML = DATA.decide.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('');
 document.getElementById('specRows').innerHTML = DATA.specs.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');

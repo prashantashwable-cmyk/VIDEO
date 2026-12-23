@@ -127,7 +127,7 @@ def item(rel, label, group):
     srt = fast(rel)[:-4] + '.srt'
     return {'g': group, 'label': label, 'file': fast(rel), 'normal': rel, 'len': mmss(dur(f)), 'mb': round(os.path.getsize(f) / 1e6, 1),
             'nmb': round(os.path.getsize(o) / 1e6, 1) if os.path.exists(o) else 0, 'srt': srt if os.path.exists(os.path.join(ROOT, srt)) else '',
-            'web': os.path.getsize(f) < CAP, 'nweb': os.path.exists(o) and os.path.getsize(o) < CAP and 'full' not in rel}
+            'web': os.path.getsize(f) < CAP, 'nweb': bool(os.environ.get('NORMAL_ON_PAGE')) and os.path.exists(o) and 'full' not in rel}   # a page version holds 256 MB in all: normal speed stays in the repository
 downloads = [item('guide-wide/aiec-guide-wide-full.mp4', f'Detailed 16:9 guide, full ({wmin} min)', 'Detailed 16:9 guide')]
 downloads += [item(f"guide-wide/chapters/aiec-guide-wide-ch{c['num']:02d}.mp4", f"भाग {c['num']}: {c['title']}", 'Detailed 16:9 guide') for c in wide['chapters']]
 downloads += [item('guide/aiec-guide-full.mp4', f'Phone guide, full ({gmin} min)', 'Phone guide (vertical)')]
