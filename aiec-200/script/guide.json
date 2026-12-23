@@ -1,0 +1,209 @@
+{
+  "title": "AIEC ॲप — संपूर्ण मराठी मार्गदर्शक",
+  "subtitle_en": "How to use the AIEC app · Marathi guide",
+  "tagline": "प्रत्येक मजला, आमची जबाबदारी.",
+  "app": "https://aiec-200-screen-build.vercel.app",
+  "chapters": [
+    {
+      "id": "g0", "num": 0, "title": "AIEC ची ओळख", "title_en": "Meet AIEC",
+      "scenes": [
+        { "id": "g0s1", "key": "एकच ॲप, संपूर्ण प्रकल्प", "en": "Splash: one app for the whole lift project, survey to handover.",
+          "narration": "नमस्कार! हा आहे AIEC ॲपचा संपूर्ण मराठी मार्गदर्शक. लिफ्टचा प्रकल्प सर्वेक्षणापासून हस्तांतरणापर्यंत, एकाच ॲपमध्ये. आमचे ब्रीद आहे, प्रत्येक मजला, आमची जबाबदारी." },
+        { "id": "g0s2", "key": "पाच भूमिका, एक व्यासपीठ", "en": "Five roles: surveyor, technician, supplier, customer, admin.",
+          "narration": "AIEC पाच प्रकारच्या लोकांसाठी आहे. सर्वेक्षक, तंत्रज्ञ, पुरवठादार, ग्राहक आणि प्रशासक. प्रत्येकाला फक्त त्याच्या कामाचे स्क्रीन दिसतात." },
+        { "id": "g0s3", "key": "आज काय तयार आहे", "en": "Honest status: admin and surveyor are complete; sign-up flows are ready; technician and customer apps come next.",
+          "narration": "प्रामाणिकपणे सांगायचे तर, आज प्रशासक आणि सर्वेक्षक यांचे भाग पूर्ण वापरता येतात. सर्व भूमिकांची नोंदणीही तयार आहे. तंत्रज्ञ आणि ग्राहक यांचे पूर्ण ॲप पुढच्या टप्प्यात येत आहे." },
+        { "id": "g0s4", "key": "या व्हिडिओत काय आहे", "en": "What this guide covers, chapter by chapter.",
+          "narration": "या व्हिडिओत आधी साइन इन आणि डेमो. मग सर्वेक्षकाचे काम, नंतर प्रशासकाचे संपूर्ण कार्यालय, आणि शेवटी नवीन लोक कसे सामील होतात. प्रत्येक भाग वेगळाही पाहता येतो." }
+      ]
+    },
+    {
+      "id": "g1", "num": 1, "title": "साइन इन, डेमो आणि सेटिंग", "title_en": "Sign in, demo and settings",
+      "scenes": [
+        { "id": "g1s1", "key": "फोन नंबरने साइन इन", "en": "Sign in with a mobile number and a 6-digit code, or with email or Google.",
+          "narration": "ॲप उघडल्यावर हा साइन इन स्क्रीन दिसतो. मोबाइल क्रमांक टाका, आणि त्या क्रमांकावर सहा अंकी कोड येतो. ईमेलने, किंवा Google ने सुद्धा साइन इन करता येते." },
+        { "id": "g1s2", "key": "सध्या SMS बंद", "en": "This build sends no SMS yet (no messaging gateway) — use the demo for now.",
+          "narration": "एक महत्त्वाची गोष्ट. या आवृत्तीत अजून SMS पाठवला जात नाही, कारण मेसेजिंग गेटवे जोडलेला नाही. स्क्रीनच्या तळाशी हेच स्पष्ट लिहिले आहे. म्हणून आत्ता डेमो वापरा." },
+        { "id": "g1s3", "key": "पासवर्ड विसरलात?", "en": "Forgot password: a one-time reset code to your number or email.",
+          "narration": "पासवर्ड विसरलात, तर इथे टॅप करा. नोंदणी केलेला क्रमांक किंवा ईमेल टाका, आणि एकदाच वापरायचा रीसेट कोड मागवा." },
+        { "id": "g1s4", "key": "डेमो: खरे ॲप, नमुना माहिती", "en": "Try Demo: pick a role and explore with sample data; no real money moves.",
+          "narration": "आता डेमो पहा. इथे भूमिका निवडा, आणि त्या व्यक्तीच्या नजरेतून संपूर्ण ॲप फिरा. डेमोमधली माहिती नमुना असते, खरे पैसे कधीच हलत नाहीत." },
+        { "id": "g1s5", "key": "वरची डेमो पट्टी", "en": "The demo bar stays on top; 'Exit demo' leaves at any time.",
+          "narration": "डेमोमध्ये असताना वर ही पट्टी नेहमी दिसते, म्हणजे गोंधळ होत नाही. डेमोमधून बाहेर, या बटणाने कधीही बाहेर पडता येते." },
+        { "id": "g1s6", "key": "भाषा: मराठी, हिंदी, English", "en": "Settings: language Marathi, Hindi or English, applied instantly.",
+          "narration": "सेटिंगमध्ये भाषा निवडा. मराठी, हिंदी किंवा English. बदल लगेच संपूर्ण ॲपमध्ये दिसतो." },
+        { "id": "g1s7", "key": "सात रंगरूपे आणि खाते", "en": "Seven themes, account details and sign out.",
+          "narration": "रंगरूपही तुमच्या आवडीचे. लाइट अलाबास्टर, स्नो व्हाइट, डार्क, ऑर्बिटल, लिथियम, प्युअर, किंवा फोनच्या सेटिंगनुसार. खाली तुमचे नाव, फोन, भूमिका, आणि साइन आउटचे बटण." }
+      ]
+    },
+    {
+      "id": "g2", "num": 2, "title": "सर्वेक्षक: नवीन लीड नोंदवा", "title_en": "Surveyor: capture a new lead",
+      "scenes": [
+        { "id": "g2s1", "key": "सर्वेक्षकाचे होम", "en": "Surveyor home: today's leads, follow-ups due, this week's earnings, rank, today's follow-up list.",
+          "narration": "आता सर्वेक्षकाच्या भूमिकेत. होमवर आजचे लीड, बाकी पाठपुरावा, या आठवड्याची कमाई, आणि तुमची क्रमवारी. खाली आजचा पाठपुरावा, वेळेसह." },
+        { "id": "g2s2", "key": "टप्पा 1: नकाशावर ठिकाण", "en": "New lead, step 1 of 5: the pin drops where you stand; move it by hand if needed.",
+          "narration": "नवीन लीड नोंदवा, यावर टॅप करा. एकूण पाच टप्पे. पहिला, ठिकाण. तुम्ही जिथे उभे आहात तिथे पिन लागते, गरज पडल्यास हाताने हलवता येते." },
+        { "id": "g2s3", "key": "तीन मार्गदर्शित फोटो", "en": "Three guided photos: front, entrance, nearest landmark. Fresh camera photos only; place and time are recorded.",
+          "narration": "मग तीन फोटो. इमारतीचा पुढील भाग, प्रवेशद्वार, आणि जवळची खूण. फक्त ताजा कॅमेरा फोटो चालतो, गॅलरीतला जुना नाही. प्रत्येक फोटोसोबत ठिकाण आणि वेळ आपोआप नोंदते." },
+        { "id": "g2s4", "key": "टप्पा 2: कोणाला भेटलात", "en": "Step 2, contact: scan a business card, type name and mobile; the number is matched against AIEC records.",
+          "narration": "दुसरा टप्पा, संपर्क. बिल्डर किंवा मालकाचे बिझनेस कार्ड स्कॅन करता येते. नाव आणि मोबाइल टाका. क्रमांक टाकताच ॲप तो आधीच्या नोंदींशी जुळवून पाहते." },
+        { "id": "g2s5", "key": "संमती आवश्यक", "en": "Consent tick is required, so every follow-up message stays within the rules.",
+          "narration": "आणि हा टिक महत्त्वाचा. लिफ्ट सेवांबद्दल संपर्क करायला ते तयार आहेत, याची संमती. याशिवाय पुढे जाता येत नाही, म्हणजे प्रत्येक पाठपुरावा संदेश नियमानुसार राहतो." },
+        { "id": "g2s6", "key": "टप्पा 3: इमारत", "en": "Step 3, building: use, floors, construction stage; capacity is suggested from floors and use.",
+          "narration": "तिसरा टप्पा, इमारत. वापर निवडा, मजले टाका, आणि बांधकाम कुठवर आले ते. मजले आणि वापरावरून ॲप क्षमता स्वतःच सुचवते. नेमक्या मोजमापांची अजून गरज नाही." },
+        { "id": "g2s7", "key": "टप्पा 4: डुप्लिकेट तपासणी", "en": "Step 4, duplicate check within 150 m and by phone or name; a genuinely different site can go ahead, flagged for admin.",
+          "narration": "चौथा टप्पा, तपासणी. ॲप 150 मीटरच्या आतले प्रत्येक लीड, आणि जुळणारा फोन किंवा नाव तपासते. इथे ही साइट आधीच नोंदलेली दिसते. खरोखर वेगळी असेल तर पुढे जा; प्रशासक लगेच तपासतो." },
+        { "id": "g2s8", "key": "टप्पा 5: कमाई आधीच दिसते", "en": "Step 5, confirm: review everything and see the earnings — ₹500 on acceptance, 1.5% (min ₹5,000) if it converts.",
+          "narration": "शेवटचा टप्पा, निश्चिती. सर्व माहिती एकदा पाहा. आणि इथे दिसते तुम्ही किती कमवू शकता. लीड स्वीकारताच ₹500, आणि विक्री झाल्यास व्यवहाराच्या 1.5 टक्के, किमान ₹5,000." },
+        { "id": "g2s9", "key": "लीड पाठवला", "en": "Send: the lead is locked as proof, gets an AIEC code, and follow-up starts automatically.",
+          "narration": "लीड पाठवा. लीड पुरावा म्हणून लॉक होतो, त्याला AIEC कोड मिळतो, आणि पाठपुरावा आपोआप सुरू होतो." }
+      ]
+    },
+    {
+      "id": "g3", "num": 3, "title": "सर्वेक्षक: लीड, मार्ग आणि कमाई", "title_en": "Surveyor: leads, route and earnings",
+      "scenes": [
+        { "id": "g3s1", "key": "माझे लीड", "en": "My leads: every site and what happened to it; conversion uses the same formula as the admin's.",
+          "narration": "माझे लीड मध्ये तुम्ही नोंदवलेली प्रत्येक साइट, आणि तिचे पुढे काय झाले ते. नोंदवले, संपर्क, साइट भेट, कोटेशन, वाटाघाटी, मिळाले किंवा गमावले. तुमचा रूपांतर दर प्रशासकाच्या आकड्याशी नेहमी जुळतो." },
+        { "id": "g3s2", "key": "आजचा मार्ग", "en": "Route: suggested order on a map with total km and minutes; reorder or skip freely.",
+          "narration": "मार्ग मध्ये आजच्या भेटींचा योग्य क्रम नकाशावर, एकूण किलोमीटर आणि मिनिटांसह. ही फक्त सूचना आहे. क्रम बदलला किंवा भेट वगळली, तरी तुमच्यावर काहीही परिणाम होत नाही." },
+        { "id": "g3s3", "key": "प्रत्येक रुपयाचा हिशोब", "en": "Earnings: every rupee and why, paid so far, next payment date, full ledger.",
+          "narration": "कमाई मध्ये प्रत्येक रुपया, आणि तो का मिळाला ते. आठवडा, महिना, किंवा सुरुवातीपासून. आतापर्यंत भरलेले पैसे, पुढील पेमेंटची तारीख, आणि खाली संपूर्ण लेजर." },
+        { "id": "g3s4", "key": "कामगिरी, भीती नाही", "en": "Performance: leads, conversion, revenue influenced, survey accuracy — progress, not a scary scoreboard.",
+          "narration": "आणि कामगिरी. नोंदवलेले लीड, रूपांतर दर, प्रभावित महसूल, आणि साइट तपासणीची अचूकता. हा घाबरवणारा गुणफलक नाही; तुम्ही किती पुढे आलात ते दाखवतो." }
+      ]
+    },
+    {
+      "id": "g4", "num": 4, "title": "प्रशासक: व्यवसाय एका नजरेत", "title_en": "Admin: the business at a glance",
+      "scenes": [
+        { "id": "g4s1", "key": "आत्ता याक्षणी व्यवसाय", "en": "Admin home: today, week, month or quarter — leads, conversion, average deal, installs running, money outstanding.",
+          "narration": "आता प्रशासक. होम स्क्रीनवर आजचा, आठवड्याचा, महिन्याचा किंवा तिमाहीचा व्यवसाय. लीड, रूपांतर, सरासरी व्यवहार, चालू बसवणुका, आणि थकीत पैसे." },
+        { "id": "g4s2", "key": "लहान नमुना? सावध", "en": "Small-sample warning, 30-day revenue, and every lead by stage.",
+          "narration": "आकडे कमी असतील तर ॲप स्वतःच सांगते, लहान नमुना, हा कल सावधपणे वाचा. खाली गेल्या तीस दिवसांचा महसूल, आणि प्रत्येक टप्प्यावरचे लीड." },
+        { "id": "g4s3", "key": "थेट नकाशा", "en": "Live map: people on duty, today's leads, active jobs, needs attention, signal lost.",
+          "narration": "थेट कामकाज नकाशावर कामावर असलेले लोक, आजचे लीड, चालू कामे, लक्ष हवे असलेल्या गोष्टी, आणि ज्यांचा सिग्नल गेला ते. सर्व एकाच नकाशावर." },
+        { "id": "g4s4", "key": "नकाशा फिल्टर", "en": "Map filters: what to show, lead stages, alert levels; saved instantly.",
+          "narration": "फिल्टरमधून नकाशावर काय दाखवायचे ते ठरवा. सर्वेक्षक, तंत्रज्ञ, लीडचे टप्पे, आणि सूचनेची पातळी. बदल लगेच जतन होतो." },
+        { "id": "g4s5", "key": "सर्वेक्षकाचा दिवस", "en": "Surveyor tracking: distance, visits, average time on site, photos per visit.",
+          "narration": "एखाद्या सर्वेक्षकाचा दिवस असा दिसतो. अंतर, नोंदवलेले लीड, प्रत्येक साइटवरचा सरासरी वेळ, आणि प्रत्येक भेटीचे फोटो." },
+        { "id": "g4s6", "key": "तंत्रज्ञ आणि सुरक्षा", "en": "Technician tracking: attention items first (left site with a safety step open), then every install stage with photo proof.",
+          "narration": "तंत्रज्ञाच्या पानावर आधी लक्ष हवे असलेल्या गोष्टी. उदाहरणार्थ, सुरक्षा-टप्पा खुला असताना ते साइटपासून दूर गेले. खाली बसवणुकीचा प्रत्येक टप्पा, फोटो पुराव्यासह." },
+        { "id": "g4s7", "key": "लीड घनता आणि भाग", "en": "Lead density heatmap and territories, including leads outside every territory.",
+          "narration": "लीड घनता नकाशा दाखवतो काम कुठून येते, आणि कुठे ते खरोखर पैशात बदलते. भाग पानावर कोण कुठे पाहतो, आणि कोणत्याही भागाबाहेरचे लीड कोणाला द्यायचे ते." },
+        { "id": "g4s8", "key": "आजच्या घडामोडी", "en": "Activity feed: everything that happened today, by people or automation; filter by area.",
+          "narration": "घडामोडी मध्ये आज जे घडले ते सर्व. कोणी लीड नोंदवला, कोणती सूचना आपोआप आली. विक्री, पैसे, बसवणूक, क्षेत्र किंवा प्रणाली, असे गाळता येते." }
+      ]
+    },
+    {
+      "id": "g5", "num": 5, "title": "प्रशासक: लीड व्यवस्थापन", "title_en": "Admin: managing leads",
+      "scenes": [
+        { "id": "g5s1", "key": "लीड इनबॉक्स", "en": "Lead inbox: matching leads, unassigned, pipeline value; filter by stage, source, city, date.",
+          "narration": "लीड इनबॉक्समध्ये पाइपलाइनमधील सर्व लीड एका यादीत. किती जुळतात, किती लीडना अजून मालक नाही, आणि एकूण पाइपलाइन मूल्य. टप्पा, स्रोत, शहर आणि तारखेनुसार गाळा." },
+        { "id": "g5s2", "key": "एका लीडची पूर्ण माहिती", "en": "Lead detail: owner, source, value, surveyor incentive, contact, building spec, deal.",
+          "narration": "लीड उघडल्यावर सर्व एकाच पानावर. मालक, स्रोत, अंदाजे मूल्य, सर्वेक्षकाचा इन्सेंटिव्ह, संपर्क, इमारतीची माहिती, आणि व्यवहार." },
+        { "id": "g5s3", "key": "पाइपलाइन बोर्ड", "en": "Pipeline board: drag a card to change stage, or tap it on a phone; days in stage on every card.",
+          "narration": "पाइपलाइन बोर्डवर प्रत्येक सक्रिय लीड, टप्प्यानुसार. टप्पा बदलण्यासाठी कार्ड ओढा, किंवा फोनवर त्यावर टॅप करा. प्रत्येक कार्डवर त्या टप्प्यातले दिवस दिसतात." },
+        { "id": "g5s4", "key": "फॉलो-अप विसरत नाही", "en": "Follow-ups: overdue first; complete or reschedule.",
+          "narration": "फॉलो-अप यादीत काहीही शांतपणे विसरले जात नाही. वेळ निघून गेलेले आधी. पूर्ण करा, किंवा पुन्हा वेळ ठरवा." },
+        { "id": "g5s5", "key": "निष्पक्ष नेमणूक", "en": "Assignment: unowned leads with a suggested owner; redistribute a leaving surveyor's leads.",
+          "narration": "लीड नेमणूक मध्ये मालक नसलेले लीड, आणि ॲपने सुचवलेली व्यक्ती. सर्वेक्षक सोडून गेला, तर त्याचे लीड इथूनच पुन्हा वाटता येतात." },
+        { "id": "g5s6", "key": "लीड स्कोअरिंग", "en": "Scoring weights set by admin: building size, readiness, responsiveness, territory history.",
+          "narration": "लीड स्कोअरिंग ठरवते सेल्सचे लक्ष आधी कुठे जावे. इमारतीचा आकार, बांधकामाची तयारी, संपर्काचा प्रतिसाद, आणि भागाचा इतिहास. या सर्वांचे वजन प्रशासक बदलू शकतो." },
+        { "id": "g5s7", "key": "डुप्लिकेट जोड्या", "en": "Duplicate pairs with the distance between them; keep one with a tap.",
+          "narration": "डुप्लिकेट लीड पानावर एकमेकांजवळ नोंदलेल्या जोड्या, अंतरासह. कोणता लीड ठेवायचा, ते एका टॅपमध्ये ठरवा." },
+        { "id": "g5s8", "key": "स्रोत आणि खर्च", "en": "Attribution: leads, conversion, average deal and cost per conversion by source.",
+          "narration": "अ‍ॅट्रिब्यूशन सांगते लीड कुठून येतात. फील्ड सर्वे, वेबसाइट, व्हॉट्सअ‍ॅप, रेफरल. प्रत्येकाचा रूपांतर दर, सरासरी व्यवहार, आणि प्रति रूपांतर खर्च." },
+        { "id": "g5s9", "key": "इम्पोर्ट, एक्सपोर्ट, गमावले", "en": "CSV import and export; mark a lead lost with a reason.",
+          "narration": "जुनी यादी CSV मधून इम्पोर्ट करा, किंवा सर्व लीड एक्सपोर्ट करा. आणि लीड गमावला, तर कारण नोंदवा, म्हणजे पुढच्या वेळी शिकता येते." }
+      ]
+    },
+    {
+      "id": "g6", "num": 6, "title": "प्रशासक: कोटेशन", "title_en": "Admin: quotations",
+      "scenes": [
+        { "id": "g6s1", "key": "लीडपासून कोटेशन", "en": "Quotes: turn a surveyed building into a priced configuration; every field editable.",
+          "narration": "कोटेशन्स पानावर सर्वेक्षण केलेल्या इमारतीचे थेट कोटेशन बनते. एक लीड निवडा, आणि सुरुवात करा. प्रत्येक फील्ड नंतर बदलता येते." },
+        { "id": "g6s2", "key": "तीन पॅकेजची तुलना", "en": "Package compare: Basic, Premium, Luxury from one building spec, with cabin finish, warranty and AMC.",
+          "narration": "पॅकेज तुलना एकाच इमारत माहितीवरून बेसिक, प्रीमियम आणि लक्झरी शेजारी शेजारी ठेवते. केबिन फिनिश, वॉरंटी, आणि वार्षिक देखभाल खर्चासह." },
+        { "id": "g6s3", "key": "ARD आणि दरवाजा सेन्सर", "en": "ARD and door sensor are standard in every package — safety is never an upgrade.",
+          "narration": "आणि प्रत्येक पॅकेजमध्ये ARD आणि दरवाजा सेन्सर असतोच. वीज गेली तर लिफ्ट जवळच्या मजल्यावर येऊन दरवाजा उघडते. सुरक्षिततेवर तडजोड नाही." },
+        { "id": "g6s4", "key": "तपशीलवार खर्च", "en": "Cost breakdown: equipment, civil, labour, logistics, margin, 18% GST; cost per extra stop.",
+          "narration": "खर्चाच्या पानावर उपकरण, सिव्हिल काम, मजुरी आणि वाहतूक. मग AIEC मार्जिन आणि 18 टक्के GST. प्रत्येक जादा थांब्याचा अंदाजे खर्चही इथे दिसतो." },
+        { "id": "g6s5", "key": "मार्जिन फक्त सेल्सला", "en": "Margin is visible to sales only, never to the customer; a floor limit is set.",
+          "narration": "मार्जिन फक्त सेल्सला दिसते, ग्राहकाला कधीच नाही. मार्जिनची किमान मर्यादाही इथेच ठरलेली असते." },
+        { "id": "g6s6", "key": "ग्राहकाला दिसणारे कोटेशन", "en": "Customer view: total with GST, description, validity; accept or request changes.",
+          "narration": "ग्राहकाला कोटेशन असे दिसते. GST सह एकूण किंमत, लिफ्टचे वर्णन, आणि कधीपर्यंत वैध. ग्राहक इथूनच कोटेशन स्वीकारतो, किंवा बदल मागवतो." },
+        { "id": "g6s7", "key": "व्हॉट्सअ‍ॅप आणि ईमेल", "en": "Send on WhatsApp and email; see delivery and when the customer viewed it.",
+          "narration": "कोटेशन व्हॉट्सअ‍ॅप आणि ईमेलवर पाठवा. ते डिलिव्हर झाले का, आणि ग्राहकाने कधी पाहिले, हेही दिसते." },
+        { "id": "g6s8", "key": "सूट, इतिहास, टेम्पलेट", "en": "Discount approvals (urgent requests within safe limits auto-approve), version history, templates.",
+          "narration": "सूट हवी असेल तर विनंती करा; सुरक्षित मर्यादेतली तातडीची विनंती लगेच मंजूर होते. प्रत्येक कोटेशनची प्रत्येक आवृत्ती जपली जाते, आणि टेम्पलेटमधून लेआउट आणि अटी आपोआप येतात." }
+      ]
+    },
+    {
+      "id": "g7", "num": 7, "title": "प्रशासक: ग्राहकांशी संवाद", "title_en": "Admin: communication",
+      "scenes": [
+        { "id": "g7s1", "key": "एकच उत्तर इनबॉक्स", "en": "Reply inbox: WhatsApp, SMS and missed calls that need a person, with response time limits.",
+          "narration": "संवाद विभागात आधी उत्तर इनबॉक्स. व्हॉट्सअ‍ॅप, SMS आणि चुकलेले कॉल. ज्यांना माणसाचे उत्तर हवे ते सर्व एकाच ठिकाणी, प्रतिसादाच्या वेळमर्यादेसह." },
+        { "id": "g7s2", "key": "व्हॉट्सअ‍ॅप कन्सोल", "en": "WhatsApp console: every thread, bot and human messages together; review-needed marked.",
+          "narration": "व्हॉट्सअ‍ॅप कन्सोलमध्ये प्रत्येक संभाषण, बॉट आणि माणसाचे संदेश एकत्र. ज्याला तपासणी हवी, ते वेगळे दिसते." },
+        { "id": "g7s3", "key": "कॉल लॉग", "en": "Call log: call a lead; the outcome flows into the next CRM action.",
+          "narration": "कॉल लॉग मधून लीडला कॉल करा. कॉलचा निकाल थेट पुढच्या CRM कृतीत जातो." },
+        { "id": "g7s4", "key": "SMS प्रसारण", "en": "SMS broadcast: one message to a group, with a real delivery report and cost.",
+          "narration": "SMS प्रसारणाने एका गटाला एकाच वेळी संदेश. फक्त पाठवले इतकेच नाही, तर खरा डिलिव्हरी अहवाल, आणि खर्च." },
+        { "id": "g7s5", "key": "टेम्पलेट, सिक्वेन्स, नियम", "en": "Templates, automated sequences by CRM stage, and trigger rules.",
+          "narration": "टेम्पलेटमध्ये प्रत्येक संदेश एका जागी. सिक्वेन्स CRM टप्प्यावरून आपोआप आठवण पाठवतात, आणि ट्रिगर नियम ठरवतात कोणत्या बदलावर काय, आणि केव्हा पाठवायचे." },
+        { "id": "g7s6", "key": "AI बॉट", "en": "AI bot configuration: tone and rules; share resolved by the bot vs handed to a person.",
+          "narration": "AI बॉट कॉन्फिगरेशनमध्ये बॉटचा सूर आणि नियम ठरवा. किती संभाषणे बॉटने आपोआप सोडवली, आणि किती माणसाकडे गेली, हेही दिसते." },
+        { "id": "g7s7", "key": "ऑप्ट-आउट आणि विश्लेषण", "en": "Opt-outs and DND apply everywhere without exception; channel analytics.",
+          "narration": "ज्यांनी संदेश नको म्हटले, ते ऑप्ट-आउट आणि DND यादीत. हा नियम संपूर्ण ॲपमध्ये अपवादाशिवाय लागू होतो. आणि संवाद विश्लेषण सांगते कोणता चॅनेल खरोखर काम करतो." }
+      ]
+    },
+    {
+      "id": "g8", "num": 8, "title": "प्रशासक: विश्लेषण आणि अहवाल", "title_en": "Admin: analytics and reports",
+      "scenes": [
+        { "id": "g8s1", "key": "विक्री फनेल", "en": "Sales funnel: count, % and average days per stage; the app names the biggest drop.",
+          "narration": "विक्री फनेल दाखवते लीड कुठे अडतात. प्रत्येक टप्प्यातली संख्या, टक्केवारी, आणि सरासरी दिवस. सर्वात मोठी घट कुठे आहे, तिथून सुरुवात करा, असे ॲपच सांगते." },
+        { "id": "g8s2", "key": "सर्वेक्षक आणि भाग", "en": "Conversion by surveyor and territory: strong and struggling pairs side by side.",
+          "narration": "रूपांतर तक्ता सर्वेक्षक आणि भागानुसार. उत्तम जोड्या आणि झगडणाऱ्या जोड्या, शेजारी शेजारी." },
+        { "id": "g8s3", "key": "महसूल आणि रोख प्रवाह", "en": "Revenue and profit; cash flow with outstanding amounts and what is coming.",
+          "narration": "महसूल आणि नफा पानावर नोंदलेला महसूल, प्रत्यक्ष मिळालेला, आणि खर्च. रोख प्रवाह पानावर आलेले पैसे, थकीत रक्कम, आणि पुढे काय येणार ते." },
+        { "id": "g8s4", "key": "लीडरबोर्ड", "en": "Leaderboard: whom to coach and whom to praise, surveyors and technicians.",
+          "narration": "लीडरबोर्ड सांगते कोणाला मार्गदर्शन करायचे, आणि कोणाचे कौतुक. सर्वेक्षक आणि तंत्रज्ञ, आठवडा, महिना, किंवा सुरुवातीपासून." },
+        { "id": "g8s5", "key": "पुरवठादार स्कोअरकार्ड", "en": "Supplier scorecard with adjustable weights: on-time delivery, quality, price, responsiveness.",
+          "narration": "पुरवठादार स्कोअरकार्डवर प्रत्येक पुरवठादाराचे गुण. वेळेवर वितरण, गुणवत्ता, किंमत आणि प्रतिसाद, यांचे वजन तुम्ही ठरवता." },
+        { "id": "g8s6", "key": "स्वयंचलन आणि अहवाल", "en": "Automation health in under a minute; custom reports by metric, breakdown and date.",
+          "narration": "स्वयंचलनाचे आरोग्य पानावर आपोआप चालणारी प्रत्येक गोष्ट नीट चालते का, ते एका मिनिटात कळते. आणि सानुकूल अहवालात मेट्रिक, विभागणी आणि तारीख निवडून कोणताही प्रश्न लगेच सोडवा." }
+      ]
+    },
+    {
+      "id": "g9", "num": 9, "title": "सुरक्षा, सूचना आणि आणीबाणी", "title_en": "Safety, alerts and emergencies",
+      "scenes": [
+        { "id": "g9s1", "key": "एकाच रांगेत सूचना", "en": "Alerts and exceptions in one queue, always sorted by severity.",
+          "narration": "सूचना आणि अपवाद पानावर ज्याला माणसाचा निर्णय हवा ते सर्व, एकाच रांगेत. नेहमी तीव्रतेनुसार, म्हणजे गंभीर प्रकरण कधीच छोट्या प्रकरणाखाली दबत नाही." },
+        { "id": "g9s2", "key": "सुरक्षा-टप्पा अडला", "en": "Example: a safety step blocked with no proof attached — it cannot be completed without proof.",
+          "narration": "उदाहरणार्थ हे गंभीर प्रकरण. सुरक्षा-टप्पा अडला, कोणताही पुरावा जोडलेला नाही. पुरावा जोडेपर्यंत तो टप्पा पूर्ण मानला जात नाही." },
+        { "id": "g9s3", "key": "SOS आणीबाणी", "en": "SOS from any field screen in one tap; 10 seconds to cancel a mistaken alert, every attempt logged.",
+          "narration": "आणीबाणी सूचना क्षेत्रातल्या कोणत्याही स्क्रीनवरून एका टॅपमध्ये येते. चुकून दाबले तर रद्द करायला दहा सेकंद मिळतात, पण प्रत्येक प्रयत्नाची नोंद राहते." },
+        { "id": "g9s4", "key": "साइट भेटींची आपोआप तपासणी", "en": "Site visits auto-clear when GPS, photos and time match; you only see the ones needing a person.",
+          "narration": "साइट भेट तपासणी. GPS, फोटो, वेळ आणि साइटवरचा वेळ, सर्व जुळले की भेट आपोआप निकाली निघते. तुम्हाला फक्त ज्यांना माणूस हवा, त्याच दिसतात." }
+      ]
+    },
+    {
+      "id": "g10", "num": 10, "title": "AIEC मध्ये सामील व्हा", "title_en": "Join AIEC",
+      "scenes": [
+        { "id": "g10s1", "key": "तुमची भूमिका निवडा", "en": "Choose your role; the admin can change it later.",
+          "narration": "आता नवीन लोक कसे सामील होतात. आधी तुमची भूमिका निवडा. चूक झाली, तर प्रशासक नंतर बदलू शकतो." },
+        { "id": "g10s2", "key": "सर्वेक्षक नोंदणी", "en": "Surveyor sign-up: four short steps, saved as you go.",
+          "narration": "सर्वेक्षकासाठी चार छोटे टप्पे. तुमची माहिती, ओळखपत्र, पैसे कुठे पाठवायचे, आणि कुठे काम कराल. सर्व सोबतच जतन होते, त्यामुळे थांबून नंतरही येता येते." },
+        { "id": "g10s3", "key": "तंत्रज्ञ नोंदणी", "en": "Technician sign-up: details, skills and certificates; jobs follow what you can prove.",
+          "narration": "तंत्रज्ञासाठी चार टप्पे. माहिती, कौशल्ये आणि प्रमाणपत्रे, विमा, आणि सुरक्षा वचन. तुम्ही जे सिद्ध करू शकता, त्यावरच कामे मिळतात." },
+        { "id": "g10s4", "key": "विमा आणि सुरक्षा वचन", "en": "Insurance with expiry reminder a month before; the safety pledge.",
+          "narration": "विम्याचा कागद अपलोड करा, आणि मुदत टाका; संपण्याच्या महिनाभर आधी आठवण येते. शेवटी सुरक्षा वचन. वीज लॉक, हार्नेस आणि हेल्मेट, आणि प्रत्येक सुरक्षा-टप्प्याचे खरे फोटो." },
+        { "id": "g10s5", "key": "पुरवठादार नोंदणी", "en": "Supplier sign-up: company and GSTIN check, catalogue, bank details verified with ₹1, terms.",
+          "narration": "पुरवठादारासाठी कंपनी, कॅटलॉग, पैशांचे तपशील, आणि अटी. GSTIN ॲपमध्येच पडताळा. बँक खाते ₹1 च्या चाचणी रकमेने पडताळले जाते." },
+        { "id": "g10s6", "key": "परवानग्या, स्पष्टपणे", "en": "Permissions explained before the phone asks; everything still works if you say no.",
+          "narration": "फोन परवानगी विचारण्याआधी, AIEC सांगते ती कशासाठी आहे. उदाहरणार्थ सूचना. नाही म्हटले, तरी सर्व काही ॲपमध्ये दिसतच राहते." },
+        { "id": "g10s7", "key": "धन्यवाद", "en": "Thank you; the guide is updated as each new part is built. Message us.",
+          "narration": "हे होते आजचे AIEC ॲप. प्रत्येक नवीन भाग तयार झाला, की हा मार्गदर्शक अद्ययावत होईल. लिफ्ट हवी असेल, किंवा आमच्यासोबत काम करायचे असेल, तर आम्हाला मेसेज करा. प्रत्येक मजला, आमची जबाबदारी." }
+      ]
+    }
+  ]
+}

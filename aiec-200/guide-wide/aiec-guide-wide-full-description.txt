@@ -1,0 +1,24 @@
+AIEC ॲप — सविस्तर मराठी मार्गदर्शक (How to use the AIEC app, detailed, 16:9)
+
+लिफ्टचा प्रकल्प सर्वेक्षणापासून हस्तांतरणापर्यंत, एकाच ॲपमध्ये. सर्व स्क्रीन ॲपच्या डेमो मोडमधील आहेत — माहिती नमुना आहे, खरे पैसे हलत नाहीत.
+
+भाग / Chapters:
+0:00 भाग 0: AIEC ची ओळख · Meet AIEC
+1:25 भाग 1: साइन इन आणि डेमो · Sign in and the demo
+3:28 भाग 2: संगणकावरचा मेन्यू आणि सेटिंग · The desktop menu and settings
+4:50 भाग 3: सर्वेक्षक: होम आणि नवीन लीड · Surveyor: home and capturing a lead
+10:36 भाग 4: सर्वेक्षक: लीड, मार्ग, कमाई, कामगिरी · Surveyor: leads, route, earnings, performance
+13:24 भाग 5: प्रशासक: होम · Admin: home
+14:50 भाग 6: प्रशासक: नकाशा आणि माणसे · Admin: the map and the people
+20:40 भाग 7: प्रशासक: लीड · Admin: leads
+27:03 भाग 8: प्रशासक: कोटेशन · Admin: quotations
+31:14 भाग 9: प्रशासक: संवाद · Admin: communication
+36:55 भाग 10: प्रशासक: विश्लेषण आणि अहवाल · Admin: analytics and reports
+41:30 भाग 11: सूचना, आणीबाणी आणि साइट तपासणी · Alerts, emergencies and site checks
+44:00 भाग 12: AIEC मध्ये सामील व्हा · Join AIEC
+
+ॲप उघडा → डेमो पहा: https://aiec-200-screen-build.vercel.app
+
+प्रत्येक मजला, आमची जबाबदारी.
+
+Marathi AI voice: SYSPIN project, IISc Bangalore — "tts_vits_coquiai_MarathiFemale" (CC BY 4.0).
