@@ -14,14 +14,18 @@ wide = json.load(open(os.path.join(ROOT, 'script/guide-wide.json'), encoding='ut
 wtimes = json.load(open(os.path.join(wide_dir, 'aiec-guide-wide-chapters.json')))
 dur = lambda f: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 mmss = lambda t: f'{int(t // 60)}:{int(t % 60):02d}'
-start = {c['id']: c['start'] for c in times['chapters']}
-gmin = round(times['total'] / 60)
-wmin = round(wtimes['total'] / 60)
-wstart = {c['id']: c['start'] for c in wtimes['chapters']}
+SP = os.environ.get('SPEED', '1.5x')            # the page plays and offers these faster copies (tools/speed.py); '' = normal speed
+K = float(SP[:-1]) if SP else 1.0
+fast = lambda rel: os.path.join(SP, rel[:-4] + f'-{SP}.mp4') if SP else rel   # 'guide/x.mp4' -> '1.5x/guide/x-1.5x.mp4'
+start = {c['id']: c['start'] / K for c in times['chapters']}
+gmin = round(times['total'] / K / 60)
+wmin = round(wtimes['total'] / K / 60)
+wstart = {c['id']: c['start'] / K for c in wtimes['chapters']}
 
 ad_rows = []
 for a in ads['chapters']:
-    f = f"aiec-ad-{a['id']}-{a['code']}.mp4"; p = os.path.join(ads_dir, f)
+    f = f"aiec-ad-{a['id']}-{a['code']}.mp4"; p = os.path.join(ROOT, fast('ads/videos/' + f))
+    if not os.path.exists(p): p = os.path.join(ads_dir, f)
     L = dur(p) if os.path.exists(p) else 0
     now = a['post_now'].startswith('yes')
     ad_rows.append({**{k: a[k] for k in ('title_en', 'audience', 'cta', 'cta_sub', 'link')}, 'file': f, 'len': f'{L:.0f} s',
@@ -105,18 +109,32 @@ commands = '\n'.join([
 ])
 
 chdir = os.path.join(master_dir, 'chapters')
-full = os.path.join(master_dir, 'aiec-guide-full.mp4')
+full = os.path.join(ROOT, fast('guide/aiec-guide-full.mp4'))
 full_mb = round(os.path.getsize(full) / 1e6) if os.path.exists(full) else 0
 def chlen(num):
-    p = os.path.join(chdir, f'aiec-guide-ch{num:02d}.mp4')
+    p = os.path.join(ROOT, fast(f'guide/chapters/aiec-guide-ch{num:02d}.mp4'))
     return mmss(dur(p)) if os.path.exists(p) else ''
 wch = os.path.join(wide_dir, 'chapters')
 def wlen(num):
-    p = os.path.join(wch, f'aiec-guide-wide-ch{num:02d}.mp4')
+    p = os.path.join(ROOT, fast(f'guide-wide/chapters/aiec-guide-wide-ch{num:02d}.mp4'))
     return mmss(dur(p)) if os.path.exists(p) else ''
-wfull = os.path.join(wide_dir, 'aiec-guide-wide-full.mp4')
+wfull = os.path.join(ROOT, fast('guide-wide/aiec-guide-wide-full.mp4'))
 wide_mb = round(os.path.getsize(wfull) / 1e6) if os.path.exists(wfull) else 0
-data = {'system': system, 'week': week, 'fix': fix, 'decide': decide, 'specs': specs, 'ads': ad_rows,
+CAP = 32 * 2**20
+def item(rel, label, group):
+    f = os.path.join(ROOT, fast(rel)); o = os.path.join(ROOT, rel)
+    if not os.path.exists(f): return None
+    srt = fast(rel)[:-4] + '.srt'
+    return {'g': group, 'label': label, 'file': fast(rel), 'normal': rel, 'len': mmss(dur(f)), 'mb': round(os.path.getsize(f) / 1e6, 1),
+            'nmb': round(os.path.getsize(o) / 1e6, 1) if os.path.exists(o) else 0, 'srt': srt if os.path.exists(os.path.join(ROOT, srt)) else '',
+            'web': os.path.getsize(f) < CAP, 'nweb': os.path.exists(o) and os.path.getsize(o) < CAP and 'full' not in rel}
+downloads = [item('guide-wide/aiec-guide-wide-full.mp4', f'Detailed 16:9 guide, full ({wmin} min)', 'Detailed 16:9 guide')]
+downloads += [item(f"guide-wide/chapters/aiec-guide-wide-ch{c['num']:02d}.mp4", f"भाग {c['num']}: {c['title']}", 'Detailed 16:9 guide') for c in wide['chapters']]
+downloads += [item('guide/aiec-guide-full.mp4', f'Phone guide, full ({gmin} min)', 'Phone guide (vertical)')]
+downloads += [item(f"guide/chapters/aiec-guide-ch{c['num']:02d}.mp4", f"भाग {c['num']}: {c['title']}", 'Phone guide (vertical)') for c in guide['chapters']]
+downloads += [item('ads/videos/' + r['file'], r['title_en'], 'Ads (vertical)') for r in ad_rows]
+downloads = [d for d in downloads if d]
+data = {'downloads': downloads, 'speed': SP, 'system': system, 'week': week, 'fix': fix, 'decide': decide, 'specs': specs, 'ads': ad_rows,
         'guide': [{'num': c['num'], 'title': c['title'], 'title_en': c['title_en'], 'time': mmss(start.get(c['id'], 0)), 'video': f"aiec-guide-ch{c['num']:02d}", 'len': chlen(c['num']),
                    'scenes': [{k: s[k] for k in ('key', 'en', 'narration')} for s in c['scenes']]} for c in guide['chapters']],
         'wide': [{'num': c['num'], 'title': c['title'], 'title_en': c['title_en'], 'view': c['view'], 'time': mmss(wstart.get(c['id'], 0)),
@@ -128,7 +146,7 @@ html = (html.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('<
             .replace('__GUIDE_MIN__', str(gmin)).replace('__CHAPTERS__', str(len(guide['chapters'])))
             .replace('__DATE__', date).replace('__COMMANDS__', esc(commands))
             .replace('__FULL_MB__', str(full_mb)).replace('__WIDE_MIN__', str(wmin)).replace('__WIDE_CHAPTERS__', str(len(wide['chapters'])))
-            .replace('__WIDE_MB__', str(wide_mb)).replace('__WIDE_SCENES__', str(sum(len(c['scenes']) for c in wide['chapters']))).replace('__VBASE__', os.environ.get('VBASE', '')))
+            .replace('__WIDE_MB__', str(wide_mb)).replace('__WIDE_SCENES__', str(sum(len(c['scenes']) for c in wide['chapters']))).replace('__VBASE__', os.environ.get('VBASE', '')).replace('__SPEED__', SP or '1x'))
 out = os.environ.get('PLAN_OUT', os.path.join(ROOT, 'index.html'))
 open(out, 'w', encoding='utf-8').write(html)
 print(os.path.basename(out), 'written:', len(html) // 1024, 'KB')

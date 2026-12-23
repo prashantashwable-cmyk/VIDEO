@@ -9,6 +9,7 @@ The videos in `../aiec-video/` show the **older** github.io app (AIEC Elevator O
 | `ads/videos/` | Six vertical Marathi ads (1080×1920, under 60 s, −14 LUFS) + `.srt` |
 | `ads/POSTING.md` | What to post when, ready-to-paste Marathi messages, what to count, and the YouTube upload kit for the 16:9 guide (titles, tags, playlist, pinned comment) |
 | `guide-wide/` | The **detailed 16:9 guide** (1920×1080, about 45 min, 13 chapters, 164 scenes): `aiec-guide-wide-full.mp4` (+ `.srt`, YouTube description with chapter times) `chapters/` (one file per chapter, each under 16 MB) and `youtube/` (1280×720 thumbnails for the full video and each chapter, made by `tools/thumbs_wide.js`). Office chapters in the app's desktop layout, full screen; surveyor and joining chapters show the phone beside a large Marathi caption |
+| `1.5x/` | **1.5× copies of every video** (same folders, names end in `-1.5x`): picture and voice 1.5× faster, voice pitch unchanged, `.srt` retimed, YouTube descriptions with the new chapter times. Made by `tools/speed.py`. The plan page plays these and has a Download button for each |
 | `guide/` | The vertical phone guide: `aiec-guide-full.mp4` (+ `.srt`, YouTube description with chapter times) and `chapters/` (one file per chapter, for WhatsApp) |
 | `script/ads.json`, `script/guide.json`, `script/guide-wide.json` | Scene-by-scene Marathi narration, key phrase, English summary (`guide-wide.json` also names each chapter's view: `desk` or `phone`) |
 | `tools/record.js` | Drives the live app in demo mode in Marathi; records phone frames (1080×1920) or desktop frames (1920×1080, per segment `view`) with tap ripples, gold highlight rings and a focus log |
@@ -18,6 +19,7 @@ The videos in `../aiec-video/` show the **older** github.io app (AIEC Elevator O
 | `tools/frames2clips.py` | Recorded frames → one 30 fps clip per scene |
 | `tools/overlays_ads.js`, `tools/assemble_ads.py`, `tools/qr.py`, `tools/music.py` | Ad layout in the app's brand, QR end cards, original music ducked under the voice |
 | `tools/overlays_full.js`, `tools/assemble_full.py`, `tools/build_master.py` | Vertical guide: caption panel, chapter cards, master + chapter files (`build_master.py` takes `PREFIX` for the 16:9 guide) |
+| `tools/speed.py` | Faster copies of finished videos into `1.5x/` (`SPEED=1.25` for another speed); full guides are joined from their faster chapters |
 | `tools/overlays_wide.js`, `tools/assemble_wide.py` | 16:9 guide: cards, lower-third captions placed away from the highlight, phone bezel and caption column |
 | `assets/` | Fonts (Martel, Hind, Fraunces; SIL OFL) and a plain test document for upload slots |
 | `CREDITS.md` | Licences and the voice credit line for descriptions |
@@ -54,6 +56,8 @@ for g in $W/rec-wide/*/; do python3 tools/frames2clips.py $g $W/clips-wide; done
 node tools/overlays_wide.js script/guide-wide.json $W/layers-wide
 python3 tools/assemble_wide.py script/guide-wide.json $W/rec-wide $W/clips-wide $W/layers-wide $W/voice-wide $W/out-wide aiec-guide-wide
 PREFIX=aiec-guide-wide TITLE="AIEC ॲप — सविस्तर मराठी मार्गदर्शक (How to use the AIEC app, detailed, 16:9)" python3 tools/build_master.py $W/master-wide script/guide-wide.json $W/out-wide
+# 1.5x copies of every finished video (into 1.5x/), then the plan page plays and offers those (SPEED= for normal speed)
+python3 tools/speed.py . $(git ls-files 'ads/videos/*.mp4' 'guide/*.mp4' 'guide-wide/*.mp4')
 # plan page index.html (uses the finished videos' timings; WIDE defaults to $W/master-wide)
 python3 plan/build_plan.py $W/master $W/out-ads
 ```

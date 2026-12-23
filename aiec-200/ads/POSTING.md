@@ -51,6 +51,10 @@ Add this to every post that has room for a description (YouTube, Facebook, Insta
 
 For each ad, after 7 days: replies or DMs, people who say they opened the demo, and joining forms started (technician and supplier, once released). Boost the best one with a small paid test (Pune and PCMC first), and drop the weakest.
 
+## 1.5× copies
+
+Every video also exists at 1.5× speed in `../1.5x/` (same folder names, file names end in `-1.5x`), with retimed `.srt` files and, for the two full guides, a YouTube description with the new chapter times (`-1.5x-description.txt`). The 16:9 guide drops from 47 to 32 minutes. Post whichever speed suits the audience: 1.5× for staff who already know the app or watch to refresh; normal speed for first-time viewers and older viewers, since the Marathi voice is quick at 1.5×. On YouTube you can upload normal speed and let viewers choose 1.5× in the player; upload the 1.5× file only if you want it to be the default.
+
 ## YouTube: the detailed 16:9 guide
 
 Everything is in `guide-wide/`. Upload the full video once, then the 13 chapters as a playlist, so people can find one topic (for example quotations) without scrolling through 47 minutes.
