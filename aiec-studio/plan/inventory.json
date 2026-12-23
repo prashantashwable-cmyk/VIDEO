@@ -1,0 +1,2600 @@
+{
+ "customer": [
+  {
+   "episode": "customer",
+   "screens": [
+    {
+     "screen": "Customer Home 🏠",
+     "title": "Welcome back, Valued Customer",
+     "what": "\"At All India Elevators Company, every shaft alignment, electrical component, and safety inspection is personally backed by our commitment to zero compromise on safety.\"",
+     "actions": [],
+     "fields": []
+    },
+    {
+     "screen": "Installation Tracker ⏱️",
+     "title": "Installation Progress Tracker",
+     "what": "Real-time stage milestones, photo evidence & inspection signoffs",
+     "actions": [
+      "+ Technical Specs"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Document Vault 📁",
+     "title": "Customer Document Vault",
+     "what": "Immutable, tamper-evident repository of all contract & safety signoffs",
+     "actions": [
+      "Download All Bundle (.zip)",
+      "All Documents",
+      "Contracts",
+      "Quotations",
+      "Invoices & Receipts",
+      "PWD License & Safety"
+     ],
+     "fields": [
+      "Search by doc title, agreement, or site name..."
+     ]
+    },
+    {
+     "screen": "Payments & Installments 💳",
+     "title": "Payments & Stage Installments",
+     "what": "Milestone schedule, paid receipts & instant online checkout",
+     "actions": [
+      "Calculate Loan EMI"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Support Desk & SOS 🧰",
+     "title": "Service & Support Desk",
+     "what": "Raise service concerns, request AMC visits or report issues",
+     "actions": [
+      "+ Raise Ticket",
+      "My Tickets (0)",
+      "+ Add Site Photo",
+      "Submit Ticket to Service Dispatch"
+     ],
+     "fields": [
+      "select-one []",
+      "e.g. Unusual noise during floor descent or routine AMC check booking",
+      "Describe what happened, floor number, error code on elevator display p"
+     ]
+    },
+    {
+     "screen": "Live Support Chat 💬",
+     "title": "[owner name] (MD & Support Desk)",
+     "what": "All conversation history is logged and shared with [owner name] (MD)",
+     "actions": [
+      "Site Context",
+      "Check AMC Renewal Date",
+      "Request Site Engineer Visit",
+      "Download Payment Receipt",
+      "Request Call with [owner name]",
+      "View Project Status Tracker"
+     ],
+     "fields": [
+      "Type your question or request human agent assistance..."
+     ]
+    },
+    {
+     "screen": "AMC & Maintenance Booking 📅",
+     "title": "AMC & Maintenance Booking",
+     "what": "Schedule preventive AMC checkups & track assigned technician",
+     "actions": [
+      "Agenda List",
+      "Calendar Schedule",
+      "Full AMC Coverage Active",
+      "Confirm Service Booking"
+     ],
+     "fields": [
+      "select-one []",
+      "select-one [Quarterly Routine Maintenance (Included in AMC)/Guide Rail",
+      "select-one [09:00 AM - 12:00 PM/10:00 AM - 01:00 PM/02:00 PM - 05:00 P",
+      "e.g. Contact society watchman upon arrival..."
+     ]
+    },
+    {
+     "screen": "Ratings & Review ⭐",
+     "title": "Customer Feedback & Ratings",
+     "what": "Your direct rating shapes our technician leaderboards & quality benchmarks",
+     "actions": [
+      "Submit Rating & Review"
+     ],
+     "fields": [
+      "select-one []",
+      "select-one [Post-AMC Maintenance Visit/Final Elevator Handover Ceremon",
+      "e.g. Vikram Shinde",
+      "Share specific details regarding your experience..."
+     ]
+    },
+    {
+     "screen": "Referral & Rewards 🎁",
+     "title": "Customer Referral Rewards",
+     "what": "Share AIEC trust with friends & earn up to ₹25,000 per elevator contract",
+     "actions": [
+      "Refer a Friend",
+      "Copy Code",
+      "Share via WhatsApp",
+      "+ Add Lead"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Notification Center 🔔",
+     "title": "Customer Notification Center",
+     "what": "Unified log of site updates, payment receipts, & AMC alerts",
+     "actions": [
+      "Alerts Log",
+      "Channels",
+      "All Alerts",
+      "Unread (0)",
+      "Milestones",
+      "Payments"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Track My Delivery 🚚",
+     "title": "PO-2026-0870 • Pratibha Enclave Phase 2 (Viman Nagar)",
+     "what": "[09:00 AM] \"AIEC Delivery Update: Vehicle MH 12 QX 4821 carrying your elevator drive unit has dispatched from Chakan Hub! ETA: 11:30 AM.\"",
+     "actions": [
+      "Leg 1 (GPS Live)",
+      "Leg 2 (Milestone)"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Material Receipt Sign-off ✍️",
+     "title": "Material Received Confirmation (MDR)",
+     "what": "Immutable sign-off document linking physical delivery verification directly to customer milestone payments.",
+     "actions": [
+      "Customer Present",
+      "Tech-Only (Absent)",
+      "View Full PDF Receipt",
+      "Proceed to Digital Checkout (₹3,45,000)"
+     ],
+     "fields": [
+      "Technician Full Name",
+      "Customer Contact Name",
+      "Phone Number"
+     ]
+    },
+    {
+     "screen": "Digital Checkout 💳",
+     "title": "AIEC Digital Checkout",
+     "what": "Secure 256-bit SSL encrypted stage payment portal for AIEC Elevator projects.",
+     "actions": [
+      "Pay Securely Now (₹2,50,000)",
+      "Apply for Loan / EMI"
+     ],
+     "fields": [
+      "select-one [deal_1 • Advance (30%) — ₹3,75,000 (PAID)/deal_1 • Materia",
+      "e.g. mobile@upi or name@okaxis"
+     ]
+    },
+    {
+     "screen": "Tax Invoices 📄",
+     "title": "Tax Invoices 📄",
+     "what": "",
+     "actions": [],
+     "fields": []
+    }
+   ]
+  }
+ ],
+ "surveyor": [
+  {
+   "episode": "surveyor",
+   "screens": [
+    {
+     "screen": "Overview",
+     "title": "Namaskar, Amit Sharma",
+     "what": "Status of scheduled visits along today's optimized site inspection path.",
+     "actions": [
+      "SIMULATE SIGNAL DROP (GO OFFLINE)",
+      "CAPTURE NEW LEAD 🚀",
+      "SNAPSHOT 📊",
+      "MY ROUTE 🗺️",
+      "LEADS HISTORY 🏆",
+      "MY COMMISSION 💵"
+     ],
+     "fields": [
+      "e.g., Best lift machinery suppliers in Pune Chakan or Maharashtra elev"
+     ]
+    },
+    {
+     "screen": "Follow-Ups 📅",
+     "title": "Follow-Up Task Scheduler",
+     "what": "1 Follow-up tasks are overdue! Act immediately to prevent lead attrition.",
+     "actions": [
+      "Schedule Follow-Up",
+      "Agenda View",
+      "Week View",
+      "Month View",
+      "Quick Complete",
+      "Reschedule"
+     ],
+     "fields": [
+      "Search tasks by subject, surveyor name or customer...",
+      "select-one [All Assigned Staff/[owner name] (admin)/Amit ",
+      "select-one [All Task Rules/System Automated Triggers/Manual Sales Acti"
+     ]
+    },
+    {
+     "screen": "History",
+     "title": "Historical Commission Audits",
+     "what": "Commission ledger updated on each deal stage completion automatically.",
+     "actions": [],
+     "fields": []
+    },
+    {
+     "screen": "Control Unit",
+     "title": "Partner Preferences",
+     "what": "Set up your localized mobility workbench options.",
+     "actions": [
+      "🇬🇧 English",
+      "🇮🇳 हिंदी",
+      "🇮🇳 मराठी",
+      "🎨 Alabaster",
+      "⚪ Snow White",
+      "🌑 Dark"
+     ],
+     "fields": []
+    }
+   ]
+  }
+ ],
+ "technician": [
+  {
+   "episode": "technician",
+   "screens": [
+    {
+     "screen": "My Assigned Jobs 🧰",
+     "title": "Welcome back, Rajesh Patel",
+     "what": "",
+     "actions": [
+      "Sync Schedule",
+      "Emergency SOS",
+      "Start / Continue Job SOP",
+      "View Site Specs"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Site Specs & Materials 🔍",
+     "title": "Shri Vikramaditya Housing Society",
+     "what": "Rose Gold Mirror Stainless Steel with LED Ambient Lighting",
+     "actions": [
+      "Elevator Specs (Locked)",
+      "Site Materials (5/5)",
+      "Assigned Team (2)",
+      "Survey & Sales Notes",
+      "Verify Fresh Spec",
+      "Launch Installation SOP Checklist"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Installation SOP Checklist 🔨",
+     "title": "Shri Vikramaditya Housing Society — Installation Checklist",
+     "what": "5 Safety-Critical Steps require photo/video proof before final sign-off.",
+     "actions": [
+      "Site Check-In / Out",
+      "All Phases (9)",
+      "Site & Shaft Prep",
+      "Guide Rails & Brackets",
+      "Car Frame & Cabin",
+      "Wiring & Control Panel"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Media Evidence Gallery 📸",
+     "title": "Photo & Video Evidence Capture",
+     "what": "Auto-tagged with GPS coordinates and timestamps for AIEC Quality Check Audit",
+     "actions": [
+      "Capture Photo Evidence",
+      "Record Short Video Clip"
+     ],
+     "fields": [
+      "select-one [Step 1: Site & Shaft Plumb Line Verification/Step 2: Mecha"
+     ]
+    },
+    {
+     "screen": "Site Check-In / Out 📍",
+     "title": "Technician Site Check-In / Check-Out",
+     "what": "Verify GPS position at Plot 42, Sector 18, Kharghar, Navi Mumbai, Maharashtra 410210 to initiate on-site time tracking for this installation.",
+     "actions": [
+      "CONFIRM & CHECK-IN ON SITE NOW"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Safety Compliance Checklist 🛡️",
+     "title": "Safety Compliance Checklist",
+     "what": "Verify centrifugal flyweight tripping speed and ensure safety gear jaws grip guide rails instantaneously on overspeed signal.",
+     "actions": [
+      "Lift License Summary",
+      "Pass",
+      "Fail"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Issue & Blocker Reports 🚨",
+     "title": "Issue & Blocker Reporting",
+     "what": "Report parts defects, site unpreparedness, or safety hazards directly to Admin Desk",
+     "actions": [
+      "Minor Issue Logged for record; work continues",
+      "Blocking Problem Work paused; notifies Admin",
+      "+ Add Photo",
+      "SUBMIT ISSUE REPORT TO ADMIN DESK"
+     ],
+     "fields": [
+      "E.g., Missing door sensor cable or scaffolding unanchored...",
+      "select-one [Missing or Defective Parts/Site Civil / Electrical Unprepa",
+      "Describe what was found, location in shaft/site, and immediate correct"
+     ]
+    },
+    {
+     "screen": "Material Usage Logging 📋",
+     "title": "Material Usage Logging & Reconciliation",
+     "what": "Site: Shri Vikramaditya Housing Society • Serial Number Traceability for Warranty",
+     "actions": [
+      "Log Additional Material",
+      "Edit Usage / Serial",
+      "Sign-Off Installed Material BOM"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Shipment GPS Tracking 🚚",
+     "title": "PO-2026-0870 • Pratibha Enclave Phase 2 (Viman Nagar)",
+     "what": "[09:00 AM] \"AIEC Delivery Update: Vehicle MH 12 QX 4821 carrying your elevator drive unit has dispatched from Chakan Hub! ETA: 11:30 AM.\"",
+     "actions": [
+      "Leg 1 (GPS Live)",
+      "Leg 2 (Milestone)",
+      "Set In Transit",
+      "Set Nearby (2km)",
+      "Set Arrived"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Site Unboxing Checklist 📋",
+     "title": "Site Delivery Inspection Checklist",
+     "what": "Field verification for unboxing condition, physical piece count, and proof-of-delivery photos.",
+     "actions": [
+      "Full Shipment",
+      "Partial Delivery",
+      "-",
+      "+",
+      "Good",
+      "Minor Scratches"
+     ],
+     "fields": [
+      "select-one [PO-2026-0870 — Pratibha Enclave Phase...]",
+      "Inspector notes (e.g., box seal intact, minor packing damage)...",
+      "Inspector notes (e.g., box seal intact, minor packing damage)...",
+      "Inspector notes (e.g., box seal intact, minor packing damage)..."
+     ]
+    },
+    {
+     "screen": "Material Receipt Sign-off ✍️",
+     "title": "Material Received Confirmation (MDR)",
+     "what": "Immutable sign-off document linking physical delivery verification directly to customer milestone payments.",
+     "actions": [
+      "Customer Present",
+      "Tech-Only (Absent)",
+      "View Full PDF Receipt",
+      "Proceed to Digital Checkout (₹3,45,000)"
+     ],
+     "fields": [
+      "Technician Full Name",
+      "Customer Contact Name",
+      "Phone Number"
+     ]
+    },
+    {
+     "screen": "Report Damaged/Missing Parts 🚨",
+     "title": "Damaged / Missing Parts Report",
+     "what": "Field technician unboxing discrepancy logging with instant supplier thread routing & payment holds.",
+     "actions": [
+      "File Discrepancy Report",
+      "Hold Payment Milestone",
+      "Approve Replacement Claim"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Control Unit",
+     "title": "Partner Preferences",
+     "what": "Set up your localized mobility workbench options.",
+     "actions": [
+      "🇬🇧 English",
+      "🇮🇳 हिंदी",
+      "🇮🇳 मराठी",
+      "🎨 Alabaster",
+      "⚪ Snow White",
+      "🌑 Dark"
+     ],
+     "fields": []
+    }
+   ]
+  }
+ ],
+ "supplier": [
+  {
+   "episode": "supplier",
+   "screens": [
+    {
+     "screen": "Overview",
+     "title": "Hello, Sun Elevators Manufacturing Pvt Ltd",
+     "what": "No outstanding purchase orders pending dispatch.",
+     "actions": [
+      "Stainless Steel Cabin",
+      "Shaft Inspection",
+      "Luxury Hotel Lobby Lift",
+      "Generate"
+     ],
+     "fields": [
+      "Describe your design in detail, e.g., A panoramic glass lift with gold",
+      "select-one [1:1 Square/16:9 Horizontal/4:3 Card/3:4 Portrait/9:16 Mobi"
+     ]
+    },
+    {
+     "screen": "Supplier Directory 🏢",
+     "title": "Supplier Directory & Onboarding",
+     "what": "Asset-light aggregator core: manage qualified component manufacturers, verified drive-type specialties, and real-time performance scores.",
+     "actions": [
+      "Merge Duplicates",
+      "Onboard New Supplier",
+      "Add Category",
+      "Deactivate / Suspend",
+      "Reactivate & Restore KYC"
+     ],
+     "fields": [
+      "Search supplier name, contact person, phone number, GSTIN...",
+      "select-one [All Drive Types & Specialties/Traction Drives/MRL Gearless",
+      "select-one [All Regions/Chakan Industrial Area / Pune/Bhiwandi Logisti",
+      "select-one [All KYC Statuses/Verified (PO Eligible)/Pending Audit/Susp"
+     ]
+    },
+    {
+     "screen": "Catalog & Pricing 🏷️",
+     "title": "Supplier Catalog & Parts Pricing Engine",
+     "what": "Real-time parts specifications, lead times, and price controls directly feeding PO auto-matching and Quotation rules.",
+     "actions": [
+      "Bulk CSV Import",
+      "Add Catalog Item"
+     ],
+     "fields": [
+      "select-one [Sun Elevators Manufacturing Pvt Ltd (Verified)/Apex Cabin ",
+      "Search by part name, model number, or technical spec...",
+      "select-one [All Categories/Traction Drives/VVVF Controllers/Cabins/Ste"
+     ]
+    },
+    {
+     "screen": "Purchase Orders 📦",
+     "title": "Purchase Order Generator & Desk",
+     "what": "Auto-draft parts orders from closed deals, verify catalog prices against quote baselines, and transmit attachments to suppliers.",
+     "actions": [
+      "Auto-Draft PO from Closed Deal",
+      "Edit Quantities & Prices",
+      "Split into Multiple POs",
+      "Transmit PO to Supplier"
+     ],
+     "fields": [
+      "Search PO #, deal ID, customer name, supplier...",
+      "select-one [All PO Statuses/Draft/Sent to Supplier/Acknowledged/In Pro",
+      "select-one [All Suppliers/Sun Elevators Manufacturing Pvt Ltd/Apex Cab"
+     ]
+    },
+    {
+     "screen": "PO Tracking 🚚",
+     "title": "Supplier Order Status Tracking Board",
+     "what": "Real-time status tracking from factory production through site delivery with automated delay risk alerts.",
+     "actions": [
+      "PO Generator",
+      "Sent to Vendor0",
+      "Acknowledged1",
+      "In Production0",
+      "Ready to Ship0",
+      "In Transit0"
+     ],
+     "fields": [
+      "Search by PO #, Customer, Supplier, or Site Location...",
+      "select-one [All Suppliers (2 POs)/Sun Elevators Manufacturing Pvt Ltd]"
+     ]
+    },
+    {
+     "screen": "Production Status 🏭",
+     "title": "Manufacturer Production Status",
+     "what": "Deep stage-by-stage component fabrication tracking with milestone evidence uploads and automated stall escalation.",
+     "actions": [
+      "Order Fulfillment Board",
+      "View Full Purchase Order",
+      "Update Stage & Evidence"
+     ],
+     "fields": [
+      "Search by PO #, Component Name, Batch #, or Manufacturer...",
+      "select-one [All Production Stages/1. Raw Material Sourced/2. Custom Fa"
+     ]
+    },
+    {
+     "screen": "Quality Scorecard 🏆",
+     "title": "Supplier Rating & Quality Scorecard",
+     "what": "Transparent performance metrics, objective defect attribution, and reviewable rating dispute resolution.",
+     "actions": [
+      "View SLA Contract",
+      "Dispute This Rating"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "SLA Agreement 📄",
+     "title": "Supplier Contract & SLA Management",
+     "what": "Binding commercial terms, delivery lead times, payment schedules, and OEM warranty pass-through protection.",
+     "actions": [],
+     "fields": []
+    },
+    {
+     "screen": "Supplier Threads 💬",
+     "title": "Supplier Communication Threads",
+     "what": "Centralized dispatch chat, external call/email logging, SLA delay monitoring, and automatic scorecard exception tagging.",
+     "actions": [
+      "Start Supplier Thread",
+      "Log Call / Email",
+      "Scorecard Exception",
+      "Mark Resolved"
+     ],
+     "fields": [
+      "Search threads by supplier name, topic, or PO ID...",
+      "select-one [All Statuses/Active Threads/⚠️ Unresponsive (>24h)/Resolve",
+      "select-one [All Suppliers/Sun Elevators Manufacturing Pvt Ltd/Apex Cab",
+      "Type dispatch update, drawing confirmation, or question..."
+     ]
+    },
+    {
+     "screen": "Payment Terms 💳",
+     "title": "Supplier Payment Terms Configuration",
+     "what": "Configure binding commercial terms, milestone advance/dispatch splits, installation retention holds, credit limit ceilings, and tier graduation thresholds.",
+     "actions": [
+      "Add Custom Negotiated Override",
+      "System Tier Defaults (3)",
+      "Custom Supplier Overrides (2)"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Upload Tax Invoices 📑",
+     "title": "Supplier Invoice Matching Screen",
+     "what": "Compare Purchase Orders, Supplier Tax Invoices, and Material Delivery Sign-offs side-by-side.",
+     "actions": [
+      "Payment Queue ➔",
+      "Upload Tax Invoice",
+      "All Invoices",
+      "Matched (2)",
+      "Mismatches (1)",
+      "Missing (1)"
+     ],
+     "fields": [
+      "Search Invoice #, PO #, or Supplier..."
+     ]
+    },
+    {
+     "screen": "My Payment Ledger 📜",
+     "title": "Supplier Payment History Screen",
+     "what": "Historical ledger of all verified bank transfers, linked POs, tax invoices, and bank UTR references.",
+     "actions": [
+      "Export Ledger (CSV)",
+      "Download Bank Transfer Voucher (PDF)",
+      "View 3-Way Invoice Audit"
+     ],
+     "fields": [
+      "Search UTR #, Invoice #, PO #, or Supplier...",
+      "select-one [All Payment Types/50% Advance/40% Delivery Milestone/10% R"
+     ]
+    },
+    {
+     "screen": "Payment Dispute Desk ⚖️",
+     "title": "Supplier Dispute Resolution Desk",
+     "what": "Fair, auditable vendor discrepancy settlement & relationship risk management",
+     "actions": [
+      "Approval Queue",
+      "Payment Ledger",
+      "All",
+      "Open",
+      "High Risk",
+      "Adjust in Supplier Favor (Full)"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Delivery Scheduling 📅",
+     "title": "Delivery Scheduling & Site Readiness",
+     "what": "Coordinate PO shipments, enforce site-readiness checklist gates, and automatically dispatch installation technician schedules.",
+     "actions": [
+      "Agenda View",
+      "Week Calendar",
+      "Month View",
+      "All Deliveries",
+      "⚠️ Site Unready Gate",
+      "🔒 Date Locked"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Shipment GPS Tracking 🚚",
+     "title": "PO-2026-0870 • Pratibha Enclave Phase 2 (Viman Nagar)",
+     "what": "[09:00 AM] \"AIEC Delivery Update: Vehicle MH 12 QX 4821 carrying your elevator drive unit has dispatched from Chakan Hub! ETA: 11:30 AM.\"",
+     "actions": [
+      "Leg 1 (GPS Live)",
+      "Leg 2 (Milestone)",
+      "Set In Transit",
+      "Set Nearby (2km)",
+      "Set Arrived"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Control Unit",
+     "title": "Partner Preferences",
+     "what": "Set up your localized mobility workbench options.",
+     "actions": [
+      "🇬🇧 English",
+      "🇮🇳 हिंदी",
+      "🇮🇳 मराठी",
+      "🎨 Alabaster",
+      "⚪ Snow White",
+      "🌑 Dark"
+     ],
+     "fields": []
+    }
+   ]
+  }
+ ],
+ "admin": [
+  {
+   "episode": "A1 · Dashboard & project tracking",
+   "screens": [
+    {
+     "screen": "Overview",
+     "title": "Executive KPI Cockpit",
+     "what": "Physical lead capture converting into fully capitalized, quality-checked operational revenue.",
+     "actions": [
+      "Leads",
+      "Today",
+      "This Week",
+      "This Month",
+      "This Quarter",
+      "Custom Range"
+     ],
+     "fields": [
+      "e.g., Best lift machinery suppliers in Pune Chakan or Maharashtra elev"
+     ]
+    },
+    {
+     "screen": "Customer Portal 🏠",
+     "title": "Welcome back, Shri Rajeshwar Patil",
+     "what": "✓ On schedule for Pre-Commissioning Quality & Safety Inspection on Aug 24.",
+     "actions": [
+      "Track Full Timeline & Photos",
+      "Pay Now Online",
+      "Payment History"
+     ],
+     "fields": [
+      "select-one [Royal Heights Tower A (Installation)/Skyline Commercial Hu"
+     ]
+    },
+    {
+     "screen": "Project Status Tracker ⏱️",
+     "title": "Installation Progress Tracker",
+     "what": "Real-time stage milestones, photo evidence & inspection signoffs",
+     "actions": [
+      "+ Technical Specs"
+     ],
+     "fields": []
+    }
+   ]
+  },
+  {
+   "episode": "A2 · Leads (CRM)",
+   "screens": [
+    {
+     "screen": "Lead Inbox 📥",
+     "title": "Lead Inbox & Master List",
+     "what": "",
+     "actions": [
+      "📋 Kanban Board",
+      "👤 Assignment Hub",
+      "⛓️ Merge Studio",
+      "📈 Lead Scoring",
+      "◀",
+      "▶"
+     ],
+     "fields": [
+      "Search contact name or builder company...",
+      "select-one [Stale Leads First ⚠️/Newest Captured/Oldest Captured]",
+      "select-one [All Stages/Lead Logged/Surveyor Assigned/Contact Establish",
+      "select-one [All Owners/UNASSIGNED/[owner name]/Amit Sharm"
+     ]
+    },
+    {
+     "screen": "Lead Kanban 📋",
+     "title": "CRM Pipeline & Stage Board",
+     "what": "",
+     "actions": [
+      "Simulate Sync Conflict",
+      "Show Stale (>5 days) Only",
+      "VIEW 360°",
+      "Next Stage",
+      "Previous Stage"
+     ],
+     "fields": [
+      "Filter pipeline leads...",
+      "select-one [👤 All Owners/[owner name]/Amit Sharma/Sanjay "
+     ]
+    },
+    {
+     "screen": "Lead Assignment",
+     "title": "Lead Assignment Hub",
+     "what": "All captures in this territory slice are fully balanced.",
+     "actions": [
+      "Unassigned Queue Only",
+      "Show All Leads",
+      "Bulk Allocation Mode"
+     ],
+     "fields": [
+      "Search unassigned or assigned leads...",
+      "select-one [🌍 All Territories/All/Mumbai HQ/Pune North/Pune West]"
+     ]
+    },
+    {
+     "screen": "Merge Studio ⛓️",
+     "title": "Duplicate Resolution Console",
+     "what": "Collision warnings flagged by geo-radius logic. Resolving protects database integrity and prevents commission disputes.",
+     "actions": [],
+     "fields": []
+    },
+    {
+     "screen": "Lead Scoring 📈",
+     "title": "Lead Prioritization & Scoring Studio",
+     "what": "Configure mathematical weights used to automatically calculate lead priority scores. Changes apply prospectively to safeguard pipeline continuity.",
+     "actions": [
+      "APPLY AND RECALCULATE PROSPECTIVELY"
+     ],
+     "fields": [
+      "range",
+      "range",
+      "range",
+      "range"
+     ]
+    },
+    {
+     "screen": "Follow-Ups 📅",
+     "title": "Follow-Up Task Scheduler",
+     "what": "1 Follow-up tasks are overdue! Act immediately to prevent lead attrition.",
+     "actions": [
+      "Schedule Follow-Up",
+      "Agenda View",
+      "Week View",
+      "Month View",
+      "Quick Complete",
+      "Reschedule"
+     ],
+     "fields": [
+      "Search tasks by subject, surveyor name or customer...",
+      "select-one [All Assigned Staff/[owner name] (admin)/Amit ",
+      "select-one [All Task Rules/System Automated Triggers/Manual Sales Acti"
+     ]
+    },
+    {
+     "screen": "Source & Campaigns 📊",
+     "title": "Lead Source & Campaign Attribution Screen",
+     "what": "Verify lead volumes, verified conversion rates, and exact acquisition costs across core business channels.",
+     "actions": [
+      "Add New Campaign",
+      "All Sources",
+      "Surveyor",
+      "Referral",
+      "Inbound",
+      "Repeat"
+     ],
+     "fields": [
+      "Search client, location, or source notes..."
+     ]
+    },
+    {
+     "screen": "Disqualify Lead 🚨",
+     "title": "Opportunity Disqualification & Closed-Lost Ledger",
+     "what": "Systematically log lost leads with fixed taxonomies, analyze site delays, and automate revisit schedules.",
+     "actions": [
+      "DISQUALIFY ACTIVE LEAD",
+      "CLOSED-LOST HISTORY & REOPENINGS (0)",
+      "SELECT ALL STALE LEADS"
+     ],
+     "fields": [
+      "select-one [Select active lead opportunity to analyze.../K. Kulkarni —"
+     ]
+    },
+    {
+     "screen": "Bulk Import/Export 📊",
+     "title": "Bulk Lead Migration & Export Central",
+     "what": "Onboard legacy spreadsheets, configure custom schema column-mappings, and download clean filtered offline ledgers.",
+     "actions": [
+      "BULK SPREADSHEET IMPORT",
+      "FILTERED CRM LEDGER EXPORT",
+      "IMPORT BATCH LOGS & ROLLBACK (0)",
+      "BROWSE FILES"
+     ],
+     "fields": []
+    }
+   ]
+  },
+  {
+   "episode": "A3 · Customer communication",
+   "screens": [
+    {
+     "screen": "Comm Templates 💬",
+     "title": "Omni-Channel Communication Templates",
+     "what": "Centralized governance engine for AIEC Automated Sequences. Edit localized scripts, manage token resolution fallbacks, and audit active templates.",
+     "actions": [
+      "ADD GOVERNED TEMPLATE",
+      "👤 {{client_name}} (Client Name)",
+      "🏢 {{building_name}} (Site Address / Building)",
+      "💰 {{quote_amount}} (Quotation Amount)",
+      "🛗 {{elevator_floors}} (Total Floors)",
+      "🧑‍✈️ {{surveyor_name}} (Surveyor Name)"
+     ],
+     "fields": [
+      "Search templates by stage, code, or content...",
+      "select-one [📱 All Channels/💬 WhatsApp Only/✉️ SMS Texts/📞 IVR Scripts]",
+      "select-one [📍 All CRM Stages/Captured (New Leads)/Contacted (Scheduled",
+      "Enter template body. Inject tokens from the palette above to dynamical"
+     ]
+    },
+    {
+     "screen": "Comm Sequences ⚙️",
+     "title": "Automated Campaign Sequence Builder",
+     "what": "Orchestrate multi-channel drip communication flows. Design stage triggers, wait periods, branch paths, and protect client relationship guardrails.",
+     "actions": [
+      "DRAFT NEW",
+      "Back",
+      "Next Step"
+     ],
+     "fields": [
+      "select-one [Captured (New Leads)/Contacted (Site Survey scheduled)/Neg",
+      "select-one [🔴 High Priority (Displaces other sequences)/🟡 Medium Prior",
+      "number",
+      "Enter descriptive sequence name..."
+     ]
+    },
+    {
+     "screen": "WhatsApp Console 💬",
+     "title": "WhatsApp Business Chat Console",
+     "what": "Unified client communication timeline. Seamlessly transition between Automated Sequences and Human agent interventions.",
+     "actions": [
+      "✕",
+      "Inbound 📲",
+      "Automated Sequence Active",
+      "RELEASE CLAIM",
+      "View File",
+      "⚡ [AIEC_WELCOME]"
+     ],
+     "fields": [
+      "Search conversations by name, site, or keyword...",
+      "select-one [💬 All Chats/👤 Unassigned/🤖 Bot Paused (Human Active)]",
+      "Type customer reply (e.g., 'STOP' or 'send quote')...",
+      "Type a live WhatsApp reply... (Sends as human & pauses active sequence"
+     ]
+    },
+    {
+     "screen": "Auto-Dialer & Logs 📞",
+     "title": "CRM Auto-Dialer & Call Logs",
+     "what": "Accelerate outbound elevator lead engagement. Experience zero-friction dialer queues, instant disposition sync, and compliant session logging.",
+     "actions": [
+      "Switch Mode",
+      "Manual Bypass Log ⚡",
+      "LAUNCH CALL",
+      "Connected - Interested 🟢",
+      "Connected - Not Interested 🟡",
+      "No Answer 🔴"
+     ],
+     "fields": [
+      "Search calls by prospect, site, or phone...",
+      "select-one [📞 All Lead Calls/⏳ Scheduled Queue/✓ Completed Logs]",
+      "Enter conversation details, lift specification changes, site preparati"
+     ]
+    },
+    {
+     "screen": "SMS Broadcast ✉️",
+     "title": "SMS Broadcast & Delivery Engine",
+     "what": "Launch bulk compliance-checked notifications, greetings, or campaign alerts. Estimate costs transparently and view live TRAI carrier delivery reports.",
+     "actions": [
+      "✍️ COMPOSE BROADCAST",
+      "📊 BROADCAST LOGS & ANALYTICS",
+      "AUTHORIZE AND QUEUE BROADCAST"
+     ],
+     "fields": [
+      "select-one [All (No Filter)/Captured (New Leads)/Contacted (Site Surve",
+      "select-one [All (No Filter)/Pune West (Kothrud/Baner)/Pune East (Hadap",
+      "select-one [All (No Filter)/Google Search Ad/Inbound WhatsApp/Owner Di",
+      "e.g. Pune West Site SOP Pre-Survey Reminder..."
+     ]
+    },
+    {
+     "screen": "AI Bot Config 🤖",
+     "title": "Conversation AI Bot Configuration",
+     "what": "Govern tone, discount boundaries, and human escalation triggers for the AI Negotiation Engine.",
+     "actions": [
+      "Reset Config",
+      "Verify & Deploy Rules",
+      "Request 18% Discount",
+      "Safety Certification Concern",
+      "Angry Customer Complaint",
+      "Standard Elevator Price Query"
+     ],
+     "fields": [
+      "range",
+      "range",
+      "Type a hypothetical customer message..."
+     ]
+    },
+    {
+     "screen": "Reply Inbox 📥",
+     "title": "Unified Customer Reply Inbox",
+     "what": "Real-time multi-channel reply engine for SMS, WhatsApp, and call-back requests.",
+     "actions": [
+      "Needs Action (Human)",
+      "Bot Handled (Auto)",
+      "Resolved",
+      "All Channels",
+      "WhatsApp 💬",
+      "SMS ✉️"
+     ],
+     "fields": [
+      "Search replies, names or phone numbers...",
+      "select-one [Unassigned/[owner name] (Owner) (admin)/Rajes",
+      "Type custom compliance response..."
+     ]
+    },
+    {
+     "screen": "Compliance & DND 🛡️",
+     "title": "Communication Compliance & Opt-Out Manager",
+     "what": "Enforce TRAI and DND customer safety policies. Safeguard clients from unsolicited notifications across SMS, WhatsApp, and auto-dialer queues.",
+     "actions": [
+      "Export Compliance Audit Log",
+      "Record Manual Opt-Out",
+      "Grant Consent"
+     ],
+     "fields": [
+      "Search by customer name or phone..."
+     ]
+    },
+    {
+     "screen": "Stage Trigger Rules ⚙️",
+     "title": "Follow-Up Stage Trigger Rules",
+     "what": "Direct the automated communication engine. Establish rules mapping CRM pipeline stage transitions to real-time customer touchpoints.",
+     "actions": [
+      "Create Trigger Rule",
+      "Deactivate Rule #3",
+      "Execute Trigger Test"
+     ],
+     "fields": [
+      "select-one [Lead Capture (New Sign-Up)/Quotation Dispatched (Review Ph",
+      "select-one [0 Hours (Instant Dispatch)/24 Hours Elapsed/3 Days Unrespo"
+     ]
+    },
+    {
+     "screen": "Comm Analytics 📊",
+     "title": "Communication Analytics Dashboard",
+     "what": "Enterprise performance cockpit. Audit open rates, customer conversion influence, transactional vs. promotional costs, and SLA response rates.",
+     "actions": [
+      "Pull to Refresh",
+      "7 Days",
+      "30 Days"
+     ],
+     "fields": []
+    }
+   ]
+  },
+  {
+   "episode": "A4 · Quotations & pricing",
+   "screens": [
+    {
+     "screen": "Quotation Specs ⚙️",
+     "title": "Quotation Specification Builder",
+     "what": "Convert validated elevator shaft parameters into dynamic production estimates. Integrated with actual steel, gearless drive, and local GST tariffs.",
+     "actions": [
+      "Save Spec Draft",
+      "Back",
+      "Next"
+     ],
+     "fields": [
+      "Search surveyed leads..."
+     ]
+    },
+    {
+     "screen": "Cost & Profit 💰",
+     "title": "Cost Breakdown & Margin Calculator",
+     "what": "Audit structural component rates, civil installation work deltas, margins, and generate client-ready quote proposals instantly.",
+     "actions": [
+      "Reset Matrices",
+      "Commit Pricing & Lock Quote"
+     ],
+     "fields": [
+      "range",
+      "number"
+     ]
+    },
+    {
+     "screen": "Quote Branding 🎨",
+     "title": "Quotation Template & Branding",
+     "what": "Global visual style & compliance controller. Enforce legal disclaimers, brand taglines, and validities across all sales quotation outputs.",
+     "actions": [
+      "Save Branding Configuration",
+      "LEFT",
+      "CENTER",
+      "RIGHT"
+     ],
+     "fields": [
+      "Enter brand tagline...",
+      "range",
+      "textarea"
+     ]
+    },
+    {
+     "screen": "Quote Preview 👁️",
+     "title": "Quotation Portal • Customer Cockpit",
+     "what": "Official client-facing proposal terminal. Clean visual breakdown containing no internal margins or manufacturing costs.",
+     "actions": [
+      "Simulate Sales Revision Edit",
+      "Royal Palace Villa Complex (QT-2026-9042)",
+      "Skyview Heights Co-Op Society (QT-2026-8015)",
+      "Executive Proposal",
+      "Technical Specs",
+      "Terms & Conditions"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Compare Packages ⚖️",
+     "title": "Multi-Option Package Comparison",
+     "what": "Generate, review, and adjust three package options generated from a single baseline building survey.",
+     "actions": [
+      "Reset Configurator",
+      "Select This Package",
+      "CUSTOMIZE FROM HERE"
+     ],
+     "fields": [
+      "range",
+      "range"
+     ]
+    },
+    {
+     "screen": "Quote History ⏳",
+     "title": "Quotation Version History & Audit",
+     "what": "Review complete chronological revision history. Restore legacy specifications, verify contract diffs, and inspect tracking data.",
+     "actions": [
+      "Append New Revision",
+      "COMM LOGS"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Discount Approval 🏷️",
+     "title": "Discount & Approval Control Room",
+     "what": "Review, evaluate, and authorize custom discount requests that exceed automated safety floor rules. Track real-time margin thresholds.",
+     "actions": [
+      "Escalate to Approvals",
+      "PROPOSE COUNTER DISCOUNT",
+      "Reject Request",
+      "Authorize Discount"
+     ],
+     "fields": [
+      "e.g. Supreme Heights Apartment",
+      "number",
+      "select-one [Standard Delivery/High Urgency/Critical Escalation 🔥]",
+      "range"
+     ]
+    },
+    {
+     "screen": "E-Delivery Hub 📨",
+     "title": "Quotation Send & E-Delivery",
+     "what": "Dispatch finalized immutable quote contracts securely over WhatsApp & Email instantly. Track real-time delivery handshakes and automate CRM stages.",
+     "actions": [
+      "Confirm & Dispatch Quotation Document"
+     ],
+     "fields": [
+      "Enter recipient phone number...",
+      "Enter recipient email...",
+      "textarea"
+     ]
+    },
+    {
+     "screen": "Quote Win/Loss 📈",
+     "title": "Quotation Analytics & Win/Loss Board",
+     "what": "Audit historical contract success matrices. Track conversion velocity, dissect competitor capture parameters, and optimize margin configuration rules.",
+     "actions": [
+      "Force Resync",
+      "All Segments",
+      "Residential Segments",
+      "Commercial Segments"
+     ],
+     "fields": [
+      "Search client name or competitor..."
+     ]
+    },
+    {
+     "screen": "Pricing & Margin ⚙️",
+     "title": "Pricing Rules & Margin Configuration",
+     "what": "Establish raw material cost baseline thresholds, set rigid margin floor guardrails, and configure official state tax schedules.",
+     "actions": [
+      "Add Custodian AMC Tier",
+      "Lock Pricing Rules"
+     ],
+     "fields": [
+      "number",
+      "number",
+      "number",
+      "number"
+     ]
+    }
+   ]
+  },
+  {
+   "episode": "A5 · Negotiation & closing the deal",
+   "screens": [
+    {
+     "screen": "Negotiation Bot 🤖",
+     "title": "Auto-Negotiation Bot Config",
+     "what": "Supercharge your closing rates. Deploy safe, margin-bounded conversational bots that handle objections, offer strategic concessions, and close contracts automatically.",
+     "actions": [
+      "Save Bot Parameters",
+      "VIEW THREAD 💬",
+      "MANUAL TAKE OVER",
+      "REGISTER STRATEGY"
+     ],
+     "fields": [
+      "range",
+      "range",
+      "select-one [Conservative & Educational (Value-Driven)/Warm & Assertive",
+      "e.g. warranty_too_short"
+     ]
+    },
+    {
+     "screen": "Live Negotiation 💬",
+     "title": "Live Negotiation Terminal",
+     "what": "Real-time AI bot negotiation thread. Monitor, guide, or seamlessly seize control at any point.",
+     "actions": [
+      "Staff",
+      "Customer",
+      "TAKE OVER (DISENGAGE BOT)",
+      "💡 Our offer matches Pune HQ high-safety requ...",
+      "💡 We can include a free first-year AMC upgra...",
+      "💡 This quote is backed by a 2-year comprehen..."
+     ],
+     "fields": [
+      "Type a WhatsApp reply to customer...",
+      "e.g. 1100000",
+      "e.g., Is delivery and structural site AMC free?"
+     ]
+    },
+    {
+     "screen": "Counter Approvals ⚖️",
+     "title": "Counter-Offer Approvals",
+     "what": "Admin command queue for borderline customer counter-offers outside bot auto-clearance limits.",
+     "actions": [
+      "ALL BORDERLINE OFFERS",
+      "CRITICAL (<1H SLA)",
+      "CONTINGENT BUNDLES",
+      "Approve Deal Price",
+      "Reject Proposal",
+      "Propose Custom Counter"
+     ],
+     "fields": [
+      "Search by client or building project...",
+      "select-one [No bundled extras (Pure Price Cut)/1-Year Premium AMC Exte"
+     ]
+    },
+    {
+     "screen": "Deal Finalization 🤝",
+     "title": "Deal Terms Finalization",
+     "what": "Choke point to lock in final elevator parameters, payment milestones, and legal terms before generating the contract.",
+     "actions": [
+      "Staff",
+      "Customer",
+      "EDIT / REVISE CONFIGURATION",
+      "Staff Confirm Terms Accuracy",
+      "Sign & Accept Deal Terms"
+     ],
+     "fields": [
+      "e.g. 27AAAAA1111A1Z1 (Maharashtra GSTIN)",
+      "textarea"
+     ]
+    },
+    {
+     "screen": "Contract Generator 📄",
+     "title": "Digital Contract Builder",
+     "what": "Generate, preview, and review legally-binding elevator contracts with state-specific Lift Act clauses and plain-language translations.",
+     "actions": [
+      "Staff",
+      "Customer",
+      "Maharashtra Act compliant",
+      "Karnataka Act compliant",
+      "Delhi (NCR) NBC compliant",
+      "Other (Goa) BIS fallback rules"
+     ],
+     "fields": [
+      "Add custom client conditions or special delivery clauses for Admin rev"
+     ]
+    },
+    {
+     "screen": "E-Sign Capture ✍️",
+     "title": "E-Signature Center",
+     "what": "Complete secure identity verification and sign the finalized contract using cryptographically secured digital execution.",
+     "actions": [
+      "Customer",
+      "Staff",
+      "Verify Identity Token",
+      "Resend Code",
+      "REQUEST BYPASS"
+     ],
+     "fields": [
+      "e.g. 4321"
+     ]
+    },
+    {
+     "screen": "Deal Closure 🏆",
+     "title": "Deal Closed & Verified Closed Won",
+     "what": "Celebrate your partnership with AIEC. Downstream logistics, manufacturer ordering, and commission ledgers have been executed.",
+     "actions": [
+      "Customer",
+      "Staff / Admin",
+      "Call Project Lead"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Objection Library 💡",
+     "title": "Customer Objection Handling Scripts",
+     "what": "Quick-reference approved talking points and objection-handling scripts for human sales and bot negotiators.",
+     "actions": [
+      "Suggest New Script Entry",
+      "ALL CATEGORIES",
+      "SAFETY & COMPLIANCE",
+      "BRAND SAFETY",
+      "TIMELINE & DELAYS",
+      "PRICE & VALUE"
+     ],
+     "fields": [
+      "Search objections by keywords or category..."
+     ]
+    },
+    {
+     "screen": "Competitor Battlecards ⚔️",
+     "title": "Competitor Battlecards Reference",
+     "what": "Internal-only fact sheets comparing AIEC with global giants and local fabricators. Use these to frame constructive comparisons.",
+     "actions": [
+      "Add Competitor Battlecard",
+      "ALL COMPETITORS",
+      "GLOBAL MANUFACTURING GIANTS",
+      "LOCAL FABRICATORS",
+      "ULTRA-LUXURY BOUTIQUE DESIGNERS",
+      "FLAG STALE DATA"
+     ],
+     "fields": [
+      "Search competitors or positioning keywords..."
+     ]
+    },
+    {
+     "screen": "Win Celebration 🏆",
+     "title": "Involved Staff Rewards & Commissions",
+     "what": "A new custom 6-Passenger Panoramic Elevator deal has been officially countersigned and closed. Great execution, team!",
+     "actions": [
+      "Lock Retro Insights",
+      "Verify Supplier PO",
+      "Review Payment Schedule",
+      "Acknowledge & Sync Ledger"
+     ],
+     "fields": [
+      "Share pricing, safety objections, or customer remarks to train our loc"
+     ]
+    }
+   ]
+  },
+  {
+   "episode": "A6 · Customer payments & loans",
+   "screens": [
+    {
+     "screen": "Payment Schedule 💳",
+     "title": "Payment Stage Schedule Setup",
+     "what": "Configure and lock stage-wise billing triggers, milestone dependencies, and payment amounts for automated invoicing & overdue escalations.",
+     "actions": [
+      "Schedule Setup & Rules",
+      "Customer Portal Preview",
+      "On-Time (+0d)",
+      "Delayed (+7d)",
+      "Delayed (+14d)",
+      "Add Payment Stage"
+     ],
+     "fields": [
+      "select-one [DEAL_1 — Gearless Traction (₹12,50,000)]",
+      "Stage Description",
+      "number",
+      "number"
+     ]
+    },
+    {
+     "screen": "Payment Collection 💰",
+     "title": "Payment Collection Dashboard",
+     "what": "Real-time receivables monitoring, partial payment reconciliations, dispute locks, and manual payment verification.",
+     "actions": [
+      "Refresh Data",
+      "Configure Reminder Rules",
+      "Mark Paid",
+      "Send Reminder",
+      "Escalate",
+      "Dispute"
+     ],
+     "fields": [
+      "Search by Deal ID, Client, Site or Stage...",
+      "select-one [Status: All Statuses/Paid/Partially Paid/Due Soon / Pendin",
+      "select-one [Overdue Severity: All Severities/Current (0-15d)/16-30 Day",
+      "select-one [Sales Owner: All Owners/Amit Sharma/Sanjay Deshmukh/[owner name]"
+     ]
+    },
+    {
+     "screen": "Reminder Rules ⚙️",
+     "title": "Automated Payment Reminder Configuration",
+     "what": "Define escalating reminder cadences, channel routing (WhatsApp, SMS, Email, Call Tasks), opt-out compliance checks, and audit pause windows.",
+     "actions": [
+      "Add Cadence Rule",
+      "Test Cadence Simulation",
+      "Active",
+      "Resume Nudges"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Digital Checkout 💳",
+     "title": "AIEC Digital Checkout",
+     "what": "Secure 256-bit SSL encrypted stage payment portal for AIEC Elevator projects.",
+     "actions": [
+      "Pay Securely Now (₹2,50,000)",
+      "Apply for Loan / EMI"
+     ],
+     "fields": [
+      "select-one [deal_1 • Advance (30%) — ₹3,75,000 (PAID)/deal_1 • Materia",
+      "e.g. mobile@upi or name@okaxis"
+     ]
+    },
+    {
+     "screen": "Loan & EMI Application 🏦",
+     "title": "AIEC Elevator Loan & EMI Portal",
+     "what": "Convert remaining project milestones into affordable monthly EMIs with Instant Partner Financing.",
+     "actions": [
+      "6 Months",
+      "12 Months",
+      "24 Months",
+      "36 Months",
+      "2. Partner & EMI Plan"
+     ],
+     "fields": [
+      "select-one [deal_1 • Elevator Project — ₹12,50,000]",
+      "select-one [Under ₹1,00,000 / month/₹1,00,000 - ₹2,00,000 / month/₹2,0",
+      "range"
+     ]
+    },
+    {
+     "screen": "Loan Desk & Reconciliation 🤝",
+     "title": "Loan Partner Integration & Reconciliation",
+     "what": "Admin control desk tracking in-flight EMI applications, partner performance, and bank disbursement reconciliations.",
+     "actions": [
+      "View Payment Collection Dashboard",
+      "All Statuses",
+      "Under Review",
+      "Approved (Pending Disb)",
+      "Disbursed",
+      "Delayed / Risk Flagged"
+     ],
+     "fields": [
+      "Search by Customer, Deal ID, PAN, or Partner..."
+     ]
+    },
+    {
+     "screen": "Invoices & Credit Notes 📄",
+     "title": "Tax Invoice & Credit Note Generator",
+     "what": "Auto-reconciled GST-compliant billing derived directly from stage milestone payments with immutable audit protection.",
+     "actions": [
+      "Invoices Ledger",
+      "Issue New GST Invoice",
+      "View & Download PDF"
+     ],
+     "fields": [
+      "Search by invoice #, customer name, deal ID...",
+      "select-one [All Invoice Types/Stage Invoices/Consolidated Final/Credit"
+     ]
+    },
+    {
+     "screen": "Payment Ledger & Receipts 🧾",
+     "title": "Payment Receipts & Account History",
+     "what": "Permanent record of confirmed stage remittances, running balance statements, and downloadable tax receipts.",
+     "actions": [
+      "Export Statement (CSV)",
+      "View GST Invoice",
+      "View Official Receipt",
+      "Pay ₹300,000 Now",
+      "Download Receipt",
+      "Pay ₹300,000 Online"
+     ],
+     "fields": [
+      "Search by receipt ID, UTR ref, milestone stage...",
+      "select-one [All Payment Methods/UPI (Google Pay / PhonePe)/NEFT / RTGS",
+      "select-one [Royal Heights Tower A/Skyline Commercial Hub Lift #2]"
+     ]
+    },
+    {
+     "screen": "Overdue Escalations 🚨",
+     "title": "Overdue Payment Escalation Desk",
+     "what": "Human judgment review for accounts that exhausted automated reminders. Log call dispositions or trigger installation progress holds.",
+     "actions": [
+      "Log Call Disposition",
+      "Send Formal Notice Template",
+      "Flag to Pause Installation Progress"
+     ],
+     "fields": [
+      "Search by deal #, customer name, or phone number...",
+      "select-one [All Escalation Tiers/Tier 1: Gentle Call Needed/Tier 2: Fo"
+     ]
+    },
+    {
+     "screen": "Disputes & Refunds 🛡️",
+     "title": "Refund & Dispute Management Desk",
+     "what": "Investigate customer-raised remittance disputes, review site evidence, and execute reconciled accounting refunds.",
+     "actions": [
+      "View Credit Notes Ledger",
+      "Investigate & Finalize Dispute Resolution"
+     ],
+     "fields": [
+      "Search dispute #, customer name, deal ID, UTR...",
+      "select-one [All Dispute Statuses/Open / Pending SLA/Under Investigatio"
+     ]
+    }
+   ]
+  },
+  {
+   "episode": "A7 · Live field operations & SOS",
+   "screens": [
+    {
+     "screen": "Live Operations",
+     "title": "Map Layers",
+     "what": "Listening to GPS broadcast frequencies... No disruptions logged.",
+     "actions": [
+      "👑 VECTOR SANDBOX",
+      "LIVE STREET MAP",
+      "Configure Advanced Filters",
+      "JUMP GPS (DRIFT)",
+      "DROP LINK"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Route Match 🗺️",
+     "title": "Current Dispatch Index",
+     "what": "Proportion of fleet in optimal workload thresholds",
+     "actions": [
+      "All (8)",
+      "Surveys",
+      "Installs",
+      "👑 VECTOR SANDBOX",
+      "🌍 LIVE STREET MAP",
+      "+"
+     ],
+     "fields": [
+      "Search location, customer...",
+      "range"
+     ]
+    },
+    {
+     "screen": "SOS Desk 🚨",
+     "title": "Current Dispatch & Acknowledge Index",
+     "what": "Multiple field agents have fired active distress calls from the same geographic area (Plot 45, Deshmukh Arcade). This indicates a possible site-wide emergency, power grid compromise, or collective elevator accident. Depl",
+     "actions": [
+      "Broadcast SOS Signal",
+      "All Alerts (3)",
+      "Unacknowledged (1)",
+      "Acknowledged (1)",
+      "Resolved (1)",
+      "Accidental (0)"
+     ],
+     "fields": [
+      "number",
+      "select-one [Amit Sharma (Surveyor - Pune West)/Sanjay Deshmukh (Survey",
+      "select-one [🚨 Site Shaft Accident/⚠️ High Risk Structural Concern/😤 Cl",
+      "Search alert ID, staff name, or building location..."
+     ]
+    },
+    {
+     "screen": "Live Feed",
+     "title": "System Activity Timeline",
+     "what": "Real-time feed of structural audits, milestone uploads, auto-quotes, and payment settlements.",
+     "actions": [
+      "Simulate Client Action",
+      "All",
+      "Sales",
+      "Payments",
+      "Installation",
+      "Recruitment"
+     ],
+     "fields": [
+      "Search by lead name, staff, trans ID, key...",
+      "select-one [All Staff / Automated Systems/System (Self-Service)/AIEC A"
+     ]
+    },
+    {
+     "screen": "Surveyor Audit",
+     "title": "Anil Kamble",
+     "what": "Device battery drained to 0% at 1:45 PM. Last known site and GPS ping are honestly shown below. Offline safety protocol initiated.",
+     "actions": [
+      "Flag Anomalous Duration",
+      "Signal Distress Ping"
+     ],
+     "fields": [
+      "select-one [Auditing: Anil Kamble/Auditing: Amit Sharma/Auditing: Rahu"
+     ]
+    },
+    {
+     "screen": "Technician Audit",
+     "title": "Rajesh Patel",
+     "what": "ALERT: GPS coordinates indicate technician is 180m away while Safety-Critical High Voltage testing step is in-progress. Left-site trace flagged. Active safety brakes must be manually secured before continuing.",
+     "actions": [
+      "Trigger Emergency Escalation Protocol →",
+      "Escalate Alert",
+      "SOP Steps Audit",
+      "Evidence Files (2)"
+     ],
+     "fields": [
+      "select-one [Auditing: Rajesh Patel/Auditing: Vinay Kadam/Auditing: Ami"
+     ]
+    },
+    {
+     "screen": "Territory Control",
+     "title": "Pune North (Chakan)",
+     "what": "Mid-Route Protection Active: Current day's leads inside this boundary are locked into current surveyor routes. Boundary updates take effect at tomorrow's midnight synchronization.",
+     "actions": [
+      "🗺️ VECTOR SANDBOX",
+      "LIVE STREET MAP",
+      "+",
+      "-",
+      "List & Stats",
+      "Draw Geofence"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Lead Heatmap",
+     "title": "Lead Density & Demand Heatmap",
+     "what": "Geographic volume normalized by zone size. Analytical system for regional expansion and surveyor dispatch.",
+     "actions": [
+      "Leads Captured",
+      "Deals Closed",
+      "Last 30 Days",
+      "Last 90 Days",
+      "Year to Date",
+      "5-Year (Historic)"
+     ],
+     "fields": [
+      "Search by client or building address..."
+     ]
+    },
+    {
+     "screen": "Geo-Verification",
+     "title": "Site Visit Geo-Verification",
+     "what": "Validate real physical surveyor presence using cryptographic GPS capture and photo metadata confidence scores.",
+     "actions": [
+      "Reset Data",
+      "Bulk Approve (0 Auto-Matches)",
+      "All Submissions 5",
+      "Pending 2",
+      "Approved 2",
+      "Flagged 1"
+     ],
+     "fields": [
+      "range",
+      "range",
+      "Search by lead client, address, surveyor, ID..."
+     ]
+    }
+   ]
+  },
+  {
+   "episode": "A8 · Reports & performance",
+   "screens": [
+    {
+     "screen": "Sales Funnel",
+     "title": "Sales Funnel Analytics",
+     "what": "Deep-dive cohort conversion rates, days-in-stage metrics, and lost-deal taxonomies.",
+     "actions": [
+      "Refresh Metrics",
+      "All Leads",
+      "By Surveyor",
+      "By Territory",
+      "By Lead Source",
+      "Edit Taxonomy"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Revenue & Profit",
+     "title": "Revenue & Profit Analytics",
+     "what": "Live comparative ledger of gross booked value, cleared stages, and supplier component spend optimized for Director [owner name].",
+     "actions": [
+      "Tap to Refresh",
+      "FY 2026-27",
+      "Q1 (Apr-Jun)",
+      "Q2 (Jul-Aug)",
+      "APPLY REFUND",
+      "Export Ledger CSV"
+     ],
+     "fields": [
+      "range",
+      "range",
+      "select-one [-- Choose Deal Node --/Vilas Rao (deal_1) - Max ₹8.75 Lakh",
+      "e.g. 50000"
+     ]
+    },
+    {
+     "screen": "Cash Flow & Aging 💵",
+     "title": "Financial Cash Flow & Receivables",
+     "what": "Strategic overview of collections, aging invoices, upcoming commitments and liquidity",
+     "actions": [
+      "Excluding Large Siddharth NRI Villa (₹12 Lakhs)",
+      "All Invoices",
+      "Current",
+      "30-60d",
+      "60-90d",
+      "90+ Days"
+     ],
+     "fields": [
+      "Search clients, projects, or billing milestones..."
+     ]
+    },
+    {
+     "screen": "Exceptions & Alerts ⚠️",
+     "title": "Alerts & Exceptions Dashboard",
+     "what": "Single point of human-decision overrides for All India Elevators Company automation logs",
+     "actions": [
+      "Sync Operations Logs",
+      "Snooze",
+      "Resolve Exception"
+     ],
+     "fields": [
+      "Search by exception title, related record, or details...",
+      "select-one [All Categories/SOS Alert/Automation Failure/Overdue Paymen",
+      "select-one [All Priorities/Critical/High/Normal]"
+     ]
+    },
+    {
+     "screen": "Custom Report Builder 📊",
+     "title": "Custom Report Builder 📊",
+     "what": "",
+     "actions": [],
+     "fields": []
+    },
+    {
+     "screen": "Worker Leaderboard 🏆",
+     "title": "Worker Performance Leaderboard",
+     "what": "Optimize incentives, reward excellence, and audit surveyor & technician KPIs.",
+     "actions": [
+      "Field Surveyors",
+      "Installation Techs",
+      "This Week",
+      "This Month",
+      "All-Time",
+      "Adjust Weights"
+     ],
+     "fields": [
+      "Search worker name or region..."
+     ]
+    },
+    {
+     "screen": "Region Conversions 📈",
+     "title": "Surveyor & Regional Conversion Matrix",
+     "what": "Lead-to-deal performance ledger filtered by geographical territory",
+     "actions": [
+      "Reset Demo Seeds",
+      "Swap Rows & Columns",
+      "Name ↑",
+      "Rate",
+      "Volume"
+     ],
+     "fields": [
+      "range",
+      "Search surveyor name...",
+      "select-one [All Territories/Pune North (Chakan)/Pune South (Kothrud/Ka"
+     ]
+    },
+    {
+     "screen": "Supplier SLA 🏆",
+     "title": "Supplier SLA 🏆",
+     "what": "",
+     "actions": [],
+     "fields": []
+    }
+   ]
+  },
+  {
+   "episode": "A9 · Suppliers & purchase orders",
+   "screens": [
+    {
+     "screen": "Supplier Directory 🏢",
+     "title": "Supplier Directory & Onboarding",
+     "what": "Asset-light aggregator core: manage qualified component manufacturers, verified drive-type specialties, and real-time performance scores.",
+     "actions": [
+      "Merge Duplicates",
+      "Onboard New Supplier",
+      "Add Category",
+      "Deactivate / Suspend",
+      "Reactivate & Restore KYC"
+     ],
+     "fields": [
+      "Search supplier name, contact person, phone number, GSTIN...",
+      "select-one [All Drive Types & Specialties/Traction Drives/MRL Gearless",
+      "select-one [All Regions/Chakan Industrial Area / Pune/Bhiwandi Logisti",
+      "select-one [All KYC Statuses/Verified (PO Eligible)/Pending Audit/Susp"
+     ]
+    },
+    {
+     "screen": "Supplier Catalog 🏷️",
+     "title": "Supplier Catalog & Parts Pricing Engine",
+     "what": "Real-time parts specifications, lead times, and price controls directly feeding PO auto-matching and Quotation rules.",
+     "actions": [
+      "Bulk CSV Import",
+      "Add Catalog Item"
+     ],
+     "fields": [
+      "select-one [Sun Elevators Manufacturing Pvt Ltd (Verified)/Apex Cabin ",
+      "Search by part name, model number, or technical spec...",
+      "select-one [All Categories/Traction Drives/VVVF Controllers/Cabins/Ste"
+     ]
+    },
+    {
+     "screen": "PO Generator 📦",
+     "title": "Purchase Order Generator & Desk",
+     "what": "Auto-draft parts orders from closed deals, verify catalog prices against quote baselines, and transmit attachments to suppliers.",
+     "actions": [
+      "Auto-Draft PO from Closed Deal",
+      "Edit Quantities & Prices",
+      "Split into Multiple POs",
+      "Transmit PO to Supplier"
+     ],
+     "fields": [
+      "Search PO #, deal ID, customer name, supplier...",
+      "select-one [All PO Statuses/Draft/Sent to Supplier/Acknowledged/In Pro",
+      "select-one [All Suppliers/Sun Elevators Manufacturing Pvt Ltd/Apex Cab"
+     ]
+    },
+    {
+     "screen": "Auto-PO Rules ⚙️",
+     "title": "Auto-PO Trigger & Routing Rules",
+     "what": "Configure deal-closure conditions, multi-variable supplier scoring weights, and financial threshold governance.",
+     "actions": [
+      "Save Rule Settings",
+      "Auto-PO Trigger Active",
+      "Run Simulation"
+     ],
+     "fields": [
+      "select-one [Standard Elevator Deal Auto-PO Routing Rule (Active)/Hydra",
+      "trigger",
+      "trigger",
+      "trigger"
+     ]
+    },
+    {
+     "screen": "PO Tracking 🚚",
+     "title": "Supplier Order Status Tracking Board",
+     "what": "Real-time status tracking from factory production through site delivery with automated delay risk alerts.",
+     "actions": [
+      "PO Generator",
+      "Sent to Vendor0",
+      "Acknowledged1",
+      "In Production1",
+      "Ready to Ship0",
+      "In Transit0"
+     ],
+     "fields": [
+      "Search by PO #, Customer, Supplier, or Site Location...",
+      "select-one [All Suppliers (3 POs)/Sun Elevators Manufacturing Pvt Ltd/"
+     ]
+    },
+    {
+     "screen": "Production Status 🏭",
+     "title": "Manufacturer Production Status",
+     "what": "Deep stage-by-stage component fabrication tracking with milestone evidence uploads and automated stall escalation.",
+     "actions": [
+      "Order Fulfillment Board",
+      "View Full Purchase Order",
+      "Update Stage & Evidence"
+     ],
+     "fields": [
+      "Search by PO #, Component Name, Batch #, or Manufacturer...",
+      "select-one [All Production Stages/1. Raw Material Sourced/2. Custom Fa"
+     ]
+    },
+    {
+     "screen": "Supplier Scorecards 🏆",
+     "title": "Supplier Rating & Quality Scorecard",
+     "what": "Transparent performance metrics, objective defect attribution, and reviewable rating dispute resolution.",
+     "actions": [
+      "Edit Note",
+      "View SLA Contract"
+     ],
+     "fields": [
+      "select-one [Sun Elevators Manufacturing Pvt Ltd (94 pts)/Apex Cabin & "
+     ]
+    },
+    {
+     "screen": "Contract & SLA 📄",
+     "title": "Supplier Contract & SLA Management",
+     "what": "Binding commercial terms, delivery lead times, payment schedules, and OEM warranty pass-through protection.",
+     "actions": [
+      "New Agreement Record",
+      "Record Amendment"
+     ],
+     "fields": [
+      "select-one [Sun Elevators Manufacturing Pvt Ltd (ACTIVE)/Apex Cabin & "
+     ]
+    },
+    {
+     "screen": "Supplier Threads 💬",
+     "title": "Supplier Communication Threads",
+     "what": "Centralized dispatch chat, external call/email logging, SLA delay monitoring, and automatic scorecard exception tagging.",
+     "actions": [
+      "Start Supplier Thread",
+      "Log Call / Email",
+      "Scorecard Exception",
+      "Mark Resolved"
+     ],
+     "fields": [
+      "Search threads by supplier name, topic, or PO ID...",
+      "select-one [All Statuses/Active Threads/⚠️ Unresponsive (>24h)/Resolve",
+      "select-one [All Suppliers/Sun Elevators Manufacturing Pvt Ltd/Apex Cab",
+      "Type dispatch update, drawing confirmation, or question..."
+     ]
+    },
+    {
+     "screen": "Payment Terms Config 💳",
+     "title": "Supplier Payment Terms Configuration",
+     "what": "Configure binding commercial terms, milestone advance/dispatch splits, installation retention holds, credit limit ceilings, and tier graduation thresholds.",
+     "actions": [
+      "Add Custom Negotiated Override",
+      "System Tier Defaults (3)",
+      "Custom Supplier Overrides (2)"
+     ],
+     "fields": []
+    }
+   ]
+  },
+  {
+   "episode": "A10 · Delivery & material receipt",
+   "screens": [
+    {
+     "screen": "Delivery Scheduling 📅",
+     "title": "Delivery Scheduling & Site Readiness",
+     "what": "Coordinate PO shipments, enforce site-readiness checklist gates, and automatically dispatch installation technician schedules.",
+     "actions": [
+      "Agenda View",
+      "Week Calendar",
+      "Month View",
+      "All Deliveries",
+      "⚠️ Site Unready Gate",
+      "🔒 Date Locked"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Shipment GPS Tracking 🚚",
+     "title": "PO-2026-0870 • Pratibha Enclave Phase 2 (Viman Nagar)",
+     "what": "[09:00 AM] \"AIEC Delivery Update: Vehicle MH 12 QX 4821 carrying your elevator drive unit has dispatched from Chakan Hub! ETA: 11:30 AM.\"",
+     "actions": [
+      "Leg 1 (GPS Live)",
+      "Leg 2 (Milestone)",
+      "Set In Transit",
+      "Set Nearby (2km)",
+      "Set Arrived"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Delivery Checklist 📋",
+     "title": "Site Delivery Inspection Checklist",
+     "what": "Field verification for unboxing condition, physical piece count, and proof-of-delivery photos.",
+     "actions": [
+      "Full Shipment",
+      "Partial Delivery",
+      "-",
+      "+",
+      "Good",
+      "Minor Scratches"
+     ],
+     "fields": [
+      "select-one [PO-2026-0870 — Pratibha Enclave Phase...]",
+      "Inspector notes (e.g., box seal intact, minor packing damage)...",
+      "Inspector notes (e.g., box seal intact, minor packing damage)...",
+      "Inspector notes (e.g., box seal intact, minor packing damage)..."
+     ]
+    },
+    {
+     "screen": "Material Receipt Sign-off ✍️",
+     "title": "Material Received Confirmation (MDR)",
+     "what": "Immutable sign-off document linking physical delivery verification directly to customer milestone payments.",
+     "actions": [
+      "Customer Present",
+      "Tech-Only (Absent)",
+      "View Full PDF Receipt",
+      "Proceed to Digital Checkout (₹3,45,000)"
+     ],
+     "fields": [
+      "Technician Full Name",
+      "Customer Contact Name",
+      "Phone Number"
+     ]
+    },
+    {
+     "screen": "Delivery Delay Alerts ⚠️",
+     "title": "Delivery Delay Alerts & Escalation Queue",
+     "what": "Proactive delay management queue prioritizing customer-impactful shipment gaps before customer complaints occur.",
+     "actions": [
+      "Batch Proactive Broadcast",
+      "Edit Tag",
+      "Contact Supplier",
+      "Notify Customer",
+      "Escalate SRM",
+      "Resolve & Clear"
+     ],
+     "fields": [
+      "Search PO #, Customer, or Supplier...",
+      "select-one [All Severities/Critical/High/Medium]",
+      "select-one [All Causes/Supplier Factory/Logistics Transit/Customs/Docs"
+     ]
+    },
+    {
+     "screen": "Stock in Transit 📦",
+     "title": "Inventory / Stock-in-Transit Dashboard",
+     "what": "Real-time aggregate valuation & capacity planning across all customer-bound component shipments.",
+     "actions": [
+      "View Purchase Order",
+      "Reroute Shipment"
+     ],
+     "fields": [
+      "Search PO #, Carrier, Customer...",
+      "select-one [All Categories/Traction Motors/Control Panels/Cabins & Fra",
+      "select-one [All Statuses/In Transit/Delayed/Approaching Site]"
+     ]
+    },
+    {
+     "screen": "Delivery SOP Config ⚙️",
+     "title": "Master Delivery SOP Checklist Configuration",
+     "what": "Centrally governed delivery unboxing verification protocols enforced across all field technicians.",
+     "actions": [
+      "Live Field Technician Preview",
+      "Cabin Panels & SS Shells",
+      "Traction Motors & Drives",
+      "Microprocessor Control Panels",
+      "Guide Rails & Brackets",
+      "Auto Door Headers"
+     ],
+     "fields": [
+      "Enter change justification notes (e.g., Added photo check after lesson"
+     ]
+    },
+    {
+     "screen": "Damaged/Missing Parts ⚠️",
+     "title": "Damaged / Missing Parts Report",
+     "what": "Field technician unboxing discrepancy logging with instant supplier thread routing & payment holds.",
+     "actions": [
+      "File Discrepancy Report",
+      "Hold Payment Milestone",
+      "Approve Replacement Claim"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Delivery Partners 🚚",
+     "title": "Delivery Partner Management",
+     "what": "Transport courier directory, rate cards per lane, live tracking integration statuses & PO dispatch booking.",
+     "actions": [
+      "Onboard Freight Partner",
+      "Hide Rate Card Lanes",
+      "Book Delivery Leg for PO",
+      "View Rate Card (2 Lanes)",
+      "View Rate Card (1 Lanes)"
+     ],
+     "fields": [
+      "Search Carrier, Code or Lane...",
+      "select-one [All Regions/Pune Metro/Mumbai MMR/Gujarat Hub/Bangalore So",
+      "select-one [All Modes/Live GPS API/Milestone Fallback/Manual SMS]"
+     ]
+    },
+    {
+     "screen": "Delivery Analytics 📊",
+     "title": "Delivery Analytics & Risk Intelligence",
+     "what": "Logistics SLA trends, regional transit times for sales quoting, damage root-cause & issue cost attribution.",
+     "actions": [
+      "Regional Sales Benchmarks (5)",
+      "Supplier vs Partner SLA",
+      "Cost of Issues Impact",
+      "Macro Force Majeure (1)"
+     ],
+     "fields": [
+      "select-one [Last 90 Days (May - Aug 2026)/Year to Date 2026/Last 30 Da"
+     ]
+    }
+   ]
+  },
+  {
+   "episode": "A11 · Supplier payments & GST",
+   "screens": [
+    {
+     "screen": "Supplier Payment Queue 💳",
+     "title": "Supplier Payment Approval Queue",
+     "what": "Verify milestone evidence, check for open quality discrepancies, and approve bank fund transfers.",
+     "actions": [
+      "Ready Queue (3)",
+      "On Hold (1)",
+      "Approved (0)",
+      "All",
+      "Select Low-Risk Routine",
+      "View Milestone Release Chain & Overrides ➔"
+     ],
+     "fields": [
+      "Search PO #, Supplier or Milestone..."
+     ]
+    },
+    {
+     "screen": "Milestone Release Chain ⛓️",
+     "title": "Milestone Release Detail: Sun Elevators Mfg Co",
+     "what": "No manual overrides or percentage adjustments have been performed on this payment. All milestones reflect original SOP terms.",
+     "actions": [
+      "Hold Retention Portion Specifically (10%)"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "3-Way Invoice Matching 📑",
+     "title": "Supplier Invoice Matching Screen",
+     "what": "Compare Purchase Orders, Supplier Tax Invoices, and Material Delivery Sign-offs side-by-side.",
+     "actions": [
+      "Payment Queue ➔",
+      "Upload Tax Invoice",
+      "All Invoices",
+      "Matched (2)",
+      "Mismatches (1)",
+      "Missing (1)"
+     ],
+     "fields": [
+      "Search Invoice #, PO #, or Supplier..."
+     ]
+    },
+    {
+     "screen": "Outflow Payment Schedule 📅",
+     "title": "Supplier Payment Schedule Screen",
+     "what": "Forward-looking cash outflow schedule across all active POs and milestone trajectories.",
+     "actions": [
+      "Open Payment Approval Queue",
+      "Agenda List",
+      "Week",
+      "Month Calendar",
+      "View Milestone Release Chain & SOP ➔"
+     ],
+     "fields": [
+      "Search PO # or Supplier...",
+      "select-one [All Suppliers/Sun Elevators Mfg Co/Delta Control Systems/A",
+      "select-one [All Milestone Types/50% Advance/40% Delivery Milestone/10%"
+     ]
+    },
+    {
+     "screen": "Supplier Payment Ledger 📜",
+     "title": "Supplier Payment History Screen",
+     "what": "Historical ledger of all verified bank transfers, linked POs, tax invoices, and bank UTR references.",
+     "actions": [
+      "Approval Queue",
+      "Export Ledger (CSV)",
+      "Download Bank Transfer Voucher (PDF)",
+      "View 3-Way Invoice Audit"
+     ],
+     "fields": [
+      "Search UTR #, Invoice #, PO #, or Supplier...",
+      "select-one [All Vendors/Sun Elevators Mfg Co/Delta Control Systems/Ape",
+      "select-one [All Payment Types/50% Advance/40% Delivery Milestone/10% R"
+     ]
+    },
+    {
+     "screen": "Tax/GST Reconciliation 📑",
+     "title": "Tax & GST Compliance Reconciliation",
+     "what": "Input Tax Credit (ITC) reconciliation & vendor GSTIN filing risk monitor",
+     "actions": [
+      "Inspect Risk Vendor",
+      "All Vendors (4)",
+      "At-Risk (1)",
+      "Verified (3)",
+      "Send WhatsApp Notice",
+      "Handover GST Summary to Accountant / CA"
+     ],
+     "fields": [
+      "select-one [Q2 FY 2026-27 (Current)/Q1 FY 2026-27 (Past)/July 2026 (Mo"
+     ]
+    },
+    {
+     "screen": "Supplier Dispute Desk ⚖️",
+     "title": "Supplier Dispute Resolution Desk",
+     "what": "Fair, auditable vendor discrepancy settlement & relationship risk management",
+     "actions": [
+      "Approval Queue",
+      "Payment Ledger",
+      "All",
+      "Open",
+      "High Risk",
+      "Adjust in Supplier Favor (Full)"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Advances & Retentions 🔒",
+     "title": "Advances & Retentions Risk Exposure",
+     "what": "Pre-delivery advance exposure tracking & QC-linked 10% retention holdback releases",
+     "actions": [
+      "10% Retention Reserves (3)",
+      "Advance Capital Exposures (2)",
+      "Select All QC-Passed",
+      "Release Hold",
+      "View Dispute",
+      "Hold Active"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Payment Analytics 📊",
+     "title": "Outflow & Vendor Intelligence",
+     "what": "FY 2026-27 (Q2 YTD) • Capital velocity, retention balances, and supplier risk scores",
+     "actions": [
+      "Refresh Data",
+      "Export CSV",
+      "Dismiss",
+      "Review Disputes",
+      "Manage Vendor Directory"
+     ],
+     "fields": [
+      "select-one [All Component Categories/Traction Machines/Cabins & Frames"
+     ]
+    },
+    {
+     "screen": "Bank Auto-Reconciliation 🏦",
+     "title": "Automated Daily Bank Reconciliation",
+     "what": "Verifying internal supplier/customer ledgers against live HDFC bank statement feeds",
+     "actions": [
+      "Refresh",
+      "Run Live Reconciliation",
+      "Alerts Center",
+      "View Payment Ledger",
+      "Mark Manually Reconciled"
+     ],
+     "fields": []
+    }
+   ]
+  },
+  {
+   "episode": "A12 · Installation oversight",
+   "screens": [
+    {
+     "screen": "Technician Jobs Hub 🧰",
+     "title": "Welcome back, [owner name]",
+     "what": "",
+     "actions": [
+      "Sync Schedule",
+      "Emergency SOS",
+      "Start / Continue Job SOP",
+      "View Site Specs"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Job Site Specs 🔍",
+     "title": "Shri Vikramaditya Housing Society",
+     "what": "Rose Gold Mirror Stainless Steel with LED Ambient Lighting",
+     "actions": [
+      "Elevator Specs (Locked)",
+      "Site Materials (5/5)",
+      "Assigned Team (2)",
+      "Survey & Sales Notes",
+      "Verify Fresh Spec",
+      "Launch Installation SOP Checklist"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Installation SOP Checklist 🔨",
+     "title": "Shri Vikramaditya Housing Society — Installation Checklist",
+     "what": "5 Safety-Critical Steps require photo/video proof before final sign-off.",
+     "actions": [
+      "Site Check-In / Out",
+      "All Phases (9)",
+      "Site & Shaft Prep",
+      "Guide Rails & Brackets",
+      "Car Frame & Cabin",
+      "Wiring & Control Panel"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Media Evidence Gallery 📸",
+     "title": "Photo & Video Evidence Capture",
+     "what": "Auto-tagged with GPS coordinates and timestamps for AIEC Quality Check Audit",
+     "actions": [
+      "Capture Photo Evidence",
+      "Record Short Video Clip"
+     ],
+     "fields": [
+      "select-one [Step 1: Site & Shaft Plumb Line Verification/Step 2: Mecha"
+     ]
+    },
+    {
+     "screen": "Technician Site GPS Check-In 📍",
+     "title": "Technician Site Check-In / Check-Out",
+     "what": "Verify GPS position at Plot 42, Sector 18, Kharghar, Navi Mumbai, Maharashtra 410210 to initiate on-site time tracking for this installation.",
+     "actions": [
+      "CONFIRM & CHECK-IN ON SITE NOW"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Safety Compliance Checklist 🛡️",
+     "title": "Safety Compliance Checklist",
+     "what": "Verify centrifugal flyweight tripping speed and ensure safety gear jaws grip guide rails instantaneously on overspeed signal.",
+     "actions": [
+      "Add State Rule",
+      "Lift License Summary",
+      "Pass",
+      "Fail"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Issue & Blocker Reports 🚨",
+     "title": "Issue & Blocker Reporting",
+     "what": "Report parts defects, site unpreparedness, or safety hazards directly to Admin Desk",
+     "actions": [
+      "Minor Issue Logged for record; work continues",
+      "Blocking Problem Work paused; notifies Admin",
+      "+ Add Photo",
+      "SUBMIT ISSUE REPORT TO ADMIN DESK"
+     ],
+     "fields": [
+      "E.g., Missing door sensor cable or scaffolding unanchored...",
+      "select-one [Missing or Defective Parts/Site Civil / Electrical Unprepa",
+      "Describe what was found, location in shaft/site, and immediate correct"
+     ]
+    },
+    {
+     "screen": "Material Usage Logging 📋",
+     "title": "Material Usage Logging & Reconciliation",
+     "what": "Site: Shri Vikramaditya Housing Society • Serial Number Traceability for Warranty",
+     "actions": [
+      "Log Additional Material",
+      "Edit Usage / Serial",
+      "Sign-Off Installed Material BOM"
+     ],
+     "fields": []
+    }
+   ]
+  },
+  {
+   "episode": "A13 · Automation, alerts & escalation",
+   "screens": [
+    {
+     "screen": "Automation Health ⚙️",
+     "title": "Automation Health Monitor",
+     "what": "System control board for automated elevator pricing, client negotiation, and automated alerts",
+     "actions": [
+      "Recalibrate Systems",
+      "Prevent Loops Settings",
+      "All",
+      "Failed",
+      "Stuck",
+      "Trigger API Retry"
+     ],
+     "fields": [
+      "Search records, error reasons, pipelines..."
+     ]
+    },
+    {
+     "screen": "Master Automation Rules ⚡",
+     "title": "Master Automation Rules Dashboard",
+     "what": "Unified cross-module control room • 1-Person Monitoring Engine",
+     "actions": [
+      "Refresh Sync",
+      "+ Build Custom Rule",
+      "Emergency Pause Category",
+      "SCREEN 2 Trigger Builder",
+      "SCREEN 3 Templates & Channels",
+      "SCREEN 4 Escalation Matrix"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Workflow Trigger Builder 🛠️",
+     "title": "Workflow Trigger Builder",
+     "what": "Plain-language If-This-Then-That scenario automation engine",
+     "actions": [
+      "+ Create Rule",
+      "Rule Library (3)",
+      "Add Condition",
+      "Add Action",
+      "Run Dry Simulation",
+      "Save as Draft"
+     ],
+     "fields": [
+      "e.g., 10-Day Stale High-Value Lead Alert",
+      "select-one [CRM: Lead untouched for over 10 days/Quotation: Contract v",
+      "Brief description of what this rule accomplishes for MD/Admin referenc",
+      "select-one [Contract Value (₹)/Days Inactive/Territory / City/Customer"
+     ]
+    },
+    {
+     "screen": "Notification Channels 🔔",
+     "title": "Internal Notification Templates & Channels",
+     "what": "Staff & Admin operational alerts configuration • Structurally separated from customer marketing library",
+     "actions": [
+      "All Alerts",
+      "SOS ALERT",
+      "PAYOUT FAILURE",
+      "DELIVERY DELAY",
+      "NEW LEAD",
+      "SITE ISSUE"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Escalation Matrix ⛓️",
+     "title": "Escalation Matrix Configuration",
+     "what": "Define tiered emergency contacts, timeouts, and fallback protocols for unacknowledged critical alerts",
+     "actions": [
+      "Run Drill Test",
+      "Edit Chain"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "SLA Timers & Breaches ⏱️",
+     "title": "SLA Timer & Breach Alert Control",
+     "what": "Cross-module consolidated view of time-sensitive operational response thresholds",
+     "actions": [
+      "Sync Timers",
+      "All Timers",
+      "BREACHED",
+      "WARNING",
+      "ON TRACK"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "System Health & Bots 💻",
+     "title": "System Health & Technical Plumbing",
+     "what": "Technical-level health of underlying API integrations, server uptime, and third-party error rates",
+     "actions": [
+      "Ping APIs",
+      "Reprocess Queued Items"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Automation Audit Log 📜",
+     "title": "Audit Log of Automated Actions",
+     "what": "Immutable, append-only record of every consequential action executed by AIEC automation rules",
+     "actions": [
+      "Export Audit Ledger",
+      "All Log Entries",
+      "PO DRAFTED",
+      "MESSAGE SENT",
+      "PAYOUT INITIATED",
+      "MANUAL OVERRIDE"
+     ],
+     "fields": [
+      "Search by rule name, record ID, or action description..."
+     ]
+    },
+    {
+     "screen": "Manual Override Console 🎛️",
+     "title": "Manual Override Console",
+     "what": "Admin intervention terminal for genuine operational exceptions with mandatory justification logging",
+     "actions": [
+      "Force Approve Commission Payout (Bypass Hold)",
+      "Unblock TDS Certificate Verification Hold",
+      "Review & Execute Override"
+     ],
+     "fields": [
+      "select-one [Partner Commission Payouts/CRM Lead & Deal Pipeline/QC Ins",
+      "e.g. COMM-7712, DEAL-8801, PO-9902",
+      "Explain why this manual intervention is necessary (e.g. physical GST c"
+     ]
+    }
+   ]
+  },
+  {
+   "episode": "A14 · Company settings, users & security",
+   "screens": [
+    {
+     "screen": "Company Profile & Branding 🏢",
+     "title": "Company Profile & Branding Settings",
+     "what": "Governed source of truth for AIEC identity, GSTIN legal details, and document branding",
+     "actions": [
+      "Save & Commit",
+      "Tax Invoice",
+      "Quotation",
+      "Portal"
+     ],
+     "fields": [
+      "textarea",
+      "Optional note for brand version history..."
+     ]
+    },
+    {
+     "screen": "User Roles & Permissions 🛡️",
+     "title": "User & Role Permission Management",
+     "what": "Role-based access matrix, individual user overrides, and immutable security change ledger",
+     "actions": [
+      "User Override Exception",
+      "Role Access Matrix",
+      "Account Overrides (1)",
+      "Security Change Ledger (2)"
+     ],
+     "fields": [
+      "Filter system roles..."
+     ]
+    },
+    {
+     "screen": "Single-Person Monitor 🎛️",
+     "title": "Single-Person Monitor Control Panel",
+     "what": "Synthesized morning-check dashboard — Run by System, Monitored by One Person",
+     "actions": [
+      "Refresh Signals",
+      "Log All Clear",
+      "Master Signals Grid",
+      "Configure Active Signals (5)",
+      "Emergency Backup Monitor"
+     ],
+     "fields": [
+      "Optional morning check note..."
+     ]
+    },
+    {
+     "screen": "Data Privacy & Consent 🔒",
+     "title": "Data Privacy & Consent Management",
+     "what": "Requesting full deletion of uploaded Aadhaar, PAN, and recruitment application records post-rejection.",
+     "actions": [
+      "Log Privacy Request",
+      "Data Subject Requests (2)",
+      "Consent Registry (2)",
+      "Data Retention Rules (3)",
+      "Privacy Policy Versions",
+      "Process Request →"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Security & Active Sessions 🛡️",
+     "title": "Security & Session Management",
+     "what": "Flagged: Foreign VPN / Proxy login location detected!",
+     "actions": [
+      "Active Sessions (3)",
+      "2FA Policy per Role",
+      "Security Threat Events (1)",
+      "Password Rules",
+      "Revoke"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Backup & Data Export 💾",
+     "title": "Database Backup & Data Export Vault",
+     "what": "Enterprise disaster recovery, disaster restore points, and audit-compliant data dumps",
+     "actions": [
+      "Initiate New Data Export Job",
+      "Trigger Immediate Manual Snapshot",
+      "Retry Backup Now",
+      "Backup Logs (4)",
+      "Export Downloads (3)"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "SaaS Ops & Billing 💳",
+     "title": "SaaS Ops & Software Infrastructure Billing",
+     "what": "Consolidated operational technology costs, API usage quotas, and payment card safety",
+     "actions": [
+      "Update Payment Method",
+      "All Billed Services",
+      "Cloud Hosting",
+      "Messaging & OTP",
+      "Payment Gateway",
+      "AI Gemini API"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Legal Templates Repository ⚖️",
+     "title": "Legal & Contract Templates Repository",
+     "what": "Master governed legal documents, version control, and State Lift Act clause library",
+     "actions": [
+      "+ Add State Lift Act Clause",
+      "Master Legal Templates (4)",
+      "State Lift Act Clause Library (3)",
+      "Counsel Audit Log (2)",
+      "Preview Text"
+     ],
+     "fields": [
+      "Search templates, clauses, or BIS references...",
+      "select-one [All Document Types/Customer Erection & Installation/AMC Ma",
+      "select-one [All Jurisdictions/Maharashtra/Gujarat/Karnataka]"
+     ]
+    },
+    {
+     "screen": "Help & Support Desk ❓",
+     "title": "Help, FAQ & Support Desk",
+     "what": "Our 24/7 Control Room handles trapped passenger emergencies with top priority.",
+     "actions": [
+      "Knowledge Base FAQs 6",
+      "Live Chat & Support Tickets",
+      "Suggest New Topic",
+      "Escalate Emergency Ticket",
+      "Yes (42)",
+      "No (1)"
+     ],
+     "fields": [
+      "Search help articles by topic, keyword (e.g., shaft, AMC, GST, Maharas",
+      "select-one [All Roles (Universal View)/Admin / Management/Surveyor / S",
+      "select-one [All Categories/Leads & CRM/Installation & Safety SOP/AMC &"
+     ]
+    },
+    {
+     "screen": "App Version & Changelog 📱",
+     "title": "App Version, Changelog & Product Feedback",
+     "what": "Architected for [owner name]. Featuring 20 complete business modules spanning Lead Surveying, CRM, Manufacturing, 3-Way GST Matching, Installation Safety SOPs, Customer AMC Portals, Single-Person Monitoring,",
+     "actions": [
+      "Check for System Updates",
+      "Plain-Language Changelog 4 Releases",
+      "Product Feedback & Feature Ideas",
+      "Credits & Technology Stack"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Directory",
+     "title": "Multi-Admin Concurrency Simulator",
+     "what": "Simulate simultaneous operational approvals from another HQ terminal to verify locking.",
+     "actions": [
+      "Reassign Role",
+      "Reset Audit History"
+     ],
+     "fields": []
+    },
+    {
+     "screen": "Control Unit",
+     "title": "Demo Control Center",
+     "what": "Manage seeded documents and simulation rules in LocalStorage database.",
+     "actions": [
+      "Reset Local DB to Raw Seeds",
+      "Switch Role / Logout",
+      "🇬🇧 English",
+      "🇮🇳 हिंदी",
+      "🇮🇳 मराठी",
+      "🎨 Alabaster"
+     ],
+     "fields": []
+    }
+   ]
+  }
+ ]
+}
